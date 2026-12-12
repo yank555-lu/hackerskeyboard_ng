@@ -19,6 +19,7 @@ package org.pocketworkstation.pckeyboard;
 import java.util.HashMap;
 import java.util.Map;
 
+import android.Manifest;
 import android.app.Dialog;
 import android.app.backup.BackupManager;
 import android.content.DialogInterface;
@@ -27,6 +28,7 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
 import android.content.res.Resources;
+import android.os.Build;
 import android.os.Bundle;
 import android.preference.CheckBoxPreference;
 import android.preference.ListPreference;
@@ -62,6 +64,8 @@ public class LatinIMESettings extends PreferenceActivity
 
     private boolean mVoiceOn;
 
+    private static final int REQUEST_NOTIFICATION_PERMISSION = 1;
+
     private boolean mOkClicked = false;
     private String mVoiceModeOff;
 
@@ -69,6 +73,7 @@ public class LatinIMESettings extends PreferenceActivity
     protected void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         addPreferencesFromResource(R.xml.prefs);
+        EdgeToEdge.apply(this);
         mQuickFixes = (CheckBoxPreference) findPreference(QUICK_FIXES_KEY);
         mVoicePreference = (ListPreference) findPreference(VOICE_SETTINGS_KEY);
         mSettingsKeyPreference = (ListPreference) findPreference(PREF_SETTINGS_KEY);
@@ -85,6 +90,22 @@ public class LatinIMESettings extends PreferenceActivity
 
         mVoiceModeOff = getString(R.string.voice_mode_off);
         mVoiceOn = !(prefs.getString(VOICE_SETTINGS_KEY, mVoiceModeOff).equals(mVoiceModeOff));
+
+        requestNotificationPermissionIfNeeded();
+    }
+
+    /**
+     * Android 13+ asks the user before an app may show notifications. If the keyboard
+     * notification is switched on but not allowed yet, ask for it.
+     */
+    private void requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT < 33) return;
+        SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
+        if (!prefs.getBoolean(LatinIME.PREF_KEYBOARD_NOTIFICATION, false)) return;
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                == PackageManager.PERMISSION_GRANTED) return;
+        requestPermissions(new String[] { Manifest.permission.POST_NOTIFICATIONS },
+                REQUEST_NOTIFICATION_PERMISSION);
     }
 
     @Override
@@ -147,6 +168,9 @@ public class LatinIMESettings extends PreferenceActivity
 
     public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
         (new BackupManager(this)).dataChanged();
+        if (LatinIME.PREF_KEYBOARD_NOTIFICATION.equals(key)) {
+            requestNotificationPermissionIfNeeded();
+        }
         // If turning on voice input, show dialog
         if (key.equals(VOICE_SETTINGS_KEY) && !mVoiceOn) {
             if (!prefs.getString(VOICE_SETTINGS_KEY, mVoiceModeOff)
