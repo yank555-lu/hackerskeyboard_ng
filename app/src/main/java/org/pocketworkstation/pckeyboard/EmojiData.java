@@ -146,6 +146,14 @@ final class EmojiData {
         prefs.edit().putString(PREF_RECENTS, TextUtils.join(RECENTS_SEPARATOR, bases)).apply();
     }
 
+    void removeRecent(SharedPreferences prefs, Emoji emoji) {
+        List<Emoji> recents = getRecents(prefs);
+        recents.remove(emoji);
+        List<String> bases = new ArrayList<>();
+        for (Emoji e : recents) bases.add(e.base);
+        prefs.edit().putString(PREF_RECENTS, TextUtils.join(RECENTS_SEPARATOR, bases)).apply();
+    }
+
     // ---- Search ----
 
     /** Lower case without accents, so "laachen" finds "Laachen" and "coeur" finds "cœur". */

@@ -33,5 +33,6 @@
         <item>Donkel</item>
     </string-array>
     <string name="emoji_search_hint">Emoji sichen</string>
+    <string name="emoji_remove_recent">Ewechhuelen</string>
     <string name="emoji_no_results">Keng Emoji fonnt</string>
 </resources>

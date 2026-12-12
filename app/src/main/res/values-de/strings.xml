@@ -154,5 +154,6 @@
         <item>Dunkel</item>
     </string-array>
     <string name="emoji_search_hint">Emoji suchen</string>
+    <string name="emoji_remove_recent">Entfernen</string>
     <string name="emoji_no_results">Keine Emoji gefunden</string>
 </resources>

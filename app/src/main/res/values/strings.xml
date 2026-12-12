@@ -697,5 +697,6 @@
         <item>Dark</item>
     </string-array>
     <string name="emoji_search_hint">Search emoji</string>
+    <string name="emoji_remove_recent">Remove</string>
     <string name="emoji_no_results">No emoji found</string>
 </resources>
