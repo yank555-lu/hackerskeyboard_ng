@@ -30,7 +30,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.GridView;
-import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -42,10 +41,9 @@ import java.util.List;
 /**
  * The emoji keyboard: shown instead of the keys while picking emoji.
  *
- * Normal mode: a search bar on top, a scrollable grid of the current category, and a row
- * with "ABC" (back to the keys), the category tabs and backspace.
- * Search mode: the search bar, one row of matching emoji and small letter keys for typing
- * the search words. Those letters go into the search, not into the app.
+ * A search bar on top, a scrollable grid of the current category, and a row with "ABC"
+ * (back to the keys), the category tabs and backspace. Tapping the search bar switches to
+ * the normal keys with an {@link EmojiSearchBar} above them.
  *
  * Everything is plain views without animations, so it also works well on e-ink screens.
  */
@@ -56,6 +54,7 @@ final class EmojiPanel extends LinearLayout {
         void onEmojiPicked(String emoji);
         void onEmojiBackspace();
         void onEmojiClose();
+        void onEmojiSearch();
     }
 
     // Tab icons: Recent, then the categories of emoji.txt in order.
@@ -73,15 +72,9 @@ final class EmojiPanel extends LinearLayout {
     };
     private static final int TAB_RECENT = 0;
 
-    // Letter rows for the search keys, matching the keyboard language where it matters.
-    private static final String[] ROWS_QWERTY = { "qwertyuiop", "asdfghjkl", "zxcvbnm" };
-    private static final String[] ROWS_QWERTZ = { "qwertzuiop", "asdfghjkl", "yxcvbnm" };
-    private static final String[] ROWS_AZERTY = { "azertyuiop", "qsdfghjklm", "wxcvbn" };
-
     private final Listener mListener;
     private final EmojiData mData;
     private final SharedPreferences mPrefs;
-    private final String mLanguage;
     private final int mTextColor;
     private final int mSkinTone;
     private final int mEmojiSizePx;
@@ -93,22 +86,18 @@ final class EmojiPanel extends LinearLayout {
     private final GridView mGrid;
     private final EmojiAdapter mGridAdapter = new EmojiAdapter();
 
-    private int mCurrentTab;
-    private boolean mSearching;
-    private final StringBuilder mQuery = new StringBuilder();
-    private LinearLayout mResultRow;
-    private HorizontalScrollView mResultScroll;
+    private final int mHeight;
 
     EmojiPanel(Context context, Listener listener, int height, Drawable background,
-            int textColor, String language, int skinTone) {
+            int textColor, int skinTone) {
         super(context);
         mListener = listener;
         mData = EmojiData.get(context);
         mPrefs = PreferenceManager.getDefaultSharedPreferences(context);
-        mLanguage = language;
         mTextColor = textColor;
         mSkinTone = skinTone;
         mEmojiSizePx = dp(30);
+        mHeight = height;
 
         setOrientation(VERTICAL);
         setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height));
@@ -121,7 +110,7 @@ final class EmojiPanel extends LinearLayout {
         mSearchBar.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         mSearchBar.setTextColor(textColor);
         mSearchBar.setSingleLine(true);
-        mSearchBar.setOnClickListener(v -> { if (!mSearching) startSearch(); });
+        mSearchBar.setOnClickListener(v -> mListener.onEmojiSearch());
         addView(mSearchBar, new LayoutParams(LayoutParams.MATCH_PARENT, dp(40)));
 
         // Content: grid (normal) or results + letter keys (search)
@@ -168,6 +157,16 @@ final class EmojiPanel extends LinearLayout {
         return (mTextColor & 0x00FFFFFF) | 0x33000000; // text color at 20%, for highlights
     }
 
+    /**
+     * Always exactly as tall as the keys it replaces (Android would otherwise let the panel
+     * grow to fit all emoji); the grid scrolls inside.
+     */
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        super.onMeasure(widthMeasureSpec,
+                MeasureSpec.makeMeasureSpec(mHeight, MeasureSpec.EXACTLY));
+    }
+
     private TextView textButton(String label, int sizeSp, OnClickListener click) {
         TextView t = new TextView(getContext());
         t.setText(label);
@@ -209,14 +208,7 @@ final class EmojiPanel extends LinearLayout {
     }
 
     private void backspace() {
-        if (mSearching) {
-            if (mQuery.length() > 0) {
-                mQuery.setLength(mQuery.length() - 1);
-                updateSearch();
-            }
-        } else {
-            mListener.onEmojiBackspace();
-        }
+        mListener.onEmojiBackspace();
     }
 
     private void pick(EmojiData.Emoji e) {
@@ -228,8 +220,6 @@ final class EmojiPanel extends LinearLayout {
     // ---- Normal mode ----
 
     private void showGrid() {
-        mSearching = false;
-        mQuery.setLength(0);
         mSearchBar.setText("🔍  " + getContext().getString(R.string.emoji_search_hint));
         mSearchBar.setAlpha(0.7f);
         mContent.removeAllViews();
@@ -238,103 +228,12 @@ final class EmojiPanel extends LinearLayout {
     }
 
     private void selectTab(int tab) {
-        mCurrentTab = tab;
         for (int i = 0; i < mTabs.size(); i++) {
             mTabs.get(i).setBackgroundColor(i == tab ? dimColor() : Color.TRANSPARENT);
         }
         mGridAdapter.setEmoji(tab == TAB_RECENT ? mData.getRecents(mPrefs)
                 : mData.getCategory(tab - 1));
         mGrid.setSelection(0);
-    }
-
-    // ---- Search mode ----
-
-    private void startSearch() {
-        mSearching = true;
-        mQuery.setLength(0);
-        mSearchBar.setAlpha(1f);
-        mContent.removeAllViews();
-        mTabRow.setVisibility(GONE);
-
-        // One scrollable row of results
-        mResultScroll = new HorizontalScrollView(getContext());
-        mResultScroll.setOverScrollMode(OVER_SCROLL_NEVER);
-        mResultScroll.setHorizontalScrollBarEnabled(false);
-        mResultRow = new LinearLayout(getContext());
-        mResultRow.setOrientation(HORIZONTAL);
-        mResultScroll.addView(mResultRow);
-        mContent.addView(mResultScroll, new LayoutParams(LayoutParams.MATCH_PARENT, dp(48)));
-
-        // Letter keys
-        String lang = mLanguage;
-        String[] rows = lang.equals("fr") ? ROWS_AZERTY
-                : (lang.equals("de") || lang.equals("lb") || lang.equals("cs")
-                        || lang.equals("sk") || lang.equals("hu") || lang.equals("sl")
-                        || lang.equals("hr")) ? ROWS_QWERTZ : ROWS_QWERTY;
-        for (String row : rows) {
-            LinearLayout r = keyRow();
-            for (char c : row.toCharArray()) {
-                final String letter = String.valueOf(c);
-                r.addView(key(letter, v -> type(letter)), new LayoutParams(0, LayoutParams.MATCH_PARENT, 1f));
-            }
-            mContent.addView(r, new LayoutParams(LayoutParams.MATCH_PARENT, 0, 1f));
-        }
-        LinearLayout bottom = keyRow();
-        bottom.addView(key("ABC", v -> mListener.onEmojiClose()), new LayoutParams(0, LayoutParams.MATCH_PARENT, 1.5f));
-        bottom.addView(key("←", v -> showGrid()), new LayoutParams(0, LayoutParams.MATCH_PARENT, 1.5f)); // ← back to the grid
-        bottom.addView(key(" ", v -> type(" ")), new LayoutParams(0, LayoutParams.MATCH_PARENT, 5f));
-        bottom.addView(backspaceButton(), new LayoutParams(0, LayoutParams.MATCH_PARENT, 2f));
-        mContent.addView(bottom, new LayoutParams(LayoutParams.MATCH_PARENT, 0, 1f));
-        updateSearch();
-    }
-
-    private LinearLayout keyRow() {
-        LinearLayout r = new LinearLayout(getContext());
-        r.setOrientation(HORIZONTAL);
-        return r;
-    }
-
-    private TextView key(String label, OnClickListener click) {
-        TextView t = textButton(label, 18, click);
-        t.setBackgroundColor(dimColor());
-        LayoutParams lp = new LayoutParams(0, LayoutParams.MATCH_PARENT, 1f);
-        t.setLayoutParams(lp);
-        // A small gap around each key.
-        android.graphics.drawable.InsetDrawable bg = new android.graphics.drawable.InsetDrawable(
-                new android.graphics.drawable.ColorDrawable(dimColor()), dp(2));
-        t.setBackground(bg);
-        return t;
-    }
-
-    private void type(String s) {
-        if (s.equals(" ") && (mQuery.length() == 0 || mQuery.charAt(mQuery.length() - 1) == ' ')) {
-            return;
-        }
-        mQuery.append(s);
-        updateSearch();
-    }
-
-    private void updateSearch() {
-        String q = mQuery.toString();
-        mSearchBar.setText("🔍  " + (q.isEmpty()
-                ? getContext().getString(R.string.emoji_search_hint) : q + "▏"));
-        mResultRow.removeAllViews();
-        List<EmojiData.Emoji> results = q.trim().isEmpty()
-                ? mData.getRecents(mPrefs) : mData.search(getContext(), q, mLanguage);
-        int shown = 0;
-        for (final EmojiData.Emoji e : results) {
-            if (shown++ >= 60) break;
-            TextView t = emojiView(e);
-            t.setOnClickListener(v -> pick(e));
-            mResultRow.addView(t, new LayoutParams(dp(46), LayoutParams.MATCH_PARENT));
-        }
-        if (!q.trim().isEmpty() && results.isEmpty()) {
-            TextView none = textButton(getContext().getString(R.string.emoji_no_results), 14, null);
-            none.setAlpha(0.7f);
-            none.setPadding(dp(12), 0, dp(12), 0);
-            mResultRow.addView(none, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT));
-        }
-        mResultScroll.scrollTo(0, 0);
     }
 
     // ---- Emoji cells ----

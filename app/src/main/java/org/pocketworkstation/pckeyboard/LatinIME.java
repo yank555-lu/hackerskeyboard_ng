@@ -1592,21 +1592,35 @@ public class LatinIME extends InputMethodService implements
     // ---- Emoji panel ----
 
     private EmojiPanel mEmojiPanel;
+    // Emoji search: a strip above the normal keys, in a frame holding both.
+    private EmojiSearchBar mEmojiSearch;
+    private LinearLayout mEmojiSearchFrame;
+
+    private Drawable keyboardBackground(View keys) {
+        return keys.getBackground() == null ? null
+                : keys.getBackground().getConstantState().newDrawable(getResources());
+    }
+
+    private String inputLanguage() {
+        return sKeyboardSettings.inputLocale == null ? "en"
+                : sKeyboardSettings.inputLocale.getLanguage();
+    }
+
+    private void commitEmoji(String emoji) {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic != null) ic.commitText(emoji, 1);
+    }
 
     /** Replaces the keys with the emoji panel, at the same height. */
     void showEmojiPanel() {
         LatinKeyboardView keys = mKeyboardSwitcher.getInputView();
         if (keys == null || mEmojiPanel != null) return;
+        closeEmojiSearchFrame();
         commitTyped(getCurrentInputConnection(), true);
-        Drawable background = keys.getBackground() == null ? null
-                : keys.getBackground().getConstantState().newDrawable(getResources());
-        String language = sKeyboardSettings.inputLocale == null ? "en"
-                : sKeyboardSettings.inputLocale.getLanguage();
         mEmojiPanel = new EmojiPanel(this, new EmojiPanel.Listener() {
             @Override
             public void onEmojiPicked(String emoji) {
-                InputConnection ic = getCurrentInputConnection();
-                if (ic != null) ic.commitText(emoji, 1);
+                commitEmoji(emoji);
             }
 
             @Override
@@ -1619,23 +1633,93 @@ public class LatinIME extends InputMethodService implements
             public void onEmojiClose() {
                 hideEmojiPanel();
             }
-        }, keys.getHeight(), background, keys.getKeyTextColor(), language,
+
+            @Override
+            public void onEmojiSearch() {
+                startEmojiSearch();
+            }
+        }, keys.getHeight(), keyboardBackground(keys), keys.getKeyTextColor(),
                 sKeyboardSettings.emojiSkinTone);
         setCandidatesViewShownInternal(false, false);
         setInputView(mEmojiPanel);
     }
 
-    /** Back from the emoji panel to the keys. */
-    void hideEmojiPanel() {
-        if (mEmojiPanel == null) return;
+    /**
+     * Emoji search: the normal keys come back with a search strip above them. What is typed
+     * goes into the search (see onKey/onText) until the strip's "←" goes back to the panel.
+     */
+    private void startEmojiSearch() {
+        LatinKeyboardView keys = mKeyboardSwitcher.getInputView();
+        if (keys == null) return;
         mEmojiPanel = null;
+        detachFromParent(keys);
+        mEmojiSearch = new EmojiSearchBar(this, new EmojiSearchBar.Listener() {
+            @Override
+            public void onEmojiPicked(String emoji) {
+                commitEmoji(emoji);
+            }
+
+            @Override
+            public void onEmojiSearchClose() {
+                showEmojiPanel();
+            }
+        }, keyboardBackground(keys), keys.getKeyTextColor(), inputLanguage(),
+                sKeyboardSettings.emojiSkinTone);
+        mEmojiSearchFrame = new LinearLayout(this);
+        mEmojiSearchFrame.setOrientation(LinearLayout.VERTICAL);
+        mEmojiSearchFrame.addView(mEmojiSearch, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, mEmojiSearch.preferredHeight()));
+        mEmojiSearchFrame.addView(keys, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        // Plain setInputView: the keys inside already keep clear of the navigation bar.
+        super.setInputView(mEmojiSearchFrame);
+    }
+
+    /** Ends emoji search without changing the input view. */
+    private void closeEmojiSearchFrame() {
+        if (mEmojiSearchFrame == null) return;
+        View keys = mKeyboardSwitcher.getInputView();
+        if (keys != null && keys.getParent() == mEmojiSearchFrame) {
+            mEmojiSearchFrame.removeView(keys);
+        }
+        mEmojiSearchFrame = null;
+        mEmojiSearch = null;
+    }
+
+    private static void detachFromParent(View v) {
+        ViewParent p = v.getParent();
+        if (p instanceof ViewGroup) ((ViewGroup) p).removeView(v);
+    }
+
+    /** Back from the emoji panel or emoji search to the keys. */
+    void hideEmojiPanel() {
+        if (mEmojiPanel == null && mEmojiSearchFrame == null) return;
+        mEmojiPanel = null;
+        closeEmojiSearchFrame();
         View keys = mKeyboardSwitcher.getInputView();
         if (keys != null) {
-            ViewParent p = keys.getParent();
-            if (p instanceof ViewGroup) ((ViewGroup) p).removeView(keys);
+            detachFromParent(keys);
             setInputView(keys);
             setCandidatesViewShown(isCandidateStripVisible() || mCompletionOn);
         }
+    }
+
+    /** While emoji search is open, typing goes into the search. True if the key was used. */
+    private boolean emojiSearchKey(int primaryCode) {
+        if (mEmojiSearch == null) return false;
+        if (primaryCode == Keyboard.KEYCODE_DELETE) {
+            mEmojiSearch.backspace();
+            return true;
+        }
+        if (primaryCode == ASCII_ENTER) {
+            mEmojiSearch.pickFirst();
+            return true;
+        }
+        if (primaryCode > 0 && (Character.isLetterOrDigit(primaryCode) || primaryCode == ' ')) {
+            mEmojiSearch.type(new String(Character.toChars(primaryCode)));
+            return true;
+        }
+        return false; // shift, symbols, ... work as usual
     }
 
     private boolean isShowingOptionDialog() {
@@ -2094,6 +2178,7 @@ public class LatinIME extends InputMethodService implements
     // Implementation of KeyboardViewListener
 
     public void onKey(int primaryCode, int[] keyCodes, int x, int y) {
+        if (emojiSearchKey(primaryCode)) return;
         long when = SystemClock.uptimeMillis();
         if (primaryCode != Keyboard.KEYCODE_DELETE
                 || when > mLastKeyTime + QUICK_PRESS) {
@@ -2251,6 +2336,10 @@ public class LatinIME extends InputMethodService implements
     }
 
     public void onText(CharSequence text) {
+        if (mEmojiSearch != null) {
+            mEmojiSearch.type(text);
+            return;
+        }
         //mDeadAccentBuffer.clear();  // FIXME
         InputConnection ic = getCurrentInputConnection();
         if (ic == null)
