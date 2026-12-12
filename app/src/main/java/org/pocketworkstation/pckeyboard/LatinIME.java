@@ -49,7 +49,6 @@ import android.preference.PreferenceManager;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import android.text.TextUtils;
@@ -753,7 +752,8 @@ public class LatinIME extends InputMethodService implements
         }
         final int basePaddingBottom = (Integer) view.getTag(R.id.base_padding_bottom);
         ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
-            Insets nav = insets.getInsets(WindowInsetsCompat.Type.navigationBars());
+            androidx.core.graphics.Insets nav =
+                    insets.getInsets(WindowInsetsCompat.Type.navigationBars());
             v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(),
                     basePaddingBottom + nav.bottom);
             return insets;
