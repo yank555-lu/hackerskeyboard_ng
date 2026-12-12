@@ -17,7 +17,6 @@
 package org.pocketworkstation.pckeyboard;
 
 import android.content.SharedPreferences;
-import android.content.res.Configuration;
 import android.content.res.Resources;
 import androidx.preference.PreferenceManager;
 import android.util.Log;
@@ -26,7 +25,6 @@ import android.view.InflateException;
 import java.lang.ref.SoftReference;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.Locale;
 
 public class KeyboardSwitcher implements
         SharedPreferences.OnSharedPreferenceChangeListener {
@@ -326,10 +324,8 @@ public class KeyboardSwitcher implements
         LatinKeyboard keyboard = (ref == null) ? null : ref.get();
         if (keyboard == null) {
             Resources orig = mInputMethodService.getResources();
-            Configuration conf = orig.getConfiguration();
-            Locale saveLocale = conf.locale;
-            conf.locale = LatinIME.sKeyboardSettings.inputLocale;
-            orig.updateConfiguration(conf, null);
+            android.os.LocaleList saveLocales = LocaleUtils.switchResources(
+                    orig, LatinIME.sKeyboardSettings.inputLocale, null);
             keyboard = new LatinKeyboard(mInputMethodService, id.mXml,
                     id.mKeyboardMode, id.mKeyboardHeightPercent);
             keyboard.setVoiceMode(hasVoiceButton(id.mXml == R.xml.kbd_symbols), mHasVoice);
@@ -347,8 +343,7 @@ public class KeyboardSwitcher implements
             }
             mKeyboards.put(id, new SoftReference<LatinKeyboard>(keyboard));
 
-            conf.locale = saveLocale;
-            orig.updateConfiguration(conf, null);
+            LocaleUtils.restoreResources(orig, saveLocales, null);
         }
         return keyboard;
     }

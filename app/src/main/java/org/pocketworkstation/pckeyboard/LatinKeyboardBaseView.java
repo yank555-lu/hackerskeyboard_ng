@@ -292,6 +292,10 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     private final UIHandler mHandler = new UIHandler();
 
     class UIHandler extends Handler {
+        UIHandler() {
+            super(android.os.Looper.getMainLooper());
+        }
+
         private static final int MSG_POPUP_PREVIEW = 1;
         private static final int MSG_DISMISS_PREVIEW = 2;
         private static final int MSG_REPEAT_KEY = 3;
@@ -1264,7 +1268,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         // Retrieve and cache the popup keyboard if any.
         boolean hasPopup = (getLongPressKeyboard(key) != null);
         // Set background manually, the StateListDrawable doesn't work.
-        mPreviewText.setBackgroundDrawable(getResources().getDrawable(hasPopup ? R.drawable.keyboard_key_feedback_more_background_light : R.drawable.keyboard_key_feedback_background_light));
+        mPreviewText.setBackground(getResources().getDrawable(hasPopup ? R.drawable.keyboard_key_feedback_more_background_light : R.drawable.keyboard_key_feedback_background_light, null));
         popupPreviewX += mOffsetInWindow[0];
         popupPreviewY += mOffsetInWindow[1];
 
@@ -1312,6 +1316,10 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
      * @param key key in the attached {@link Keyboard}.
      * @see #invalidateAllKeys
      */
+    // invalidate(l, t, r, b) is deprecated because hardware rendering ignores the area.
+    // This keyboard renders in software (hardwareAccelerated="false"), where redrawing
+    // only the changed key still saves work, so it is kept.
+    @SuppressWarnings("deprecation")
     public void invalidateKey(Key key) {
         if (key == null)
             return;

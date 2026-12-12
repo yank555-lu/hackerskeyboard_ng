@@ -26,7 +26,6 @@ import java.util.Set;
 
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
-import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -221,11 +220,9 @@ public class InputLanguageSelection extends PrefActivityBase {
 
         private boolean hasDictionary(Locale locale) {
             Resources res = getResources();
-            Configuration conf = res.getConfiguration();
-            Locale saveLocale = conf.locale;
+            android.os.LocaleList saveLocales =
+                    LocaleUtils.switchResources(res, locale, res.getDisplayMetrics());
             boolean haveDictionary = false;
-            conf.locale = locale;
-            res.updateConfiguration(conf, res.getDisplayMetrics());
 
             int[] dictionaries = LatinIME.getDictionary(res);
             BinaryDictionary bd = new BinaryDictionary(requireContext(), dictionaries, Suggest.DIC_MAIN);
@@ -244,8 +241,7 @@ public class InputLanguageSelection extends PrefActivityBase {
             }
 
             bd.close();
-            conf.locale = saveLocale;
-            res.updateConfiguration(conf, res.getDisplayMetrics());
+            LocaleUtils.restoreResources(res, saveLocales, res.getDisplayMetrics());
             return haveDictionary;
         }
 
@@ -343,12 +339,12 @@ public class InputLanguageSelection extends PrefActivityBase {
                 if (len == 5) {
                     // zz_YY
                     String country = s.substring(3, 5);
-                    l = new Locale(language, country);
+                    l = LocaleUtils.make(language, country);
                 } else if (len == 6) {
                     // zz_rYY
-                    l = new Locale(language, s.substring(4, 6));
+                    l = LocaleUtils.make(language, s.substring(4, 6));
                 } else {
-                    l = new Locale(language);                	
+                    l = LocaleUtils.make(language);                	
                 }
                 
                 // Exclude languages that are not relevant to LatinIME

@@ -40,7 +40,7 @@ import android.inputmethodservice.InputMethodService;
 import android.media.AudioManager;
 import android.os.Build;
 import android.os.Handler;
-import android.os.IBinder;
+import android.os.Looper;
 import android.os.Message;
 import android.os.SystemClock;
 import android.os.Vibrator;
@@ -341,7 +341,7 @@ public class LatinIME extends InputMethodService implements
         }
     }
 
-    /* package */Handler mHandler = new Handler() {
+    /* package */Handler mHandler = new Handler(Looper.getMainLooper()) {
         @Override
         public void handleMessage(Message msg) {
             switch (msg.what) {
@@ -374,11 +374,12 @@ public class LatinIME extends InputMethodService implements
         mLanguageSwitcher.loadLocales(prefs);
         mKeyboardSwitcher = KeyboardSwitcher.getInstance();
         mKeyboardSwitcher.setLanguageSwitcher(mLanguageSwitcher);
-        mSystemLocale = conf.locale.toString();
-        mLanguageSwitcher.setSystemLocale(conf.locale);
+        Locale systemLocale = LocaleUtils.getLocale(conf);
+        mSystemLocale = systemLocale.toString();
+        mLanguageSwitcher.setSystemLocale(systemLocale);
         String inputLanguage = mLanguageSwitcher.getInputLanguage();
         if (inputLanguage == null) {
-            inputLanguage = conf.locale.toString();
+            inputLanguage = systemLocale.toString();
         }
         Resources res = getResources();
         mReCorrectionEnabled = prefs.getBoolean(PREF_RECORRECTION_ENABLED,
@@ -621,10 +622,9 @@ public class LatinIME extends InputMethodService implements
         mInputLocale = locale;
 
         Resources orig = getResources();
-        Configuration conf = orig.getConfiguration();
-        Locale saveLocale = conf.locale;
-        conf.locale = new Locale(locale);
-        orig.updateConfiguration(conf, orig.getDisplayMetrics());
+        Locale saveLocale = LocaleUtils.getLocale(orig.getConfiguration());
+        android.os.LocaleList saveLocales = LocaleUtils.switchResources(
+                orig, LocaleUtils.make(locale), orig.getDisplayMetrics());
         if (mSuggest != null) {
             mSuggest.close();
         }
@@ -663,8 +663,7 @@ public class LatinIME extends InputMethodService implements
                 .getString(R.string.sentence_separators);
         initSuggestPuncList();
 
-        conf.locale = saveLocale;
-        orig.updateConfiguration(conf, orig.getDisplayMetrics());
+        LocaleUtils.restoreResources(orig, saveLocales, orig.getDisplayMetrics());
     }
 
     @Override
@@ -691,13 +690,13 @@ public class LatinIME extends InputMethodService implements
         // locale (mSystemLocale), then reload the input locale list from the
         // latin ime settings (shared prefs) and reset the input locale
         // to the first one.
-        final String systemLocale = conf.locale.toString();
+        final String systemLocale = LocaleUtils.getLocale(conf).toString();
         if (!TextUtils.equals(systemLocale, mSystemLocale)) {
             mSystemLocale = systemLocale;
             if (mLanguageSwitcher != null) {
                 mLanguageSwitcher.loadLocales(PreferenceManager
                         .getDefaultSharedPreferences(this));
-                mLanguageSwitcher.setSystemLocale(conf.locale);
+                mLanguageSwitcher.setSystemLocale(LocaleUtils.getLocale(conf));
                 toggleLanguage(true, true);
             } else {
                 reloadKeyboards();
@@ -783,23 +782,6 @@ public class LatinIME extends InputMethodService implements
     }
 
 
-    @Override
-    public AbstractInputMethodImpl onCreateInputMethodInterface() {
-    	return new MyInputMethodImpl();
-    }
-    
-    IBinder mToken;
-    public class MyInputMethodImpl extends InputMethodImpl {
-    	@Override
-    	public void attachToken(IBinder token) {
-    		super.attachToken(token);
-    		Log.i(TAG, "attachToken " + token);
-    		if (mToken == null) {
-    			mToken = token;
-    		}
-    	}
-    }
-    
     @Override
     public View onCreateCandidatesView() {
         //Log.i(TAG, "onCreateCandidatesView(), mCandidateViewContainer=" + mCandidateViewContainer);
@@ -3397,16 +3379,16 @@ public class LatinIME extends InputMethodService implements
     }
 
     void vibrate(int len) {
-        Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+        Vibrator v = getSystemService(Vibrator.class);
         if (v != null) {
-            v.vibrate(len);
+            v.vibrate(android.os.VibrationEffect.createOneShot(
+                    len, android.os.VibrationEffect.DEFAULT_AMPLITUDE));
             return;
         }
 
         if (mKeyboardSwitcher.getInputView() != null) {
             mKeyboardSwitcher.getInputView().performHapticFeedback(
-                    HapticFeedbackConstants.KEYBOARD_TAP,
-                    HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                    HapticFeedbackConstants.KEYBOARD_TAP);
         }
     }
     
@@ -3501,7 +3483,7 @@ public class LatinIME extends InputMethodService implements
         // mBigramSuggestionEnabled = sp.getBoolean(
         // PREF_BIGRAM_SUGGESTIONS, true) & mShowSuggestions;
         updateCorrectionMode();
-        updateAutoTextEnabled(mResources.getConfiguration().locale);
+        updateAutoTextEnabled(LocaleUtils.getLocale(mResources.getConfiguration()));
         mLanguageSwitcher.loadLocales(sp);
         mAutoCapActive = mAutoCapPref && mLanguageSwitcher.allowAutoCap();
         mDeadKeysActive = mLanguageSwitcher.allowDeadKeys();
@@ -3575,6 +3557,7 @@ public class LatinIME extends InputMethodService implements
         updateShiftKeyState(getCurrentInputEditorInfo());
     }
 
+    @SafeVarargs
     public static <E> ArrayList<E> newArrayList(E... elements) {
         int capacity = (elements.length * 110) / 100 + 5;
         ArrayList<E> list = new ArrayList<E>(capacity);

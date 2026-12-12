@@ -542,7 +542,7 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
         if (DEBUG_AUTO_PLAY) {
             findKeys();
             if (mHandler2 == null) {
-                mHandler2 = new Handler() {
+                mHandler2 = new Handler(android.os.Looper.getMainLooper()) {
                     @Override
                     public void handleMessage(Message msg) {
                         removeMessages(MSG_TOUCH_DOWN);

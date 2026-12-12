@@ -19,7 +19,6 @@ package org.pocketworkstation.pckeyboard;
 import java.util.LinkedList;
 
 import android.content.Context;
-import android.os.AsyncTask;
 
 /**
  * Base class for an in-memory dictionary that can grow dynamically and can
@@ -112,7 +111,7 @@ public class ExpandableDictionary extends Dictionary {
         if (!mUpdatingDictionary) {
             mUpdatingDictionary = true;
             mRequiresReload = false;
-            new LoadDictionaryTask().execute();
+            LatinIMEUtil.runInBackground(new LoadDictionaryTask());
         }
     }
 
@@ -492,14 +491,13 @@ public class ExpandableDictionary extends Dictionary {
         mRoots = new NodeArray();
     }
 
-    private class LoadDictionaryTask extends AsyncTask<Void, Void, Void> {
+    private class LoadDictionaryTask implements Runnable {
         @Override
-        protected Void doInBackground(Void... v) {
+        public void run() {
             loadDictionaryAsync();
             synchronized (mUpdatingLock) {
                 mUpdatingDictionary = false;
             }
-            return null;
         }
     }
 

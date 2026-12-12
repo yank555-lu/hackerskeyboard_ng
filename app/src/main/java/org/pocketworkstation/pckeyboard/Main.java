@@ -43,7 +43,7 @@ public class Main extends Activity {
         EdgeToEdge.apply(this);
         String html = getString(R.string.main_body);
         html += "<p><i>Version: " + getString(R.string.auto_version) + "</i></p>";
-        Spanned content = Html.fromHtml(html);
+        Spanned content = Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY);
         TextView description = (TextView) findViewById(R.id.main_description);
         description.setMovementMethod(LinkMovementMethod.getInstance());
         description.setText(content, BufferType.SPANNABLE);

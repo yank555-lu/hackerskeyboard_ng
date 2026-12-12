@@ -19,23 +19,19 @@ package org.pocketworkstation.pckeyboard;
 import android.view.inputmethod.InputMethodManager;
 
 import android.content.Context;
-import android.os.AsyncTask;
 import android.text.format.DateUtils;
 import android.util.Log;
 
 public class LatinIMEUtil {
 
-    /**
-     * Cancel an {@link AsyncTask}.
-     *
-     * @param mayInterruptIfRunning <tt>true</tt> if the thread executing this
-     *        task should be interrupted; otherwise, in-progress tasks are allowed
-     *        to complete.
-     */
-    public static void cancelTask(AsyncTask<?, ?, ?> task, boolean mayInterruptIfRunning) {
-        if (task != null && task.getStatus() != AsyncTask.Status.FINISHED) {
-            task.cancel(mayInterruptIfRunning);
-        }
+    // One background thread for dictionary loading and database writes. Tasks run one
+    // after another, in the order they were started, like AsyncTask.execute() did.
+    private static final java.util.concurrent.ExecutorService sBackground =
+            java.util.concurrent.Executors.newSingleThreadExecutor();
+
+    /** Runs a task on the background thread (replaces the deprecated AsyncTask). */
+    public static void runInBackground(Runnable task) {
+        sBackground.execute(task);
     }
 
     public static class GCUtils {

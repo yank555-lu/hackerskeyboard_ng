@@ -26,7 +26,6 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.database.sqlite.SQLiteQueryBuilder;
-import android.os.AsyncTask;
 import android.provider.BaseColumns;
 import android.util.Log;
 
@@ -157,7 +156,7 @@ public class AutoDictionary extends ExpandableDictionary {
 
         synchronized (mPendingWritesLock) {
             // Write a null frequency if it is to be deleted from the db
-            mPendingWrites.put(word, freq == 0 ? null : new Integer(freq));
+            mPendingWrites.put(word, freq == 0 ? null : Integer.valueOf(freq));
         }
     }
 
@@ -169,7 +168,8 @@ public class AutoDictionary extends ExpandableDictionary {
             // Nothing pending? Return
             if (mPendingWrites.isEmpty()) return;
             // Create a background thread to write the pending entries
-            new UpdateDbTask(getContext(), sOpenHelper, mPendingWrites, mLocale).execute();
+            LatinIMEUtil.runInBackground(
+                    new UpdateDbTask(getContext(), sOpenHelper, mPendingWrites, mLocale));
             // Create a new map for writing new entries into while the old one is written to db
             mPendingWrites = new HashMap<String, Integer>();
         }
@@ -216,10 +216,10 @@ public class AutoDictionary extends ExpandableDictionary {
     }
 
     /**
-     * Async task to write pending words to the database so that it stays in sync with
+     * Background task to write pending words to the database so that it stays in sync with
      * the in-memory trie.
      */
-    private static class UpdateDbTask extends AsyncTask<Void, Void, Void> {
+    private static class UpdateDbTask implements Runnable {
         private final HashMap<String, Integer> mMap;
         private final DatabaseHelper mDbHelper;
         private final String mLocale;
@@ -232,7 +232,7 @@ public class AutoDictionary extends ExpandableDictionary {
         }
 
         @Override
-        protected Void doInBackground(Void... v) {
+        public void run() {
             SQLiteDatabase db = mDbHelper.getWritableDatabase();
             // Write all the entries to the db
             Set<Entry<String,Integer>> mEntries = mMap.entrySet();
@@ -245,7 +245,6 @@ public class AutoDictionary extends ExpandableDictionary {
                             getContentValues(entry.getKey(), freq, mLocale));
                 }
             }
-            return null;
         }
 
         private ContentValues getContentValues(String word, int frequency, String locale) {

@@ -91,7 +91,7 @@ public class LanguageSwitcher {
     }
 
     private void loadDefaults() {
-        mDefaultInputLocale = mIme.getResources().getConfiguration().locale;
+        mDefaultInputLocale = LocaleUtils.getLocale(mIme.getResources().getConfiguration());
         String country = mDefaultInputLocale.getCountry();
         mDefaultInputLanguage = mDefaultInputLocale.getLanguage() +
                 (TextUtils.isEmpty(country) ? "" : "_" + country);
@@ -101,7 +101,7 @@ public class LanguageSwitcher {
         mLocales = new Locale[mSelectedLanguageArray.length];
         for (int i = 0; i < mLocales.length; i++) {
             final String lang = mSelectedLanguageArray[i];
-            mLocales[i] = new Locale(lang.substring(0, 2),
+            mLocales[i] = LocaleUtils.make(lang.substring(0, 2),
                     lang.length() > 4 ? lang.substring(3, 5) : "");
         }
     }

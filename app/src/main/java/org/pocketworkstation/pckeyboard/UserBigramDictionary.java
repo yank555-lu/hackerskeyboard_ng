@@ -26,7 +26,6 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.database.sqlite.SQLiteQueryBuilder;
-import android.os.AsyncTask;
 import android.provider.BaseColumns;
 import android.util.Log;
 
@@ -192,7 +191,10 @@ public class UserBigramDictionary extends ExpandableDictionary {
             // Nothing pending? Return
             if (mPendingWrites.isEmpty()) return;
             // Create a background thread to write the pending entries
-            new UpdateDbTask(getContext(), sOpenHelper, mPendingWrites, mLocale).execute();
+            // Mark the database as busy before the task starts (was AsyncTask.onPreExecute).
+            sUpdatingDB = true;
+            LatinIMEUtil.runInBackground(
+                    new UpdateDbTask(getContext(), sOpenHelper, mPendingWrites, mLocale));
             // Create a new map for writing new entries into while the old one is written to db
             mPendingWrites = new HashSet<Bigram>();
         }
@@ -296,10 +298,10 @@ public class UserBigramDictionary extends ExpandableDictionary {
     }
 
     /**
-     * Async task to write pending words to the database so that it stays in sync with
+     * Background task to write pending words to the database so that it stays in sync with
      * the in-memory trie.
      */
-    private static class UpdateDbTask extends AsyncTask<Void, Void, Void> {
+    private static class UpdateDbTask implements Runnable {
         private final HashSet<Bigram> mMap;
         private final DatabaseHelper mDbHelper;
         private final String mLocale;
@@ -340,12 +342,7 @@ public class UserBigramDictionary extends ExpandableDictionary {
         }
 
         @Override
-        protected void onPreExecute() {
-            sUpdatingDB = true;
-        }
-
-        @Override
-        protected Void doInBackground(Void... v) {
+        public void run() {
             SQLiteDatabase db = mDbHelper.getWritableDatabase();
             db.execSQL("PRAGMA foreign_keys = ON;");
             // Write all the entries to the db
@@ -378,8 +375,6 @@ public class UserBigramDictionary extends ExpandableDictionary {
             }
             checkPruneData(db);
             sUpdatingDB = false;
-
-            return null;
         }
 
         private ContentValues getContentValues(String word1, String word2, String locale) {

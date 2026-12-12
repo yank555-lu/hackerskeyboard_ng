@@ -4,7 +4,6 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
-import android.view.inputmethod.InputMethodManager;
 
 public class NotificationReceiver extends BroadcastReceiver {
     static final String TAG = "PCKeyboard/Notification";
@@ -24,11 +23,9 @@ public class NotificationReceiver extends BroadcastReceiver {
         Log.i(TAG, "NotificationReceiver.onReceive called, action=" + action);
 
         if (action.equals(ACTION_SHOW)) {
-            InputMethodManager imm = (InputMethodManager)
-                context.getSystemService(Context.INPUT_METHOD_SERVICE);
-            if (imm != null) {
-                imm.showSoftInputFromInputMethod(mIME.mToken, InputMethodManager.SHOW_FORCED);
-            }
+            // The keyboard asks Android to show itself (replaces the deprecated
+            // showSoftInputFromInputMethod with SHOW_FORCED).
+            mIME.requestShowSelf(0);
         }
     }
 }
