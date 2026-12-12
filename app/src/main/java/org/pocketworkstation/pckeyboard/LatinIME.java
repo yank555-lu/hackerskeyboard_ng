@@ -740,25 +740,65 @@ public class LatinIME extends InputMethodService implements
 
     /**
      * Since Android 15 the keyboard is drawn behind the navigation bar, whose handle and
-     * buttons would then sit on top of the bottom row of keys. This adds the height of the
-     * navigation bar as extra space below the keys. Older Android versions already keep
-     * the keyboard above the navigation bar, so nothing changes there.
+     * buttons would then sit on top of the keys. This adds the navigation bar's size as
+     * extra space: below the keys when the bar is at the bottom, or beside them when it's
+     * on the side (phones in landscape). Older Android versions already keep the keyboard
+     * clear of the navigation bar, so nothing changes there.
      */
     private void addNavigationBarSpace(View view) {
         if (view == null || Build.VERSION.SDK_INT < 35) return;
-        // Remember the view's own bottom padding once, so repeated calls don't add up.
-        if (view.getTag(R.id.base_padding_bottom) == null) {
-            view.setTag(R.id.base_padding_bottom, view.getPaddingBottom());
+        // Remember the view's own padding once, so repeated calls don't add up.
+        if (view.getTag(R.id.base_padding) == null) {
+            view.setTag(R.id.base_padding, new int[] {
+                    view.getPaddingLeft(), view.getPaddingRight(), view.getPaddingBottom() });
         }
-        final int basePaddingBottom = (Integer) view.getTag(R.id.base_padding_bottom);
+        final int[] base = (int[]) view.getTag(R.id.base_padding);
         ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
             androidx.core.graphics.Insets nav =
                     insets.getInsets(WindowInsetsCompat.Type.navigationBars());
-            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(),
-                    basePaddingBottom + nav.bottom);
+            int bottom = nav.bottom;
+            if (bottom > 0) {
+                // Below a keyboard Android shows a strip with a "hide" and a "switch
+                // keyboard" button. With gesture navigation that strip is taller than the
+                // reported handle area, so use Android's own navigation bar height.
+                bottom = Math.max(bottom, getSystemNavigationBarFrameHeight());
+            }
+            v.setPadding(base[0] + nav.left, v.getPaddingTop(), base[1] + nav.right,
+                    base[2] + bottom);
+            if (v instanceof LatinKeyboardBaseView) {
+                ((LatinKeyboardBaseView) v).setSideInsetLeft(nav.left);
+            }
+            if (nav.left != sKeyboardSettings.sideInsetLeft
+                    || nav.right != sKeyboardSettings.sideInsetRight) {
+                // The bar moved to or from the side: lay the keys out again in the new width.
+                sKeyboardSettings.sideInsetLeft = nav.left;
+                sKeyboardSettings.sideInsetRight = nav.right;
+                v.post(this::rebuildKeyboards);
+            }
             return insets;
         });
         ViewCompat.requestApplyInsets(view);
+    }
+
+    /** Android's standard navigation bar height (0 if the device doesn't say). */
+    private int getSystemNavigationBarFrameHeight() {
+        Resources sys = Resources.getSystem();
+        int id = sys.getIdentifier("navigation_bar_frame_height", "dimen", "android");
+        if (id == 0) id = sys.getIdentifier("navigation_bar_height", "dimen", "android");
+        return id != 0 ? sys.getDimensionPixelSize(id) : 0;
+    }
+
+    /** Recreates the keyboard layouts (e.g. for a new width), keeping the current mode. */
+    private void rebuildKeyboards() {
+        int currentKeyboardMode = mKeyboardSwitcher.getKeyboardMode();
+        reloadKeyboards();
+        if (currentKeyboardMode != KeyboardSwitcher.MODE_NONE) {
+            EditorInfo editorInfo = getCurrentInputEditorInfo();
+            mKeyboardSwitcher.setKeyboardMode(currentKeyboardMode,
+                    editorInfo != null ? editorInfo.imeOptions : 0,
+                    mEnableVoiceButton && mEnableVoice);
+            updateShiftKeyState(editorInfo);
+        }
     }
 
     @Override

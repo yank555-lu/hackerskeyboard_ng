@@ -72,6 +72,12 @@ public final class GlobalKeyboardSettings {
     // Read by LatinKeyboardView and KeyboardSwitcher
     public float keyboardHeightPercent = 40.0f; // percent of screen height
     //
+    // Read by Keyboard: width of the navigation bar when it sits on the left or right
+    // side of the screen (phones in landscape, Android 15+). Keys are laid out in the
+    // remaining width so the bar doesn't cover them.
+    public int sideInsetLeft = 0;
+    public int sideInsetRight = 0;
+    //
     // Read by LatinKeyboardBaseView
     public int hintMode = 0;
     public int renderMode = 1;
