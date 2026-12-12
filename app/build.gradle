@@ -74,4 +74,7 @@ dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     // NotificationCompat for the persistent notification (replaces the old support library).
     implementation 'androidx.core:core:1.19.1'
+    // Settings screens: AppCompat activities with AndroidX Preference fragments.
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.preference:preference:1.2.1'
 }

@@ -13,48 +13,33 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-
 package org.pocketworkstation.pckeyboard;
 
-import android.app.backup.BackupManager;
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.preference.ListPreference;
-import android.preference.Preference;
-import android.preference.PreferenceActivity;
+import androidx.fragment.app.Fragment;
+import androidx.preference.ListPreference;
 
-public class PrefScreenView extends PreferenceActivity
-        implements SharedPreferences.OnSharedPreferenceChangeListener {
-
-    private ListPreference mRenderModePreference;
+/** Settings sub-screen for the keyboard's look (res/xml/prefs_view.xml). */
+public class PrefScreenView extends PrefActivityBase {
 
     @Override
-    protected void onCreate(Bundle icicle) {
-        super.onCreate(icicle);
-        addPreferencesFromResource(R.xml.prefs_view);
-        EdgeToEdge.apply(this);
-        SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
-        prefs.registerOnSharedPreferenceChangeListener(this);
-        mRenderModePreference = (ListPreference) findPreference(LatinIME.PREF_RENDER_MODE);
+    protected Fragment createFragment() {
+        return new SettingsFragment();
     }
 
-    @Override
-    protected void onDestroy() {
-        getPreferenceManager().getSharedPreferences().unregisterOnSharedPreferenceChangeListener(
-                this);
-        super.onDestroy();
-    }
+    public static class SettingsFragment extends PrefFragmentBase {
+        @Override
+        protected int getPreferencesXml() {
+            return R.xml.prefs_view;
+        }
 
-    public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
-        (new BackupManager(this)).dataChanged();
-    }
-    
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (LatinKeyboardBaseView.sSetRenderMode == null) {
-            mRenderModePreference.setEnabled(false);
-            mRenderModePreference.setSummary(R.string.render_mode_unavailable);
+        @Override
+        public void onResume() {
+            super.onResume();
+            ListPreference renderMode = findPreference(LatinIME.PREF_RENDER_MODE);
+            if (renderMode != null && LatinKeyboardBaseView.sSetRenderMode == null) {
+                renderMode.setEnabled(false);
+                renderMode.setSummary(R.string.render_mode_unavailable);
+            }
         }
     }
 }

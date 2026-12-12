@@ -15,7 +15,7 @@
 -->
 
 <resources>
-    <declare-styleable name="SeekBarPreference">
+    <declare-styleable name="HKSeekBarPreference">
         <attr name="minValue" format="float" />
         <attr name="maxValue" format="float" />
         <attr name="asPercent" format="boolean" />
