@@ -9,7 +9,6 @@ import android.view.inputmethod.InputMethodManager;
 public class NotificationReceiver extends BroadcastReceiver {
     static final String TAG = "PCKeyboard/Notification";
     static public final String ACTION_SHOW = "org.pocketworkstation.pckeyboard.SHOW";
-    static public final String ACTION_SETTINGS = "org.pocketworkstation.pckeyboard.SETTINGS";
 
     private LatinIME mIME;
 
@@ -30,8 +29,6 @@ public class NotificationReceiver extends BroadcastReceiver {
             if (imm != null) {
                 imm.showSoftInputFromInputMethod(mIME.mToken, InputMethodManager.SHOW_FORCED);
             }
-        } else if (action.equals(ACTION_SETTINGS)) {
-            context.startActivity(new Intent(mIME, LatinIMESettings.class));
         }
     }
 }

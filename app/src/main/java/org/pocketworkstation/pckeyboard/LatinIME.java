@@ -32,6 +32,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.content.res.XmlResourceParser;
@@ -47,6 +48,7 @@ import android.preference.PreferenceActivity;
 import android.preference.PreferenceManager;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.ContextCompat;
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
 import android.util.Log;
@@ -477,9 +479,20 @@ public class LatinIME extends InputMethodService implements
         }
     }
 
+    private boolean canPostNotifications() {
+        return Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(this,
+                android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+    }
+
     private void setNotification(boolean visible) {
         String ns = Context.NOTIFICATION_SERVICE;
         NotificationManager mNotificationManager = (NotificationManager) getSystemService(ns);
+
+        // Android 13+: without the notification permission there's nothing to show yet.
+        // Leave everything unregistered so the next call (when the keyboard opens) tries again.
+        if (visible && mNotificationReceiver == null && !canPostNotifications()) {
+            return;
+        }
 
         if (visible && mNotificationReceiver == null) {
             createNotificationChannel();
@@ -490,16 +503,24 @@ public class LatinIME extends InputMethodService implements
             // TODO: clean this up?
             mNotificationReceiver = new NotificationReceiver(this);
             final IntentFilter pFilter = new IntentFilter(NotificationReceiver.ACTION_SHOW);
-            pFilter.addAction(NotificationReceiver.ACTION_SETTINGS);
-            registerReceiver(mNotificationReceiver, pFilter);
-            
-            Intent notificationIntent = new Intent(NotificationReceiver.ACTION_SHOW);
-            PendingIntent contentIntent = PendingIntent.getBroadcast(getApplicationContext(), 1, notificationIntent, 0);
-            //PendingIntent contentIntent = PendingIntent.getActivity(this, 0, notificationIntent, 0);
+            // Android 14+: receivers for our own broadcasts must say they're not for other apps.
+            ContextCompat.registerReceiver(this, mNotificationReceiver, pFilter,
+                    ContextCompat.RECEIVER_NOT_EXPORTED);
 
-            Intent configIntent = new Intent(NotificationReceiver.ACTION_SETTINGS);
-            PendingIntent configPendingIntent =
-                    PendingIntent.getBroadcast(getApplicationContext(), 2, configIntent, 0);
+            // Tapping the notification shows the keyboard. The intent names our own package
+            // so it reaches the non-exported receiver above.
+            Intent notificationIntent = new Intent(NotificationReceiver.ACTION_SHOW);
+            notificationIntent.setPackage(getPackageName());
+            PendingIntent contentIntent = PendingIntent.getBroadcast(getApplicationContext(), 1,
+                    notificationIntent, PendingIntent.FLAG_IMMUTABLE);
+
+            // The "Settings" button opens the settings screen directly. Since Android 12 an
+            // activity may no longer be started from a broadcast receiver after a notification
+            // tap, so this can't go through NotificationReceiver any more.
+            Intent configIntent = new Intent(getApplicationContext(), LatinIMESettings.class);
+            configIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            PendingIntent configPendingIntent = PendingIntent.getActivity(getApplicationContext(), 2,
+                    configIntent, PendingIntent.FLAG_IMMUTABLE);
 
             String title = "Show Hacker's Keyboard";
             String body = "Select this to open the keyboard. Disable in settings.";
@@ -762,6 +783,9 @@ public class LatinIME extends InputMethodService implements
     
     @Override
     public void onStartInputView(EditorInfo attribute, boolean restarting) {
+        // Shows the notification if it's enabled but couldn't be shown before
+        // (e.g. the notification permission was only granted later).
+        setNotification(mKeyboardNotification);
         sKeyboardSettings.editorPackageName = attribute.packageName;
         sKeyboardSettings.editorFieldName = attribute.fieldName;
         sKeyboardSettings.editorFieldId = attribute.fieldId;

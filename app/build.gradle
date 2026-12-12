@@ -11,8 +11,8 @@ android {
         applicationId 'org.pocketworkstation.pckeyboard'
         // Android 9 and newer (covers the Galaxy Tab S5e and the Onyx Note Air3).
         minSdk 28
-        // Still the old target for now; raising it to current Android is the next step.
-        targetSdk 26
+        // Built for the latest Android: the app follows its newest rules.
+        targetSdk 37
         versionCode 2000000
         versionName "v2.0.0 NG (Yank555.lu)"
         externalNativeBuild {
