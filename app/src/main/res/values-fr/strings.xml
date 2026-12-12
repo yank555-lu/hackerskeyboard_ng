@@ -154,5 +154,6 @@
         <item>Foncé</item>
     </string-array>
     <string name="emoji_search_hint">Rechercher un emoji</string>
+    <string name="emoji_remove_recent">Retirer</string>
     <string name="emoji_no_results">Aucun emoji trouvé</string>
 </resources>

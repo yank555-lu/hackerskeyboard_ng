@@ -87,6 +87,8 @@ final class EmojiPanel extends LinearLayout {
     private final EmojiAdapter mGridAdapter = new EmojiAdapter();
 
     private final int mHeight;
+    private int mCurrentTab;
+    private android.widget.PopupWindow mRemovePopup;
 
     EmojiPanel(Context context, Listener listener, int height, Drawable background,
             int textColor, int skinTone) {
@@ -128,6 +130,12 @@ final class EmojiPanel extends LinearLayout {
         mGrid.setAdapter(mGridAdapter);
         mGrid.setOnItemClickListener((parent, view, position, id) ->
                 pick(mGridAdapter.getItem(position)));
+        // Long press on a recent emoji offers to remove it (e.g. one picked by mistake).
+        mGrid.setOnItemLongClickListener((parent, view, position, id) -> {
+            if (mCurrentTab != TAB_RECENT) return false;
+            offerRemoveRecent(view, mGridAdapter.getItem(position));
+            return true;
+        });
 
         // Bottom row: ABC, tabs, backspace
         mTabRow = new LinearLayout(context);
@@ -228,12 +236,45 @@ final class EmojiPanel extends LinearLayout {
     }
 
     private void selectTab(int tab) {
+        mCurrentTab = tab;
         for (int i = 0; i < mTabs.size(); i++) {
             mTabs.get(i).setBackgroundColor(i == tab ? dimColor() : Color.TRANSPARENT);
         }
         mGridAdapter.setEmoji(tab == TAB_RECENT ? mData.getRecents(mPrefs)
                 : mData.getCategory(tab - 1));
         mGrid.setSelection(0);
+    }
+
+    /** A small "Remove" button over the long-pressed recent emoji. */
+    private void offerRemoveRecent(View anchor, final EmojiData.Emoji e) {
+        if (e == null) return;
+        if (mRemovePopup != null) mRemovePopup.dismiss();
+        TextView remove = textButton(getContext().getString(R.string.emoji_remove_recent), 15, null);
+        remove.setPadding(dp(16), dp(8), dp(16), dp(8));
+        Drawable bg = getBackground() == null ? null
+                : getBackground().getConstantState().newDrawable(getResources());
+        android.graphics.drawable.LayerDrawable frame = new android.graphics.drawable.LayerDrawable(
+                bg == null ? new Drawable[] { new android.graphics.drawable.ColorDrawable(dimColor()) }
+                        : new Drawable[] { bg, new android.graphics.drawable.ColorDrawable(dimColor()) });
+        remove.setBackground(frame);
+        final android.widget.PopupWindow popup = new android.widget.PopupWindow(remove,
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, false);
+        popup.setAnimationStyle(0); // no animation (e-ink)
+        popup.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
+        popup.setOutsideTouchable(true);
+        remove.setOnClickListener(v -> {
+            popup.dismiss();
+            mData.removeRecent(mPrefs, e);
+            selectTab(TAB_RECENT);
+        });
+        mRemovePopup = popup;
+        popup.showAsDropDown(anchor, 0, -anchor.getHeight() * 2);
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        if (mRemovePopup != null) mRemovePopup.dismiss();
+        super.onDetachedFromWindow();
     }
 
     // ---- Emoji cells ----
