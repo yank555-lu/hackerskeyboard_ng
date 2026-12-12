@@ -1206,6 +1206,30 @@ public class LatinIME extends InputMethodService implements
             }
         }
         super.setCandidatesViewShown(visible);
+        syncCandidatesAreaVisibility();
+    }
+
+    private View mCandidatesFrame; // Android's candidatesArea, remembered once found
+
+    /**
+     * Android keeps the suggestion bar inside a container ("fullscreenArea") whose visibility
+     * it only copies from the bar at certain moments, e.g. when the keyboard window opens.
+     * When the bar is switched on after that, the container stays invisible and so does the
+     * bar. Outside fullscreen mode the container should simply match the bar, which is what
+     * this does.
+     */
+    private void syncCandidatesAreaVisibility() {
+        if (mCandidateViewContainer != null
+                && mCandidateViewContainer.getParent() instanceof View) {
+            mCandidatesFrame = (View) mCandidateViewContainer.getParent();
+        }
+        if (mCandidatesFrame == null || isFullscreenMode()) return;
+        if (!(mCandidatesFrame.getParent() instanceof View)) return;
+        View area = (View) mCandidatesFrame.getParent(); // Android's fullscreenArea
+        int vis = mCandidatesFrame.getVisibility();
+        if (area.getVisibility() != vis) {
+            area.setVisibility(vis);
+        }
     }
 
     @Override
