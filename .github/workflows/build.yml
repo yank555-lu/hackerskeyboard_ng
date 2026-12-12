@@ -39,6 +39,11 @@ jobs:
       - name: Build APKs
         run: ./gradlew --stacktrace assembleDebug assembleRelease
 
+      # Shows which key signed the APK. It must match the installed keyboard's
+      # key (SHA256 7C:54:62:...:D5:C7), or the update won't install over it.
+      - name: Show signing key fingerprint
+        run: keytool -printcert -jarfile app/build/outputs/apk/release/*.apk | grep -E 'Owner|SHA256'
+
       # The release APK is the one to install on your devices.
       - uses: actions/upload-artifact@v6
         with:
