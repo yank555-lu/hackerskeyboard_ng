@@ -741,8 +741,8 @@ public class LatinIME extends InputMethodService implements
     /**
      * Since Android 15 the keyboard is drawn behind the navigation bar, whose handle and
      * buttons would then sit on top of the keys. This adds the navigation bar's size as
-     * extra space: below the keys when the bar is at the bottom, or beside them when it's
-     * on the side (phones in landscape). Older Android versions already keep the keyboard
+     * extra space below the keys (or beside them, if the keyboard window reaches under a
+     * bar on the side). Older Android versions already keep the keyboard
      * clear of the navigation bar, so nothing changes there.
      */
     private void addNavigationBarSpace(View view) {
@@ -765,15 +765,10 @@ public class LatinIME extends InputMethodService implements
             }
             v.setPadding(base[0] + nav.left, v.getPaddingTop(), base[1] + nav.right,
                     base[2] + bottom);
+            // If the keyboard window reaches under a bar on the left, the keys (laid out
+            // in the usable width, see Keyboard.getUsableScreenWidth) start right of it.
             if (v instanceof LatinKeyboardBaseView) {
                 ((LatinKeyboardBaseView) v).setSideInsetLeft(nav.left);
-            }
-            if (nav.left != sKeyboardSettings.sideInsetLeft
-                    || nav.right != sKeyboardSettings.sideInsetRight) {
-                // The bar moved to or from the side: lay the keys out again in the new width.
-                sKeyboardSettings.sideInsetLeft = nav.left;
-                sKeyboardSettings.sideInsetRight = nav.right;
-                v.post(this::rebuildKeyboards);
             }
             return insets;
         });
@@ -788,18 +783,6 @@ public class LatinIME extends InputMethodService implements
         return id != 0 ? sys.getDimensionPixelSize(id) : 0;
     }
 
-    /** Recreates the keyboard layouts (e.g. for a new width), keeping the current mode. */
-    private void rebuildKeyboards() {
-        int currentKeyboardMode = mKeyboardSwitcher.getKeyboardMode();
-        reloadKeyboards();
-        if (currentKeyboardMode != KeyboardSwitcher.MODE_NONE) {
-            EditorInfo editorInfo = getCurrentInputEditorInfo();
-            mKeyboardSwitcher.setKeyboardMode(currentKeyboardMode,
-                    editorInfo != null ? editorInfo.imeOptions : 0,
-                    mEnableVoiceButton && mEnableVoice);
-            updateShiftKeyState(editorInfo);
-        }
-    }
 
     @Override
     public AbstractInputMethodImpl onCreateInputMethodInterface() {

@@ -28,6 +28,10 @@ import android.util.Log;
 import android.util.TypedValue;
 import android.util.Xml;
 import android.util.DisplayMetrics;
+import android.view.WindowMetrics;
+import android.view.WindowManager;
+import android.view.WindowInsets;
+import android.os.Build;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -832,9 +836,7 @@ public class Keyboard {
      */
     public Keyboard(Context context, int defaultHeight, int xmlLayoutResId, int modeId, float kbHeightPercent) {
         DisplayMetrics dm = context.getResources().getDisplayMetrics();
-        // Leave out a navigation bar on the side of the screen, if there is one.
-        mDisplayWidth = dm.widthPixels - LatinIME.sKeyboardSettings.sideInsetLeft
-                - LatinIME.sKeyboardSettings.sideInsetRight;
+        mDisplayWidth = getUsableScreenWidth(context, dm);
         mDisplayHeight = dm.heightPixels;
         Log.v(TAG, "keyboard's display metrics:" + dm + ", mDisplayWidth=" + mDisplayWidth);
 
@@ -1252,6 +1254,22 @@ public class Keyboard {
             e.printStackTrace();
         }
         mTotalHeight = y - mDefaultVerticalGap;
+    }
+
+    /**
+     * The screen width the keys can use. Since Android 15 the display size includes the
+     * navigation bar, so a bar on the side of the screen (phones in landscape) or a camera
+     * cutout there is subtracted. On older versions the display size already leaves it out.
+     */
+    static int getUsableScreenWidth(Context context, DisplayMetrics dm) {
+        if (Build.VERSION.SDK_INT < 35) return dm.widthPixels;
+        WindowManager wm = context.getSystemService(WindowManager.class);
+        if (wm == null) return dm.widthPixels;
+        WindowMetrics metrics = wm.getCurrentWindowMetrics();
+        android.graphics.Insets side = metrics.getWindowInsets().getInsetsIgnoringVisibility(
+                WindowInsets.Type.navigationBars() | WindowInsets.Type.displayCutout());
+        int width = metrics.getBounds().width() - side.left - side.right;
+        return width > 0 ? width : dm.widthPixels;
     }
 
     public void setKeyboardWidth(int newWidth) {
