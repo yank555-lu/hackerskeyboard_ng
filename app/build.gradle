@@ -13,8 +13,8 @@ android {
         minSdk 28
         // Still the old target for now; raising it to current Android is the next step.
         targetSdk 26
-        versionCode 1041001
-        versionName "v1.41.1 (Yank555.lu)"
+        versionCode 2000000
+        versionName "v2.0.0 NG (Yank555.lu)"
         externalNativeBuild {
             cmake {
                 cppFlags ""
