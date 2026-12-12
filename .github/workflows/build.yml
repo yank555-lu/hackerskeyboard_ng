@@ -42,7 +42,10 @@ jobs:
       # Shows which key signed the APK. It must match the installed keyboard's
       # key (SHA256 7C:54:62:...:D5:C7), or the update won't install over it.
       - name: Show signing key fingerprint
-        run: keytool -printcert -jarfile app/build/outputs/apk/release/*.apk | grep -E 'Owner|SHA256'
+        # apksigner, not keytool: with minSdk 28 the APK has no old-style (v1) JAR signature.
+        run: |
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/*.apk | grep -E 'DN|SHA-256'
 
       # The release APK is the one to install on your devices.
       - uses: actions/upload-artifact@v6
