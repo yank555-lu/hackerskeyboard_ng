@@ -22,7 +22,7 @@ After the first install, enable the keyboard in Android under Settings > System 
 
 Builds run on GitHub Actions; no local Android Studio setup is needed.
 
-- **Build** (`.github/workflows/build.yml`) runs on every push to `master-ng`, on pull requests, and by hand. It uploads debug and release APKs as artifacts.
+- **Build** (`.github/workflows/build.yml`) runs on every push to `master-ng`, on pull requests, and by hand. It uploads debug and release APKs as artifacts. These test builds are numbered one above the latest release (e.g. `v2.1.2-dev` after 2.1.1), so they install over it.
 - **Release** (`.github/workflows/release.yml`): Actions > Release > Run workflow, enter a version such as `2.2.0`. It tags the commit `v2.2.0-ng`, builds the signed APK and publishes it as a release in `hackerskeyboard_ng-releases`. A version that failed before publishing can be run again; a version that is already published is refused.
 
 Repository secrets used by the workflows:

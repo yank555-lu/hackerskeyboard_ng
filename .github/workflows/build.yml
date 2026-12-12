@@ -11,6 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # with tags, to find the latest release
+
 
       - uses: actions/setup-java@v5
         with:
@@ -35,6 +38,17 @@ jobs:
           else
             echo "::warning::No SIGNING_KEYSTORE_B64 secret; using a throwaway debug key."
           fi
+
+      # Test builds must have a higher version than the latest release, or Android
+      # refuses to install them over it. Latest release 2.1.1 -> this build is "2.1.2-dev".
+      - name: Work out the test build version
+        run: |
+          last=$(git tag -l 'v*-ng' | sed -E 's/^v(.*)-ng$/\1/' | sort -V | tail -1)
+          last=${last:-2.0.0}
+          IFS=. read -r major minor patch <<< "$last"
+          echo "APP_VERSION=$major.$minor.$((patch + 1))" >> "$GITHUB_ENV"
+          echo "APP_VERSION_SUFFIX=-dev" >> "$GITHUB_ENV"
+          echo "Latest release $last, building $major.$minor.$((patch + 1))-dev"
 
       - name: Build APKs
         run: ./gradlew --stacktrace assembleDebug assembleRelease
