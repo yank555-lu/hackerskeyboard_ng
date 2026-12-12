@@ -9,7 +9,6 @@
 .DS_Store
 /build
 /captures
-gradle
 .externalNativeBuild
 CMakeTmp
 .ninja_log

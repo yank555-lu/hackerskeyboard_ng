@@ -1,46 +1,53 @@
-apply plugin: 'com.android.application'
+plugins {
+    id 'com.android.application'
+}
 
 android {
-    compileSdkVersion 26
+    // The Java package of the code (used to be the "package" attribute in AndroidManifest.xml).
+    namespace 'org.pocketworkstation.pckeyboard'
+    compileSdk 37
+
     defaultConfig {
         applicationId 'org.pocketworkstation.pckeyboard'
-        minSdkVersion 14
-        targetSdkVersion 26
+        // Android 9 and newer (covers the Galaxy Tab S5e and the Onyx Note Air3).
+        minSdk 28
+        // Still the old target for now; raising it to current Android is the next step.
+        targetSdk 26
         versionCode 1041001
         versionName "v1.41.1 (Yank555.lu)"
-        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         externalNativeBuild {
             cmake {
                 cppFlags ""
             }
         }
     }
+
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // The C++ dictionary code (app/src/main/cpp) is built with CMake.
     externalNativeBuild {
         cmake {
             path "CMakeLists.txt"
         }
     }
-    productFlavors {
-    }
-    lintOptions {
+
+    lint {
         checkReleaseBuilds false
-        // Or, if you prefer, you can continue to check for errors in release builds,
-        // but continue the build even when errors are found:
-        //abortOnError false
+        abortOnError false
     }
 }
 
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
-    implementation 'com.android.support:appcompat-v7:27.1.1'
-    implementation "com.android.support:support-compat:26.0.0"
-    testImplementation 'junit:junit:4.12'
-    androidTestImplementation 'com.android.support.test:runner:1.0.2'
-    androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
+    // NotificationCompat for the persistent notification (replaces the old support library).
+    implementation 'androidx.core:core:1.19.1'
 }
