@@ -82,3 +82,8 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.1'
     implementation 'androidx.preference:preference:1.2.1'
 }
+
+// Show every use of a deprecated Android/Java API in the build log, so they can be cleaned up.
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs += ["-Xlint:deprecation", "-Xlint:unchecked", "-Xmaxwarns", "1000"]
+}
