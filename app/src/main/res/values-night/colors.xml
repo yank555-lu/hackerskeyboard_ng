@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings accent on the dark theme: the orange itself. -->
+    <color name="settings_accent">#F19E38</color>
+</resources>
