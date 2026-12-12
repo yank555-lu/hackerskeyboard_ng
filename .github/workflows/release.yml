@@ -48,12 +48,20 @@ jobs:
       - name: Work out the version and tag this commit
         env:
           INPUT_VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: |
           version="${INPUT_VERSION#v}"
           # "-ng" keeps these tags apart from the old upstream tags (v1.40.5 etc.).
           tag="v$version-ng"
-          git tag "$tag"
-          git push origin "$tag"
+          # A version that is already published must not be built again.
+          if [ -n "$GH_TOKEN" ] && gh release view "$tag" --repo yank555-lu/hackerskeyboard_ng-releases > /dev/null 2>&1; then
+            echo "::error::Version $version is already released. Pick a new version."
+            exit 1
+          fi
+          # If an earlier run failed after tagging, the tag exists but nothing was
+          # published: move the tag to this commit so the same version can be re-run.
+          git tag -f "$tag"
+          git push -f origin "refs/tags/$tag"
           echo "APP_VERSION=$version" >> "$GITHUB_ENV"
           echo "TAG=$tag" >> "$GITHUB_ENV"
 
