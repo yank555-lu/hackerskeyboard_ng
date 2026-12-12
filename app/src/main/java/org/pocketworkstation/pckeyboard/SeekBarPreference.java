@@ -4,7 +4,7 @@ import java.util.Locale;
 
 import android.content.Context;
 import android.content.res.TypedArray;
-import android.preference.DialogPreference;
+import androidx.preference.DialogPreference;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.SeekBar;
@@ -36,13 +36,13 @@ public class SeekBarPreference extends DialogPreference {
     protected void init(Context context, AttributeSet attrs) {
         setDialogLayoutResource(R.layout.seek_bar_dialog);
         
-        TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.SeekBarPreference);
-        mMin = a.getFloat(R.styleable.SeekBarPreference_minValue, 0.0f);
-        mMax = a.getFloat(R.styleable.SeekBarPreference_maxValue, 100.0f);
-        mStep = a.getFloat(R.styleable.SeekBarPreference_step, 0.0f);
-        mAsPercent = a.getBoolean(R.styleable.SeekBarPreference_asPercent, false);
-        mLogScale = a.getBoolean(R.styleable.SeekBarPreference_logScale, false);
-        mDisplayFormat = a.getString(R.styleable.SeekBarPreference_displayFormat);
+        TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.HKSeekBarPreference);
+        mMin = a.getFloat(R.styleable.HKSeekBarPreference_minValue, 0.0f);
+        mMax = a.getFloat(R.styleable.HKSeekBarPreference_maxValue, 100.0f);
+        mStep = a.getFloat(R.styleable.HKSeekBarPreference_step, 0.0f);
+        mAsPercent = a.getBoolean(R.styleable.HKSeekBarPreference_asPercent, false);
+        mLogScale = a.getBoolean(R.styleable.HKSeekBarPreference_logScale, false);
+        mDisplayFormat = a.getString(R.styleable.HKSeekBarPreference_displayFormat);
     }
 
     @Override
@@ -51,12 +51,8 @@ public class SeekBarPreference extends DialogPreference {
     }
 
     @Override
-    protected void onSetInitialValue(boolean restorePersistedValue, Object defaultValue) {     
-        if (restorePersistedValue) {
-            setVal(getPersistedFloat(0.0f));
-        } else {
-            setVal((Float) defaultValue);
-        }
+    protected void onSetInitialValue(Object defaultValue) {
+        setVal(getPersistedFloat(defaultValue instanceof Float ? (Float) defaultValue : 0.0f));
         savePrevVal();
     }
 
@@ -121,8 +117,8 @@ public class SeekBarPreference extends DialogPreference {
         }
     }
 
-    @Override
-    protected void onBindDialogView(View view) {
+    /** Called by {@link SeekBarPreferenceDialog} when its view is shown. */
+    void bindDialogView(View view) {
         mSeek = (SeekBar) view.findViewById(R.id.seekBarPref);
         mMinText = (TextView) view.findViewById(R.id.seekMin);
         mMaxText = (TextView) view.findViewById(R.id.seekMax);
@@ -148,8 +144,6 @@ public class SeekBarPreference extends DialogPreference {
                 showVal();
             }
         });
-        
-        super.onBindDialogView(view);
     }
 
     public void onChange(float val) {
@@ -161,8 +155,8 @@ public class SeekBarPreference extends DialogPreference {
         return formatFloatDisplay(mVal);
     }
     
-    @Override
-    protected void onDialogClosed(boolean positiveResult) {
+    /** Called by {@link SeekBarPreferenceDialog} when it closes. */
+    protected void dialogClosed(boolean positiveResult) {
         if (!positiveResult) {
             restoreVal();
             return;

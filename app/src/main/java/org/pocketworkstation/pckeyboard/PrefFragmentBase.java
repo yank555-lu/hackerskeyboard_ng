@@ -1,0 +1,90 @@
+/*
+ * Copyright (C) 2026 Jean-Pierre Rasquin
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package org.pocketworkstation.pckeyboard;
+
+import android.app.backup.BackupManager;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+
+import androidx.annotation.NonNull;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceGroup;
+
+/**
+ * Base for the settings fragments (AndroidX Preference). Loads the screen's XML,
+ * tells Android's backup service when a setting changes, and opens the slider
+ * dialog used by {@link SeekBarPreference}.
+ */
+public abstract class PrefFragmentBase extends PreferenceFragmentCompat
+        implements SharedPreferences.OnSharedPreferenceChangeListener {
+
+    private static final String DIALOG_TAG = "pref_dialog";
+
+    /** The XML file (res/xml) with this screen's settings. */
+    protected abstract int getPreferencesXml();
+
+    @Override
+    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+        setPreferencesFromResource(getPreferencesXml(), rootKey);
+        // The settings have no icons, so don't leave an empty icon column on the left.
+        hideIconSpace(getPreferenceScreen());
+    }
+
+    private static void hideIconSpace(Preference pref) {
+        if (pref == null) return;
+        pref.setIconSpaceReserved(false);
+        if (pref instanceof PreferenceGroup) {
+            PreferenceGroup group = (PreferenceGroup) pref;
+            for (int i = 0; i < group.getPreferenceCount(); i++) {
+                hideIconSpace(group.getPreference(i));
+            }
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        getPreferenceManager().getSharedPreferences()
+                .registerOnSharedPreferenceChangeListener(this);
+    }
+
+    @Override
+    public void onPause() {
+        getPreferenceManager().getSharedPreferences()
+                .unregisterOnSharedPreferenceChangeListener(this);
+        super.onPause();
+    }
+
+    @Override
+    public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
+        new BackupManager(requireContext()).dataChanged();
+    }
+
+    @Override
+    @SuppressWarnings("deprecation") // setTargetFragment is how preference dialogs find their preference.
+    public void onDisplayPreferenceDialog(@NonNull Preference preference) {
+        if (preference instanceof SeekBarPreference) {
+            if (getParentFragmentManager().findFragmentByTag(DIALOG_TAG) != null) return;
+            SeekBarPreferenceDialog dialog = SeekBarPreferenceDialog.newInstance(preference.getKey());
+            dialog.setTargetFragment(this, 0);
+            dialog.show(getParentFragmentManager(), DIALOG_TAG);
+        } else {
+            super.onDisplayPreferenceDialog(preference);
+        }
+    }
+}

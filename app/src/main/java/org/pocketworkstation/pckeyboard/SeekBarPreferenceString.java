@@ -35,17 +35,18 @@ public class SeekBarPreferenceString extends SeekBarPreference {
     }
 
     @Override
-    protected void onSetInitialValue(boolean restorePersistedValue, Object defaultValue) {
-        if (restorePersistedValue) {
-            setVal(floatFromString(getPersistedString("0.0")));
+    protected void onSetInitialValue(Object defaultValue) {
+        String persisted = getPersistedString(null);
+        if (persisted != null) {
+            setVal(floatFromString(persisted));
         } else {
-            setVal(Float.valueOf((Float) defaultValue));
+            setVal(defaultValue instanceof Float ? (Float) defaultValue : 0.0f);
         }
         savePrevVal();
     }
     
     @Override
-    protected void onDialogClosed(boolean positiveResult) {
+    protected void dialogClosed(boolean positiveResult) {
         if (!positiveResult) {
             restoreVal();
             return;

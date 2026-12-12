@@ -13,34 +13,22 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-
 package org.pocketworkstation.pckeyboard;
 
-import android.app.backup.BackupManager;
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.preference.PreferenceActivity;
+import androidx.fragment.app.Fragment;
 
-public class PrefScreenActions extends PreferenceActivity
-        implements SharedPreferences.OnSharedPreferenceChangeListener {
+/** Settings sub-screen (res/xml/prefs_actions.xml). */
+public class PrefScreenActions extends PrefActivityBase {
 
     @Override
-    protected void onCreate(Bundle icicle) {
-        super.onCreate(icicle);
-        addPreferencesFromResource(R.xml.prefs_actions);
-        EdgeToEdge.apply(this);
-        SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
-        prefs.registerOnSharedPreferenceChangeListener(this);
+    protected Fragment createFragment() {
+        return new SettingsFragment();
     }
 
-    @Override
-    protected void onDestroy() {
-        getPreferenceManager().getSharedPreferences().unregisterOnSharedPreferenceChangeListener(
-                this);
-        super.onDestroy();
-    }
-
-    public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
-        (new BackupManager(this)).dataChanged();
+    public static class SettingsFragment extends PrefFragmentBase {
+        @Override
+        protected int getPreferencesXml() {
+            return R.xml.prefs_actions;
+        }
     }
 }

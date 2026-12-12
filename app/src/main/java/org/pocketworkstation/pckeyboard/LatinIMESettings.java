@@ -20,9 +20,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 import android.Manifest;
-import android.app.Dialog;
-import android.app.backup.BackupManager;
-import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
@@ -30,157 +27,165 @@ import android.content.pm.Signature;
 import android.content.res.Resources;
 import android.os.Build;
 import android.os.Bundle;
-import android.preference.CheckBoxPreference;
-import android.preference.ListPreference;
-import android.preference.Preference;
-import android.preference.PreferenceActivity;
-import android.preference.PreferenceGroup;
 import android.text.AutoText;
 import android.text.InputType;
 import android.util.Log;
 
-public class LatinIMESettings extends PreferenceActivity
-        implements SharedPreferences.OnSharedPreferenceChangeListener,
-        DialogInterface.OnDismissListener {
+import androidx.core.content.ContextCompat;
+import androidx.fragment.app.Fragment;
+import androidx.preference.CheckBoxPreference;
+import androidx.preference.ListPreference;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceGroup;
+
+/** The keyboard's main settings screen (res/xml/prefs.xml). */
+public class LatinIMESettings extends PrefActivityBase {
 
     private static final String QUICK_FIXES_KEY = "quick_fixes";
     private static final String PREDICTION_SETTINGS_KEY = "prediction_settings";
     private static final String VOICE_SETTINGS_KEY = "voice_mode";
     /* package */ static final String PREF_SETTINGS_KEY = "settings_key";
-    static final String INPUT_CONNECTION_INFO = "input_connection_info";    
+    static final String INPUT_CONNECTION_INFO = "input_connection_info";
 
     private static final String TAG = "LatinIMESettings";
 
-    // Dialog ids
-    private static final int VOICE_INPUT_CONFIRM_DIALOG = 0;
-
-    private CheckBoxPreference mQuickFixes;
-    private ListPreference mVoicePreference;
-    private ListPreference mSettingsKeyPreference;
-    private ListPreference mKeyboardModePortraitPreference;
-    private ListPreference mKeyboardModeLandscapePreference;
-    private Preference mInputConnectionInfo;
-    private Preference mLabelVersion;
-
-    private boolean mVoiceOn;
-
     private static final int REQUEST_NOTIFICATION_PERMISSION = 1;
 
-    private boolean mOkClicked = false;
-    private String mVoiceModeOff;
-
     @Override
-    protected void onCreate(Bundle icicle) {
-        super.onCreate(icicle);
-        addPreferencesFromResource(R.xml.prefs);
-        EdgeToEdge.apply(this);
-        mQuickFixes = (CheckBoxPreference) findPreference(QUICK_FIXES_KEY);
-        mVoicePreference = (ListPreference) findPreference(VOICE_SETTINGS_KEY);
-        mSettingsKeyPreference = (ListPreference) findPreference(PREF_SETTINGS_KEY);
-        mInputConnectionInfo = (Preference) findPreference(INPUT_CONNECTION_INFO);
-        mLabelVersion = (Preference) findPreference("label_version");
-
-
-        // TODO(klausw): remove these when no longer needed
-        mKeyboardModePortraitPreference = (ListPreference) findPreference("pref_keyboard_mode_portrait");
-        mKeyboardModeLandscapePreference = (ListPreference) findPreference("pref_keyboard_mode_landscape");
-        
-        SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
-        prefs.registerOnSharedPreferenceChangeListener(this);
-
-        mVoiceModeOff = getString(R.string.voice_mode_off);
-        mVoiceOn = !(prefs.getString(VOICE_SETTINGS_KEY, mVoiceModeOff).equals(mVoiceModeOff));
-
-        requestNotificationPermissionIfNeeded();
+    protected Fragment createFragment() {
+        return new SettingsFragment();
     }
 
-    /**
-     * Android 13+ asks the user before an app may show notifications. If the keyboard
-     * notification is switched on but not allowed yet, ask for it.
-     */
-    private void requestNotificationPermissionIfNeeded() {
-        if (Build.VERSION.SDK_INT < 33) return;
-        SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
-        if (!prefs.getBoolean(LatinIME.PREF_KEYBOARD_NOTIFICATION, false)) return;
-        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                == PackageManager.PERMISSION_GRANTED) return;
-        requestPermissions(new String[] { Manifest.permission.POST_NOTIFICATIONS },
-                REQUEST_NOTIFICATION_PERMISSION);
-    }
+    public static class SettingsFragment extends PrefFragmentBase {
+        private CheckBoxPreference mQuickFixes;
+        private ListPreference mVoicePreference;
+        private ListPreference mSettingsKeyPreference;
+        private ListPreference mKeyboardModePortraitPreference;
+        private ListPreference mKeyboardModeLandscapePreference;
+        private Preference mInputConnectionInfo;
+        private Preference mLabelVersion;
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        int autoTextSize = AutoText.getSize(getListView());
-        if (autoTextSize < 1) {
-            ((PreferenceGroup) findPreference(PREDICTION_SETTINGS_KEY))
-                    .removePreference(mQuickFixes);
+        @Override
+        protected int getPreferencesXml() {
+            return R.xml.prefs;
         }
-        
-        Log.i(TAG, "compactModeEnabled=" + LatinIME.sKeyboardSettings.compactModeEnabled);
-        if (!LatinIME.sKeyboardSettings.compactModeEnabled) {
-            CharSequence[] oldEntries = mKeyboardModePortraitPreference.getEntries();
-            CharSequence[] oldValues = mKeyboardModePortraitPreference.getEntryValues();
-            
-            if (oldEntries.length > 2) {
-                CharSequence[] newEntries = new CharSequence[] { oldEntries[0], oldEntries[2] };
-                CharSequence[] newValues = new CharSequence[] { oldValues[0], oldValues[2] };
-                mKeyboardModePortraitPreference.setEntries(newEntries);
-                mKeyboardModePortraitPreference.setEntryValues(newValues);
-                mKeyboardModeLandscapePreference.setEntries(newEntries);
-                mKeyboardModeLandscapePreference.setEntryValues(newValues);
+
+        @Override
+        public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+            super.onCreatePreferences(savedInstanceState, rootKey);
+            mQuickFixes = findPreference(QUICK_FIXES_KEY);
+            mVoicePreference = findPreference(VOICE_SETTINGS_KEY);
+            mSettingsKeyPreference = findPreference(PREF_SETTINGS_KEY);
+            mInputConnectionInfo = findPreference(INPUT_CONNECTION_INFO);
+            mLabelVersion = findPreference("label_version");
+
+            // TODO(klausw): remove these when no longer needed
+            mKeyboardModePortraitPreference = findPreference("pref_keyboard_mode_portrait");
+            mKeyboardModeLandscapePreference = findPreference("pref_keyboard_mode_landscape");
+
+            if (savedInstanceState == null) requestNotificationPermissionIfNeeded();
+        }
+
+        /**
+         * Android 13+ asks the user before an app may show notifications. If the keyboard
+         * notification is switched on but not allowed yet, ask for it.
+         */
+        private void requestNotificationPermissionIfNeeded() {
+            if (Build.VERSION.SDK_INT < 33) return;
+            SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
+            if (!prefs.getBoolean(LatinIME.PREF_KEYBOARD_NOTIFICATION, false)) return;
+            if (ContextCompat.checkSelfPermission(requireContext(),
+                    Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+                return;
             }
+            requireActivity().requestPermissions(
+                    new String[] { Manifest.permission.POST_NOTIFICATIONS },
+                    REQUEST_NOTIFICATION_PERMISSION);
         }
-        
-        updateSummaries();
 
-        String version = "";
-        try {
-            PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), PackageManager.GET_SIGNATURES);
-            version = info.versionName;
-            boolean isOfficial = false;
-            for (Signature sig : info.signatures) {
-                byte[] b = sig.toByteArray();
-                int out = 0;
-                for (int i = 0; i < b.length; ++i) {
-                    int pos = i % 4;
-                    out ^= b[i] << (pos * 4);
+        @Override
+        public void onResume() {
+            super.onResume();
+            int autoTextSize = AutoText.getSize(getListView());
+            if (autoTextSize < 1 && mQuickFixes != null) {
+                PreferenceGroup prediction = findPreference(PREDICTION_SETTINGS_KEY);
+                if (prediction != null) prediction.removePreference(mQuickFixes);
+            }
+
+            Log.i(TAG, "compactModeEnabled=" + LatinIME.sKeyboardSettings.compactModeEnabled);
+            if (!LatinIME.sKeyboardSettings.compactModeEnabled) {
+                CharSequence[] oldEntries = mKeyboardModePortraitPreference.getEntries();
+                CharSequence[] oldValues = mKeyboardModePortraitPreference.getEntryValues();
+
+                if (oldEntries.length > 2) {
+                    CharSequence[] newEntries = new CharSequence[] { oldEntries[0], oldEntries[2] };
+                    CharSequence[] newValues = new CharSequence[] { oldValues[0], oldValues[2] };
+                    mKeyboardModePortraitPreference.setEntries(newEntries);
+                    mKeyboardModePortraitPreference.setEntryValues(newValues);
+                    mKeyboardModeLandscapePreference.setEntries(newEntries);
+                    mKeyboardModeLandscapePreference.setEntryValues(newValues);
                 }
-                if (out == -466825) {
-                    isOfficial = true;
+            }
+
+            updateSummaries();
+            updateVoiceModeSummary();
+
+            String version = "";
+            try {
+                PackageInfo info = requireContext().getPackageManager().getPackageInfo(
+                        requireContext().getPackageName(), PackageManager.GET_SIGNATURES);
+                version = info.versionName;
+                boolean isOfficial = false;
+                for (Signature sig : info.signatures) {
+                    byte[] b = sig.toByteArray();
+                    int out = 0;
+                    for (int i = 0; i < b.length; ++i) {
+                        int pos = i % 4;
+                        out ^= b[i] << (pos * 4);
+                    }
+                    if (out == -466825) {
+                        isOfficial = true;
+                    }
                 }
-                //version += " [" + Integer.toHexString(out) + "]";
+                version += isOfficial ? " official" : " custom";
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.e(TAG, "Could not find version info.");
             }
-            version += isOfficial ? " official" : " custom";
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.e(TAG, "Could not find version info.");
+
+            mLabelVersion.setSummary(version);
         }
 
-        mLabelVersion.setSummary(version);
-    }
-
-    @Override
-    protected void onDestroy() {
-        getPreferenceManager().getSharedPreferences().unregisterOnSharedPreferenceChangeListener(
-                this);
-        super.onDestroy();
-    }
-
-    public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
-        (new BackupManager(this)).dataChanged();
-        if (LatinIME.PREF_KEYBOARD_NOTIFICATION.equals(key)) {
-            requestNotificationPermissionIfNeeded();
+        @Override
+        public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
+            super.onSharedPreferenceChanged(prefs, key);
+            if (LatinIME.PREF_KEYBOARD_NOTIFICATION.equals(key)) {
+                requestNotificationPermissionIfNeeded();
+            }
+            updateVoiceModeSummary();
+            updateSummaries();
         }
-        // If turning on voice input, show dialog
-        if (key.equals(VOICE_SETTINGS_KEY) && !mVoiceOn) {
-            if (!prefs.getString(VOICE_SETTINGS_KEY, mVoiceModeOff)
-                    .equals(mVoiceModeOff)) {
-                showVoiceConfirmation();
+
+        private void updateSummaries() {
+            Resources res = getResources();
+            int index = mSettingsKeyPreference.findIndexOfValue(mSettingsKeyPreference.getValue());
+            if (index >= 0) {
+                mSettingsKeyPreference.setSummary(res.getStringArray(R.array.settings_key_modes)[index]);
+            }
+
+            mInputConnectionInfo.setSummary(String.format("%s type=%s",
+                    LatinIME.sKeyboardSettings.editorPackageName,
+                    inputTypeDesc(LatinIME.sKeyboardSettings.editorInputType)
+                    ));
+        }
+
+        private void updateVoiceModeSummary() {
+            if (mVoicePreference == null) return;
+            int index = mVoicePreference.findIndexOfValue(mVoicePreference.getValue());
+            if (index >= 0) {
+                mVoicePreference.setSummary(
+                        getResources().getStringArray(R.array.voice_input_modes_summary)[index]);
             }
         }
-        mVoiceOn = !(prefs.getString(VOICE_SETTINGS_KEY, mVoiceModeOff).equals(mVoiceModeOff));
-        updateVoiceModeSummary();
-        updateSummaries();
     }
 
     static Map<Integer, String> INPUT_CLASSES = new HashMap<Integer, String>();
@@ -262,48 +267,5 @@ public class LatinIMESettings extends PreferenceActivity
             }
         }
         return out.toString();
-    }
-
-    private void updateSummaries() {
-        Resources res = getResources();
-        mSettingsKeyPreference.setSummary(
-                res.getStringArray(R.array.settings_key_modes)
-                [mSettingsKeyPreference.findIndexOfValue(mSettingsKeyPreference.getValue())]);
-
-        mInputConnectionInfo.setSummary(String.format("%s type=%s",
-                LatinIME.sKeyboardSettings.editorPackageName,
-                inputTypeDesc(LatinIME.sKeyboardSettings.editorInputType)
-                ));
-    }
-
-    private void showVoiceConfirmation() {
-        mOkClicked = false;
-        showDialog(VOICE_INPUT_CONFIRM_DIALOG);
-    }
-
-    private void updateVoiceModeSummary() {
-        mVoicePreference.setSummary(
-                getResources().getStringArray(R.array.voice_input_modes_summary)
-                [mVoicePreference.findIndexOfValue(mVoicePreference.getValue())]);
-    }
-
-    @Override
-    protected Dialog onCreateDialog(int id) {
-        switch (id) {
-            default:
-                Log.e(TAG, "unknown dialog " + id);
-                return null;
-        }
-    }
-
-    public void onDismiss(DialogInterface dialog) {
-        if (!mOkClicked) {
-            // This assumes that onPreferenceClick gets called first, and this if the user
-            // agreed after the warning, we set the mOkClicked value to true.
-            mVoicePreference.setValue(mVoiceModeOff);
-        }
-    }
-
-    private void updateVoicePreference() {
     }
 }
