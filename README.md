@@ -1,4 +1,52 @@
-## Overview ##
+# Hacker's Keyboard NG
+
+A personal, modernized fork of [Hacker's Keyboard](https://github.com/klausw/hackerskeyboard) by Klaus Weidner, maintained by Yank555.lu. Upstream has been inactive since 2019; NG keeps the keyboard working on current Android versions.
+
+## What's different from upstream
+
+- Runs on Android 9 (API 28) and newer, built for Android 17 (targetSdk 37), including edge-to-edge and the gesture or 3-button navigation bar.
+- Modern build: Gradle wrapper, Android Gradle Plugin 9, AndroidX, NDK with 16 KB page support.
+- New settings screens (AndroidX Preference) with light and dark theme and an orange accent.
+- Extra layouts and tweaks: Luxembourgish (lb) and Swiss French (fr-CH) layouts, lb function keyboard, popup speed and duration settings, slow swiping, AutoCaps fixes.
+- Includes all upstream changes up to v1.41.1, Material Black theme and the Esperanto alternate characters.
+
+Versions are named `vX.Y.Z NG (Yank555.lu)`.
+
+## Installing
+
+Download the APK from the latest release in the releases repository and install it on the device. New versions install over old ones because every build is signed with the same key.
+
+After the first install, enable the keyboard in Android under Settings > System > Keyboard > On-screen keyboard, then pick it as the current keyboard.
+
+## Building
+
+Builds run on GitHub Actions; no local Android Studio setup is needed.
+
+- **Build** (`.github/workflows/build.yml`) runs on every push to `master-ng`, on pull requests, and by hand. It uploads debug and release APKs as artifacts.
+- **Release** (`.github/workflows/release.yml`): Actions > Release > Run workflow, enter a version such as `2.2.0`. It tags the commit `v2.2.0-ng`, builds the signed APK and publishes it as a release in `hackerskeyboard_ng-releases`. A version that failed before publishing can be run again; a version that is already published is refused.
+
+Repository secrets used by the workflows:
+
+- `SIGNING_KEYSTORE_B64`: the signing keystore, base64 encoded. Without it, builds fall back to a throwaway debug key (Release refuses to run).
+- `RELEASES_TOKEN`: a fine-grained token with "Contents: read and write" on `hackerskeyboard_ng-releases` only.
+
+To build locally anyway: JDK 17 or newer and the Android SDK (with NDK and CMake), then `./gradlew assembleDebug`.
+
+## Branches
+
+- `master-ng`: development branch (default). All work goes here through pull requests.
+- `v1.41.1ng`: the 2019 state this fork started from, kept untouched.
+- `master`: old branch, not used.
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE). Based on the AOSP Gingerbread keyboard and Hacker's Keyboard; see [README-hackerskeyboard.txt](README-hackerskeyboard.txt) for the original notes.
+
+---
+
+## Original upstream description
+
+### Overview
 
 Are you missing the key layout you're used to from your computer when using an Android device? This software keyboard has separate number keys, punctuation in the usual places, and arrow keys. It is based on the AOSP Gingerbread soft keyboard, so it supports multitouch for the modifier keys.
 
