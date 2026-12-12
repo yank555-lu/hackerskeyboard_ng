@@ -832,7 +832,9 @@ public class Keyboard {
      */
     public Keyboard(Context context, int defaultHeight, int xmlLayoutResId, int modeId, float kbHeightPercent) {
         DisplayMetrics dm = context.getResources().getDisplayMetrics();
-        mDisplayWidth = dm.widthPixels;
+        // Leave out a navigation bar on the side of the screen, if there is one.
+        mDisplayWidth = dm.widthPixels - LatinIME.sKeyboardSettings.sideInsetLeft
+                - LatinIME.sKeyboardSettings.sideInsetRight;
         mDisplayHeight = dm.heightPixels;
         Log.v(TAG, "keyboard's display metrics:" + dm + ", mDisplayWidth=" + mDisplayWidth);
 

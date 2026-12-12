@@ -271,6 +271,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     private final Rect mPadding;
     private final Rect mClipRegion = new Rect(0, 0, 0, 0);
     private int mViewWidth;
+    private int mSideInsetLeft = 0;
     // This map caches key label text height in pixel as value and key label text size as map key.
     private final HashMap<Integer, Integer> mTextHeightCache = new HashMap<Integer, Integer>();
     // Distance from horizontal center of the key, proportional to key label text height.
@@ -653,7 +654,9 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         mKeyboard = keyboard;
         // Disable correctionX and correctionY, it doesn't seem to work as intended.
         // mKeys = mKeyDetector.setKeyboard(keyboard, -getPaddingLeft(),-getPaddingTop() + mVerticalCorrection);
-        mKeys = mKeyDetector.setKeyboard(keyboard, 0, 0);
+        // Keys are drawn shifted right by mSideInsetLeft (see setSideInsetLeft), so touches
+        // are shifted back by the same amount to find the key under the finger.
+        mKeys = mKeyDetector.setKeyboard(keyboard, -mSideInsetLeft, 0);
         mKeyboardVerticalGap = (int)getResources().getDimension(R.dimen.key_bottom_gap);
         for (PointerTracker tracker : mPointerTrackers) {
             tracker.setKeyboard(mKeys, mKeyHysteresisDistance);
@@ -672,6 +675,17 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         mIgnoreMove = true;
     }
     
+    /**
+     * Space on the left that belongs to a navigation bar on the left side of the screen.
+     * The keys are drawn to the right of it (via the view's left padding), and touch
+     * positions are corrected to match.
+     */
+    public void setSideInsetLeft(int inset) {
+        if (inset == mSideInsetLeft) return;
+        mSideInsetLeft = inset;
+        if (mKeyboard != null) setKeyboard(mKeyboard);
+    }
+
     /**
      * Returns the current keyboard being displayed by this view.
      * @return the currently attached keyboard
