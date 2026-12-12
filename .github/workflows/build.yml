@@ -24,8 +24,27 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
-      - name: Build debug APK
-        run: ./gradlew --stacktrace assembleDebug
+      # Decodes the permanent signing key from the repository secret, if set.
+      - name: Set up signing key
+        env:
+          SIGNING_KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$SIGNING_KEYSTORE_B64" ]; then
+            echo "$SIGNING_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/app.keystore"
+            echo "SIGNING_KEYSTORE_FILE=$RUNNER_TEMP/app.keystore" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No SIGNING_KEYSTORE_B64 secret; using a throwaway debug key."
+          fi
+
+      - name: Build APKs
+        run: ./gradlew --stacktrace assembleDebug assembleRelease
+
+      # The release APK is the one to install on your devices.
+      - uses: actions/upload-artifact@v6
+        with:
+          name: hackerskeyboard-release-${{ github.sha }}
+          path: app/build/outputs/apk/release/*.apk
+          retention-days: 30
 
       - uses: actions/upload-artifact@v6
         with:
