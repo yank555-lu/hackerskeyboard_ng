@@ -51,6 +51,7 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
     static final int KEYCODE_F1 = -103;
     static final int KEYCODE_NEXT_LANGUAGE = -104;
     static final int KEYCODE_PREV_LANGUAGE = -105;
+    static final int KEYCODE_EMOJI = -106;
     static final int KEYCODE_COMPOSE = -10024;
     
 	// The following keycodes match (negative) KeyEvent keycodes.

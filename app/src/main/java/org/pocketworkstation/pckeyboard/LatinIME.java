@@ -56,6 +56,7 @@ import android.util.Log;
 import android.util.PrintWriterPrinter;
 import android.util.Printer;
 import android.view.HapticFeedbackConstants;
+import android.graphics.drawable.Drawable;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -686,6 +687,8 @@ public class LatinIME extends InputMethodService implements
     @Override
     public void onConfigurationChanged(Configuration conf) {
         Log.i("PCKeyboard", "onConfigurationChanged()");
+        // The keys get rebuilt for the new size; the emoji panel would keep the old one.
+        hideEmojiPanel();
         // If the system locale changes and is different from the saved
         // locale (mSystemLocale), then reload the input locale list from the
         // latin ime settings (shared prefs) and reset the input locale
@@ -1028,6 +1031,8 @@ public class LatinIME extends InputMethodService implements
     @Override
     public void onFinishInputView(boolean finishingInput) {
         super.onFinishInputView(finishingInput);
+        // Next time the keyboard opens, it starts with the keys again.
+        hideEmojiPanel();
         // Remove penging messages related to update suggestions
         mHandler.removeMessages(MSG_UPDATE_SUGGESTIONS);
         mHandler.removeMessages(MSG_UPDATE_OLD_SUGGESTIONS);
@@ -1549,6 +1554,15 @@ public class LatinIME extends InputMethodService implements
     }
 
     private void onOptionKeyPressed() {
+        // The settings key can open the emoji panel instead (setting "Settings key opens").
+        if (sKeyboardSettings.settingsKeyOpensEmoji) {
+            showEmojiPanel();
+            return;
+        }
+        openSettingsFromKey();
+    }
+
+    private void openSettingsFromKey() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             // Input method selector is available as a button in the soft key area, so just launch
             // HK settings directly. This also works around the alert dialog being clipped
@@ -1565,9 +1579,62 @@ public class LatinIME extends InputMethodService implements
         }
     }
 
+    // A long press opens whichever of settings and emoji the key doesn't open on a tap.
+    // (It used to open Android's keyboard picker, which is also in the navigation bar.)
     private void onOptionKeyLongPressed() {
-        if (!isShowingOptionDialog()) {
-            showInputMethodPicker();
+        if (sKeyboardSettings.settingsKeyOpensEmoji) {
+            openSettingsFromKey();
+        } else {
+            showEmojiPanel();
+        }
+    }
+
+    // ---- Emoji panel ----
+
+    private EmojiPanel mEmojiPanel;
+
+    /** Replaces the keys with the emoji panel, at the same height. */
+    void showEmojiPanel() {
+        LatinKeyboardView keys = mKeyboardSwitcher.getInputView();
+        if (keys == null || mEmojiPanel != null) return;
+        commitTyped(getCurrentInputConnection(), true);
+        Drawable background = keys.getBackground() == null ? null
+                : keys.getBackground().getConstantState().newDrawable(getResources());
+        String language = sKeyboardSettings.inputLocale == null ? "en"
+                : sKeyboardSettings.inputLocale.getLanguage();
+        mEmojiPanel = new EmojiPanel(this, new EmojiPanel.Listener() {
+            @Override
+            public void onEmojiPicked(String emoji) {
+                InputConnection ic = getCurrentInputConnection();
+                if (ic != null) ic.commitText(emoji, 1);
+            }
+
+            @Override
+            public void onEmojiBackspace() {
+                // Let the app delete a whole emoji (they can be several characters long).
+                sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
+            }
+
+            @Override
+            public void onEmojiClose() {
+                hideEmojiPanel();
+            }
+        }, keys.getHeight(), background, keys.getKeyTextColor(), language,
+                sKeyboardSettings.emojiSkinTone);
+        setCandidatesViewShownInternal(false, false);
+        setInputView(mEmojiPanel);
+    }
+
+    /** Back from the emoji panel to the keys. */
+    void hideEmojiPanel() {
+        if (mEmojiPanel == null) return;
+        mEmojiPanel = null;
+        View keys = mKeyboardSwitcher.getInputView();
+        if (keys != null) {
+            ViewParent p = keys.getParent();
+            if (p instanceof ViewGroup) ((ViewGroup) p).removeView(keys);
+            setInputView(keys);
+            setCandidatesViewShown(isCandidateStripVisible() || mCompletionOn);
         }
     }
 
@@ -2087,6 +2154,9 @@ public class LatinIME extends InputMethodService implements
             break;
         case LatinKeyboardView.KEYCODE_OPTIONS_LONGPRESS:
             onOptionKeyLongPressed();
+            break;
+        case LatinKeyboardView.KEYCODE_EMOJI:
+            showEmojiPanel();
             break;
         case LatinKeyboardView.KEYCODE_COMPOSE:
             mComposeMode = !mComposeMode;

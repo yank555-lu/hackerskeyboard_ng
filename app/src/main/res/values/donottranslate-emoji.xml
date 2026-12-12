@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Values stored for the emoji settings (see prefs_view.xml). -->
+    <string-array name="settings_key_action_values" translatable="false">
+        <item>settings</item>
+        <item>emoji</item>
+    </string-array>
+    <string-array name="emoji_skin_tone_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+</resources>

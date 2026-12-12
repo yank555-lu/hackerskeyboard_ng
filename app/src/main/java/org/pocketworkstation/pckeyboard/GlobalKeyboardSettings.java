@@ -62,6 +62,12 @@ public final class GlobalKeyboardSettings {
     //
     // Read by PointerTracker
     public int sendSlideKeys = 0;
+    //
+    // Read by LatinIME and LatinKeyboard: the settings key opens the emoji panel
+    // (a long press then opens the settings).
+    public boolean settingsKeyOpensEmoji = false;
+    // Read by LatinIME: skin tone for all emoji, 0 = default yellow, 1-5 = light to dark.
+    public int emojiSkinTone = 0;
     
     /* Updated by LatinIME */
     //
@@ -139,6 +145,22 @@ public final class GlobalKeyboardSettings {
             public int getFlags() { return FLAG_PREF_NONE; }
         });
 
+        addStringPref("pref_settings_key_action", new StringPref() {
+            public void set(String val) { settingsKeyOpensEmoji = "emoji".equals(val); }
+            public String getDefault() { return "settings"; }
+            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS; }
+        });
+        addStringPref("pref_emoji_skin_tone", new StringPref() {
+            public void set(String val) {
+                try {
+                    emojiSkinTone = Integer.parseInt(val);
+                } catch (NumberFormatException e) {
+                    emojiSkinTone = 0;
+                }
+            }
+            public String getDefault() { return "0"; }
+            public int getFlags() { return FLAG_PREF_NONE; }
+        });
         addBooleanPref("pref_touch_pos", new BooleanPref() {
             public void set(boolean val) { showTouchPos = val; }
             public boolean getDefault() { return false; }

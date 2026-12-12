@@ -137,4 +137,22 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Tastaturdesign"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"Tastatur"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"Sprache"</string>
+    <!-- Emoji panel -->
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">Einstellungstaste öffnet</string>
+    <string-array name="settings_key_action_entries">
+        <item>Einstellungen</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Emoji-Hautfarbe</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Standard (gelb)</item>
+        <item>Hell</item>
+        <item>Mittelhell</item>
+        <item>Mittel</item>
+        <item>Mitteldunkel</item>
+        <item>Dunkel</item>
+    </string-array>
+    <string name="emoji_search_hint">Emoji suchen</string>
+    <string name="emoji_no_results">Keine Emoji gefunden</string>
 </resources>
