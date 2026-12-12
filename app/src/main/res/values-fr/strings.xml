@@ -137,4 +137,22 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Thème du clavier"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"clavier"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"voix"</string>
+    <!-- Emoji panel -->
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">La touche Paramètres ouvre</string>
+    <string-array name="settings_key_action_entries">
+        <item>Paramètres</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Teint des emoji</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Par défaut (jaune)</item>
+        <item>Clair</item>
+        <item>Moyennement clair</item>
+        <item>Moyen</item>
+        <item>Moyennement foncé</item>
+        <item>Foncé</item>
+    </string-array>
+    <string name="emoji_search_hint">Rechercher un emoji</string>
+    <string name="emoji_no_results">Aucun emoji trouvé</string>
 </resources>

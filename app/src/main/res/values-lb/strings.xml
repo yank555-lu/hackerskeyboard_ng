@@ -16,4 +16,22 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/org.pocketworkstation.pckeyboard"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- <string name="english_ime_name" msgid="7252517407088836577">"Clavier Android"</string> -->
+    <!-- Emoji panel -->
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">D\'Astellungstast mécht op</string>
+    <string-array name="settings_key_action_entries">
+        <item>Astellungen</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Hautfaarf vun den Emoji</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Standard (giel)</item>
+        <item>Hell</item>
+        <item>Mëttelhell</item>
+        <item>Mëttel</item>
+        <item>Mëtteldonkel</item>
+        <item>Donkel</item>
+    </string-array>
+    <string name="emoji_search_hint">Emoji sichen</string>
+    <string name="emoji_no_results">Keng Emoji fonnt</string>
 </resources>

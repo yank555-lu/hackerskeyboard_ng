@@ -684,6 +684,11 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
      * The keys are drawn to the right of it (via the view's left padding), and touch
      * positions are corrected to match.
      */
+    /** The color of the key labels in the current theme (used by the emoji panel). */
+    public int getKeyTextColor() {
+        return mKeyTextColor;
+    }
+
     public void setSideInsetLeft(int inset) {
         if (inset == mSideInsetLeft) return;
         mSideInsetLeft = inset;

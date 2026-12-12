@@ -680,4 +680,22 @@
     <string name="notification_channel_name">Hacker\'s Keyboard</string>
     <string name="notification_channel_description">Hacker\'s Keyboard</string>
     <string name="notification_action_settings">Settings</string>
+    <!-- Emoji panel -->
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">Settings key opens</string>
+    <string-array name="settings_key_action_entries">
+        <item>Settings</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Emoji skin tone</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Default (yellow)</item>
+        <item>Light</item>
+        <item>Medium-light</item>
+        <item>Medium</item>
+        <item>Medium-dark</item>
+        <item>Dark</item>
+    </string-array>
+    <string name="emoji_search_hint">Search emoji</string>
+    <string name="emoji_no_results">No emoji found</string>
 </resources>

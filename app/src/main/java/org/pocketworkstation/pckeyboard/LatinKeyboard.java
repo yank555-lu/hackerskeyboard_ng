@@ -54,6 +54,7 @@ public class LatinKeyboard extends Keyboard {
     private Drawable mMicIcon;
     private Drawable mMicPreviewIcon;
     private Drawable mSettingsIcon;
+    private Drawable mEmojiIcon;
     private Drawable mSettingsPreviewIcon;
     private Drawable m123MicIcon;
     private Drawable m123MicPreviewIcon;
@@ -133,6 +134,7 @@ public class LatinKeyboard extends Keyboard {
         mMicIcon = res.getDrawable(R.drawable.sym_keyboard_mic, null);
         mMicPreviewIcon = res.getDrawable(R.drawable.sym_keyboard_feedback_mic, null);
         mSettingsIcon = res.getDrawable(R.drawable.sym_keyboard_settings, null);
+        mEmojiIcon = res.getDrawable(R.drawable.sym_keyboard_emoji, null);
         mSettingsPreviewIcon = res.getDrawable(R.drawable.sym_keyboard_feedback_settings, null);
         setDefaultBounds(mMicPreviewIcon);
         mButtonArrowLeftIcon = res.getDrawable(R.drawable.sym_keyboard_language_arrows_left, null);
@@ -156,6 +158,17 @@ public class LatinKeyboard extends Keyboard {
     protected Key createKeyFromXml(Resources res, Row parent, int x, int y,
             XmlResourceParser parser) {
         Key key = new LatinKey(res, parent, x, y, parser);
+        if (key.popupResId == R.xml.popup_smileys) {
+            // The old ":-)" key with text smileys becomes a key for the emoji panel.
+            key.codes = new int[] { LatinKeyboardView.KEYCODE_EMOJI };
+            key.text = null;
+            key.label = null;
+            key.popupResId = 0;
+            key.popupCharacters = null;
+            key.icon = res.getDrawable(R.drawable.sym_keyboard_emoji, null);
+            key.iconPreview = null;
+            return key;
+        }
         if (key.codes == null) return key;
         switch (key.codes[0]) {
         case LatinIME.ASCII_ENTER:
@@ -356,13 +369,16 @@ public class LatinKeyboard extends Keyboard {
             key.codes = new int[] { key.label.charAt(0) };
             return; // leave key otherwise unmodified
         }
+        // With "Settings key opens: Emoji" the key shows a smiley; a long press opens settings.
+        final boolean emoji = LatinIME.sKeyboardSettings.settingsKeyOpensEmoji;
         final Drawable settingsHintDrawable = new BitmapDrawable(mRes,
-                drawSynthesizedSettingsHintImage(key.width, key.height, mSettingsIcon, mHintIcon));
+                drawSynthesizedSettingsHintImage(key.width, key.height,
+                        emoji ? mEmojiIcon : mSettingsIcon, mHintIcon));
     	key.label = null;
     	key.icon = settingsHintDrawable;
     	key.codes = new int[] { LatinKeyboardView.KEYCODE_OPTIONS };
     	key.popupResId = R.xml.popup_mic;
-    	key.iconPreview = mSettingsPreviewIcon;
+    	key.iconPreview = emoji ? null : mSettingsPreviewIcon;
     }
     
     private void setNonMicF1Key(Key key, String label, int popupResId) {
