@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain Black theme: the e-ink look in black and light grey. A pressed key gets a thicker frame and a faint fill. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Action keys. -->
+    <item android:state_active="true" android:state_pressed="true"
+          android:drawable="@drawable/key_plain_black_pressed" />
+    <item android:state_active="true"
+          android:drawable="@drawable/key_plain_black_normal" />
+
+    <!-- Toggle keys. Use checkable/checked state. -->
+    <item android:state_checkable="true" android:state_checked="true" android:state_pressed="true"
+          android:drawable="@drawable/key_plain_black_pressed_on" />
+    <item android:state_checkable="true" android:state_pressed="true"
+          android:drawable="@drawable/key_plain_black_pressed" />
+    <item android:state_checkable="true" android:state_checked="true"
+          android:drawable="@drawable/key_plain_black_on" />
+    <item android:state_checkable="true"
+          android:drawable="@drawable/key_plain_black_normal" />
+
+    <!-- Empty background keys. -->
+    <item android:state_empty="true" android:state_pressed="true"
+          android:drawable="@drawable/key_plain_black_pressed" />
+    <item android:state_empty="true"
+          android:drawable="@android:color/transparent" />
+
+    <!-- Normal keys. -->
+    <item android:state_pressed="true"
+          android:drawable="@drawable/key_plain_black_pressed" />
+    <item android:drawable="@drawable/key_plain_black_normal" />
+</selector>
