@@ -71,6 +71,8 @@ final class EmojiPanel extends LinearLayout {
             "🏳️", // 🏳️ flags
     };
     private static final int TAB_RECENT = 0;
+    /** Height of one emoji cell in the grid. */
+    private static final int CELL_HEIGHT_DP = 46;
 
     private final Listener mListener;
     private final EmojiData mData;
@@ -265,6 +267,31 @@ final class EmojiPanel extends LinearLayout {
         // Start the new category at the top: setting the adapter again resets the scroll
         // position (setSelection alone is ignored while the grid is still laid out).
         mGrid.setAdapter(mGridAdapter);
+        if (tab == TAB_RECENT) fitRecentsToPage(3);
+    }
+
+    /**
+     * The Recent tab shows exactly one page, in whole rows: as many recents as there are
+     * cells that fit in the grid (columns x rows). Needs the grid's size, so it runs after
+     * layout; tries again a few times if the grid isn't laid out yet.
+     */
+    private void fitRecentsToPage(final int triesLeft) {
+        mGrid.post(() -> {
+            if (mCurrentTab != TAB_RECENT) return;
+            int columns = mGrid.getNumColumns();
+            int height = mGrid.getHeight() - mGrid.getPaddingTop() - mGrid.getPaddingBottom();
+            if (columns <= 0 || height <= 0) {
+                if (triesLeft > 0) fitRecentsToPage(triesLeft - 1);
+                return;
+            }
+            int spacing = mGrid.getVerticalSpacing();
+            int rows = Math.max(1, (height + spacing) / (dp(CELL_HEIGHT_DP) + spacing));
+            List<EmojiData.Emoji> recents = mData.getRecents(mPrefs);
+            int page = columns * rows;
+            if (recents.size() > page) {
+                mGridAdapter.setEmoji(new ArrayList<>(recents.subList(0, page)));
+            }
+        });
     }
 
     /** A small "Remove" button over the long-pressed recent emoji. */
@@ -344,7 +371,7 @@ final class EmojiPanel extends LinearLayout {
             } else {
                 t = emojiView(e);
                 t.setLayoutParams(new GridView.LayoutParams(
-                        GridView.LayoutParams.MATCH_PARENT, dp(46)));
+                        GridView.LayoutParams.MATCH_PARENT, dp(CELL_HEIGHT_DP)));
             }
             return t;
         }
