@@ -242,7 +242,9 @@ final class EmojiPanel extends LinearLayout {
         }
         mGridAdapter.setEmoji(tab == TAB_RECENT ? mData.getRecents(mPrefs)
                 : mData.getCategory(tab - 1));
-        mGrid.setSelection(0);
+        // Start the new category at the top: setting the adapter again resets the scroll
+        // position (setSelection alone is ignored while the grid is still laid out).
+        mGrid.setAdapter(mGridAdapter);
     }
 
     /** A small "Remove" button over the long-pressed recent emoji. */
