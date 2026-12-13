@@ -17,6 +17,8 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- <string name="english_ime_name" msgid="7252517407088836577">"Clavier Android"</string> -->
     <!-- Emoji panel -->
+    <string name="title_app_language">Sprooch vun der App</string>
+    <string name="app_language_system">Sprooch vum System</string>
     <string name="title_emoji_settings">Emoji</string>
     <string name="title_settings_key_action">D\'Astellungstast mécht op</string>
     <string-array name="settings_key_action_entries">

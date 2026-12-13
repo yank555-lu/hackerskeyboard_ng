@@ -138,6 +138,8 @@
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"clavier"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"voix"</string>
     <!-- Emoji panel -->
+    <string name="title_app_language">Langue de l\'application</string>
+    <string name="app_language_system">Langue du système</string>
     <string name="title_emoji_settings">Emoji</string>
     <string name="title_settings_key_action">La touche Paramètres ouvre</string>
     <string-array name="settings_key_action_entries">
