@@ -155,8 +155,14 @@ final class SettingsBackup {
         deleteOldBackups(app, tree);
     }
 
-    /** Runs {@link #backupNow} in the background; reports success or the error. */
+    /**
+     * Runs {@link #backupNow} in the background; reports success or the error.
+     * Call on the main thread (it cancels a pending auto-backup).
+     */
     static void backupInBackground(Context context, final Callback callback) {
+        // This backup already holds every change made so far, so a pending
+        // auto-backup would only write the same settings again.
+        cancelAutoBackup();
         final Context app = context.getApplicationContext();
         sExecutor.execute(() -> {
             Exception error = null;
