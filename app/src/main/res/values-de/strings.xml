@@ -168,7 +168,10 @@
     <string name="title_backup_daily">Nächtliche Sicherung</string>
     <string name="title_backup_time">Uhrzeit der Sicherung</string>
     <string name="title_backup_keep_auto">Sicherungen nach Änderungen behalten</string>
-    <string name="backup_label_after_change">%1$s (nach einer Änderung)</string>
+    <string name="backup_label_kind">%1$s (%2$s)</string>
+    <string name="backup_kind_nightly">Nächtlich</string>
+    <string name="backup_kind_manual">Manuell</string>
+    <string name="backup_kind_auto">Auto</string>
     <string name="title_backup_now">Jetzt sichern</string>
     <string name="backup_last">Letzte Sicherung: %s</string>
     <string name="title_backup_restore">Wiederherstellen</string>

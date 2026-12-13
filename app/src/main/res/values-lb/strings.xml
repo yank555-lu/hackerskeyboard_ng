@@ -47,7 +47,10 @@
     <string name="title_backup_daily">All Nuecht sécheren</string>
     <string name="title_backup_time">Auerzäit vun der Sécherung</string>
     <string name="title_backup_keep_auto">Wéivill Sécherungen no Ännerungen halen</string>
-    <string name="backup_label_after_change">%1$s (no enger Ännerung)</string>
+    <string name="backup_label_kind">%1$s (%2$s)</string>
+    <string name="backup_kind_nightly">Nuecht</string>
+    <string name="backup_kind_manual">manuell</string>
+    <string name="backup_kind_auto">automatesch</string>
     <string name="title_backup_now">Elo sécheren</string>
     <string name="backup_last">Lescht Sécherung: %s</string>
     <string name="title_backup_restore">Restauréieren</string>

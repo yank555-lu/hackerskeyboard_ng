@@ -709,7 +709,10 @@
     <string name="title_backup_daily">Nightly backup</string>
     <string name="title_backup_time">Backup time</string>
     <string name="title_backup_keep_auto">Backups after changes to keep</string>
-    <string name="backup_label_after_change">%1$s (after a change)</string>
+    <string name="backup_label_kind">%1$s (%2$s)</string>
+    <string name="backup_kind_nightly">Nightly</string>
+    <string name="backup_kind_manual">Manual</string>
+    <string name="backup_kind_auto">Auto</string>
     <string name="title_backup_now">Back up now</string>
     <string name="backup_last">Last backup: %s</string>
     <string name="title_backup_restore">Restore</string>
