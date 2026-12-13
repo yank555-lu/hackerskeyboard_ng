@@ -210,6 +210,32 @@ public class CandidateView extends View {
         return LatinIME.sKeyboardSettings.einkMode ? mColorEink : mColorOther;
     }
 
+    // E-ink mode: a thin black frame around the touched word instead of the coloured
+    // highlight, and thin black dividers instead of the grey ones.
+    private android.graphics.drawable.GradientDrawable mEinkHighlight;
+    private Paint mEinkDividerPaint;
+
+    private Drawable selectionHighlight() {
+        if (!LatinIME.sKeyboardSettings.einkMode) return mSelectionHighlight;
+        if (mEinkHighlight == null) {
+            final float density = getResources().getDisplayMetrics().density;
+            mEinkHighlight = new android.graphics.drawable.GradientDrawable();
+            mEinkHighlight.setColor(0x00000000);
+            mEinkHighlight.setStroke(Math.round(2 * density), mColorEink);
+            mEinkHighlight.setCornerRadius(3 * density);
+        }
+        return mEinkHighlight;
+    }
+
+    private void drawEinkDivider(Canvas canvas, int height) {
+        if (mEinkDividerPaint == null) {
+            mEinkDividerPaint = new Paint();
+            mEinkDividerPaint.setColor(mColorEink);
+            mEinkDividerPaint.setStrokeWidth(Math.max(1f, getResources().getDisplayMetrics().density));
+        }
+        canvas.drawLine(0, height * 0.25f, 0, height * 0.75f, mEinkDividerPaint);
+    }
+
     public void setService(LatinIME listener) {
         mService = listener;
     }
@@ -281,8 +307,9 @@ public class CandidateView extends View {
                     && touchX + scrollX >= x && touchX + scrollX < x + wordWidth) {
                 if (canvas != null && !mShowingAddToDictionary) {
                     canvas.translate(x, 0);
-                    mSelectionHighlight.setBounds(0, bgPadding.top, wordWidth, height);
-                    mSelectionHighlight.draw(canvas);
+                    Drawable highlight = selectionHighlight();
+                    highlight.setBounds(0, bgPadding.top, wordWidth, height);
+                    highlight.draw(canvas);
                     canvas.translate(-x, 0);
                 }
                 mSelectedString = suggestion;
@@ -295,7 +322,11 @@ public class CandidateView extends View {
                 canvas.translate(x + wordWidth, 0);
                 // Draw a divider unless it's after the hint
                 if (!(mShowingAddToDictionary && i == 1)) {
-                    mDivider.draw(canvas);
+                    if (LatinIME.sKeyboardSettings.einkMode) {
+                        drawEinkDivider(canvas, height);
+                    } else {
+                        mDivider.draw(canvas);
+                    }
                 }
                 canvas.translate(-x - wordWidth, 0);
             }
