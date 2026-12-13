@@ -722,13 +722,34 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     public boolean setShiftState(int shiftState) {
         //Log.i(TAG, "setShifted " + shiftState);
         if (mKeyboard != null) {
+            if (!LatinIME.sKeyboardSettings.einkMode || mKeys == null || mKeys.length == 0) {
+                if (mKeyboard.setShiftState(shiftState)) {
+                    // The whole keyboard probably needs to be redrawn
+                    invalidateAllKeys();
+                    return true;
+                }
+                return false;
+            }
+            // E-ink mode: redraw only the keys that look different after the change
+            // (letters, Shift itself), so digits, Ctrl, Space etc. don't flash.
+            final Key[] keys = mKeys;
+            final String[] before = new String[keys.length];
+            for (int i = 0; i < keys.length; i++) before[i] = keyLook(keys[i]);
             if (mKeyboard.setShiftState(shiftState)) {
-                // The whole keyboard probably needs to be redrawn
-                invalidateAllKeys();
+                for (int i = 0; i < keys.length; i++) {
+                    if (!before[i].equals(keyLook(keys[i]))) invalidateKey(keys[i]);
+                }
                 return true;
             }
         }
         return false;
+    }
+
+    /** Everything about a key that its drawing depends on and that Shift can change. */
+    private static String keyLook(Key key) {
+        return key.getCaseLabel() + '\u0000' + key.isShifted() + '\u0000'
+                + java.util.Arrays.toString(key.getCurrentDrawableState()) + '\u0000'
+                + System.identityHashCode(key.icon);
     }
 
     public void setCtrlIndicator(boolean active) {
