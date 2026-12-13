@@ -1269,9 +1269,12 @@ public class Keyboard {
         if (mTotalWidth >= mDisplayWidth || mTotalWidth < mDisplayWidth * 0.95f) return;
         final float scale = (float) mDisplayWidth / mTotalWidth;
         for (Key key : mKeys) {
-            float right = (key.realX + key.width) * scale;
+            // key.x is where the key is drawn (after its gap); realX is where its slot
+            // starts, which setKeyboardWidth() uses.
+            float left = key.x * scale;
+            float right = (key.x + key.width) * scale;
             key.realX *= scale;
-            key.x = Math.round(key.realX);
+            key.x = Math.round(left);
             key.width = Math.round(right) - key.x;
         }
         mTotalWidth = mDisplayWidth;
