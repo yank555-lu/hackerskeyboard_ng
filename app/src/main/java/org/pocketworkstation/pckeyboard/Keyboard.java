@@ -1178,6 +1178,7 @@ public class Keyboard {
         Resources res = context.getResources();
         boolean skipRow = false;
         mRowCount = 0;
+        int rowFirstKey = 0;
 
         try {
             int event;
@@ -1201,6 +1202,7 @@ public class Keyboard {
                             skipToEndOfRow(parser);
                             inRow = false;
                         }
+                        rowFirstKey = mKeys.size();
                    } else if (TAG_KEY.equals(tag)) {
                         inKey = true;
                         key = createKeyFromXml(res, currentRow, Math.round(x), y, parser);
@@ -1241,6 +1243,7 @@ public class Keyboard {
                         }
                     } else if (inRow) {
                         inRow = false;
+                        stretchRow(rowFirstKey, mKeys.size(), x);
                         y += currentRow.verticalGap;
                         y += currentRow.defaultHeight;
                         mRowCount++;
@@ -1254,6 +1257,34 @@ public class Keyboard {
             e.printStackTrace();
         }
         mTotalHeight = y - mDefaultVerticalGap;
+    }
+
+    /**
+     * Some layouts add up to slightly less than the screen width (e.g. Luxembourgish full,
+     * 99.33%). Widen the keys of such a row so it ends at the screen edge, spreading the spare
+     * space over all its keys. Gaps between keys keep their size. Rows that end well before
+     * the edge (under 95%) are left alone, as that is probably on purpose.
+     */
+    private void stretchRow(int first, int end, float rowWidth) {
+        if (end <= first || rowWidth <= 0) return;
+        if (rowWidth >= mDisplayWidth - 0.5f || rowWidth < mDisplayWidth * 0.95f) return;
+        final float scale = mDisplayWidth / rowWidth;
+        final float halfPad = mHorizontalPad / 2;
+        for (int i = first; i < end; i++) {
+            Key key = mKeys.get(i);
+            // The key's slot: from the start of its gap to the start of the next key's gap
+            // (a skipped key's width was already given to the key before it).
+            float slotStart = key.realX - key.realGap + halfPad;
+            float slotEnd = (i + 1 < end)
+                    ? mKeys.get(i + 1).realX - mKeys.get(i + 1).realGap + halfPad
+                    : rowWidth;
+            float space = (slotEnd - slotStart) - key.width; // gaps, kept as they are
+            float newStart = slotStart * scale;
+            key.realX = newStart + (key.realX - slotStart);
+            key.x = Math.round(key.realX);
+            key.width = Math.round((slotEnd - slotStart) * scale - space);
+        }
+        if (mTotalWidth < mDisplayWidth) mTotalWidth = mDisplayWidth;
     }
 
     /**
