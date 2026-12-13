@@ -679,6 +679,8 @@
     <string name="notification_channel_description">Hacker\'s Keyboard</string>
     <string name="notification_action_settings">Settings</string>
     <!-- Emoji panel -->
+    <string name="title_app_language">App language</string>
+    <string name="app_language_system">System language</string>
     <string name="title_emoji_settings">Emoji</string>
     <string name="title_settings_key_action">Settings key opens</string>
     <string-array name="settings_key_action_entries">

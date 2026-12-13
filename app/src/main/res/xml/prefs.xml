@@ -19,6 +19,16 @@
         android:title="@string/english_ime_settings"
         android:key="english_ime_settings">
 
+    <!-- Language of the main page and the settings screens (AppLanguage). -->
+    <ListPreference
+            android:key="app_language"
+            android:title="@string/title_app_language"
+            android:entries="@array/app_language_entries"
+            android:entryValues="@array/app_language_values"
+            android:defaultValue=""
+            android:persistent="true"
+            hk:useSimpleSummaryProvider="true" />
+
     <PreferenceCategory
             android:title="@string/title_keyboard_view_settings"
             android:key="graphics_settings">

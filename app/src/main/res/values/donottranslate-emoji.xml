@@ -22,4 +22,19 @@
         <item>20</item>
         <item>50</item>
     </string-array>
+    <!-- App language setting (AppLanguage): system first, then the languages kept up to date. -->
+    <string-array name="app_language_entries" translatable="false">
+        <item>@string/app_language_system</item>
+        <item>English</item>
+        <item>Français</item>
+        <item>Deutsch</item>
+        <item>Lëtzebuergesch</item>
+    </string-array>
+    <string-array name="app_language_values" translatable="false">
+        <item></item>
+        <item>en</item>
+        <item>fr</item>
+        <item>de</item>
+        <item>lb</item>
+    </string-array>
 </resources>

@@ -31,9 +31,25 @@ import android.widget.TextView.BufferType;
 
 public class Main extends Activity {
 
+    /** The app language this page was built with (see {@link AppLanguage}). */
+    private String mLanguage;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(AppLanguage.wrap(newBase));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // The app language was changed in the settings: rebuild this page.
+        if (!AppLanguage.current(this).equals(mLanguage)) recreate();
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        mLanguage = AppLanguage.current(this);
         setContentView(R.layout.main);
         EdgeToEdge.apply(this);
         String html = getString(R.string.main_body);

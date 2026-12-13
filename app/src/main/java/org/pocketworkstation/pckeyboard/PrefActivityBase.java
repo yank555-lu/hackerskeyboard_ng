@@ -16,6 +16,7 @@
 
 package org.pocketworkstation.pckeyboard;
 
+import android.content.Context;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -30,9 +31,18 @@ public abstract class PrefActivityBase extends AppCompatActivity {
     /** The settings fragment this screen shows. */
     protected abstract Fragment createFragment();
 
+    /** The app language this screen was built with (see {@link AppLanguage}). */
+    private String mLanguage;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(AppLanguage.wrap(newBase));
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        mLanguage = AppLanguage.current(this);
         // After a rotation the fragment manager restores the fragment by itself.
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
@@ -40,5 +50,12 @@ public abstract class PrefActivityBase extends AppCompatActivity {
                     .commit();
         }
         EdgeToEdge.apply(this);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // The app language was changed (or restored) on another screen: rebuild this one.
+        if (!AppLanguage.current(this).equals(mLanguage)) recreate();
     }
 }
