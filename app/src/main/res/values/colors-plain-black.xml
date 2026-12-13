@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Plain Black" theme (input_plain_black.xml): black keys with light grey frames and labels. -->
+<resources>
+    <color name="plain_black_background">#FF000000</color>
+    <color name="plain_black_pressed">#FF262626</color>
+    <color name="plain_black_line">#FFB0B0B0</color>
+    <color name="plain_black_text">#FFE0E0E0</color>
+    <color name="plain_black_hint">#FFB0B0B0</color>
+</resources>

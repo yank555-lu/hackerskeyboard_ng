@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Plain Black" theme: the e-ink look (thin frames, flat keys) in black and light grey,
+     with the usual key preview, animations and dimming of normal themes. -->
+<org.pocketworkstation.pckeyboard.LatinKeyboardView
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:latin="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/LatinkeyboardBaseView"
+        android:layout_alignParentBottom="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/keyboard_bottom_padding"
+        android:background="@color/plain_black_background"
+        latin:recolorSymbols="true"
+        latin:shadowRadius="0"
+        latin:shadowColor="@color/plain_black_background"
+        latin:keyTextColor="@color/plain_black_text"
+        latin:keyHintColor="@color/plain_black_hint"
+        latin:keyBackground="@drawable/btn_keyboard_key_plain_black"
+        latin:popupLayout="@layout/input_popup_plain_black"
+        />
