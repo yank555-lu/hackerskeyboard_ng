@@ -279,7 +279,7 @@ final class SettingsBackup {
     }
 
     /** The installed version, e.g. "v2.5.0 NG (Yank555.lu)". */
-    private static String appVersion(Context context) {
+    static String appVersion(Context context) {
         try {
             return context.getPackageManager()
                     .getPackageInfo(context.getPackageName(), 0).versionName;
