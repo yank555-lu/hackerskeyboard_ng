@@ -66,4 +66,282 @@
     <string name="backup_restore_failed">Restauratioun feelgeschloen</string>
     <string name="backup_none_found">Keng Sécherungen an dësem Dossier</string>
     <string name="backup_no_picker">Keng Dossierauswiel op dësem Apparat disponibel</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Astellungen vum Hacker\'s Keyboard</string>
+    <string name="english_ime_input_options">Agabeoptiounen</string>
+    <string name="title_keyboard_view_settings">Usiicht vun der Tastatur</string>
+    <string name="title_keyboard_height_portrait">Héicht vun der Tastatur, Héichformat</string>
+    <string name="title_keyboard_height_landscape">Héicht vun der Tastatur, Queeformat</string>
+    <string name="title_key_layout_options">Optiounen fir d\'Tastenopdeelung</string>
+    <string name="title_key_behavior_settings">Verhalen vun den Tasten</string>
+    <string name="title_long_press_alternate_keys">Aner Tasten (laang drécken)</string>
+    <string name="title_suggested_punctuation">Virgeschloen Satzzeechen</string>
+    <string name="title_input_mode_settings">Astellungen fir den Agabemodus</string>
+    <string name="title_debugging">Feelersich</string>
+    <string name="title_input_connection_details">Detailer vun der Agabeverbindung</string>
+    <string name="title_version">Versioun</string>
+    <string name="title_swipe_gestures">Wëschgesten (experimentell)</string>
+    <string name="title_hardware_key_actions">Aktiounen vun den Hardwaretasten</string>
+    <string name="vibrate_on_keypress">Vibréieren beim Drécken</string>
+    <string name="sound_on_keypress">Toun beim Drécken</string>
+    <string name="popup_on_keypress">Tast vergréisseren beim Drécken</string>
+    <string name="hit_correction">Tippfeeler verbesseren</string>
+    <string name="hit_correction_summary">Agabefeeler verbesseren</string>
+    <string name="hit_correction_land">Agabefeeler am Queeformat</string>
+    <string name="hit_correction_land_summary">Agabefeeler verbesseren</string>
+    <string name="auto_correction">Wuertvirschléi</string>
+    <string name="auto_correction_summary">Dat lescht Wuert automatesch verbesseren</string>
+    <string name="prediction">Wuertvirschléi</string>
+    <string name="prediction_category">Astellungen fir d\'Wuertvirschléi</string>
+    <string name="prediction_summary">Wierder beim Tippen automatesch ergänzen</string>
+    <string name="auto_complete_dialog_title">Automatesch ergänzen</string>
+    <string name="prediction_landscape">Textfeld méi grouss maachen</string>
+    <string name="prediction_landscape_summary">Wuertvirschléi am Queeformat verstoppen</string>
+    <string name="auto_cap">Automatesch grouss schreiwen</string>
+    <string name="auto_cap_summary">Den Ufank vun engem Saz grouss schreiwen</string>
+    <string name="auto_punctuate">Automatesch Satzzeechen</string>
+    <string name="quick_fixes">Séier Verbesserungen</string>
+    <string name="quick_fixes_summary">Verbessert dacks gemaachte Tippfeeler</string>
+    <string name="show_suggestions">Virschléi weisen</string>
+    <string name="show_suggestions_summary">Beim Tippen virgeschloe Wierder weisen</string>
+    <string name="auto_complete">Automatesch ergänzen</string>
+    <string name="auto_complete_summary">Mat der Leertast a Satzzeechen dat markéiert Wuert asetzen</string>
+    <string name="prefs_settings_key">Astellungstast weisen</string>
+    <string name="settings_key_mode_auto_name">Automatesch</string>
+    <string name="settings_key_mode_always_show_name">Ëmmer weisen</string>
+    <string name="settings_key_mode_always_hide_name">Ni weisen</string>
+    <string name="bigram_suggestion">Virschléi mat Wuertpueren</string>
+    <string name="bigram_suggestion_summary">Dat viregt Wuert fir besser Virschléi notzen</string>
+    <string-array name="prediction_modes">
+        <item>Keng</item>
+        <item>Einfach</item>
+        <item>Erweidert</item>
+    </string-array>
+    <string name="added_word"><xliff:g id="word">%s</xliff:g> : gespäichert</string>
+    <string name="tip_long_press">Eng Tast gedréckt halen, fir Akzenter ze gesinn (ë, é, asw.)</string>
+    <string name="tip_dismiss">Mat der Zréck-Tast ↶ kanns de d\'Tastatur ëmmer zoumaachen</string>
+    <string name="tip_access_symbols">Zuelen a Symboler</string>
+    <string name="tip_add_to_dictionary">Dat Wuert ganz lénks gedréckt halen, fir et an d\'Wierderbuch opzehuelen</string>
+    <string name="touch_to_continue">Op dësen Tipp drécken, fir weiderzemaachen »</string>
+    <string name="touch_to_finish">Hei drécken, fir den Tipp zouzemaachen an unzefänken ze tippen!</string>
+    <string name="label_go_key">Lass</string>
+    <string name="label_next_key">Weider</string>
+    <string name="label_done_key">Fäerdeg</string>
+    <string name="label_send_key">Schécken</string>
+    <string name="voice_warning_title">Sproochagab</string>
+    <string name="voice_warning_locale_not_supported">D\'Sproochagab gëtt et nach net fir deng Sprooch, mee se funktionéiert op Englesch.</string>
+    <string name="voice_warning_may_not_understand">D\'Sproochagab ass eng experimentell Funktioun, déi d\'Sproocherkennung vu Google iwwert d\'Netz notzt.</string>
+    <string name="voice_warning_how_to_turn_off">Fir d\'Sproochagab auszeschalten, an d\'Astellungen vun der Tastatur goen.</string>
+    <string name="voice_hint_dialog_message">Fir d\'Sproochagab, op de Mikro drécken oder mam Fanger iwwer d\'Tastatur wëschen.</string>
+    <string name="voice_listening">Elo schwätzen</string>
+    <string name="voice_working">Amgaang</string>
+    <string name="voice_error">Feeler. Probéier w.e.g. nach eng Kéier.</string>
+    <string name="voice_network_error">Keng Verbindung</string>
+    <string name="voice_too_much_speech">Feeler, ze vill geschwat.</string>
+    <string name="voice_audio_error">Problem mam Toun</string>
+    <string name="voice_server_error">Serverfeeler</string>
+    <string name="voice_speech_timeout">Näischt gehéiert</string>
+    <string name="voice_no_match">Näischt fonnt</string>
+    <string name="voice_not_installed">Sproochsich net installéiert</string>
+    <string name="voice_swipe_hint"><b>Tipp:</b> Iwwer d'Tastatur wëschen, fir ze schwätzen</string>
+    <string name="voice_punctuation_hint"><b>Tipp:</b> Probéier d\'nächst Kéier Satzzeechen ze soen, wéi \"Punkt\", \"Komma\" oder \"Froezeechen\".</string>
+    <string name="cancel">Ofbriechen</string>
+    <string name="voice_input">Sproochagab</string>
+    <string-array name="voice_input_modes">
+        <item>Op der Haapttastatur</item>
+        <item>Op der Symboltastatur</item>
+        <item>Aus</item>
+    </string-array>
+    <string-array name="voice_input_modes_summary">
+        <item>Mikro op der Haapttastatur</item>
+        <item>Mikro op der Symboltastatur</item>
+        <item>Sproochagab ass aus</item>
+    </string-array>
+    <string name="auto_submit">No der Sproochagab automatesch schécken</string>
+    <string name="auto_submit_summary">Beim Sichen oder fir dat nächst Feld automatesch Enter drécken.</string>
+    <string name="close_the_keyboard"><font size="17"><b>Tastatur zoumaachen\n</b></font><font size="3">\n</font>Op d\'Zréck-Tast drécken.</string>
+    <string name="touch_and_hold"><font size="17"><b>Eng Tast gedréckt halen fir Optiounen\n</b></font><font size="3">\n</font>Satzzeechen an Akzenter.</string>
+    <string name="keyboard_settings"><font size="17"><b>Astellungen vun der Tastatur\n</b></font><font size="3">\n</font>D\'<b>\?123\</b>-Tast gedréckt halen.</string>
+    <string name="selectInputMethod">Agabemethod wielen</string>
+    <string name="language_selection_title">Agabesproochen</string>
+    <string name="language_selection_summary">Mam Fanger iwwer d\'Leertast wëschen, fir d\'Sprooch ze wiesselen</string>
+    <string name="hint_add_to_dictionary">← Nach eng Kéier drécken, fir ze späicheren</string>
+    <string name="has_dictionary">Wierderbuch do</string>
+    <string name="prefs_enable_log">Réckmeldung vum Benotzer aschalten</string>
+    <string name="prefs_description_log">Hëllef dës Tastatur ze verbesseren, andeems Statistiken a Feelerberichter automatesch u Google geschéckt ginn.</string>
+    <string name="prefs_enable_recorrection">Drécken, fir Wierder ze verbesseren</string>
+    <string name="prefs_enable_recorrection_summary">Op agetippte Wierder drécken, fir se ze verbesseren</string>
+    <string name="pref_screen_feedback_title">Réckmeldung vun den Tasten</string>
+    <string name="pref_screen_feedback_title_summary">Toun, Vibratioun, Virschau vun den Tasten asw.</string>
+    <string name="pref_screen_view_title">Design a Beschrëftung</string>
+    <string name="pref_screen_view_title_summary">Design an d\'Beschrëftung vun den Tasten</string>
+    <string name="keyboard_layout">Design vun der Tastatur</string>
+    <string name="subtype_mode_keyboard">Tastatur</string>
+    <string name="subtype_mode_voice">Stëmm</string>
+    <string name="title_keyboard_mode_portrait">Tastaturmodus, Héichformat</string>
+    <string name="title_keyboard_mode_landscape">Tastaturmodus, Queeformat</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Gingerbread-Opdeelung mat 4 Reien</item>
+        <item>Kompakt Opdeelung mat 5 Reien (nëmmen US-QWERTY!)</item>
+        <item>Voll Opdeelung mat 5 Reien</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Ctrl-A (alles auswielen) ersetzen</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A ass aus. Huel amplaz Ctrl-Alt-A, oder schalt et an den Astellungen an.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Ctrl-A aus, amplaz Ctrl-Alt-A</item>
+        <item>Ctrl-A ganz aus</item>
+        <item>Ctrl-A notzen (net ersetzen)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Tastencode fir Ctrl</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Keen (ignoréiert ouni aner Tast)</item>
+        <item>Ctrl lénks</item>
+        <item>Ctrl riets</item>
+    </string-array>
+    <string name="title_chording_alt_key">Tastencode fir Alt</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Keen (ignoréiert ouni aner Tast)</item>
+        <item>Alt lénks</item>
+        <item>Alt riets</item>
+    </string-array>
+    <string name="title_chording_meta_key">Tastencode fir Meta</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Keen (ignoréiert ouni aner Tast)</item>
+        <item>Meta lénks</item>
+        <item>Meta riets</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Virschléi am Queeformat</string>
+    <string name="summary_suggestions_in_landscape_true">Wéi am Héichformat</string>
+    <string name="summary_suggestions_in_landscape_false">Virschléi am Queeformat verstoppen</string>
+    <string name="title_fullscreen_override">Vollbildeditor am Queeformat</string>
+    <string name="summary_fullscreen_override_true">Aus, normal Usiicht</string>
+    <string name="summary_fullscreen_override_false">Un op klengen Apparater</string>
+    <string name="title_force_keyboard_on">Bildschiermtastatur weisen</string>
+    <string name="summary_force_keyboard_on_true">Ëmmer</string>
+    <string name="summary_force_keyboard_on_false">Wann et keng Hardwaretastatur gëtt</string>
+    <string name="title_keyboard_notification">Permanent Notifikatioun</string>
+    <string name="summary_keyboard_notification_true">D\'Tastatur mat engem Drock op d\'Notifikatioun opmaachen</string>
+    <string name="summary_keyboard_notification_false">Keng Notifikatioun</string>
+    <string name="title_application_category">Astellungen fir eenzel Appen</string>
+    <string name="title_connectbot_tab_hack">Tab-Tast fir ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Kompatibilitéits-Léisung aschalten</string>
+    <string name="summary_connectbot_tab_hack_false">Eng normal Tab-Tast schécken</string>
+    <string name="title_caps_lock">Zweemol op Shift drécken</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Shift Lock och fir d\'Sondertasten?</string>
+    <string name="summary_shift_lock_modifiers_true">Jo, och fir d\'Feiltasten</string>
+    <string name="summary_shift_lock_modifiers_false">Neen, nëmmen fir normal Tasten</string>
+    <string name="title_hint_mode">Beschrëftung vun den aneren Tasten</string>
+    <string-array name="hint_modes">
+        <item>Beschrëftung verstoppen</item>
+        <item>ASCII-Satzzeechen weisen</item>
+        <item>All Beschrëftungen weisen</item>
+    </string-array>
+    <string name="title_touch_pos">Beréierpositioun debuggen</string>
+    <string name="summary_touch_pos_true">Weisen, wou um Bildschierm gedréckt gouf</string>
+    <string name="summary_touch_pos_false">Aus</string>
+    <string name="title_slide_keys">Tasten beim Wëschen</string>
+    <string-array name="slide_keys_entries">
+        <item>Tasten beim Wëschen ignoréieren (ugeroden)</item>
+        <item>Déi éischt beréiert Tast schécken</item>
+        <item>Déi lescht beréiert Tast schécken</item>
+        <item>Déi éischt an déi lescht Tast schécken</item>
+        <item>All Tasten, déi beim Wëschen beréiert goufen, schécken</item>
+    </string-array>
+    <string name="percent">Prozent</string>
+    <string name="title_top_row_scale">Héicht vun der 5. Rei</string>
+    <string name="title_label_scale">Gréisst vun der Tastenbeschrëftung</string>
+    <string name="title_candidate_scale">Gréisst vun den Virschléi</string>
+    <string name="title_vibrate_len">Dauer vun der Vibratioun</string>
+    <string name="title_click_volume">Lautstäerkt vum Tastenklick</string>
+    <string name="title_click_method">Wéi d\'Klicklautstäerkt gestéiert gëtt</string>
+    <string-array name="click_method_entries">
+        <item>Standard vum System (Klicklautstäerkt ignoréieren)</item>
+        <item>Fix Klicklautstäerkt</item>
+        <item>Der Medienlautstäerkt nogoen</item>
+        <item>Géint d\'Medienlautstäerkt</item>
+    </string-array>
+    <string name="title_popup_duration">Dauer vun der Virschau</string>
+    <string name="title_long_press_duration">Dauer fir laang drécken</string>
+    <string name="title_render_mode">Zeechenmethod</string>
+    <string name="render_mode_unavailable">(op dësem Apparat net z\'änneren)</string>
+    <string-array name="render_mode_entries">
+        <item>Direkt zeechnen (spuert Späicher)</item>
+        <item>Software-Puffer (Standard)</item>
+        <item>Hardwarebeschleunegt (experimentell)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Gesten an Tastenaktiounen</string>
+    <string name="pref_screen_actions_title_summary">Aktiounen fir Wëschgesten an Hardwaretasten</string>
+    <string name="title_swipe_up">No uewen wëschen</string>
+    <string name="title_swipe_down">No ënnen wëschen</string>
+    <string name="title_swipe_left">No lénks wëschen</string>
+    <string name="title_swipe_right">No riets wëschen</string>
+    <string name="title_vol_up">Méi haart</string>
+    <string name="title_vol_down">Méi lues</string>
+    <string-array name="swipe_action_entries">
+        <item>(keng Aktioun)</item>
+        <item>Tastatur zoumaachen</item>
+        <item>Zousazrei un/aus</item>
+        <item>Astellungen opmaachen</item>
+        <item>Virschléi un/aus</item>
+        <item>Sproochagab</item>
+        <item>Tastaturopdeelung wiesselen</item>
+        <item>Méi héich</item>
+        <item>Méi niddereg</item>
+        <item>Viregt Sprooch</item>
+        <item>Nächst Sprooch</item>
+    </string-array>
+    <string name="title_popup_content">Inhalt vun der Minitastatur</string>
+    <string-array name="popup_content_entries">
+        <item>Keng Minitastatur</item>
+        <item>Keng Minitastatur, Tast widderhuelen</item>
+        <item>Nëmmen Sonnerzeechen: 3 ⇒ ³, e ⇒ é</item>
+        <item>Mat Shift: 3 ⇒ #³, e ⇒ é</item>
+        <item>Mat Groussbuschtaf: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Mat der Tast selwer: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">D\'Sproochagab gëtt et net an dëser Versioun.</string>
+    <string name="recorrect_warning">Info: D\'Nokorrektur funktionéiert virun Gingerbread net richteg, well de System se net ënnerstëtzt.</string>
+    <string name="no_market_warning">De Play Store geet net op.</string>
+    <string name="main_setup_configure_imes">Tastatur aschalten</string>
+    <string name="main_setup_set_ime">Agabemethod wielen</string>
+    <string name="main_setup_get_dicts">Méi</string>
+    <string name="main_setup_input_lang">Agabesproochen</string>
+    <string name="main_setup_settings">Astellungen</string>
+    <string name="main_setup_test">Testen</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Hacker's Keyboard aschalten</h2>
+
+        <p><i>Hacker's Keyboard</i> ass eng nei Agabemethod fir Android. Se ass <b>am Ufank ausgeschalt</b>, an aus Sécherheetsgrënn däerfen Appen d'Agabeastellungen net änneren. Sou schalts de se an:<p>
+
+        <h3>D'Tastatur an d'Lëscht vun den Agabemethoden derbäisetzen:</h3>
+        <blockquote>
+          <p>&#8226; Mam Knäppchen <b>Tastatur aschalten</b> uewen d'Agabeastellungen vum System opmaachen.</p>
+          <p>&#8226; <i>Hacker's Keyboard</i> an der Lëscht sichen an aschalten.</p>
+          <p>&#8226; D'Warnung vum System bestätegen. Déi kënnt ëmmer, wann eng Tastatur vun engem aneren Ubidder ageschalt gëtt.</p>
+          <p>&#8226; Op <i>Zréck</i> drécken, fir op dës Säit zréckzekommen.</p>
+        </blockquote>
+
+        <h3>Déi aktiv Agabemethod wielen:</h3>
+        <blockquote>
+          <p>&#8226; Uewen op <b>Agabemethod wielen</b> drécken.</p>
+          <p>&#8226; <i>Hacker's Keyboard</i> an der Lëscht wielen.</p>
+        </blockquote>
+
+        <h3>Optional: Agabesproochen wielen:</h3>
+        <blockquote>
+          <p>&#8226; Uewen op <b>Agabesproochen</b> drécken, fir d'Tastaturopdeelungen ze wielen. Dat <b>muss</b> een maachen, fir eng aner Sprooch oder Opdeelung wéi déi vum System ze notzen.</p>
+          <p>&#8226; Op <i>Zréck</i> drécken, fir op dës Säit zréckzekommen.</p>
+          <p>&#8226; Beim Tippen iwwer d'Leertast wëschen, fir tëscht den gewielten Opdeelungen ze wiesselen.
+        </blockquote>
+
+        <h2>Méi Informatiounen</h2>
+        <p>Méi Informatiounen, mat der Uleedung, dem Issue-Tracker an der Diskussiounsgrupp, stinn op der <a href='https://github.com/klausw/hackerskeyboard'>Projektsäit</a>.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Testen</string>
+    <string name="notification_action_settings">Astellungen</string>
 </resources>
