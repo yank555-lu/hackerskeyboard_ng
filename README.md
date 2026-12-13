@@ -1,6 +1,6 @@
 # Hacker's Keyboard NG
 
-A personal, modernized fork of [Hacker's Keyboard](https://github.com/klausw/hackerskeyboard) by Klaus Weidner, maintained by Yank555.lu. Upstream has been inactive since 2019; NG keeps the keyboard working on current Android versions.
+A personal, modernized fork of [Hacker's Keyboard](https://github.com/klausw/hackerskeyboard) by Klaus Weidner, maintained by Jean-Pierre Rasquin (Yank555.lu). Upstream has been inactive since 2019; NG keeps the keyboard working on current Android versions.
 
 ## What's different from upstream
 
