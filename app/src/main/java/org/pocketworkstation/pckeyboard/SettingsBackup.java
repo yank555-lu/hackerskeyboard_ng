@@ -19,6 +19,7 @@ package org.pocketworkstation.pckeyboard;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Handler;
@@ -205,11 +206,21 @@ final class SettingsBackup {
         JSONObject root = new JSONObject();
         root.put("format", FORMAT_VERSION);
         root.put("app", "Hacker's Keyboard NG");
-        root.put("version", context.getString(R.string.auto_version));
+        root.put("version", appVersion(context));
         root.put("created", new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ", Locale.ROOT)
                 .format(new Date()));
         root.put("settings", settings);
         return root;
+    }
+
+    /** The installed version, e.g. "v2.5.0 NG (Yank555.lu)". */
+    private static String appVersion(Context context) {
+        try {
+            return context.getPackageManager()
+                    .getPackageInfo(context.getPackageName(), 0).versionName;
+        } catch (PackageManager.NameNotFoundException e) {
+            return "unknown";
+        }
     }
 
     private static void deleteOldBackups(Context context, Uri tree) {
