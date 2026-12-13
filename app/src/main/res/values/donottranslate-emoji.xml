@@ -29,6 +29,7 @@
         <item>Français</item>
         <item>Deutsch</item>
         <item>Lëtzebuergesch</item>
+        <item>Italiano</item>
     </string-array>
     <string-array name="app_language_values" translatable="false">
         <item></item>
@@ -36,5 +37,6 @@
         <item>fr</item>
         <item>de</item>
         <item>lb</item>
+        <item>it</item>
     </string-array>
 </resources>
