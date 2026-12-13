@@ -85,9 +85,25 @@ final class SettingsBackup {
             EmojiData.PREF_RECENTS, LatinIME.PREF_INPUT_LANGUAGE));
 
     private static final String FILE_PREFIX = "hackerskeyboard-settings-";
-    /** Backups made after a change have their own name and their own "keep" count, so a
-     *  busy day of changes can't push out the nightly ones (like in Shopp-y). */
-    private static final String AUTO_PREFIX = FILE_PREFIX + "auto-";
+
+    /**
+     * The kind of a backup, part of its file name, e.g. hackerskeyboard-settings-nightly-….json.
+     * Backups after a change have their own "keep" count, so a busy day of changes can't
+     * push out the nightly and manual ones (like in Shopp-y).
+     */
+    enum Kind {
+        NIGHTLY("nightly-", R.string.backup_kind_nightly),
+        MANUAL("manual-", R.string.backup_kind_manual),
+        AUTO("auto-", R.string.backup_kind_auto);
+
+        final String prefix;
+        final int label;
+
+        Kind(String tag, int label) {
+            this.prefix = FILE_PREFIX + tag;
+            this.label = label;
+        }
+    }
     private static final String FILE_SUFFIX = ".json";
     private static final String MIME = "application/json";
     private static final int FORMAT_VERSION = 1;
@@ -105,27 +121,36 @@ final class SettingsBackup {
         final String documentId;
         final String name;
 
-        /** Made by auto-backup after a change (else nightly or "Back up now"). */
-        final boolean afterChange;
+        /** Null for backups made by early test builds (no kind in the name). */
+        final Kind kind;
 
         BackupFile(String documentId, String name) {
             this.documentId = documentId;
             this.name = name;
-            this.afterChange = name.startsWith(AUTO_PREFIX);
+            Kind k = null;
+            for (Kind each : Kind.values()) {
+                if (name.startsWith(each.prefix)) k = each;
+            }
+            this.kind = k;
+        }
+
+        boolean afterChange() {
+            return kind == Kind.AUTO;
         }
 
         /** The timestamp part of the name, e.g. "2026-12-13_18-25-40" (sorts by age). */
         String timestamp() {
-            String s = name.substring((afterChange ? AUTO_PREFIX : FILE_PREFIX).length());
+            String s = name.substring((kind != null ? kind.prefix : FILE_PREFIX).length());
             return s.endsWith(FILE_SUFFIX) ? s.substring(0, s.length() - FILE_SUFFIX.length()) : s;
         }
 
-        /** For the restore list, e.g. "2026-12-13 18:25:40 (after a change)". */
+        /** For the restore list, e.g. "2026-12-13 18:25:40 (Nightly)". */
         String label(Context context) {
             String s = timestamp();
             int t = s.indexOf('_');
             s = t < 0 ? s : s.substring(0, t) + " " + s.substring(t + 1).replace('-', ':');
-            return afterChange ? context.getString(R.string.backup_label_after_change, s) : s;
+            return kind == null ? s
+                    : context.getString(R.string.backup_label_kind, s, context.getString(kind.label));
         }
     }
 
@@ -162,15 +187,15 @@ final class SettingsBackup {
 
     /**
      * Writes a new backup and deletes the oldest ones of the same kind beyond their
-     * "keep" setting. [afterChange]: an auto-backup after a change, else nightly or manual.
+     * "keep" setting (nightly and manual ones share one count, after-change ones have their own).
      * Runs on the calling thread (not the main thread: it writes files).
      */
-    static void backupNow(Context context, boolean afterChange) throws IOException, JSONException {
+    static void backupNow(Context context, Kind kind) throws IOException, JSONException {
         Context app = context.getApplicationContext();
         Uri tree = getFolder(app);
         if (tree == null) throw new IOException("No backup folder");
         ContentResolver resolver = app.getContentResolver();
-        String name = (afterChange ? AUTO_PREFIX : FILE_PREFIX) + new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.ROOT)
+        String name = kind.prefix + new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.ROOT)
                 .format(new Date()) + FILE_SUFFIX;
         Uri dir = DocumentsContract.buildDocumentUriUsingTree(tree,
                 DocumentsContract.getTreeDocumentId(tree));
@@ -181,7 +206,7 @@ final class SettingsBackup {
             out.write(toJson(app).toString(2).getBytes(StandardCharsets.UTF_8));
         }
         prefs(app).edit().putLong(PREF_LAST, System.currentTimeMillis()).apply();
-        deleteOldBackups(app, tree, afterChange);
+        deleteOldBackups(app, tree, kind == Kind.AUTO);
     }
 
     /**
@@ -192,16 +217,16 @@ final class SettingsBackup {
         // This backup already holds every change made so far, so a pending
         // auto-backup would only write the same settings again.
         cancelAutoBackup();
-        runInBackground(context, false, callback);
+        runInBackground(context, Kind.MANUAL, callback);
     }
 
-    private static void runInBackground(Context context, final boolean afterChange,
+    private static void runInBackground(Context context, final Kind kind,
             final Callback callback) {
         final Context app = context.getApplicationContext();
         sExecutor.execute(() -> {
             Exception error = null;
             try {
-                backupNow(app, afterChange);
+                backupNow(app, kind);
             } catch (Exception e) {
                 Log.w(TAG, "Backup failed", e);
                 error = e;
@@ -274,7 +299,7 @@ final class SettingsBackup {
         }
         List<BackupFile> files = new ArrayList<>();
         for (BackupFile f : listBackups(context)) {
-            if (f.afterChange == afterChange) files.add(f);
+            if (f.afterChange() == afterChange) files.add(f);
         }
         for (int i = Math.max(keep, 1); i < files.size(); i++) {
             try {
@@ -423,7 +448,7 @@ final class SettingsBackup {
         cancelAutoBackup();
         sPendingAuto = () -> {
             sPendingAuto = null;
-            if (getFolder(app) != null) runInBackground(app, true, null);
+            if (getFolder(app) != null) runInBackground(app, Kind.AUTO, null);
         };
         sHandler.postDelayed(sPendingAuto, AUTO_DELAY_MS);
     }

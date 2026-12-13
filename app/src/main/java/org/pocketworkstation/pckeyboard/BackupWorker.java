@@ -52,7 +52,7 @@ public class BackupWorker extends Worker {
         if (getRunAttemptCount() == 0) scheduleNext(app, ExistingWorkPolicy.APPEND_OR_REPLACE);
         if (!isEnabled(app) || SettingsBackup.getFolder(app) == null) return Result.success();
         try {
-            SettingsBackup.backupNow(app, false);
+            SettingsBackup.backupNow(app, SettingsBackup.Kind.NIGHTLY);
             return Result.success();
         } catch (Exception e) {
             Log.w(TAG, "Nightly backup failed", e);

@@ -168,7 +168,10 @@
     <string name="title_backup_daily">Sauvegarde nocturne</string>
     <string name="title_backup_time">Heure de sauvegarde</string>
     <string name="title_backup_keep_auto">Sauvegardes après modifications à conserver</string>
-    <string name="backup_label_after_change">%1$s (après une modification)</string>
+    <string name="backup_label_kind">%1$s (%2$s)</string>
+    <string name="backup_kind_nightly">nocturne</string>
+    <string name="backup_kind_manual">manuelle</string>
+    <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Sauvegarder maintenant</string>
     <string name="backup_last">Dernière sauvegarde : %s</string>
     <string name="title_backup_restore">Restaurer</string>
