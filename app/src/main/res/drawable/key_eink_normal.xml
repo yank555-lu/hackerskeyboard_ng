@@ -6,6 +6,8 @@
             <solid android:color="@color/eink_white" />
             <stroke android:width="1dp" android:color="@color/eink_black" />
             <corners android:radius="3dp" />
+            <!-- Inner margin so corner hint labels stay clear of the frame. -->
+            <padding android:left="4dp" android:top="4dp" android:right="5dp" android:bottom="4dp" />
         </shape>
     </item>
 </layer-list>
