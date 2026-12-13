@@ -187,4 +187,189 @@
     <string name="backup_restore_failed">Wiederherstellung fehlgeschlagen</string>
     <string name="backup_none_found">Keine Sicherungen in diesem Ordner</string>
     <string name="backup_no_picker">Auf diesem Gerät ist keine Ordnerauswahl verfügbar</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Einstellungen für Hacker\'s Keyboard</string>
+    <string name="title_keyboard_view_settings">Tastaturansicht</string>
+    <string name="title_keyboard_height_portrait">Tastaturhöhe, Hochformat</string>
+    <string name="title_keyboard_height_landscape">Tastaturhöhe, Querformat</string>
+    <string name="title_key_layout_options">Optionen für das Tastenlayout</string>
+    <string name="title_key_behavior_settings">Tastenverhalten</string>
+    <string name="title_long_press_alternate_keys">Alternative Tasten (langes Drücken)</string>
+    <string name="title_suggested_punctuation">Vorgeschlagene Satzzeichen</string>
+    <string name="title_input_mode_settings">Eingabemodus</string>
+    <string name="title_debugging">Fehlersuche</string>
+    <string name="title_input_connection_details">Details der Eingabeverbindung</string>
+    <string name="title_version">Version</string>
+    <string name="title_swipe_gestures">Wischgesten (experimentell)</string>
+    <string name="title_hardware_key_actions">Aktionen der Hardwaretasten</string>
+    <string name="pref_screen_feedback_title">Tastenrückmeldung</string>
+    <string name="pref_screen_feedback_title_summary">Tastenton, Vibration, Tastenvorschau usw.</string>
+    <string name="pref_screen_view_title">Design und Beschriftung</string>
+    <string name="pref_screen_view_title_summary">Design und Anzeige der Tastenbeschriftungen</string>
+    <string name="title_keyboard_mode_portrait">Tastaturmodus, Hochformat</string>
+    <string name="title_keyboard_mode_landscape">Tastaturmodus, Querformat</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Gingerbread-Layout mit 4 Reihen</item>
+        <item>Kompaktes Layout mit 5 Reihen (nur US-QWERTY!)</item>
+        <item>Volles Layout mit 5 Reihen</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Strg-A (alles auswählen) ersetzen</string>
+    <string name="toast_ctrl_a_override_info">Strg-A ist deaktiviert. Nutzen Sie stattdessen Strg-Alt-A oder aktivieren Sie es in den Einstellungen.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Strg-A deaktivieren, Strg-Alt-A nutzen</item>
+        <item>Strg-A ganz deaktivieren</item>
+        <item>Strg-A nutzen (nicht ersetzen)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Tastencode für Strg</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Keiner (ignoriert, wenn keine andere Taste)</item>
+        <item>Strg links</item>
+        <item>Strg rechts</item>
+    </string-array>
+    <string name="title_chording_alt_key">Tastencode für Alt</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Keiner (ignoriert, wenn keine andere Taste)</item>
+        <item>Alt links</item>
+        <item>Alt rechts</item>
+    </string-array>
+    <string name="title_chording_meta_key">Tastencode für Meta</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Keiner (ignoriert, wenn keine andere Taste)</item>
+        <item>Meta links</item>
+        <item>Meta rechts</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Vorschläge im Querformat</string>
+    <string name="summary_suggestions_in_landscape_true">Wie im Hochformat</string>
+    <string name="summary_suggestions_in_landscape_false">Vorschläge im Querformat ausblenden</string>
+    <string name="title_fullscreen_override">Vollbild-Editor im Querformat</string>
+    <string name="summary_fullscreen_override_true">Aus, normale Ansicht</string>
+    <string name="summary_fullscreen_override_false">An auf kleinen Geräten</string>
+    <string name="title_force_keyboard_on">Bildschirmtastatur anzeigen</string>
+    <string name="summary_force_keyboard_on_true">Immer</string>
+    <string name="summary_force_keyboard_on_false">Wenn keine Hardwaretastatur vorhanden ist</string>
+    <string name="title_keyboard_notification">Dauerhafte Benachrichtigung</string>
+    <string name="summary_keyboard_notification_true">Tastatur durch Tippen auf die Benachrichtigung öffnen</string>
+    <string name="summary_keyboard_notification_false">Keine Benachrichtigung</string>
+    <string name="title_application_category">App-spezifische Einstellungen</string>
+    <string name="title_connectbot_tab_hack">Tab-Taste für ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Kompatibilitäts-Workaround aktivieren</string>
+    <string name="summary_connectbot_tab_hack_false">Normale Tab-Taste senden</string>
+    <string name="title_caps_lock">Shift zweimal tippen</string>
+    <string name="summary_caps_lock_true">Feststelltaste (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift-Sperre (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Shift-Sperre auf Sondertasten anwenden?</string>
+    <string name="summary_shift_lock_modifiers_true">Ja, auch auf Pfeiltasten</string>
+    <string name="summary_shift_lock_modifiers_false">Nein, nur normale Tasten</string>
+    <string name="title_hint_mode">Beschriftung der alternativen Tasten</string>
+    <string-array name="hint_modes">
+        <item>Beschriftungen ausblenden</item>
+        <item>ASCII-Satzzeichen anzeigen</item>
+        <item>Alle Beschriftungen anzeigen</item>
+    </string-array>
+    <string name="title_touch_pos">Berührungsposition debuggen</string>
+    <string name="summary_touch_pos_true">Berührte Stelle auf dem Bildschirm anzeigen</string>
+    <string name="summary_touch_pos_false">Aus</string>
+    <string name="title_slide_keys">Tasten beim Wischen</string>
+    <string-array name="slide_keys_entries">
+        <item>Tasten beim Wischen ignorieren (empfohlen)</item>
+        <item>Erste berührte Taste senden</item>
+        <item>Letzte berührte Taste senden</item>
+        <item>Erste und letzte Taste senden</item>
+        <item>Alle beim Wischen berührten Tasten senden</item>
+    </string-array>
+    <string name="percent">Prozent</string>
+    <string name="title_top_row_scale">Höhe der 5. Reihe</string>
+    <string name="title_label_scale">Größe der Tastenbeschriftung</string>
+    <string name="title_candidate_scale">Größe der Vorschläge</string>
+    <string name="title_vibrate_len">Vibrationsdauer</string>
+    <string name="title_click_volume">Lautstärke des Tastenklicks</string>
+    <string name="title_click_method">Steuerung der Klicklautstärke</string>
+    <string-array name="click_method_entries">
+        <item>Systemstandard (Klicklautstärke ignorieren)</item>
+        <item>Feste Klicklautstärke</item>
+        <item>Medienlautstärke folgen</item>
+        <item>Umgekehrt zur Medienlautstärke</item>
+    </string-array>
+    <string name="title_popup_duration">Anzeigedauer der Vorschau</string>
+    <string name="title_long_press_duration">Dauer für langes Drücken</string>
+    <string name="title_render_mode">Zeichenmethode</string>
+    <string name="render_mode_unavailable">(auf diesem Gerät nicht änderbar)</string>
+    <string-array name="render_mode_entries">
+        <item>Direkt zeichnen (spart Speicher)</item>
+        <item>Software-Puffer (Standard)</item>
+        <item>Hardwarebeschleunigt (experimentell)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Gesten und Tastenaktionen</string>
+    <string name="pref_screen_actions_title_summary">Aktionen für Wischgesten und Hardwaretasten</string>
+    <string name="title_swipe_up">Nach oben wischen</string>
+    <string name="title_swipe_down">Nach unten wischen</string>
+    <string name="title_swipe_left">Nach links wischen</string>
+    <string name="title_swipe_right">Nach rechts wischen</string>
+    <string name="title_vol_up">Lauter</string>
+    <string name="title_vol_down">Leiser</string>
+    <string-array name="swipe_action_entries">
+        <item>(keine Aktion)</item>
+        <item>Tastatur schließen</item>
+        <item>Zusatzreihe ein/aus</item>
+        <item>Einstellungen öffnen</item>
+        <item>Vorschläge ein/aus</item>
+        <item>Spracheingabe</item>
+        <item>Tastaturlayout wechseln</item>
+        <item>Höher</item>
+        <item>Niedriger</item>
+        <item>Vorherige Sprache</item>
+        <item>Nächste Sprache</item>
+    </string-array>
+    <string name="title_popup_content">Inhalt der Mini-Tastatur</string>
+    <string-array name="popup_content_entries">
+        <item>Keine Mini-Tastatur</item>
+        <item>Keine Mini-Tastatur, Tastenwiederholung</item>
+        <item>Nur Sonderzeichen: 3 ⇒ ³, e ⇒ é</item>
+        <item>Mit Shift: 3 ⇒ #³, e ⇒ é</item>
+        <item>Mit Großbuchstaben: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Mit der Taste selbst: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">Spracheingabe ist in dieser Version nicht verfügbar.</string>
+    <string name="recorrect_warning">Hinweis: Die Nachkorrektur funktioniert vor Gingerbread nicht richtig, da das System sie nicht unterstützt.</string>
+    <string name="no_market_warning">Play Store kann nicht geöffnet werden.</string>
+    <string name="main_setup_configure_imes">Tastatur aktivieren</string>
+    <string name="main_setup_set_ime">Eingabemethode wählen</string>
+    <string name="main_setup_get_dicts">Mehr</string>
+    <string name="main_setup_input_lang">Eingabesprachen</string>
+    <string name="main_setup_settings">Einstellungen</string>
+    <string name="main_setup_test">Testen</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Hacker's Keyboard aktivieren</h2>
+
+        <p><i>Hacker's Keyboard</i> ist eine neue Eingabemethode für Android. Sie ist <b>standardmäßig deaktiviert</b>, und aus Sicherheitsgründen dürfen Apps die Eingabeeinstellungen nicht ändern. So aktivieren Sie sie:<p>
+
+        <h3>Tastatur zur Liste der Eingabemethoden hinzufügen:</h3>
+        <blockquote>
+          <p>&#8226; Öffnen Sie die Eingabeeinstellungen des Systems mit der Schaltfläche <b>Tastatur aktivieren</b> oben.</p>
+          <p>&#8226; Suchen Sie <i>Hacker's Keyboard</i> in der Liste und schalten Sie sie ein.</p>
+          <p>&#8226; Bestätigen Sie die Warnung des Systems. Sie erscheint immer, wenn eine Tastatur eines Drittanbieters aktiviert wird.</p>
+          <p>&#8226; Tippen Sie auf <i>Zurück</i>, um zu dieser Seite zurückzukehren.</p>
+        </blockquote>
+
+        <h3>Aktive Eingabemethode wählen:</h3>
+        <blockquote>
+          <p>&#8226; Tippen Sie oben auf <b>Eingabemethode wählen</b>.</p>
+          <p>&#8226; Wählen Sie <i>Hacker's Keyboard</i> aus der Liste.</p>
+        </blockquote>
+
+        <h3>Optional: Eingabesprachen wählen:</h3>
+        <blockquote>
+          <p>&#8226; Tippen Sie oben auf <b>Eingabesprachen</b>, um die gewünschten Tastaturlayouts zu wählen. Das ist <b>nötig</b>, wenn Sie eine andere Sprache oder ein anderes Layout als die Systemsprache nutzen möchten.</p>
+          <p>&#8226; Tippen Sie auf <i>Zurück</i>, um zu dieser Seite zurückzukehren.</p>
+          <p>&#8226; Wischen Sie beim Tippen waagrecht über die Leertaste, um zwischen den gewählten Layouts zu wechseln.
+        </blockquote>
+
+        <h2>Weitere Informationen</h2>
+        <p>Mehr Informationen, darunter die Anleitung, der Issue-Tracker und die Diskussionsgruppe, finden Sie auf der <a href='https://github.com/klausw/hackerskeyboard'>Projektseite</a>.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Testen</string>
+    <string name="notification_action_settings">Einstellungen</string>
 </resources>

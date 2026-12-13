@@ -187,4 +187,189 @@
     <string name="backup_restore_failed">Échec de la restauration</string>
     <string name="backup_none_found">Aucune sauvegarde dans ce dossier</string>
     <string name="backup_no_picker">Aucun sélecteur de dossier disponible sur cet appareil</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Paramètres de Hacker\'s Keyboard</string>
+    <string name="title_keyboard_view_settings">Affichage du clavier</string>
+    <string name="title_keyboard_height_portrait">Hauteur du clavier, portrait</string>
+    <string name="title_keyboard_height_landscape">Hauteur du clavier, paysage</string>
+    <string name="title_key_layout_options">Options de disposition des touches</string>
+    <string name="title_key_behavior_settings">Comportement des touches</string>
+    <string name="title_long_press_alternate_keys">Touches alternatives (appui long)</string>
+    <string name="title_suggested_punctuation">Ponctuation suggérée</string>
+    <string name="title_input_mode_settings">Paramètres du mode de saisie</string>
+    <string name="title_debugging">Débogage</string>
+    <string name="title_input_connection_details">Détails de la connexion de saisie</string>
+    <string name="title_version">Version</string>
+    <string name="title_swipe_gestures">Gestes de balayage (expérimental)</string>
+    <string name="title_hardware_key_actions">Actions des touches matérielles</string>
+    <string name="pref_screen_feedback_title">Retour des touches</string>
+    <string name="pref_screen_feedback_title_summary">Son, vibration, aperçu des touches, etc.</string>
+    <string name="pref_screen_view_title">Thème et étiquettes</string>
+    <string name="pref_screen_view_title_summary">Thème et affichage des étiquettes des touches</string>
+    <string name="title_keyboard_mode_portrait">Mode du clavier, portrait</string>
+    <string name="title_keyboard_mode_landscape">Mode du clavier, paysage</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Disposition Gingerbread à 4 rangées</item>
+        <item>Disposition compacte à 5 rangées (QWERTY US uniquement !)</item>
+        <item>Disposition complète à 5 rangées</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Remplacement de Ctrl-A (tout sélectionner)</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A est désactivé. Utilisez Ctrl-Alt-A ou activez-le dans les paramètres.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Désactiver Ctrl-A, utiliser Ctrl-Alt-A</item>
+        <item>Désactiver complètement Ctrl-A</item>
+        <item>Utiliser Ctrl-A (pas de remplacement)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Code de la touche Ctrl</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Aucun (ignoré sans autre touche)</item>
+        <item>Ctrl gauche</item>
+        <item>Ctrl droite</item>
+    </string-array>
+    <string name="title_chording_alt_key">Code de la touche Alt</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Aucun (ignoré sans autre touche)</item>
+        <item>Alt gauche</item>
+        <item>Alt droite</item>
+    </string-array>
+    <string name="title_chording_meta_key">Code de la touche Méta</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Aucun (ignoré sans autre touche)</item>
+        <item>Méta gauche</item>
+        <item>Méta droite</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Suggestions en mode paysage</string>
+    <string name="summary_suggestions_in_landscape_true">Comme en mode portrait</string>
+    <string name="summary_suggestions_in_landscape_false">Masquer les suggestions en mode paysage</string>
+    <string name="title_fullscreen_override">Éditeur plein écran en mode paysage</string>
+    <string name="summary_fullscreen_override_true">Désactivé, affichage standard</string>
+    <string name="summary_fullscreen_override_false">Activé sur les petits appareils</string>
+    <string name="title_force_keyboard_on">Afficher le clavier virtuel</string>
+    <string name="summary_force_keyboard_on_true">Toujours</string>
+    <string name="summary_force_keyboard_on_false">Si aucun clavier physique n\'est disponible</string>
+    <string name="title_keyboard_notification">Notification permanente</string>
+    <string name="summary_keyboard_notification_true">Touchez la notification pour activer le clavier</string>
+    <string name="summary_keyboard_notification_false">Pas de notification</string>
+    <string name="title_application_category">Paramètres propres aux applications</string>
+    <string name="title_connectbot_tab_hack">Mode de la touche Tab pour ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Activer le contournement de compatibilité</string>
+    <string name="summary_connectbot_tab_hack_false">Envoyer une touche Tab normale</string>
+    <string name="title_caps_lock">Double appui sur Maj</string>
+    <string name="summary_caps_lock_true">Verrouillage majuscules (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Verrouillage Maj (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Appliquer le verrouillage Maj aux touches de modification ?</string>
+    <string name="summary_shift_lock_modifiers_true">Oui, flèches comprises</string>
+    <string name="summary_shift_lock_modifiers_false">Non, touches normales uniquement</string>
+    <string name="title_hint_mode">Étiquettes des touches alternatives</string>
+    <string-array name="hint_modes">
+        <item>Masquer les étiquettes</item>
+        <item>Afficher la ponctuation ASCII</item>
+        <item>Afficher toutes les étiquettes</item>
+    </string-array>
+    <string name="title_touch_pos">Déboguer la position du toucher</string>
+    <string name="summary_touch_pos_true">Afficher l\'endroit touché sur l\'écran</string>
+    <string name="summary_touch_pos_false">Désactivé</string>
+    <string name="title_slide_keys">Touches pendant un glissement</string>
+    <string-array name="slide_keys_entries">
+        <item>Ignorer les touches pendant le glissement (recommandé)</item>
+        <item>Envoyer la première touche touchée</item>
+        <item>Envoyer la dernière touche touchée</item>
+        <item>Envoyer la première et la dernière touche</item>
+        <item>Envoyer toutes les touches touchées pendant le glissement</item>
+    </string-array>
+    <string name="percent">pour cent</string>
+    <string name="title_top_row_scale">Hauteur de la 5e rangée</string>
+    <string name="title_label_scale">Taille des étiquettes des touches</string>
+    <string name="title_candidate_scale">Taille des suggestions</string>
+    <string name="title_vibrate_len">Durée de la vibration</string>
+    <string name="title_click_volume">Volume du clic des touches</string>
+    <string name="title_click_method">Réglage du volume du clic</string>
+    <string-array name="click_method_entries">
+        <item>Par défaut du système (ignorer le volume du clic)</item>
+        <item>Volume du clic fixe</item>
+        <item>Suivre le volume multimédia</item>
+        <item>Inverse du volume multimédia</item>
+    </string-array>
+    <string name="title_popup_duration">Durée de l\'aperçu</string>
+    <string name="title_long_press_duration">Durée de l\'appui long</string>
+    <string name="title_render_mode">Méthode de dessin</string>
+    <string name="render_mode_unavailable">(non modifiable sur cet appareil)</string>
+    <string-array name="render_mode_entries">
+        <item>Dessin direct (économise la mémoire)</item>
+        <item>Tampon logiciel (par défaut)</item>
+        <item>Accélération matérielle (expérimental)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Gestes et actions des touches</string>
+    <string name="pref_screen_actions_title_summary">Actions des gestes de balayage et des touches matérielles</string>
+    <string name="title_swipe_up">Balayer vers le haut</string>
+    <string name="title_swipe_down">Balayer vers le bas</string>
+    <string name="title_swipe_left">Balayer vers la gauche</string>
+    <string name="title_swipe_right">Balayer vers la droite</string>
+    <string name="title_vol_up">Volume +</string>
+    <string name="title_vol_down">Volume -</string>
+    <string-array name="swipe_action_entries">
+        <item>(aucune action)</item>
+        <item>Fermer le clavier</item>
+        <item>Afficher/masquer la rangée supplémentaire</item>
+        <item>Ouvrir les paramètres</item>
+        <item>Afficher/masquer les suggestions</item>
+        <item>Saisie vocale</item>
+        <item>Changer de disposition</item>
+        <item>Augmenter la hauteur</item>
+        <item>Réduire la hauteur</item>
+        <item>Langue précédente</item>
+        <item>Langue suivante</item>
+    </string-array>
+    <string name="title_popup_content">Contenu du mini-clavier</string>
+    <string-array name="popup_content_entries">
+        <item>Pas de mini-clavier</item>
+        <item>Pas de mini-clavier, répétition auto</item>
+        <item>Uniquement les spéciaux : 3 ⇒ ³, e ⇒ é</item>
+        <item>Avec Maj : 3 ⇒ #³, e ⇒ é</item>
+        <item>Avec majuscule : 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Avec la touche : 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">La saisie vocale n\'est pas disponible dans cette version.</string>
+    <string name="recorrect_warning">Info : la recorrection ne fonctionne pas correctement avant Gingerbread, faute de prise en charge par le système.</string>
+    <string name="no_market_warning">Impossible d\'ouvrir le Play Store.</string>
+    <string name="main_setup_configure_imes">Activer le clavier</string>
+    <string name="main_setup_set_ime">Choisir le mode de saisie</string>
+    <string name="main_setup_get_dicts">Plus</string>
+    <string name="main_setup_input_lang">Langues de saisie</string>
+    <string name="main_setup_settings">Paramètres</string>
+    <string name="main_setup_test">Tester</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Activer Hacker's Keyboard</h2>
+
+        <p><i>Hacker's Keyboard</i> ajoute un nouveau mode de saisie à Android. Il est <b>désactivé par défaut</b>, et pour des raisons de sécurité, Android ne permet pas aux applications de modifier les paramètres de saisie. Suivez les étapes ci-dessous pour l'activer.<p>
+
+        <h3>Ajouter le clavier à la liste des modes de saisie :</h3>
+        <blockquote>
+          <p>&#8226; Ouvrez les paramètres de saisie du système avec le bouton <b>Activer le clavier</b> ci-dessus.</p>
+          <p>&#8226; Cherchez <i>Hacker's Keyboard</i> dans la liste et activez-le.</p>
+          <p>&#8226; Confirmez l'avertissement du système. Il s'affiche toujours quand on active un clavier tiers.</p>
+          <p>&#8226; Appuyez sur <i>Retour</i> pour revenir à cette page.</p>
+        </blockquote>
+
+        <h3>Choisir le mode de saisie actif :</h3>
+        <blockquote>
+          <p>&#8226; Appuyez sur le bouton <b>Choisir le mode de saisie</b> ci-dessus.</p>
+          <p>&#8226; Sélectionnez <i>Hacker's Keyboard</i> dans la liste.</p>
+        </blockquote>
+
+        <h3>Facultatif : choisir les langues de saisie :</h3>
+        <blockquote>
+          <p>&#8226; Appuyez sur <b>Langues de saisie</b> ci-dessus pour choisir les dispositions de clavier à utiliser. C'est <b>nécessaire</b> pour utiliser une langue ou une disposition autre que celle de la langue du système.</p>
+          <p>&#8226; Appuyez sur <i>Retour</i> pour revenir à cette page.</p>
+          <p>&#8226; Pendant la saisie, faites glisser la barre d'espace horizontalement pour passer d'une disposition à l'autre.
+        </blockquote>
+
+        <h2>Plus d'informations</h2>
+        <p>Consultez la <a href='https://github.com/klausw/hackerskeyboard'>page du projet</a> pour plus d'informations, dont le guide d'utilisation, le suivi des problèmes et le groupe de discussion.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Tester</string>
+    <string name="notification_action_settings">Paramètres</string>
 </resources>
