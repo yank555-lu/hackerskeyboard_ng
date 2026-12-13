@@ -162,9 +162,13 @@
     <string name="summary_backup_settings">Einstellungen in einem Ordner sichern und wiederherstellen, z. B. nach einer Neuinstallation</string>
     <string name="title_backup_folder">Sicherungsordner</string>
     <string name="backup_folder_none">Nicht festgelegt. Tippen, um einen Ordner zu wählen (interner Speicher oder SD-Karte)</string>
-    <string name="title_backup_auto">Automatische Sicherung</string>
+    <string name="title_backup_auto">Nach Änderungen sichern</string>
     <string name="summary_backup_auto">Etwa eine Minute nach Änderungen an den Einstellungen sichern</string>
-    <string name="title_backup_keep">Aufzubewahrende Sicherungen</string>
+    <string name="title_backup_keep">Nächtliche Sicherungen behalten</string>
+    <string name="title_backup_daily">Nächtliche Sicherung</string>
+    <string name="title_backup_time">Uhrzeit der Sicherung</string>
+    <string name="title_backup_keep_auto">Sicherungen nach Änderungen behalten</string>
+    <string name="backup_label_after_change">%1$s (nach einer Änderung)</string>
     <string name="title_backup_now">Jetzt sichern</string>
     <string name="backup_last">Letzte Sicherung: %s</string>
     <string name="title_backup_restore">Wiederherstellen</string>

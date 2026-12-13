@@ -15,11 +15,17 @@
             android:title="@string/title_backup_folder" />
 
         <SwitchPreferenceCompat
-            android:key="backup_auto"
+            android:key="backup_daily"
             android:defaultValue="true"
             android:persistent="true"
-            android:title="@string/title_backup_auto"
-            android:summary="@string/summary_backup_auto" />
+            android:title="@string/title_backup_daily" />
+
+        <!-- Opens a time picker; stored as minutes after midnight (int). -->
+        <Preference
+            android:key="backup_time"
+            android:dependency="backup_daily"
+            android:persistent="false"
+            android:title="@string/title_backup_time" />
 
         <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
             android:key="backup_keep"
@@ -28,6 +34,22 @@
             android:entryValues="@array/backup_keep_values"
             android:persistent="true"
             android:title="@string/title_backup_keep" />
+
+        <SwitchPreferenceCompat
+            android:key="backup_auto"
+            android:defaultValue="true"
+            android:persistent="true"
+            android:title="@string/title_backup_auto"
+            android:summary="@string/summary_backup_auto" />
+
+        <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
+            android:key="backup_keep_auto"
+            android:defaultValue="5"
+            android:dependency="backup_auto"
+            android:entries="@array/backup_keep_values"
+            android:entryValues="@array/backup_keep_values"
+            android:persistent="true"
+            android:title="@string/title_backup_keep_auto" />
 
         <Preference
             android:key="backup_now"

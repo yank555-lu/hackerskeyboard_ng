@@ -16,6 +16,7 @@
 
 package org.pocketworkstation.pckeyboard;
 
+import android.app.TimePickerDialog;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
@@ -28,6 +29,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.preference.Preference;
 
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
@@ -41,8 +43,11 @@ public class PrefScreenBackup extends PrefActivityBase {
 
     public static class SettingsFragment extends PrefFragmentBase {
         private Preference mFolder;
-        private Preference mAuto;
+        private Preference mDaily;
+        private Preference mTime;
         private Preference mKeep;
+        private Preference mAuto;
+        private Preference mKeepAuto;
         private Preference mBackupNow;
         private Preference mRestore;
 
@@ -59,8 +64,11 @@ public class PrefScreenBackup extends PrefActivityBase {
         public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
             super.onCreatePreferences(savedInstanceState, rootKey);
             mFolder = findPreference("backup_folder");
-            mAuto = findPreference(SettingsBackup.PREF_AUTO);
+            mDaily = findPreference(SettingsBackup.PREF_DAILY);
+            mTime = findPreference(SettingsBackup.PREF_TIME);
             mKeep = findPreference(SettingsBackup.PREF_KEEP);
+            mAuto = findPreference(SettingsBackup.PREF_AUTO);
+            mKeepAuto = findPreference(SettingsBackup.PREF_KEEP_AUTO);
             mBackupNow = findPreference("backup_now");
             mRestore = findPreference("backup_restore");
 
@@ -70,6 +78,15 @@ public class PrefScreenBackup extends PrefActivityBase {
                 } catch (android.content.ActivityNotFoundException e) {
                     toast(R.string.backup_no_picker);
                 }
+                return true;
+            });
+            mTime.setOnPreferenceClickListener(p -> {
+                int minutes = backupTime();
+                new TimePickerDialog(requireContext(), (view, hour, minute) ->
+                        getPreferenceManager().getSharedPreferences().edit()
+                                .putInt(SettingsBackup.PREF_TIME, hour * 60 + minute).apply(),
+                        minutes / 60, minutes % 60,
+                        DateFormat.is24HourFormat(requireContext())).show();
                 return true;
             });
             mBackupNow.setOnPreferenceClickListener(p -> {
@@ -96,7 +113,8 @@ public class PrefScreenBackup extends PrefActivityBase {
         @Override
         public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
             super.onSharedPreferenceChanged(prefs, key);
-            if (SettingsBackup.PREF_LAST.equals(key) || SettingsBackup.PREF_FOLDER.equals(key)) {
+            if (SettingsBackup.PREF_LAST.equals(key) || SettingsBackup.PREF_FOLDER.equals(key)
+                    || SettingsBackup.PREF_TIME.equals(key)) {
                 updateState();
             }
         }
@@ -108,8 +126,16 @@ public class PrefScreenBackup extends PrefActivityBase {
             boolean hasFolder = folder != null;
             mFolder.setSummary(hasFolder ? SettingsBackup.folderName(folder)
                     : getString(R.string.backup_folder_none));
-            mAuto.setEnabled(hasFolder);
+            mDaily.setEnabled(hasFolder);
+            mTime.setEnabled(hasFolder);
             mKeep.setEnabled(hasFolder);
+            mAuto.setEnabled(hasFolder);
+            mKeepAuto.setEnabled(hasFolder);
+            int minutes = backupTime();
+            Calendar time = Calendar.getInstance();
+            time.set(Calendar.HOUR_OF_DAY, minutes / 60);
+            time.set(Calendar.MINUTE, minutes % 60);
+            mTime.setSummary(DateFormat.getTimeFormat(requireContext()).format(time.getTime()));
             mBackupNow.setEnabled(hasFolder);
             mRestore.setEnabled(hasFolder);
             long last = getPreferenceManager().getSharedPreferences()
@@ -117,6 +143,12 @@ public class PrefScreenBackup extends PrefActivityBase {
             mBackupNow.setSummary(last == 0 ? null : getString(R.string.backup_last,
                     DateFormat.getDateFormat(requireContext()).format(new Date(last)) + " "
                     + DateFormat.getTimeFormat(requireContext()).format(new Date(last))));
+        }
+
+        /** The nightly backup time, in minutes after midnight. */
+        private int backupTime() {
+            return getPreferenceManager().getSharedPreferences()
+                    .getInt(SettingsBackup.PREF_TIME, SettingsBackup.DEFAULT_TIME);
         }
 
         private void onFolderPicked(Uri tree) {
@@ -141,7 +173,7 @@ public class PrefScreenBackup extends PrefActivityBase {
                 return;
             }
             String[] labels = new String[backups.size()];
-            for (int i = 0; i < labels.length; i++) labels[i] = backups.get(i).label();
+            for (int i = 0; i < labels.length; i++) labels[i] = backups.get(i).label(requireContext());
             new AlertDialog.Builder(requireContext())
                     .setTitle(R.string.backup_restore_choose)
                     .setItems(labels, (d, which) -> confirmRestore(backups.get(which), false))
@@ -152,7 +184,7 @@ public class PrefScreenBackup extends PrefActivityBase {
         private void confirmRestore(final SettingsBackup.BackupFile backup, boolean found) {
             new AlertDialog.Builder(requireContext())
                     .setTitle(found ? R.string.backup_found_title : R.string.backup_restore_title)
-                    .setMessage(getString(R.string.backup_restore_message, backup.label()))
+                    .setMessage(getString(R.string.backup_restore_message, backup.label(requireContext())))
                     .setPositiveButton(R.string.backup_restore_button, (d, w) ->
                             SettingsBackup.restoreInBackground(requireContext(), backup, error -> {
                                 if (!isAdded()) return;

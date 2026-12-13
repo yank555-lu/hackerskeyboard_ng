@@ -162,9 +162,13 @@
     <string name="summary_backup_settings">Enregistrer les paramètres dans un dossier et les restaurer, p. ex. après une réinstallation</string>
     <string name="title_backup_folder">Dossier de sauvegarde</string>
     <string name="backup_folder_none">Non défini. Touchez pour choisir un dossier (mémoire interne ou carte SD)</string>
-    <string name="title_backup_auto">Sauvegarde automatique</string>
+    <string name="title_backup_auto">Sauvegarder après les modifications</string>
     <string name="summary_backup_auto">Sauvegarder environ une minute après une modification des paramètres</string>
-    <string name="title_backup_keep">Sauvegardes à conserver</string>
+    <string name="title_backup_keep">Sauvegardes nocturnes à conserver</string>
+    <string name="title_backup_daily">Sauvegarde nocturne</string>
+    <string name="title_backup_time">Heure de sauvegarde</string>
+    <string name="title_backup_keep_auto">Sauvegardes après modifications à conserver</string>
+    <string name="backup_label_after_change">%1$s (après une modification)</string>
     <string name="title_backup_now">Sauvegarder maintenant</string>
     <string name="backup_last">Dernière sauvegarde : %s</string>
     <string name="title_backup_restore">Restaurer</string>

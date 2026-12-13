@@ -373,6 +373,8 @@ public class LatinIME extends InputMethodService implements
                 .getDefaultSharedPreferences(this);
         mLanguageSwitcher = new LanguageSwitcher(this);
         mLanguageSwitcher.loadLocales(prefs);
+        // Make sure the nightly settings backup is planned (e.g. after an update).
+        BackupWorker.schedule(this, false);
         mKeyboardSwitcher = KeyboardSwitcher.getInstance();
         mKeyboardSwitcher.setLanguageSwitcher(mLanguageSwitcher);
         Locale systemLocale = LocaleUtils.getLocale(conf);

@@ -703,9 +703,13 @@
     <string name="summary_backup_settings">Save the settings to a folder and restore them, e.g. after a reinstall</string>
     <string name="title_backup_folder">Backup folder</string>
     <string name="backup_folder_none">Not set. Tap to choose a folder (internal storage or SD card)</string>
-    <string name="title_backup_auto">Automatic backup</string>
+    <string name="title_backup_auto">Back up after changes</string>
     <string name="summary_backup_auto">Back up about a minute after settings change</string>
-    <string name="title_backup_keep">Backups to keep</string>
+    <string name="title_backup_keep">Nightly backups to keep</string>
+    <string name="title_backup_daily">Nightly backup</string>
+    <string name="title_backup_time">Backup time</string>
+    <string name="title_backup_keep_auto">Backups after changes to keep</string>
+    <string name="backup_label_after_change">%1$s (after a change)</string>
     <string name="title_backup_now">Back up now</string>
     <string name="backup_last">Last backup: %s</string>
     <string name="title_backup_restore">Restore</string>
