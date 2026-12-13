@@ -1259,15 +1259,23 @@ public class Keyboard {
 
     /**
      * Some layouts add up to slightly less than the screen width (e.g. Luxembourgish full,
-     * 99.33%). Stretch the whole keyboard sideways by one factor, like an image, so its widest
-     * row ends at the screen edge: every key and gap grows in the same proportion and the
-     * layout itself doesn't change. Keyboards much narrower (under 95%) are left alone, as
-     * that is probably on purpose.
+     * 99.33%), leaving a strip on the right. Stretch the whole keyboard sideways by one
+     * factor, like an image, so the margin on the right matches the one on the left: every
+     * key and gap grows in the same proportion and the layout itself doesn't change.
+     * Keyboards that would need more than 5% are left alone, as that is probably on purpose.
      */
     private void stretchToScreenWidth() {
-        if (mTotalWidth <= 0) return;
-        if (mTotalWidth >= mDisplayWidth || mTotalWidth < mDisplayWidth * 0.95f) return;
-        final float scale = (float) mDisplayWidth / mTotalWidth;
+        if (mKeys.isEmpty() || mDisplayWidth <= 0) return;
+        // Outer margins: the gap before the leftmost key and the space after the rightmost.
+        int minLeft = Integer.MAX_VALUE;
+        int maxRight = 0;
+        for (Key key : mKeys) {
+            minLeft = Math.min(minLeft, key.x);
+            maxRight = Math.max(maxRight, key.x + key.width);
+        }
+        // Scale so the right margin ends up as wide as the left one.
+        final float scale = (float) mDisplayWidth / (maxRight + minLeft);
+        if (scale <= 1f || scale > 1.05f) return;
         for (Key key : mKeys) {
             // key.x is where the key is drawn (after its gap); realX is where its slot
             // starts, which setKeyboardWidth() uses.
