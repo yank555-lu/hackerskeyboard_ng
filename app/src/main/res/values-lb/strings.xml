@@ -37,4 +37,26 @@
     <string name="emoji_no_results">Keng Emoji fonnt</string>
     <string name="title_eink_mode">E-Ink-Modus</string>
     <string name="summary_eink_mode">Schwaarz-wäiss Tasten, ouni Tastevirschau an ouni Animatiounen. Ersetzt den Design.</string>
+    <string name="title_backup_settings">Sécherung &amp; Restauratioun</string>
+    <string name="summary_backup_settings">D\'Astellungen an engem Dossier sécheren an erëm zrécksetzen, z. B. no enger Neiinstallatioun</string>
+    <string name="title_backup_folder">Sécherungsdossier</string>
+    <string name="backup_folder_none">Net festgeluecht. Tippen, fir en Dossier ze wielen (interne Späicher oder SD-Kaart)</string>
+    <string name="title_backup_auto">Automatesch Sécherung</string>
+    <string name="summary_backup_auto">Ongeféier eng Minutt no enger Ännerung vun den Astellungen sécheren</string>
+    <string name="title_backup_keep">Sécherungen, déi bleiwen</string>
+    <string name="title_backup_now">Elo sécheren</string>
+    <string name="backup_last">Lescht Sécherung: %s</string>
+    <string name="title_backup_restore">Restauréieren</string>
+    <string name="summary_backup_restore">Eng Sécherung wielen an hir Astellungen zrécksetzen</string>
+    <string name="backup_restore_choose">Sécherung wielen</string>
+    <string name="backup_restore_title">Astellungen restauréieren?</string>
+    <string name="backup_found_title">Sécherung fonnt</string>
+    <string name="backup_restore_message">All aktuell Astellungen duerch d\'Sécherung vum %s ersetzen?</string>
+    <string name="backup_restore_button">Restauréieren</string>
+    <string name="backup_done">Astellungen geséchert</string>
+    <string name="backup_failed">Sécherung feelgeschloen</string>
+    <string name="backup_restored">Astellungen restauréiert</string>
+    <string name="backup_restore_failed">Restauratioun feelgeschloen</string>
+    <string name="backup_none_found">Keng Sécherungen an dësem Dossier</string>
+    <string name="backup_no_picker">Keng Dossierauswiel op dësem Apparat disponibel</string>
 </resources>

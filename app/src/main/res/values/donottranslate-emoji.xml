@@ -13,4 +13,13 @@
         <item>4</item>
         <item>5</item>
     </string-array>
+    <!-- Settings backup: how many backup files to keep (PrefScreenBackup). -->
+    <string-array name="backup_keep_values" translatable="false">
+        <item>1</item>
+        <item>3</item>
+        <item>5</item>
+        <item>10</item>
+        <item>20</item>
+        <item>50</item>
+    </string-array>
 </resources>

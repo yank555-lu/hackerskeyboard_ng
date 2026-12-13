@@ -1,0 +1,379 @@
+/*
+ * Copyright (C) 2026 Jean-Pierre Rasquin
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package org.pocketworkstation.pckeyboard;
+
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.DocumentsContract;
+import android.util.Log;
+
+import androidx.preference.PreferenceManager;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+/**
+ * Backs up all keyboard settings (and the recent emoji) to a JSON file in a folder the
+ * user picked once (internal storage or SD card, through Android's folder picker), and
+ * restores them. Each backup is a new file named with a timestamp; only the newest
+ * "backups to keep" files are kept. With auto-backup on, a backup is made about a minute
+ * after the last settings change.
+ */
+final class SettingsBackup {
+    private static final String TAG = "HK/SettingsBackup";
+
+    // Settings of the backup itself.
+    static final String PREF_FOLDER = "backup_folder_uri";
+    static final String PREF_AUTO = "backup_auto";
+    static final String PREF_KEEP = "backup_keep";
+    static final String PREF_LAST = "backup_last_time";
+    static final String DEFAULT_KEEP = "10";
+
+    /** Not written to the file: the folder access is lost on uninstall anyway. */
+    private static final Set<String> NOT_BACKED_UP = new HashSet<>(
+            java.util.Arrays.asList(PREF_FOLDER, PREF_LAST));
+
+    private static final String FILE_PREFIX = "hackerskeyboard-settings-";
+    private static final String FILE_SUFFIX = ".json";
+    private static final String MIME = "application/json";
+    private static final int FORMAT_VERSION = 1;
+    private static final long AUTO_DELAY_MS = 60_000;
+
+    private static final ExecutorService sExecutor = Executors.newSingleThreadExecutor();
+    private static final Handler sHandler = new Handler(Looper.getMainLooper());
+    private static Runnable sPendingAuto;
+    private static boolean sRestoring;
+
+    private SettingsBackup() {}
+
+    /** One backup file in the folder. */
+    static final class BackupFile {
+        final String documentId;
+        final String name;
+
+        BackupFile(String documentId, String name) {
+            this.documentId = documentId;
+            this.name = name;
+        }
+
+        /** The timestamp part of the name, e.g. "2026-12-13 18:25:40". */
+        String label() {
+            String s = name;
+            if (s.startsWith(FILE_PREFIX)) s = s.substring(FILE_PREFIX.length());
+            if (s.endsWith(FILE_SUFFIX)) s = s.substring(0, s.length() - FILE_SUFFIX.length());
+            int t = s.indexOf('_');
+            return t < 0 ? s : s.substring(0, t) + " " + s.substring(t + 1).replace('-', ':');
+        }
+    }
+
+    // ---- Folder ----
+
+    static Uri getFolder(Context context) {
+        String s = prefs(context).getString(PREF_FOLDER, null);
+        if (s == null) return null;
+        Uri uri = Uri.parse(s);
+        // Still allowed to use it? (The access is lost on uninstall or if revoked.)
+        for (android.content.UriPermission p :
+                context.getContentResolver().getPersistedUriPermissions()) {
+            if (p.getUri().equals(uri) && p.isWritePermission()) return uri;
+        }
+        return null;
+    }
+
+    /** Remembers the folder the user picked and keeps access to it across restarts. */
+    static void setFolder(Context context, Uri treeUri) {
+        context.getContentResolver().takePersistableUriPermission(treeUri,
+                android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        | android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        prefs(context).edit().putString(PREF_FOLDER, treeUri.toString()).apply();
+    }
+
+    /** A readable name for the folder, e.g. "primary:Documents/Backups". */
+    static String folderName(Uri treeUri) {
+        if (treeUri == null) return null;
+        String id = DocumentsContract.getTreeDocumentId(treeUri);
+        return id.replaceFirst("^primary:", "Internal storage/").replace("//", "/");
+    }
+
+    // ---- Back up ----
+
+    /** Writes a new backup and deletes the oldest ones beyond "backups to keep". */
+    static void backupNow(Context context) throws IOException, JSONException {
+        Context app = context.getApplicationContext();
+        Uri tree = getFolder(app);
+        if (tree == null) throw new IOException("No backup folder");
+        ContentResolver resolver = app.getContentResolver();
+        String name = FILE_PREFIX + new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.ROOT)
+                .format(new Date()) + FILE_SUFFIX;
+        Uri dir = DocumentsContract.buildDocumentUriUsingTree(tree,
+                DocumentsContract.getTreeDocumentId(tree));
+        Uri file = DocumentsContract.createDocument(resolver, dir, MIME, name);
+        if (file == null) throw new IOException("Could not create " + name);
+        try (OutputStream out = resolver.openOutputStream(file, "wt")) {
+            if (out == null) throw new IOException("Could not write " + name);
+            out.write(toJson(app).toString(2).getBytes(StandardCharsets.UTF_8));
+        }
+        prefs(app).edit().putLong(PREF_LAST, System.currentTimeMillis()).apply();
+        deleteOldBackups(app, tree);
+    }
+
+    /** Runs {@link #backupNow} in the background; reports success or the error. */
+    static void backupInBackground(Context context, final Callback callback) {
+        final Context app = context.getApplicationContext();
+        sExecutor.execute(() -> {
+            Exception error = null;
+            try {
+                backupNow(app);
+            } catch (Exception e) {
+                Log.w(TAG, "Backup failed", e);
+                error = e;
+            }
+            final Exception result = error;
+            if (callback != null) sHandler.post(() -> callback.done(result));
+        });
+    }
+
+    interface Callback {
+        /** Called on the main thread; error is null on success. */
+        void done(Exception error);
+    }
+
+    private static JSONObject toJson(Context context) throws JSONException {
+        JSONObject settings = new JSONObject();
+        for (Map.Entry<String, ?> e : prefs(context).getAll().entrySet()) {
+            String key = e.getKey();
+            Object v = e.getValue();
+            if (NOT_BACKED_UP.contains(key) || v == null) continue;
+            JSONObject item = new JSONObject();
+            if (v instanceof Boolean) {
+                item.put("type", "boolean");
+            } else if (v instanceof Integer) {
+                item.put("type", "int");
+            } else if (v instanceof Long) {
+                item.put("type", "long");
+            } else if (v instanceof Float) {
+                item.put("type", "float");
+            } else if (v instanceof Set) {
+                item.put("type", "stringset");
+                JSONArray a = new JSONArray();
+                for (Object s : (Set<?>) v) a.put(String.valueOf(s));
+                v = a;
+            } else {
+                item.put("type", "string");
+                v = String.valueOf(v);
+            }
+            item.put("value", v);
+            settings.put(key, item);
+        }
+        JSONObject root = new JSONObject();
+        root.put("format", FORMAT_VERSION);
+        root.put("app", "Hacker's Keyboard NG");
+        root.put("version", context.getString(R.string.auto_version));
+        root.put("created", new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ", Locale.ROOT)
+                .format(new Date()));
+        root.put("settings", settings);
+        return root;
+    }
+
+    private static void deleteOldBackups(Context context, Uri tree) {
+        int keep;
+        try {
+            keep = Integer.parseInt(prefs(context).getString(PREF_KEEP, DEFAULT_KEEP));
+        } catch (NumberFormatException e) {
+            keep = Integer.parseInt(DEFAULT_KEEP);
+        }
+        List<BackupFile> files = listBackups(context);
+        for (int i = Math.max(keep, 1); i < files.size(); i++) {
+            try {
+                DocumentsContract.deleteDocument(context.getContentResolver(),
+                        DocumentsContract.buildDocumentUriUsingTree(tree, files.get(i).documentId));
+            } catch (Exception e) {
+                Log.w(TAG, "Could not delete " + files.get(i).name, e);
+            }
+        }
+    }
+
+    // ---- List and restore ----
+
+    /** The backups in the folder, newest first. Empty if there's no folder. */
+    static List<BackupFile> listBackups(Context context) {
+        List<BackupFile> result = new ArrayList<>();
+        Uri tree = getFolder(context);
+        if (tree == null) return result;
+        Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(tree,
+                DocumentsContract.getTreeDocumentId(tree));
+        try (Cursor c = context.getContentResolver().query(children, new String[] {
+                DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                DocumentsContract.Document.COLUMN_DISPLAY_NAME }, null, null, null)) {
+            while (c != null && c.moveToNext()) {
+                String name = c.getString(1);
+                if (name != null && name.startsWith(FILE_PREFIX) && name.endsWith(FILE_SUFFIX)) {
+                    result.add(new BackupFile(c.getString(0), name));
+                }
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "Could not list backups", e);
+        }
+        // The timestamp in the name sorts by age.
+        Collections.sort(result, (a, b) -> b.name.compareTo(a.name));
+        return result;
+    }
+
+    /**
+     * Replaces all settings with the ones in the backup. The backup folder itself is kept.
+     * The file is read in the background; the settings are applied on the main thread, so
+     * the keyboard picks up the changes like any settings change. Reports success or the
+     * error to the callback.
+     */
+    static void restoreInBackground(Context context, final BackupFile backup,
+            final Callback callback) {
+        final Context app = context.getApplicationContext();
+        sExecutor.execute(() -> {
+            JSONObject settings = null;
+            Exception error = null;
+            try {
+                settings = readSettings(app, backup);
+            } catch (Exception e) {
+                Log.w(TAG, "Restore failed", e);
+                error = e;
+            }
+            final JSONObject result = settings;
+            final Exception readError = error;
+            sHandler.post(() -> {
+                Exception e = readError;
+                if (e == null) {
+                    try {
+                        apply(app, result);
+                    } catch (Exception ex) {
+                        Log.w(TAG, "Restore failed", ex);
+                        e = ex;
+                    }
+                }
+                if (callback != null) callback.done(e);
+            });
+        });
+    }
+
+    private static JSONObject readSettings(Context context, BackupFile backup)
+            throws IOException, JSONException {
+        Uri tree = getFolder(context);
+        if (tree == null) throw new IOException("No backup folder");
+        Uri file = DocumentsContract.buildDocumentUriUsingTree(tree, backup.documentId);
+        try (InputStream in = context.getContentResolver().openInputStream(file)) {
+            if (in == null) throw new IOException("Could not read " + backup.name);
+            ByteArrayOutputStream buf = new ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            int n;
+            while ((n = in.read(chunk)) > 0) buf.write(chunk, 0, n);
+            return new JSONObject(buf.toString("UTF-8")).getJSONObject("settings");
+        }
+    }
+
+    /** Must run on the main thread (see {@link #onSettingChanged}). */
+    private static void apply(Context context, JSONObject settings) throws JSONException {
+        SharedPreferences prefs = prefs(context);
+        SharedPreferences.Editor edit = prefs.edit();
+        // Start from a clean slate, but keep the backup folder.
+        for (String key : prefs.getAll().keySet()) {
+            if (!NOT_BACKED_UP.contains(key)) edit.remove(key);
+        }
+        java.util.Iterator<String> keys = settings.keys();
+        while (keys.hasNext()) {
+            String key = keys.next();
+            if (NOT_BACKED_UP.contains(key)) continue;
+            JSONObject item = settings.getJSONObject(key);
+            switch (item.getString("type")) {
+                case "boolean": edit.putBoolean(key, item.getBoolean("value")); break;
+                case "int": edit.putInt(key, item.getInt("value")); break;
+                case "long": edit.putLong(key, item.getLong("value")); break;
+                case "float": edit.putFloat(key, (float) item.getDouble("value")); break;
+                case "stringset": {
+                    JSONArray a = item.getJSONArray("value");
+                    Set<String> set = new HashSet<>();
+                    for (int i = 0; i < a.length(); i++) set.add(a.getString(i));
+                    edit.putStringSet(key, set);
+                    break;
+                }
+                default: edit.putString(key, item.getString("value"));
+            }
+        }
+        // Restoring is not a change worth backing up again. commit() on the main thread
+        // tells the listeners right away, while this flag is set.
+        sRestoring = true;
+        try {
+            edit.commit();
+        } finally {
+            sRestoring = false;
+            cancelAutoBackup();
+        }
+    }
+
+    // ---- Auto-backup ----
+
+    /**
+     * Called for every settings change (from the keyboard and the settings screens).
+     * Schedules a backup about a minute after the last change, if auto-backup is on.
+     */
+    static void onSettingChanged(Context context, String key) {
+        if (sRestoring || key == null || NOT_BACKED_UP.contains(key)) return;
+        final Context app = context.getApplicationContext();
+        SharedPreferences prefs = prefs(app);
+        if (!prefs.getBoolean(PREF_AUTO, true) || prefs.getString(PREF_FOLDER, null) == null) {
+            return;
+        }
+        cancelAutoBackup();
+        sPendingAuto = () -> {
+            sPendingAuto = null;
+            if (getFolder(app) != null) backupInBackground(app, null);
+        };
+        sHandler.postDelayed(sPendingAuto, AUTO_DELAY_MS);
+    }
+
+    private static void cancelAutoBackup() {
+        if (sPendingAuto != null) {
+            sHandler.removeCallbacks(sPendingAuto);
+            sPendingAuto = null;
+        }
+    }
+
+    private static SharedPreferences prefs(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context);
+    }
+}

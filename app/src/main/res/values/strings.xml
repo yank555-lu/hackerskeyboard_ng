@@ -699,4 +699,26 @@
     <string name="emoji_no_results">No emoji found</string>
     <string name="title_eink_mode">E-ink mode</string>
     <string name="summary_eink_mode">Black and white keys, no key preview or animations. Replaces the theme.</string>
+    <string name="title_backup_settings">Backup &amp; restore</string>
+    <string name="summary_backup_settings">Save the settings to a folder and restore them, e.g. after a reinstall</string>
+    <string name="title_backup_folder">Backup folder</string>
+    <string name="backup_folder_none">Not set. Tap to choose a folder (internal storage or SD card)</string>
+    <string name="title_backup_auto">Automatic backup</string>
+    <string name="summary_backup_auto">Back up about a minute after settings change</string>
+    <string name="title_backup_keep">Backups to keep</string>
+    <string name="title_backup_now">Back up now</string>
+    <string name="backup_last">Last backup: %s</string>
+    <string name="title_backup_restore">Restore</string>
+    <string name="summary_backup_restore">Choose a backup and restore its settings</string>
+    <string name="backup_restore_choose">Choose a backup</string>
+    <string name="backup_restore_title">Restore settings?</string>
+    <string name="backup_found_title">Backup found</string>
+    <string name="backup_restore_message">Replace all current settings with the backup from %s?</string>
+    <string name="backup_restore_button">Restore</string>
+    <string name="backup_done">Settings backed up</string>
+    <string name="backup_failed">Backup failed</string>
+    <string name="backup_restored">Settings restored</string>
+    <string name="backup_restore_failed">Restore failed</string>
+    <string name="backup_none_found">No backups in this folder</string>
+    <string name="backup_no_picker">No folder picker available on this device</string>
 </resources>

@@ -158,4 +158,26 @@
     <string name="emoji_no_results">Aucun emoji trouvé</string>
     <string name="title_eink_mode">Mode e-ink</string>
     <string name="summary_eink_mode">Touches noir et blanc, sans aperçu des touches ni animations. Remplace le thème.</string>
+    <string name="title_backup_settings">Sauvegarde et restauration</string>
+    <string name="summary_backup_settings">Enregistrer les paramètres dans un dossier et les restaurer, p. ex. après une réinstallation</string>
+    <string name="title_backup_folder">Dossier de sauvegarde</string>
+    <string name="backup_folder_none">Non défini. Touchez pour choisir un dossier (mémoire interne ou carte SD)</string>
+    <string name="title_backup_auto">Sauvegarde automatique</string>
+    <string name="summary_backup_auto">Sauvegarder environ une minute après une modification des paramètres</string>
+    <string name="title_backup_keep">Sauvegardes à conserver</string>
+    <string name="title_backup_now">Sauvegarder maintenant</string>
+    <string name="backup_last">Dernière sauvegarde : %s</string>
+    <string name="title_backup_restore">Restaurer</string>
+    <string name="summary_backup_restore">Choisir une sauvegarde et restaurer ses paramètres</string>
+    <string name="backup_restore_choose">Choisir une sauvegarde</string>
+    <string name="backup_restore_title">Restaurer les paramètres ?</string>
+    <string name="backup_found_title">Sauvegarde trouvée</string>
+    <string name="backup_restore_message">Remplacer tous les paramètres actuels par la sauvegarde du %s ?</string>
+    <string name="backup_restore_button">Restaurer</string>
+    <string name="backup_done">Paramètres sauvegardés</string>
+    <string name="backup_failed">Échec de la sauvegarde</string>
+    <string name="backup_restored">Paramètres restaurés</string>
+    <string name="backup_restore_failed">Échec de la restauration</string>
+    <string name="backup_none_found">Aucune sauvegarde dans ce dossier</string>
+    <string name="backup_no_picker">Aucun sélecteur de dossier disponible sur cet appareil</string>
 </resources>

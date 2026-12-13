@@ -158,4 +158,26 @@
     <string name="emoji_no_results">Keine Emoji gefunden</string>
     <string name="title_eink_mode">E-Ink-Modus</string>
     <string name="summary_eink_mode">Schwarz-weiße Tasten, ohne Tastenvorschau und Animationen. Ersetzt das Design.</string>
+    <string name="title_backup_settings">Sichern &amp; wiederherstellen</string>
+    <string name="summary_backup_settings">Einstellungen in einem Ordner sichern und wiederherstellen, z. B. nach einer Neuinstallation</string>
+    <string name="title_backup_folder">Sicherungsordner</string>
+    <string name="backup_folder_none">Nicht festgelegt. Tippen, um einen Ordner zu wählen (interner Speicher oder SD-Karte)</string>
+    <string name="title_backup_auto">Automatische Sicherung</string>
+    <string name="summary_backup_auto">Etwa eine Minute nach Änderungen an den Einstellungen sichern</string>
+    <string name="title_backup_keep">Aufzubewahrende Sicherungen</string>
+    <string name="title_backup_now">Jetzt sichern</string>
+    <string name="backup_last">Letzte Sicherung: %s</string>
+    <string name="title_backup_restore">Wiederherstellen</string>
+    <string name="summary_backup_restore">Eine Sicherung wählen und ihre Einstellungen wiederherstellen</string>
+    <string name="backup_restore_choose">Sicherung wählen</string>
+    <string name="backup_restore_title">Einstellungen wiederherstellen?</string>
+    <string name="backup_found_title">Sicherung gefunden</string>
+    <string name="backup_restore_message">Alle aktuellen Einstellungen durch die Sicherung vom %s ersetzen?</string>
+    <string name="backup_restore_button">Wiederherstellen</string>
+    <string name="backup_done">Einstellungen gesichert</string>
+    <string name="backup_failed">Sicherung fehlgeschlagen</string>
+    <string name="backup_restored">Einstellungen wiederhergestellt</string>
+    <string name="backup_restore_failed">Wiederherstellung fehlgeschlagen</string>
+    <string name="backup_none_found">Keine Sicherungen in diesem Ordner</string>
+    <string name="backup_no_picker">Auf diesem Gerät ist keine Ordnerauswahl verfügbar</string>
 </resources>

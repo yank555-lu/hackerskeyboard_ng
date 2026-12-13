@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings sub-screen "Backup & restore" (PrefScreenBackup, SettingsBackup). -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="prefs_backup"
+    android:title="@string/title_backup_settings">
+
+    <PreferenceCategory
+        android:key="backup_settings"
+        android:title="@string/title_backup_settings">
+
+        <!-- Opens Android's folder picker; the folder is stored as backup_folder_uri. -->
+        <Preference
+            android:key="backup_folder"
+            android:persistent="false"
+            android:title="@string/title_backup_folder" />
+
+        <SwitchPreferenceCompat
+            android:key="backup_auto"
+            android:defaultValue="true"
+            android:persistent="true"
+            android:title="@string/title_backup_auto"
+            android:summary="@string/summary_backup_auto" />
+
+        <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
+            android:key="backup_keep"
+            android:defaultValue="10"
+            android:entries="@array/backup_keep_values"
+            android:entryValues="@array/backup_keep_values"
+            android:persistent="true"
+            android:title="@string/title_backup_keep" />
+
+        <Preference
+            android:key="backup_now"
+            android:persistent="false"
+            android:title="@string/title_backup_now" />
+
+        <Preference
+            android:key="backup_restore"
+            android:persistent="false"
+            android:title="@string/title_backup_restore"
+            android:summary="@string/summary_backup_restore" />
+    </PreferenceCategory>
+</PreferenceScreen>

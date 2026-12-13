@@ -73,6 +73,7 @@ public abstract class PrefFragmentBase extends PreferenceFragmentCompat
     @Override
     public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
         new BackupManager(requireContext()).dataChanged();
+        SettingsBackup.onSettingChanged(requireContext(), key);
     }
 
     @Override
