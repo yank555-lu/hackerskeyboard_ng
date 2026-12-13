@@ -294,14 +294,7 @@
             android:isModifier="true"            
             android:keyLabel="&#x25b7;"
             android:isRepeatable="true"            
-            android:isCursor="true" />
-        <Key
-            android:codes="@integer/key_dpad_right"
-            android:isModifier="true"
-            android:keyLabel=""
-            android:isRepeatable="true"
             android:isCursor="true"
-            android:keyWidth="0.66666666666%p"
             android:keyEdgeFlags="right" />
     </Row>
 </Keyboard>
