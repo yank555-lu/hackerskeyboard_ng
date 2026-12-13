@@ -606,6 +606,11 @@ public class KeyboardSwitcher implements
         changeLatinKeyboardView(mLayoutId, true);
     }
 
+    /** The layout for a theme, or the black-and-white e-ink layout while e-ink mode is on. */
+    private static int themeLayout(int theme) {
+        return LatinIME.sKeyboardSettings.einkMode ? R.layout.input_eink : THEMES[theme];
+    }
+
     private void changeLatinKeyboardView(int newLayout, boolean forceReset) {
         if (mLayoutId != newLayout || mInputView == null || forceReset) {
             if (mInputView != null) {
@@ -620,7 +625,7 @@ public class KeyboardSwitcher implements
             for (int i = 0; i < LatinIMEUtil.GCUtils.GC_TRY_LOOP_MAX && tryGC; ++i) {
                 try {
                     mInputView = (LatinKeyboardView) mInputMethodService
-                            .getLayoutInflater().inflate(THEMES[newLayout],
+                            .getLayoutInflater().inflate(themeLayout(newLayout),
                                     null);
                     tryGC = false;
                 } catch (OutOfMemoryError e) {
@@ -631,7 +636,7 @@ public class KeyboardSwitcher implements
                             mLayoutId + "," + newLayout, e);
                 }
             }
-            mInputView.setExtensionLayoutResId(THEMES[newLayout]);
+            mInputView.setExtensionLayoutResId(themeLayout(newLayout));
             mInputView.setOnKeyboardActionListener(mInputMethodService);
             mInputView.setPadding(0, 0, 0, 0);
             mLayoutId = newLayout;

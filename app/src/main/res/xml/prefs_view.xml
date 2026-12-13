@@ -60,7 +60,17 @@
             android:persistent="true"
             android:title="@string/title_top_row_scale" />
         
+        <!-- No defaultValue: the default (on for Onyx e-ink devices) is stored by
+             GlobalKeyboardSettings.ensureEinkDefault. While on, the theme is not used. -->
+        <SwitchPreferenceCompat
+            android:key="pref_eink_mode"
+            android:persistent="true"
+            android:disableDependentsState="true"
+            android:title="@string/title_eink_mode"
+            android:summary="@string/summary_eink_mode" />
+
         <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
+            android:dependency="pref_eink_mode"
             android:defaultValue="0"
             android:entries="@array/keyboard_layout_modes"
             android:entryValues="@array/keyboard_layout_modes_values"

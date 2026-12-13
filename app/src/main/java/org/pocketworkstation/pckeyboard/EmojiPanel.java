@@ -166,6 +166,22 @@ final class EmojiPanel extends LinearLayout {
     }
 
     /**
+     * Background for a highlighted item (selected tab, "Remove" button): a tint of the text
+     * color, or in e-ink mode a thin black frame on white, since greys look muddy there.
+     */
+    private Drawable highlight() {
+        if (LatinIME.sKeyboardSettings.einkMode) {
+            android.graphics.drawable.GradientDrawable frame =
+                    new android.graphics.drawable.GradientDrawable();
+            frame.setColor(Color.WHITE);
+            frame.setStroke(dp(2), Color.BLACK);
+            frame.setCornerRadius(dp(3));
+            return frame;
+        }
+        return new android.graphics.drawable.ColorDrawable(dimColor());
+    }
+
+    /**
      * Always exactly as tall as the keys it replaces (Android would otherwise let the panel
      * grow to fit all emoji); the grid scrolls inside.
      */
@@ -238,7 +254,11 @@ final class EmojiPanel extends LinearLayout {
     private void selectTab(int tab) {
         mCurrentTab = tab;
         for (int i = 0; i < mTabs.size(); i++) {
-            mTabs.get(i).setBackgroundColor(i == tab ? dimColor() : Color.TRANSPARENT);
+            if (i == tab) {
+                mTabs.get(i).setBackground(highlight());
+            } else {
+                mTabs.get(i).setBackgroundColor(Color.TRANSPARENT);
+            }
         }
         mGridAdapter.setEmoji(tab == TAB_RECENT ? mData.getRecents(mPrefs)
                 : mData.getCategory(tab - 1));
@@ -256,8 +276,8 @@ final class EmojiPanel extends LinearLayout {
         Drawable bg = getBackground() == null ? null
                 : getBackground().getConstantState().newDrawable(getResources());
         android.graphics.drawable.LayerDrawable frame = new android.graphics.drawable.LayerDrawable(
-                bg == null ? new Drawable[] { new android.graphics.drawable.ColorDrawable(dimColor()) }
-                        : new Drawable[] { bg, new android.graphics.drawable.ColorDrawable(dimColor()) });
+                bg == null ? new Drawable[] { highlight() }
+                        : new Drawable[] { bg, highlight() });
         remove.setBackground(frame);
         final android.widget.PopupWindow popup = new android.widget.PopupWindow(remove,
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, false);

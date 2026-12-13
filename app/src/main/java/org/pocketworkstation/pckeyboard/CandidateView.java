@@ -75,6 +75,7 @@ public class CandidateView extends View {
     private final int mColorNormal;
     private final int mColorRecommended;
     private final int mColorOther;
+    private final int mColorEink;
     private final Paint mPaint;
     private final int mDescent;
     private boolean mScrolled;
@@ -116,6 +117,7 @@ public class CandidateView extends View {
         mColorNormal = res.getColor(R.color.candidate_normal, null);
         mColorRecommended = res.getColor(R.color.candidate_recommended, null);
         mColorOther = res.getColor(R.color.candidate_other, null);
+        mColorEink = res.getColor(R.color.eink_black, null);
         mDivider = res.getDrawable(R.drawable.keyboard_suggest_strip_divider, null);
         mAddToDictionaryHint = res.getString(R.string.hint_add_to_dictionary);
 
@@ -195,6 +197,19 @@ public class CandidateView extends View {
      * A connection back to the service to communicate with the text field
      * @param listener
      */
+    // E-ink mode draws all suggestions in black on the white strip (see LatinIME).
+    private int colorNormal() {
+        return LatinIME.sKeyboardSettings.einkMode ? mColorEink : mColorNormal;
+    }
+
+    private int colorRecommended() {
+        return LatinIME.sKeyboardSettings.einkMode ? mColorEink : mColorRecommended;
+    }
+
+    private int colorOther() {
+        return LatinIME.sKeyboardSettings.einkMode ? mColorEink : mColorOther;
+    }
+
     public void setService(LatinIME listener) {
         mService = listener;
     }
@@ -242,16 +257,16 @@ public class CandidateView extends View {
             if (suggestion == null) continue;
             final int wordLength = suggestion.length();
 
-            paint.setColor(mColorNormal);
+            paint.setColor(colorNormal());
             if (mHaveMinimalSuggestion 
                     && ((i == 1 && !typedWordValid) || (i == 0 && typedWordValid))) {
                 paint.setTypeface(Typeface.DEFAULT_BOLD);
-                paint.setColor(mColorRecommended);
+                paint.setColor(colorRecommended());
                 existsAutoCompletion = true;
             } else if (i != 0 || (wordLength == 1 && count > 1)) {
                 // HACK: even if i == 0, we use mColorOther when this suggestion's length is 1 and
                 // there are multiple suggestions, such as the default punctuation list.
-                paint.setColor(mColorOther);
+                paint.setColor(colorOther());
             }
             int wordWidth;
             if ((wordWidth = mWordWidth[i]) == 0) {
@@ -276,7 +291,7 @@ public class CandidateView extends View {
 
             if (canvas != null) {
                 canvas.drawText(suggestion, 0, wordLength, x + wordWidth / 2, y, paint);
-                paint.setColor(mColorOther);
+                paint.setColor(colorOther());
                 canvas.translate(x + wordWidth, 0);
                 // Draw a divider unless it's after the hint
                 if (!(mShowingAddToDictionary && i == 1)) {
@@ -469,6 +484,9 @@ public class CandidateView extends View {
                 } else {
                     mPreviewPopup.setWidth(popupWidth);
                     mPreviewPopup.setHeight(popupHeight);
+                    // No animation in e-ink mode (the setting can change while this view lives)
+                    mPreviewPopup.setAnimationStyle(LatinIME.sKeyboardSettings.einkMode
+                            ? 0 : R.style.KeyPreviewAnimation);
                     mPreviewPopup.showAtLocation(this, Gravity.NO_GRAVITY, mPopupPreviewX, 
                             mPopupPreviewY + offsetInWindow[1]);
                 }

@@ -5,6 +5,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.content.res.Resources;
 import android.util.Log;
 
@@ -53,6 +54,10 @@ public final class GlobalKeyboardSettings {
     public int keyClickMethod = 0;
     public boolean capsLock = true;
     public boolean shiftLockModifiers = false;
+    //
+    // Read by KeyboardSwitcher, LatinKeyboardBaseView, CandidateView and the emoji panel.
+    // Black-and-white look without animations, for e-ink screens.
+    public boolean einkMode = false;
     //
     // Read by LatinKeyboardBaseView
     public float labelScalePref = 1.0f;
@@ -124,6 +129,25 @@ public final class GlobalKeyboardSettings {
         int getFlags();
     }
 
+    public static final String PREF_EINK_MODE = "pref_eink_mode";
+
+    /** True on devices known to have an e-ink screen (Onyx Boox). */
+    public static boolean isEinkDevice() {
+        return "onyx".equalsIgnoreCase(Build.MANUFACTURER)
+                || "onyx".equalsIgnoreCase(Build.BRAND)
+                || "boox".equalsIgnoreCase(Build.BRAND);
+    }
+
+    /**
+     * Saves the e-ink mode default (on for e-ink devices, off elsewhere) the first time,
+     * so the switch in Settings shows the state that is really in use.
+     */
+    public static void ensureEinkDefault(SharedPreferences prefs) {
+        if (!prefs.contains(PREF_EINK_MODE)) {
+            prefs.edit().putBoolean(PREF_EINK_MODE, isEinkDevice()).apply();
+        }
+    }
+
     public void initPrefs(SharedPreferences prefs, Resources resources) {
         final Resources res = resources;
 
@@ -160,6 +184,11 @@ public final class GlobalKeyboardSettings {
             }
             public String getDefault() { return "0"; }
             public int getFlags() { return FLAG_PREF_NONE; }
+        });
+        addBooleanPref(PREF_EINK_MODE, new BooleanPref() {
+            public void set(boolean val) { einkMode = val; }
+            public boolean getDefault() { return isEinkDevice(); }
+            public int getFlags() { return FLAG_PREF_RECREATE_INPUT_VIEW; }
         });
         addBooleanPref("pref_touch_pos", new BooleanPref() {
             public void set(boolean val) { showTouchPos = val; }

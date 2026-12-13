@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keys in the long-press popup on e-ink: framed, thicker frame while touched. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true"
+          android:drawable="@drawable/key_eink_pressed" />
+    <item android:drawable="@drawable/key_eink_normal" />
+</selector>

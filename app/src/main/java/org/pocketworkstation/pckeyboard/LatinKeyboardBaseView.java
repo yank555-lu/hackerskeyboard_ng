@@ -224,6 +224,8 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     protected View mMiniKeyboardContainer;
     protected View mMiniKeyboardParent;
     protected boolean mMiniKeyboardVisible;
+    /** The key whose long press opened the popup, redrawn when it opens and closes. */
+    private Key mMiniKeyboardOriginKey;
     protected final WeakHashMap<Key, Keyboard> mMiniKeyboardCacheMain = new WeakHashMap<Key, Keyboard>();
     protected final WeakHashMap<Key, Keyboard> mMiniKeyboardCacheShift = new WeakHashMap<Key, Keyboard>();
     protected final WeakHashMap<Key, Keyboard> mMiniKeyboardCacheCaps = new WeakHashMap<Key, Keyboard>();
@@ -1162,8 +1164,9 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         }
         //Log.i(TAG, "keysDrawn=" + keysDrawn);
         mInvalidatedKey = null;
-        // Overlay a dark rectangle to dim the keyboard
-        if (mMiniKeyboardVisible) {
+        // Overlay a dark rectangle to dim the keyboard (not in e-ink mode, where the dim
+        // amount is 0)
+        if (mMiniKeyboardVisible && mBackgroundDimAmount > 0f) {
             paint.setColor((int) (mBackgroundDimAmount * 0xFF) << 24);
             canvas.drawRect(0, 0, getWidth(), getHeight(), paint);
         }
@@ -1528,7 +1531,8 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         mMiniKeyboard.onTouchEvent(downEvent);
         downEvent.recycle();
 
-        invalidateAllKeys();
+        mMiniKeyboardOriginKey = popupKey;
+        redrawForMiniKeyboard();
         return true;
     }
 
@@ -1828,7 +1832,21 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             }
             mMiniKeyboardVisible = false;
             mPointerQueue.releaseAllPointersExcept(null, 0); // https://github.com/klausw/hackerskeyboard/issues/477
+            redrawForMiniKeyboard();
+            mMiniKeyboardOriginKey = null;
+        }
+    }
+
+    /**
+     * Redraw after the long-press popup opened or closed. Normally the whole keyboard is
+     * dimmed, so everything is redrawn. Without dimming (e-ink mode) only the long-pressed
+     * key changes, and redrawing just that key avoids a full e-ink refresh.
+     */
+    private void redrawForMiniKeyboard() {
+        if (mBackgroundDimAmount > 0f || mMiniKeyboardOriginKey == null) {
             invalidateAllKeys();
+        } else {
+            invalidateKey(mMiniKeyboardOriginKey);
         }
     }
 

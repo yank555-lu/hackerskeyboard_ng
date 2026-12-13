@@ -165,7 +165,7 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
             mPreviewPopup.setContentView(mPreviewText);
             mPreviewPopup.setBackgroundDrawable(null);
             mPreviewPopup.setTouchable(false);
-            mPreviewPopup.setAnimationStyle(R.style.KeyPreviewAnimation);
+            mPreviewPopup.setAnimationStyle(LatinIME.sKeyboardSettings.einkMode ? 0 : R.style.KeyPreviewAnimation);
             mPreviewPopup.setClippingEnabled(clippingEnabled);
         } else {
             mShowPreview = false;
@@ -177,7 +177,7 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
             if (!isInEditMode())
                 Log.i(TAG, "new mMiniKeyboardPopup " + mMiniKeyboardPopup + " from " + this);
             mMiniKeyboardPopup.setBackgroundDrawable(null);
-            mMiniKeyboardPopup.setAnimationStyle(R.style.MiniKeyboardAnimation);
+            mMiniKeyboardPopup.setAnimationStyle(LatinIME.sKeyboardSettings.einkMode ? 0 : R.style.MiniKeyboardAnimation);
             mMiniKeyboardPopup.setClippingEnabled(clippingEnabled);
             mMiniKeyboardVisible = false;
         }
