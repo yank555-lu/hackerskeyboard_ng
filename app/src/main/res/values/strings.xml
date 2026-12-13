@@ -699,4 +699,6 @@
     <string name="emoji_search_hint">Search emoji</string>
     <string name="emoji_remove_recent">Remove</string>
     <string name="emoji_no_results">No emoji found</string>
+    <string name="title_eink_mode">E-ink mode</string>
+    <string name="summary_eink_mode">Black and white keys, no key preview or animations. Replaces the theme.</string>
 </resources>

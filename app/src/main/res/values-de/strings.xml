@@ -156,4 +156,6 @@
     <string name="emoji_search_hint">Emoji suchen</string>
     <string name="emoji_remove_recent">Entfernen</string>
     <string name="emoji_no_results">Keine Emoji gefunden</string>
+    <string name="title_eink_mode">E-Ink-Modus</string>
+    <string name="summary_eink_mode">Schwarz-weiße Tasten, ohne Tastenvorschau und Animationen. Ersetzt das Design.</string>
 </resources>

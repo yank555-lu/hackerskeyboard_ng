@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- E-ink mode: pure black and white only, no greys (they look muddy on e-ink). -->
+<resources>
+    <color name="eink_white">#FFFFFFFF</color>
+    <color name="eink_black">#FF000000</color>
+</resources>

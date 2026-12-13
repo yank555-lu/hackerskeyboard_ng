@@ -156,4 +156,6 @@
     <string name="emoji_search_hint">Rechercher un emoji</string>
     <string name="emoji_remove_recent">Retirer</string>
     <string name="emoji_no_results">Aucun emoji trouvé</string>
+    <string name="title_eink_mode">Mode e-ink</string>
+    <string name="summary_eink_mode">Touches noir et blanc, sans aperçu des touches ni animations. Remplace le thème.</string>
 </resources>

@@ -35,4 +35,6 @@
     <string name="emoji_search_hint">Emoji sichen</string>
     <string name="emoji_remove_recent">Ewechhuelen</string>
     <string name="emoji_no_results">Keng Emoji fonnt</string>
+    <string name="title_eink_mode">E-Ink-Modus</string>
+    <string name="summary_eink_mode">Schwaarz-wäiss Tasten, ouni Tastevirschau an ouni Animatiounen. Ersetzt den Design.</string>
 </resources>

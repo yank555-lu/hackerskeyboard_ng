@@ -33,6 +33,14 @@ public class PrefScreenView extends PrefActivityBase {
         }
 
         @Override
+        public void onCreatePreferences(android.os.Bundle savedInstanceState, String rootKey) {
+            // Store the e-ink default first so the switch shows the state in use.
+            GlobalKeyboardSettings.ensureEinkDefault(
+                    androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext()));
+            super.onCreatePreferences(savedInstanceState, rootKey);
+        }
+
+        @Override
         public void onResume() {
             super.onResume();
             ListPreference renderMode = findPreference(LatinIME.PREF_RENDER_MODE);

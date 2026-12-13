@@ -406,6 +406,7 @@ public class LatinIME extends InputMethodService implements
         mSwipeRightAction = prefs.getString(PREF_SWIPE_RIGHT, res.getString(R.string.default_swipe_right));
         mVolUpAction = prefs.getString(PREF_VOL_UP, res.getString(R.string.default_vol_up));
         mVolDownAction = prefs.getString(PREF_VOL_DOWN, res.getString(R.string.default_vol_down));
+        GlobalKeyboardSettings.ensureEinkDefault(prefs);
         sKeyboardSettings.initPrefs(prefs, res);
 
         mVoiceRecognitionTrigger = new VoiceRecognitionTrigger(this);
@@ -796,9 +797,21 @@ public class LatinIME extends InputMethodService implements
             .findViewById(R.id.candidates);
             mCandidateView.setPadding(0, 0, 0, 0);
             mCandidateView.setService(this);
+            applyEinkToCandidates();
             setCandidatesView(mCandidateViewContainer);
         }
         return mCandidateViewContainer;
+    }
+
+    /** White suggestion strip in e-ink mode, the normal dark one otherwise. */
+    private void applyEinkToCandidates() {
+        if (mCandidateViewContainer == null) return;
+        if (sKeyboardSettings.einkMode) {
+            mCandidateViewContainer.setBackgroundColor(getResources().getColor(R.color.eink_white, null));
+        } else {
+            mCandidateViewContainer.setBackgroundResource(R.drawable.keyboard_suggest_strip);
+        }
+        if (mCandidateView != null) mCandidateView.invalidate();
     }
 
     private void removeCandidateViewContainer() {
@@ -972,7 +985,8 @@ public class LatinIME extends InputMethodService implements
 
         updateCorrectionMode();
 
-        inputView.setPreviewEnabled(mPopupOn);
+        inputView.setPreviewEnabled(getPopupOn());
+        applyEinkToCandidates();
         inputView.setPreviewDuration(mPopupDuration);
         inputView.setProximityCorrectionEnabled(true);
         // If we just entered a text field, maybe it has some old text that
@@ -3586,7 +3600,8 @@ public class LatinIME extends InputMethodService implements
     }
 
     /* package */boolean getPopupOn() {
-        return mPopupOn;
+        // No key preview bubble in e-ink mode: it would flash on every key press.
+        return mPopupOn && !sKeyboardSettings.einkMode;
     }
 
     private void updateCorrectionMode() {
