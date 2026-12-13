@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Tema della tastiera"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"tastiera"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"vocale"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Impostazioni di Hacker\'s Keyboard</string>
+    <string name="title_keyboard_view_settings">Aspetto della tastiera</string>
+    <string name="title_keyboard_height_portrait">Altezza della tastiera, verticale</string>
+    <string name="title_keyboard_height_landscape">Altezza della tastiera, orizzontale</string>
+    <string name="title_key_layout_options">Opzioni di disposizione dei tasti</string>
+    <string name="title_key_behavior_settings">Comportamento dei tasti</string>
+    <string name="title_long_press_alternate_keys">Tasti alternativi (pressione prolungata)</string>
+    <string name="title_suggested_punctuation">Punteggiatura suggerita</string>
+    <string name="title_input_mode_settings">Impostazioni della modalità di immissione</string>
+    <string name="title_debugging">Debug</string>
+    <string name="title_input_connection_details">Dettagli della connessione di immissione</string>
+    <string name="title_version">Versione</string>
+    <string name="title_swipe_gestures">Gesti di scorrimento (sperimentale)</string>
+    <string name="title_hardware_key_actions">Azioni dei tasti fisici</string>
+    <string name="pref_screen_feedback_title">Riscontro dei tasti</string>
+    <string name="pref_screen_feedback_title_summary">Suono, vibrazione, anteprima dei tasti, ecc.</string>
+    <string name="pref_screen_view_title">Tema ed etichette</string>
+    <string name="pref_screen_view_title_summary">Tema e visualizzazione delle etichette dei tasti</string>
+    <string name="title_keyboard_mode_portrait">Modalità tastiera, verticale</string>
+    <string name="title_keyboard_mode_landscape">Modalità tastiera, orizzontale</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Layout Gingerbread a 4 righe</item>
+        <item>Layout compatto a 5 righe (solo QWERTY US!)</item>
+        <item>Layout completo a 5 righe</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Sostituzione di Ctrl-A (seleziona tutto)</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A è disattivato. Usa Ctrl-Alt-A oppure attivalo nelle impostazioni.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Disattiva Ctrl-A, usa Ctrl-Alt-A</item>
+        <item>Disattiva del tutto Ctrl-A</item>
+        <item>Usa Ctrl-A (nessuna sostituzione)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Codice del tasto Ctrl</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Nessuno (ignorato senza altri tasti)</item>
+        <item>Ctrl sinistro</item>
+        <item>Ctrl destro</item>
+    </string-array>
+    <string name="title_chording_alt_key">Codice del tasto Alt</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Nessuno (ignorato senza altri tasti)</item>
+        <item>Alt sinistro</item>
+        <item>Alt destro</item>
+    </string-array>
+    <string name="title_chording_meta_key">Codice del tasto Meta</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Nessuno (ignorato senza altri tasti)</item>
+        <item>Meta sinistro</item>
+        <item>Meta destro</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Suggerimenti in orizzontale</string>
+    <string name="summary_suggestions_in_landscape_true">Come in verticale</string>
+    <string name="summary_suggestions_in_landscape_false">Nascondi i suggerimenti in orizzontale</string>
+    <string name="title_fullscreen_override">Editor a schermo intero in orizzontale</string>
+    <string name="summary_fullscreen_override_true">Disattivato, vista normale</string>
+    <string name="summary_fullscreen_override_false">Attivo sui dispositivi piccoli</string>
+    <string name="title_force_keyboard_on">Mostra la tastiera su schermo</string>
+    <string name="summary_force_keyboard_on_true">Sempre</string>
+    <string name="summary_force_keyboard_on_false">Se non c\'è una tastiera fisica</string>
+    <string name="title_keyboard_notification">Notifica permanente</string>
+    <string name="summary_keyboard_notification_true">Tocca la notifica per aprire la tastiera</string>
+    <string name="summary_keyboard_notification_false">Nessuna notifica</string>
+    <string name="title_application_category">Impostazioni per le app</string>
+    <string name="title_connectbot_tab_hack">Tasto Tab per ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Attiva la soluzione di compatibilità</string>
+    <string name="summary_connectbot_tab_hack_false">Invia un normale tasto Tab</string>
+    <string name="title_caps_lock">Doppio tocco su Maiusc</string>
+    <string name="summary_caps_lock_true">Bloc Maiusc (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Blocco Maiusc (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Applicare il blocco Maiusc ai tasti modificatori?</string>
+    <string name="summary_shift_lock_modifiers_true">Sì, anche ai tasti freccia</string>
+    <string name="summary_shift_lock_modifiers_false">No, solo ai tasti normali</string>
+    <string name="title_hint_mode">Etichette dei tasti alternativi</string>
+    <string-array name="hint_modes">
+        <item>Nascondi le etichette</item>
+        <item>Mostra la punteggiatura ASCII</item>
+        <item>Mostra tutte le etichette</item>
+    </string-array>
+    <string name="title_touch_pos">Debug della posizione del tocco</string>
+    <string name="summary_touch_pos_true">Mostra il punto toccato sullo schermo</string>
+    <string name="summary_touch_pos_false">Disattivato</string>
+    <string name="title_slide_keys">Tasti durante lo scorrimento</string>
+    <string-array name="slide_keys_entries">
+        <item>Ignora i tasti durante lo scorrimento (consigliato)</item>
+        <item>Invia il primo tasto toccato</item>
+        <item>Invia l\'ultimo tasto toccato</item>
+        <item>Invia il primo e l\'ultimo tasto</item>
+        <item>Invia tutti i tasti toccati durante lo scorrimento</item>
+    </string-array>
+    <string name="percent">percento</string>
+    <string name="title_top_row_scale">Altezza della 5ª riga</string>
+    <string name="title_label_scale">Dimensione delle etichette dei tasti</string>
+    <string name="title_candidate_scale">Dimensione dei suggerimenti</string>
+    <string name="title_vibrate_len">Durata della vibrazione</string>
+    <string name="title_click_volume">Volume del clic dei tasti</string>
+    <string name="title_click_method">Controllo del volume del clic</string>
+    <string-array name="click_method_entries">
+        <item>Predefinito di sistema (ignora il volume del clic)</item>
+        <item>Volume del clic fisso</item>
+        <item>Segui il volume multimediale</item>
+        <item>Inverso del volume multimediale</item>
+    </string-array>
+    <string name="title_popup_duration">Durata dell\'anteprima</string>
+    <string name="title_long_press_duration">Durata della pressione prolungata</string>
+    <string name="title_render_mode">Metodo di disegno</string>
+    <string name="render_mode_unavailable">(non modificabile su questo dispositivo)</string>
+    <string-array name="render_mode_entries">
+        <item>Disegno diretto (risparmia memoria)</item>
+        <item>Buffer software (predefinito)</item>
+        <item>Accelerazione hardware (sperimentale)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Gesti e azioni dei tasti</string>
+    <string name="pref_screen_actions_title_summary">Azioni per i gesti di scorrimento e i tasti fisici</string>
+    <string name="title_swipe_up">Scorri verso l\'alto</string>
+    <string name="title_swipe_down">Scorri verso il basso</string>
+    <string name="title_swipe_left">Scorri verso sinistra</string>
+    <string name="title_swipe_right">Scorri verso destra</string>
+    <string name="title_vol_up">Volume su</string>
+    <string name="title_vol_down">Volume giù</string>
+    <string-array name="swipe_action_entries">
+        <item>(nessuna azione)</item>
+        <item>Chiudi la tastiera</item>
+        <item>Mostra/nascondi riga extra</item>
+        <item>Apri le impostazioni</item>
+        <item>Mostra/nascondi suggerimenti</item>
+        <item>Immissione vocale</item>
+        <item>Cambia layout della tastiera</item>
+        <item>Aumenta l\'altezza</item>
+        <item>Riduci l\'altezza</item>
+        <item>Lingua precedente</item>
+        <item>Lingua successiva</item>
+    </string-array>
+    <string name="title_popup_content">Contenuto della mini-tastiera</string>
+    <string-array name="popup_content_entries">
+        <item>Nessuna mini-tastiera</item>
+        <item>Nessuna mini-tastiera, ripetizione automatica</item>
+        <item>Solo speciali: 3 ⇒ ³, e ⇒ é</item>
+        <item>Con Maiusc: 3 ⇒ #³, e ⇒ é</item>
+        <item>Con maiuscola: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Con il tasto stesso: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">L\'immissione vocale non è disponibile in questa versione.</string>
+    <string name="recorrect_warning">Nota: la ricorrezione non funziona bene prima di Gingerbread perché il sistema non la supporta.</string>
+    <string name="no_market_warning">Impossibile aprire il Play Store.</string>
+    <string name="main_setup_configure_imes">Attiva la tastiera</string>
+    <string name="main_setup_set_ime">Scegli il metodo di immissione</string>
+    <string name="main_setup_get_dicts">Altro</string>
+    <string name="main_setup_input_lang">Lingue di immissione</string>
+    <string name="main_setup_settings">Impostazioni</string>
+    <string name="main_setup_test">Prova</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Attivare Hacker's Keyboard</h2>
+
+        <p><i>Hacker's Keyboard</i> aggiunge un nuovo metodo di immissione ad Android. È <b>disattivato per impostazione predefinita</b> e, per motivi di sicurezza, Android non permette alle app di modificare le impostazioni di immissione. Segui questi passaggi per attivarlo.<p>
+
+        <h3>Aggiungere la tastiera all'elenco dei metodi di immissione:</h3>
+        <blockquote>
+          <p>&#8226; Apri le impostazioni di immissione del sistema con il pulsante <b>Attiva la tastiera</b> qui sopra.</p>
+          <p>&#8226; Cerca <i>Hacker's Keyboard</i> nell'elenco e attivalo.</p>
+          <p>&#8226; Conferma l'avviso del sistema. Compare sempre quando si attiva una tastiera di terze parti.</p>
+          <p>&#8226; Premi <i>Indietro</i> per tornare a questa pagina.</p>
+        </blockquote>
+
+        <h3>Scegliere il metodo di immissione attivo:</h3>
+        <blockquote>
+          <p>&#8226; Premi il pulsante <b>Scegli il metodo di immissione</b> qui sopra.</p>
+          <p>&#8226; Seleziona <i>Hacker's Keyboard</i> dall'elenco.</p>
+        </blockquote>
+
+        <h3>Facoltativo: scegliere le lingue di immissione:</h3>
+        <blockquote>
+          <p>&#8226; Premi <b>Lingue di immissione</b> qui sopra per scegliere i layout di tastiera da usare. È <b>necessario</b> se vuoi usare una lingua o un layout diverso da quello della lingua di sistema.</p>
+          <p>&#8226; Premi <i>Indietro</i> per tornare a questa pagina.</p>
+          <p>&#8226; Durante la digitazione, fai scorrere la barra spaziatrice in orizzontale per passare da un layout all'altro.
+        </blockquote>
+
+        <h2>Informazioni su Hacker's Keyboard NG</h2>
+        <p>Questa è una versione personale e modernizzata di <i>Hacker's Keyboard</i> di Klaus Weidner, curata da Yank555.lu. L'originale non viene più aggiornato dal 2019; NG mantiene la tastiera funzionante sulle versioni attuali di Android e aggiunge nuove funzioni: un pannello emoji con ricerca, una modalità e-ink, il tema Plain Black, il backup e il ripristino delle impostazioni e le traduzioni in lussemburghese, francese, tedesco e italiano.</p>
+
+        <h2>Altre informazioni</h2>
+        <p>Consulta la <a href='https://github.com/klausw/hackerskeyboard'>pagina del progetto</a> per altre informazioni, tra cui la guida, il tracker dei problemi e il gruppo di discussione.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Prova</string>
+    <string name="notification_action_settings">Impostazioni</string>
+    <string name="title_app_language">Lingua dell\'app</string>
+    <string name="app_language_system">Lingua di sistema</string>
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">Il tasto Impostazioni apre</string>
+    <string-array name="settings_key_action_entries">
+        <item>Impostazioni</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Tono della pelle delle emoji</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Predefinito (giallo)</item>
+        <item>Chiaro</item>
+        <item>Medio-chiaro</item>
+        <item>Medio</item>
+        <item>Medio-scuro</item>
+        <item>Scuro</item>
+    </string-array>
+    <string name="emoji_search_hint">Cerca emoji</string>
+    <string name="emoji_remove_recent">Rimuovi</string>
+    <string name="emoji_no_results">Nessuna emoji trovata</string>
+    <string name="title_eink_mode">Modalità e-ink</string>
+    <string name="summary_eink_mode">Tasti in bianco e nero, senza anteprima dei tasti né animazioni. Sostituisce il tema.</string>
+    <string name="title_backup_settings">Backup e ripristino</string>
+    <string name="summary_backup_settings">Salva le impostazioni in una cartella e ripristinale, ad es. dopo una reinstallazione</string>
+    <string name="title_backup_folder">Cartella di backup</string>
+    <string name="backup_folder_none">Non impostata. Tocca per scegliere una cartella (memoria interna o scheda SD)</string>
+    <string name="title_backup_auto">Backup dopo le modifiche</string>
+    <string name="summary_backup_auto">Backup circa un minuto dopo una modifica delle impostazioni</string>
+    <string name="title_backup_keep">Backup notturni da conservare</string>
+    <string name="title_backup_daily">Backup notturno</string>
+    <string name="title_backup_time">Ora del backup</string>
+    <string name="title_backup_keep_auto">Backup dopo le modifiche da conservare</string>
+    <string name="backup_kind_nightly">notturno</string>
+    <string name="backup_kind_manual">manuale</string>
+    <string name="backup_kind_auto">auto</string>
+    <string name="title_backup_now">Esegui backup ora</string>
+    <string name="backup_last">Ultimo backup: %s</string>
+    <string name="title_backup_restore">Ripristina</string>
+    <string name="summary_backup_restore">Scegli un backup e ripristinane le impostazioni</string>
+    <string name="backup_restore_choose">Scegli un backup</string>
+    <string name="backup_restore_title">Ripristinare le impostazioni?</string>
+    <string name="backup_found_title">Backup trovato</string>
+    <string name="backup_restore_message">Sostituire tutte le impostazioni attuali con il backup del %s?</string>
+    <string name="backup_restore_button">Ripristina</string>
+    <string name="backup_done">Impostazioni salvate</string>
+    <string name="backup_failed">Backup non riuscito</string>
+    <string name="backup_restored">Impostazioni ripristinate</string>
+    <string name="backup_restore_failed">Ripristino non riuscito</string>
+    <string name="backup_none_found">Nessun backup in questa cartella</string>
+    <string name="backup_no_picker">Nessun selettore di cartelle disponibile su questo dispositivo</string>
 </resources>
