@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Tema do teclado"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"teclado"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"voz"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Definições do Hacker\'s Keyboard</string>
+    <string name="title_keyboard_view_settings">Aparência do teclado</string>
+    <string name="title_keyboard_height_portrait">Altura do teclado, vertical</string>
+    <string name="title_keyboard_height_landscape">Altura do teclado, horizontal</string>
+    <string name="title_key_layout_options">Opções de disposição das teclas</string>
+    <string name="title_key_behavior_settings">Comportamento das teclas</string>
+    <string name="title_long_press_alternate_keys">Teclas alternativas (toque longo)</string>
+    <string name="title_suggested_punctuation">Pontuação sugerida</string>
+    <string name="title_input_mode_settings">Modo de introdução</string>
+    <string name="title_debugging">Depuração</string>
+    <string name="title_input_connection_details">Detalhes da ligação de introdução</string>
+    <string name="title_version">Versão</string>
+    <string name="title_swipe_gestures">Gestos de deslizar (experimental)</string>
+    <string name="title_hardware_key_actions">Ações das teclas físicas</string>
+    <string name="pref_screen_feedback_title">Resposta das teclas</string>
+    <string name="pref_screen_feedback_title_summary">Som, vibração, pré-visualização das teclas, etc.</string>
+    <string name="pref_screen_view_title">Tema e etiquetas</string>
+    <string name="pref_screen_view_title_summary">Tema e apresentação das etiquetas das teclas</string>
+    <string name="title_keyboard_mode_portrait">Modo do teclado, vertical</string>
+    <string name="title_keyboard_mode_landscape">Modo do teclado, horizontal</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Disposição Gingerbread com 4 filas</item>
+        <item>Disposição compacta com 5 filas (só QWERTY EUA!)</item>
+        <item>Disposição completa com 5 filas</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Substituir Ctrl-A (selecionar tudo)</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A está desativado. Use Ctrl-Alt-A ou ative-o nas definições.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Desativar Ctrl-A, usar Ctrl-Alt-A</item>
+        <item>Desativar Ctrl-A por completo</item>
+        <item>Usar Ctrl-A (sem substituição)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Código da tecla Ctrl</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Nenhum (ignorado sem outra tecla)</item>
+        <item>Ctrl esquerdo</item>
+        <item>Ctrl direito</item>
+    </string-array>
+    <string name="title_chording_alt_key">Código da tecla Alt</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Nenhum (ignorado sem outra tecla)</item>
+        <item>Alt esquerdo</item>
+        <item>Alt direito</item>
+    </string-array>
+    <string name="title_chording_meta_key">Código da tecla Meta</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Nenhum (ignorado sem outra tecla)</item>
+        <item>Meta esquerdo</item>
+        <item>Meta direito</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Sugestões na horizontal</string>
+    <string name="summary_suggestions_in_landscape_true">Igual à vertical</string>
+    <string name="summary_suggestions_in_landscape_false">Ocultar sugestões na horizontal</string>
+    <string name="title_fullscreen_override">Editor em ecrã inteiro na horizontal</string>
+    <string name="summary_fullscreen_override_true">Desativado, vista normal</string>
+    <string name="summary_fullscreen_override_false">Ativado em dispositivos pequenos</string>
+    <string name="title_force_keyboard_on">Mostrar teclado no ecrã</string>
+    <string name="summary_force_keyboard_on_true">Sempre</string>
+    <string name="summary_force_keyboard_on_false">Quando não há teclado físico</string>
+    <string name="title_keyboard_notification">Notificação permanente</string>
+    <string name="summary_keyboard_notification_true">Toque na notificação para abrir o teclado</string>
+    <string name="summary_keyboard_notification_false">Sem notificação</string>
+    <string name="title_application_category">Definições por aplicação</string>
+    <string name="title_connectbot_tab_hack">Tecla Tab para o ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Ativar solução de compatibilidade</string>
+    <string name="summary_connectbot_tab_hack_false">Enviar uma tecla Tab normal</string>
+    <string name="title_caps_lock">Toque duplo em Shift</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Bloqueio de Shift (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Aplicar o bloqueio de Shift às teclas modificadoras?</string>
+    <string name="summary_shift_lock_modifiers_true">Sim, incluindo as setas</string>
+    <string name="summary_shift_lock_modifiers_false">Não, só às teclas normais</string>
+    <string name="title_hint_mode">Etiquetas das teclas alternativas</string>
+    <string-array name="hint_modes">
+        <item>Ocultar etiquetas</item>
+        <item>Mostrar pontuação ASCII</item>
+        <item>Mostrar todas as etiquetas</item>
+    </string-array>
+    <string name="title_touch_pos">Depurar posição do toque</string>
+    <string name="summary_touch_pos_true">Mostrar onde o ecrã foi tocado</string>
+    <string name="summary_touch_pos_false">Desativado</string>
+    <string name="title_slide_keys">Teclas ao deslizar</string>
+    <string-array name="slide_keys_entries">
+        <item>Ignorar teclas ao deslizar (recomendado)</item>
+        <item>Enviar a primeira tecla tocada</item>
+        <item>Enviar a última tecla tocada</item>
+        <item>Enviar a primeira e a última tecla</item>
+        <item>Enviar todas as teclas tocadas ao deslizar</item>
+    </string-array>
+    <string name="percent">por cento</string>
+    <string name="title_top_row_scale">Altura da 5.ª fila</string>
+    <string name="title_label_scale">Tamanho das etiquetas das teclas</string>
+    <string name="title_candidate_scale">Tamanho das sugestões</string>
+    <string name="title_vibrate_len">Duração da vibração</string>
+    <string name="title_click_volume">Volume do clique das teclas</string>
+    <string name="title_click_method">Controlo do volume do clique</string>
+    <string-array name="click_method_entries">
+        <item>Predefinição do sistema (ignorar volume do clique)</item>
+        <item>Volume do clique fixo</item>
+        <item>Seguir o volume multimédia</item>
+        <item>Inverso do volume multimédia</item>
+    </string-array>
+    <string name="title_popup_duration">Duração da pré-visualização</string>
+    <string name="title_long_press_duration">Duração do toque longo</string>
+    <string name="title_render_mode">Método de desenho</string>
+    <string name="render_mode_unavailable">(não é possível alterar neste dispositivo)</string>
+    <string-array name="render_mode_entries">
+        <item>Desenho direto (poupa memória)</item>
+        <item>Buffer por software (predefinição)</item>
+        <item>Aceleração por hardware (experimental)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Gestos e ações das teclas</string>
+    <string name="pref_screen_actions_title_summary">Ações para gestos de deslizar e teclas físicas</string>
+    <string name="title_swipe_up">Deslizar para cima</string>
+    <string name="title_swipe_down">Deslizar para baixo</string>
+    <string name="title_swipe_left">Deslizar para a esquerda</string>
+    <string name="title_swipe_right">Deslizar para a direita</string>
+    <string name="title_vol_up">Aumentar volume</string>
+    <string name="title_vol_down">Diminuir volume</string>
+    <string-array name="swipe_action_entries">
+        <item>(nenhuma ação)</item>
+        <item>Fechar o teclado</item>
+        <item>Mostrar/ocultar fila extra</item>
+        <item>Abrir definições</item>
+        <item>Mostrar/ocultar sugestões</item>
+        <item>Introdução por voz</item>
+        <item>Mudar disposição</item>
+        <item>Aumentar altura</item>
+        <item>Diminuir altura</item>
+        <item>Idioma anterior</item>
+        <item>Idioma seguinte</item>
+    </string-array>
+    <string name="title_popup_content">Conteúdodominiteclado</string>
+    <string-array name="popup_content_entries">
+        <item>Sem miniteclado</item>
+        <item>Sem miniteclado, repetição automática</item>
+        <item>Só especiais: 3 ⇒ ³, e ⇒ é</item>
+        <item>Com Shift: 3 ⇒ #³, e ⇒ é</item>
+        <item>Com maiúscula: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Com a própria tecla: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">A introdução por voz não está disponível nesta versão.</string>
+    <string name="recorrect_warning">Nota: a recorreção não funciona bem antes do Gingerbread porque o sistema não a suporta.</string>
+    <string name="no_market_warning">Não é possível abrir a Play Store.</string>
+    <string name="main_setup_configure_imes">Ativar teclado</string>
+    <string name="main_setup_set_ime">Escolher método de introdução</string>
+    <string name="main_setup_get_dicts">Mais</string>
+    <string name="main_setup_input_lang">Idiomas de introdução</string>
+    <string name="main_setup_settings">Definições</string>
+    <string name="main_setup_test">Testar</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Ativar o Hacker's Keyboard</h2>
+
+        <p>O <i>Hacker's Keyboard</i> adiciona um novo método de introdução ao Android. Está <b>desativado por predefinição</b> e, por segurança, o Android não permite que as apps alterem as definições de introdução. Siga estes passos para o ativar.<p>
+
+        <h3>Adicionar o teclado à lista de métodos de introdução:</h3>
+        <blockquote>
+          <p>&#8226; Abra as definições de introdução do sistema com o botão <b>Ativar teclado</b> acima.</p>
+          <p>&#8226; Procure o <i>Hacker's Keyboard</i> na lista e ative-o.</p>
+          <p>&#8226; Confirme o aviso do sistema. Aparece sempre ao ativar um teclado de terceiros.</p>
+          <p>&#8226; Toque em <i>Voltar</i> para regressar a esta página.</p>
+        </blockquote>
+
+        <h3>Escolher o método de introdução ativo:</h3>
+        <blockquote>
+          <p>&#8226; Toque no botão <b>Escolher método de introdução</b> acima.</p>
+          <p>&#8226; Selecione o <i>Hacker's Keyboard</i> na lista.</p>
+        </blockquote>
+
+        <h3>Opcional: escolher os idiomas de introdução:</h3>
+        <blockquote>
+          <p>&#8226; Toque em <b>Idiomas de introdução</b> acima para escolher as disposições de teclado. É <b>necessário</b> para usar um idioma ou disposição diferente do idioma do sistema.</p>
+          <p>&#8226; Toque em <i>Voltar</i> para regressar a esta página.</p>
+          <p>&#8226; Ao escrever, deslize a barra de espaço na horizontal para mudar entre as disposições escolhidas.</p>
+        </blockquote>
+
+        <h2>Sobre o Hacker's Keyboard NG</h2>
+        <p>Esta é uma versão pessoal e modernizada do <i>Hacker's Keyboard</i> de Klaus Weidner, mantida por Jean-Pierre Rasquin (Yank555.lu). O original não é atualizado desde 2019; o NG mantém o teclado a funcionar nas versões atuais do Android e acrescenta novas funções: um painel de emoji com pesquisa, um modo e-ink, o tema Plain Black, cópia de segurança e restauro das definições, e traduções.</p>
+
+        <h2>Mais informações</h2>
+        <p>Consulte a <a href='https://github.com/klausw/hackerskeyboard'>página do projeto</a> para mais informações, incluindo o guia, o registo de problemas e o grupo de discussão.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Testar</string>
+    <string name="notification_action_settings">Definições</string>
+    <string name="title_app_language">Idioma da app</string>
+    <string name="app_language_system">Idioma do sistema</string>
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">A tecla de definições abre</string>
+    <string-array name="settings_key_action_entries">
+        <item>Definições</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Tom de pele dos emoji</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Predefinição (amarelo)</item>
+        <item>Claro</item>
+        <item>Médio-claro</item>
+        <item>Médio</item>
+        <item>Médio-escuro</item>
+        <item>Escuro</item>
+    </string-array>
+    <string name="emoji_search_hint">Pesquisar emoji</string>
+    <string name="emoji_remove_recent">Remover</string>
+    <string name="emoji_no_results">Nenhum emoji encontrado</string>
+    <string name="title_eink_mode">Modo e-ink</string>
+    <string name="summary_eink_mode">Teclas a preto e branco, sem pré-visualização nem animações. Substitui o tema.</string>
+    <string name="title_backup_settings">Cópia de segurança e restauro</string>
+    <string name="summary_backup_settings">Guardar as definições numa pasta e restaurá-las, p. ex. após reinstalar</string>
+    <string name="title_backup_folder">Pasta das cópias</string>
+    <string name="backup_folder_none">Não definida. Toque para escolher uma pasta (memória interna ou cartão SD)</string>
+    <string name="title_backup_auto">Cópia após alterações</string>
+    <string name="summary_backup_auto">Cópia cerca de um minuto depois de alterar as definições</string>
+    <string name="title_backup_keep">Cópias noturnas a manter</string>
+    <string name="title_backup_daily">Cópia noturna</string>
+    <string name="title_backup_time">Hora da cópia</string>
+    <string name="title_backup_keep_auto">Cópias após alterações a manter</string>
+    <string name="backup_kind_nightly">noturna</string>
+    <string name="backup_kind_manual">manual</string>
+    <string name="backup_kind_auto">auto</string>
+    <string name="title_backup_now">Fazer cópia agora</string>
+    <string name="backup_last">Última cópia: %s</string>
+    <string name="title_backup_restore">Restaurar</string>
+    <string name="summary_backup_restore">Escolher uma cópia e restaurar as definições</string>
+    <string name="backup_restore_choose">Escolher uma cópia</string>
+    <string name="backup_restore_title">Restaurar as definições?</string>
+    <string name="backup_found_title">Cópia encontrada</string>
+    <string name="backup_restore_message">Substituir todas as definições atuais pela cópia de %s?</string>
+    <string name="backup_restore_button">Restaurar</string>
+    <string name="backup_done">Definições guardadas</string>
+    <string name="backup_failed">Falha na cópia</string>
+    <string name="backup_restored">Definições restauradas</string>
+    <string name="backup_restore_failed">Falha no restauro</string>
+    <string name="backup_none_found">Nenhuma cópia nesta pasta</string>
+    <string name="backup_no_picker">Nenhum seletor de pastas disponível neste dispositivo</string>
 </resources>

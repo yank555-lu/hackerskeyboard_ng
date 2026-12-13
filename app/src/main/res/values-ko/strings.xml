@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"키보드 테마"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"키보드"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"음성"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Hacker\'s Keyboard 설정</string>
+    <string name="title_keyboard_view_settings">키보드 보기</string>
+    <string name="title_keyboard_height_portrait">키보드 높이, 세로</string>
+    <string name="title_keyboard_height_landscape">키보드 높이, 가로</string>
+    <string name="title_key_layout_options">키 배열 옵션</string>
+    <string name="title_key_behavior_settings">키 동작</string>
+    <string name="title_long_press_alternate_keys">대체 키(길게 누르기)</string>
+    <string name="title_suggested_punctuation">추천 문장 부호</string>
+    <string name="title_input_mode_settings">입력 모드</string>
+    <string name="title_debugging">디버깅</string>
+    <string name="title_input_connection_details">입력 연결 세부 정보</string>
+    <string name="title_version">버전</string>
+    <string name="title_swipe_gestures">스와이프 제스처(실험적)</string>
+    <string name="title_hardware_key_actions">하드웨어 키 동작</string>
+    <string name="pref_screen_feedback_title">키 피드백</string>
+    <string name="pref_screen_feedback_title_summary">소리, 진동, 키 미리보기 등</string>
+    <string name="pref_screen_view_title">테마 및 라벨</string>
+    <string name="pref_screen_view_title_summary">테마 및 키 라벨 표시</string>
+    <string name="title_keyboard_mode_portrait">키보드 모드, 세로</string>
+    <string name="title_keyboard_mode_landscape">키보드 모드, 가로</string>
+    <string-array name="keyboard_mode_entries">
+        <item>4줄 Gingerbread 배열</item>
+        <item>5줄 간단 배열(US QWERTY 전용!)</item>
+        <item>5줄 전체 배열</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Ctrl-A(모두 선택) 대체</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A가 꺼져 있습니다. Ctrl-Alt-A를 사용하거나 설정에서 켜세요.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Ctrl-A 끄고 Ctrl-Alt-A 사용</item>
+        <item>Ctrl-A 완전히 끄기</item>
+        <item>Ctrl-A 사용(대체 안 함)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Ctrl 키 코드</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>없음(다른 키 없으면 무시)</item>
+        <item>왼쪽 Ctrl</item>
+        <item>오른쪽 Ctrl</item>
+    </string-array>
+    <string name="title_chording_alt_key">Alt 키 코드</string>
+    <string-array name="chording_alt_key_entries">
+        <item>없음(다른 키 없으면 무시)</item>
+        <item>왼쪽 Alt</item>
+        <item>오른쪽 Alt</item>
+    </string-array>
+    <string name="title_chording_meta_key">Meta 키 코드</string>
+    <string-array name="chording_meta_key_entries">
+        <item>없음(다른 키 없으면 무시)</item>
+        <item>왼쪽 Meta</item>
+        <item>오른쪽 Meta</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">가로 모드 추천 단어</string>
+    <string name="summary_suggestions_in_landscape_true">세로 모드와 동일</string>
+    <string name="summary_suggestions_in_landscape_false">가로 모드에서 추천 숨기기</string>
+    <string name="title_fullscreen_override">가로 모드 전체 화면 편집기</string>
+    <string name="summary_fullscreen_override_true">꺼짐, 일반 보기</string>
+    <string name="summary_fullscreen_override_false">작은 기기에서 켜짐</string>
+    <string name="title_force_keyboard_on">화면 키보드 표시</string>
+    <string name="summary_force_keyboard_on_true">항상</string>
+    <string name="summary_force_keyboard_on_false">하드웨어 키보드가 없을 때</string>
+    <string name="title_keyboard_notification">고정 알림</string>
+    <string name="summary_keyboard_notification_true">알림을 탭하면 키보드가 열림</string>
+    <string name="summary_keyboard_notification_false">알림 없음</string>
+    <string name="title_application_category">앱별 설정</string>
+    <string name="title_connectbot_tab_hack">ConnectBot용 Tab 키</string>
+    <string name="summary_connectbot_tab_hack_true">호환성 해결책 사용</string>
+    <string name="summary_connectbot_tab_hack_false">일반 Tab 키 전송</string>
+    <string name="title_caps_lock">Shift 두 번 탭</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">보조 키에도 Shift Lock을 적용할까요?</string>
+    <string name="summary_shift_lock_modifiers_true">예, 화살표 키 포함</string>
+    <string name="summary_shift_lock_modifiers_false">아니요, 일반 키만</string>
+    <string name="title_hint_mode">대체 키 라벨</string>
+    <string-array name="hint_modes">
+        <item>라벨 숨기기</item>
+        <item>ASCII 문장 부호 표시</item>
+        <item>모든 라벨 표시</item>
+    </string-array>
+    <string name="title_touch_pos">터치 위치 디버그</string>
+    <string name="summary_touch_pos_true">화면에서 터치한 위치 표시</string>
+    <string name="summary_touch_pos_false">끄기</string>
+    <string name="title_slide_keys">밀 때의 키</string>
+    <string-array name="slide_keys_entries">
+        <item>밀 때 키 무시(권장)</item>
+        <item>처음 터치한 키 전송</item>
+        <item>마지막 터치한 키 전송</item>
+        <item>처음과 마지막 키 전송</item>
+        <item>미는 동안 터치한 모든 키 전송</item>
+    </string-array>
+    <string name="percent">퍼센트</string>
+    <string name="title_top_row_scale">5번째 줄 높이</string>
+    <string name="title_label_scale">키 라벨 크기</string>
+    <string name="title_candidate_scale">추천 단어 크기</string>
+    <string name="title_vibrate_len">진동 시간</string>
+    <string name="title_click_volume">키 클릭 음량</string>
+    <string name="title_click_method">클릭 음량 제어</string>
+    <string-array name="click_method_entries">
+        <item>시스템 기본값(클릭 음량 무시)</item>
+        <item>고정 클릭 음량</item>
+        <item>미디어 음량 따르기</item>
+        <item>미디어 음량 반대</item>
+    </string-array>
+    <string name="title_popup_duration">미리보기 시간</string>
+    <string name="title_long_press_duration">길게 누르기 시간</string>
+    <string name="title_render_mode">그리기 방식</string>
+    <string name="render_mode_unavailable">(이 기기에서는 변경 불가)</string>
+    <string-array name="render_mode_entries">
+        <item>직접 그리기(메모리 절약)</item>
+        <item>소프트웨어 버퍼(기본값)</item>
+        <item>하드웨어 가속(실험적)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">제스처 및 키 동작</string>
+    <string name="pref_screen_actions_title_summary">스와이프 제스처와 하드웨어 키 동작</string>
+    <string name="title_swipe_up">위로 스와이프</string>
+    <string name="title_swipe_down">아래로 스와이프</string>
+    <string name="title_swipe_left">왼쪽으로 스와이프</string>
+    <string name="title_swipe_right">오른쪽으로 스와이프</string>
+    <string name="title_vol_up">볼륨 높이기</string>
+    <string name="title_vol_down">볼륨 낮추기</string>
+    <string-array name="swipe_action_entries">
+        <item>(동작 없음)</item>
+        <item>키보드 닫기</item>
+        <item>추가 줄 표시/숨기기</item>
+        <item>설정 열기</item>
+        <item>추천 표시/숨기기</item>
+        <item>음성 입력</item>
+        <item>키보드 배열 전환</item>
+        <item>높이 늘리기</item>
+        <item>높이 줄이기</item>
+        <item>이전 언어</item>
+        <item>다음 언어</item>
+    </string-array>
+    <string name="title_popup_content">미니 키보드 내용</string>
+    <string-array name="popup_content_entries">
+        <item>미니 키보드 없음</item>
+        <item>미니 키보드 없음, 자동 반복</item>
+        <item>특수 문자만: 3 ⇒ ³, e ⇒ é</item>
+        <item>Shift 포함: 3 ⇒ #³, e ⇒ é</item>
+        <item>대문자 포함: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>키 자체 포함: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">이 버전에서는 음성 입력을 사용할 수 없습니다.</string>
+    <string name="recorrect_warning">참고: 시스템이 지원하지 않아 Gingerbread 이전에서는 다시 고치기가 제대로 작동하지 않습니다.</string>
+    <string name="no_market_warning">Play 스토어를 열 수 없습니다.</string>
+    <string name="main_setup_configure_imes">키보드 사용</string>
+    <string name="main_setup_set_ime">입력 방법 선택</string>
+    <string name="main_setup_get_dicts">더보기</string>
+    <string name="main_setup_input_lang">입력 언어</string>
+    <string name="main_setup_settings">설정</string>
+    <string name="main_setup_test">테스트</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Hacker's Keyboard 사용 설정</h2>
+
+        <p><i>Hacker's Keyboard</i>는 Android에 새 입력 방법을 추가합니다. <b>기본적으로 꺼져 있으며</b>, 보안상 Android는 앱이 입력 설정을 바꾸지 못하게 합니다. 아래 단계에 따라 켜세요.<p>
+
+        <h3>입력 방법 목록에 키보드 추가:</h3>
+        <blockquote>
+          <p>&#8226; 위의 <b>키보드 사용</b> 버튼으로 시스템 입력 설정을 엽니다.</p>
+          <p>&#8226; 목록에서 <i>Hacker's Keyboard</i>를 찾아 켭니다.</p>
+          <p>&#8226; 시스템 경고를 확인합니다. 타사 키보드를 켤 때 항상 표시됩니다.</p>
+          <p>&#8226; <i>뒤로</i>를 눌러 이 페이지로 돌아옵니다.</p>
+        </blockquote>
+
+        <h3>사용할 입력 방법 선택:</h3>
+        <blockquote>
+          <p>&#8226; 위의 <b>입력 방법 선택</b> 버튼을 누릅니다.</p>
+          <p>&#8226; 목록에서 <i>Hacker's Keyboard</i>를 선택합니다.</p>
+        </blockquote>
+
+        <h3>선택 사항: 입력 언어 선택:</h3>
+        <blockquote>
+          <p>&#8226; 위의 <b>입력 언어</b>를 눌러 키보드 배열을 선택합니다. 시스템 언어가 아닌 언어나 배열을 쓰려면 <b>꼭 필요합니다</b>.</p>
+          <p>&#8226; <i>뒤로</i>를 눌러 이 페이지로 돌아옵니다.</p>
+          <p>&#8226; 입력 중에 스페이스바를 가로로 밀어 선택한 배열 사이를 전환합니다.</p>
+        </blockquote>
+
+        <h2>Hacker's Keyboard NG 정보</h2>
+        <p>이 앱은 Klaus Weidner의 <i>Hacker's Keyboard</i>를 Jean-Pierre Rasquin (Yank555.lu)이 개인적으로 현대화해 관리하는 버전입니다. 원본은 2019년 이후 업데이트되지 않았습니다. NG는 최신 Android에서 키보드가 작동하도록 유지하고 새 기능을 더합니다: 검색이 되는 이모티콘 패널, E-ink 모드, Plain Black 테마, 설정 백업 및 복원, 그리고 번역입니다.</p>
+
+        <h2>추가 정보</h2>
+        <p>가이드, 이슈 트래커, 토론 그룹 등 자세한 내용은 <a href='https://github.com/klausw/hackerskeyboard'>프로젝트 페이지</a>를 참고하세요.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">테스트</string>
+    <string name="notification_action_settings">설정</string>
+    <string name="title_app_language">앱 언어</string>
+    <string name="app_language_system">시스템 언어</string>
+    <string name="title_emoji_settings">이모티콘</string>
+    <string name="title_settings_key_action">설정 키로 열기</string>
+    <string-array name="settings_key_action_entries">
+        <item>설정</item>
+        <item>이모티콘</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">이모티콘 피부색</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>기본(노란색)</item>
+        <item>밝은 톤</item>
+        <item>중간 밝은 톤</item>
+        <item>중간 톤</item>
+        <item>중간 어두운 톤</item>
+        <item>어두운 톤</item>
+    </string-array>
+    <string name="emoji_search_hint">이모티콘 검색</string>
+    <string name="emoji_remove_recent">삭제</string>
+    <string name="emoji_no_results">이모티콘이 없습니다</string>
+    <string name="title_eink_mode">E-ink 모드</string>
+    <string name="summary_eink_mode">흑백 키, 키 미리보기와 애니메이션 없음. 테마를 대신합니다.</string>
+    <string name="title_backup_settings">백업 및 복원</string>
+    <string name="summary_backup_settings">설정을 폴더에 저장하고 재설치 후 등에 복원합니다</string>
+    <string name="title_backup_folder">백업 폴더</string>
+    <string name="backup_folder_none">설정되지 않음. 탭하여 폴더 선택(내부 저장소 또는 SD 카드)</string>
+    <string name="title_backup_auto">변경 후 백업</string>
+    <string name="summary_backup_auto">설정 변경 후 약 1분 뒤 백업</string>
+    <string name="title_backup_keep">보관할 야간 백업 수</string>
+    <string name="title_backup_daily">야간 백업</string>
+    <string name="title_backup_time">백업 시간</string>
+    <string name="title_backup_keep_auto">보관할 변경 후 백업 수</string>
+    <string name="backup_kind_nightly">야간</string>
+    <string name="backup_kind_manual">수동</string>
+    <string name="backup_kind_auto">자동</string>
+    <string name="title_backup_now">지금 백업</string>
+    <string name="backup_last">마지막 백업: %s</string>
+    <string name="title_backup_restore">복원</string>
+    <string name="summary_backup_restore">백업을 선택해 설정을 복원합니다</string>
+    <string name="backup_restore_choose">백업 선택</string>
+    <string name="backup_restore_title">설정을 복원할까요?</string>
+    <string name="backup_found_title">백업을 찾았습니다</string>
+    <string name="backup_restore_message">현재 설정을 모두 %s 백업으로 바꿀까요?</string>
+    <string name="backup_restore_button">복원</string>
+    <string name="backup_done">설정을 백업했습니다</string>
+    <string name="backup_failed">백업 실패</string>
+    <string name="backup_restored">설정을 복원했습니다</string>
+    <string name="backup_restore_failed">복원 실패</string>
+    <string name="backup_none_found">이 폴더에 백업이 없습니다</string>
+    <string name="backup_no_picker">이 기기에는 폴더 선택기가 없습니다</string>
 </resources>

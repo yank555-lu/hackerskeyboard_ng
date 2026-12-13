@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Näppäimistön teema"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"näppäimistö"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"ääni"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Hacker\'s Keyboardin asetukset</string>
+    <string name="title_keyboard_view_settings">Näppäimistön ulkoasu</string>
+    <string name="title_keyboard_height_portrait">Näppäimistön korkeus, pysty</string>
+    <string name="title_keyboard_height_landscape">Näppäimistön korkeus, vaaka</string>
+    <string name="title_key_layout_options">Näppäinasettelun asetukset</string>
+    <string name="title_key_behavior_settings">Näppäinten toiminta</string>
+    <string name="title_long_press_alternate_keys">Vaihtoehtoiset näppäimet (pitkä painallus)</string>
+    <string name="title_suggested_punctuation">Ehdotetut välimerkit</string>
+    <string name="title_input_mode_settings">Syöttötila</string>
+    <string name="title_debugging">Vianetsintä</string>
+    <string name="title_input_connection_details">Syöttöyhteyden tiedot</string>
+    <string name="title_version">Versio</string>
+    <string name="title_swipe_gestures">Pyyhkäisyeleet (kokeellinen)</string>
+    <string name="title_hardware_key_actions">Fyysisten näppäinten toiminnot</string>
+    <string name="pref_screen_feedback_title">Näppäinpalaute</string>
+    <string name="pref_screen_feedback_title_summary">Ääni, värinä, näppäinten esikatselu ym.</string>
+    <string name="pref_screen_view_title">Teema ja merkinnät</string>
+    <string name="pref_screen_view_title_summary">Teema ja näppäinmerkintöjen näyttö</string>
+    <string name="title_keyboard_mode_portrait">Näppäimistötila, pysty</string>
+    <string name="title_keyboard_mode_landscape">Näppäimistötila, vaaka</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Gingerbread-asettelu, 4 riviä</item>
+        <item>Tiivis asettelu, 5 riviä (vain US QWERTY!)</item>
+        <item>Täysi asettelu, 5 riviä</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Ctrl-A:n (valitse kaikki) korvaus</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A on pois käytöstä. Käytä Ctrl-Alt-A:ta tai ota se käyttöön asetuksista.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Poista Ctrl-A käytöstä, käytä Ctrl-Alt-A:ta</item>
+        <item>Poista Ctrl-A kokonaan käytöstä</item>
+        <item>Käytä Ctrl-A:ta (ei korvausta)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Ctrl-näppäimen koodi</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Ei mitään (ohitetaan ilman muuta näppäintä)</item>
+        <item>Vasen Ctrl</item>
+        <item>Oikea Ctrl</item>
+    </string-array>
+    <string name="title_chording_alt_key">Alt-näppäimen koodi</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Ei mitään (ohitetaan ilman muuta näppäintä)</item>
+        <item>Vasen Alt</item>
+        <item>Oikea Alt</item>
+    </string-array>
+    <string name="title_chording_meta_key">Meta-näppäimen koodi</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Ei mitään (ohitetaan ilman muuta näppäintä)</item>
+        <item>Vasen Meta</item>
+        <item>Oikea Meta</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Ehdotukset vaakatilassa</string>
+    <string name="summary_suggestions_in_landscape_true">Kuten pystytilassa</string>
+    <string name="summary_suggestions_in_landscape_false">Piilota ehdotukset vaakatilassa</string>
+    <string name="title_fullscreen_override">Koko näytön muokkain vaakatilassa</string>
+    <string name="summary_fullscreen_override_true">Pois, tavallinen näkymä</string>
+    <string name="summary_fullscreen_override_false">Käytössä pienillä laitteilla</string>
+    <string name="title_force_keyboard_on">Näytä näyttönäppäimistö</string>
+    <string name="summary_force_keyboard_on_true">Aina</string>
+    <string name="summary_force_keyboard_on_false">Kun fyysistä näppäimistöä ei ole</string>
+    <string name="title_keyboard_notification">Pysyvä ilmoitus</string>
+    <string name="summary_keyboard_notification_true">Avaa näppäimistö napauttamalla ilmoitusta</string>
+    <string name="summary_keyboard_notification_false">Ei ilmoitusta</string>
+    <string name="title_application_category">Sovelluskohtaiset asetukset</string>
+    <string name="title_connectbot_tab_hack">Sarkain-näppäin ConnectBotille</string>
+    <string name="summary_connectbot_tab_hack_true">Ota yhteensopivuuskorjaus käyttöön</string>
+    <string name="summary_connectbot_tab_hack_false">Lähetä tavallinen sarkain</string>
+    <string name="title_caps_lock">Vaihtonäppäimen kaksoisnapautus</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Koskeeko Shift Lock muokkausnäppäimiä?</string>
+    <string name="summary_shift_lock_modifiers_true">Kyllä, myös nuolinäppäimiä</string>
+    <string name="summary_shift_lock_modifiers_false">Ei, vain tavallisia näppäimiä</string>
+    <string name="title_hint_mode">Vaihtoehtoisten näppäinten merkinnät</string>
+    <string-array name="hint_modes">
+        <item>Piilota merkinnät</item>
+        <item>Näytä ASCII-välimerkit</item>
+        <item>Näytä kaikki merkinnät</item>
+    </string-array>
+    <string name="title_touch_pos">Kosketuskohdan vianetsintä</string>
+    <string name="summary_touch_pos_true">Näytä, mihin näyttöä kosketettiin</string>
+    <string name="summary_touch_pos_false">Pois</string>
+    <string name="title_slide_keys">Näppäimet liu\'utettaessa</string>
+    <string-array name="slide_keys_entries">
+        <item>Ohita näppäimet liu\'utettaessa (suositus)</item>
+        <item>Lähetä ensimmäinen kosketettu näppäin</item>
+        <item>Lähetä viimeinen kosketettu näppäin</item>
+        <item>Lähetä ensimmäinen ja viimeinen näppäin</item>
+        <item>Lähetä kaikki liu\'utuksen aikana kosketetut näppäimet</item>
+    </string-array>
+    <string name="percent">prosenttia</string>
+    <string name="title_top_row_scale">5. rivin korkeus</string>
+    <string name="title_label_scale">Näppäinmerkintöjen koko</string>
+    <string name="title_candidate_scale">Ehdotusten koko</string>
+    <string name="title_vibrate_len">Värinän kesto</string>
+    <string name="title_click_volume">Näppäinnapsautuksen äänenvoimakkuus</string>
+    <string name="title_click_method">Napsautuksen äänenvoimakkuuden hallinta</string>
+    <string-array name="click_method_entries">
+        <item>Järjestelmän oletus (ohita napsautuksen voimakkuus)</item>
+        <item>Kiinteä napsautuksen voimakkuus</item>
+        <item>Seuraa median äänenvoimakkuutta</item>
+        <item>Käänteinen median äänenvoimakkuus</item>
+    </string-array>
+    <string name="title_popup_duration">Esikatselun kesto</string>
+    <string name="title_long_press_duration">Pitkän painalluksen kesto</string>
+    <string name="title_render_mode">Piirtotapa</string>
+    <string name="render_mode_unavailable">(ei muutettavissa tällä laitteella)</string>
+    <string-array name="render_mode_entries">
+        <item>Suora piirto (säästää muistia)</item>
+        <item>Ohjelmistopuskuri (oletus)</item>
+        <item>Laitteistokiihdytys (kokeellinen)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Eleet ja näppäintoiminnot</string>
+    <string name="pref_screen_actions_title_summary">Pyyhkäisyeleiden ja fyysisten näppäinten toiminnot</string>
+    <string name="title_swipe_up">Pyyhkäisy ylös</string>
+    <string name="title_swipe_down">Pyyhkäisy alas</string>
+    <string name="title_swipe_left">Pyyhkäisy vasemmalle</string>
+    <string name="title_swipe_right">Pyyhkäisy oikealle</string>
+    <string name="title_vol_up">Äänenvoimakkuus ylös</string>
+    <string name="title_vol_down">Äänenvoimakkuus alas</string>
+    <string-array name="swipe_action_entries">
+        <item>(ei toimintoa)</item>
+        <item>Sulje näppäimistö</item>
+        <item>Näytä/piilota lisärivi</item>
+        <item>Avaa asetukset</item>
+        <item>Näytä/piilota ehdotukset</item>
+        <item>Puhesyöte</item>
+        <item>Vaihda näppäimistöasettelua</item>
+        <item>Korkeammaksi</item>
+        <item>Matalammaksi</item>
+        <item>Edellinen kieli</item>
+        <item>Seuraava kieli</item>
+    </string-array>
+    <string name="title_popup_content">Mininäppäimistön sisältö</string>
+    <string-array name="popup_content_entries">
+        <item>Ei mininäppäimistöä</item>
+        <item>Ei mininäppäimistöä, automaattinen toisto</item>
+        <item>Vain erikoismerkit: 3 ⇒ ³, e ⇒ é</item>
+        <item>Vaihtonäppäimen kanssa: 3 ⇒ #³, e ⇒ é</item>
+        <item>Isolla kirjaimella: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Näppäimen itsensä kanssa: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">Puhesyöte ei ole käytettävissä tässä versiossa.</string>
+    <string name="recorrect_warning">Huom: uudelleenkorjaus ei toimi oikein ennen Gingerbreadia, koska järjestelmä ei tue sitä.</string>
+    <string name="no_market_warning">Play Kauppaa ei voi avata.</string>
+    <string name="main_setup_configure_imes">Ota näppäimistö käyttöön</string>
+    <string name="main_setup_set_ime">Valitse syöttötapa</string>
+    <string name="main_setup_get_dicts">Lisää</string>
+    <string name="main_setup_input_lang">Syöttökielet</string>
+    <string name="main_setup_settings">Asetukset</string>
+    <string name="main_setup_test">Testaa</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Hacker's Keyboardin käyttöönotto</h2>
+
+        <p><i>Hacker's Keyboard</i> lisää Androidiin uuden syöttötavan. Se on <b>oletuksena pois käytöstä</b>, eikä Android turvallisuussyistä salli sovellusten muuttaa syöttöasetuksia. Ota se käyttöön seuraavasti.<p>
+
+        <h3>Lisää näppäimistö syöttötapojen luetteloon:</h3>
+        <blockquote>
+          <p>&#8226; Avaa järjestelmän syöttöasetukset yllä olevalla <b>Ota näppäimistö käyttöön</b> -painikkeella.</p>
+          <p>&#8226; Etsi <i>Hacker's Keyboard</i> luettelosta ja ota se käyttöön.</p>
+          <p>&#8226; Hyväksy järjestelmän varoitus. Se näytetään aina, kun kolmannen osapuolen näppäimistö otetaan käyttöön.</p>
+          <p>&#8226; Palaa tälle sivulle <i>Takaisin</i>-painikkeella.</p>
+        </blockquote>
+
+        <h3>Valitse käytössä oleva syöttötapa:</h3>
+        <blockquote>
+          <p>&#8226; Paina yllä olevaa <b>Valitse syöttötapa</b> -painiketta.</p>
+          <p>&#8226; Valitse luettelosta <i>Hacker's Keyboard</i>.</p>
+        </blockquote>
+
+        <h3>Valinnainen: valitse syöttökielet:</h3>
+        <blockquote>
+          <p>&#8226; Valitse näppäimistöasettelut yllä olevalla <b>Syöttökielet</b>-painikkeella. Tämä on <b>pakollista</b>, jos haluat käyttää muuta kieltä tai asettelua kuin järjestelmän kieltä.</p>
+          <p>&#8226; Palaa tälle sivulle <i>Takaisin</i>-painikkeella.</p>
+          <p>&#8226; Kirjoittaessasi voit vaihtaa valittujen asettelujen välillä pyyhkäisemällä välilyöntinäppäintä vaakasuunnassa.</p>
+        </blockquote>
+
+        <h2>Tietoja Hacker's Keyboard NG:stä</h2>
+        <p>Tämä on Klaus Weidnerin <i>Hacker's Keyboardin</i> henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre Rasquin (Yank555.lu). Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: emojipaneelin hakuineen, e-ink-tilan, Plain Black -teeman, asetusten varmuuskopioinnin ja palautuksen sekä käännöksiä.</p>
+
+        <h2>Lisätietoja</h2>
+        <p>Lisätietoja, kuten käyttöopas, vikaseuranta ja keskusteluryhmä, löytyy <a href='https://github.com/klausw/hackerskeyboard'>projektin sivulta</a>.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Testaa</string>
+    <string name="notification_action_settings">Asetukset</string>
+    <string name="title_app_language">Sovelluksen kieli</string>
+    <string name="app_language_system">Järjestelmän kieli</string>
+    <string name="title_emoji_settings">Emojit</string>
+    <string name="title_settings_key_action">Asetusnäppäin avaa</string>
+    <string-array name="settings_key_action_entries">
+        <item>Asetukset</item>
+        <item>Emojit</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Emojien ihonväri</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Oletus (keltainen)</item>
+        <item>Vaalea</item>
+        <item>Keskivaalea</item>
+        <item>Keskisävy</item>
+        <item>Keskitumma</item>
+        <item>Tumma</item>
+    </string-array>
+    <string name="emoji_search_hint">Hae emojia</string>
+    <string name="emoji_remove_recent">Poista</string>
+    <string name="emoji_no_results">Emojeja ei löytynyt</string>
+    <string name="title_eink_mode">E-ink-tila</string>
+    <string name="summary_eink_mode">Mustavalkoiset näppäimet, ei esikatselua eikä animaatioita. Korvaa teeman.</string>
+    <string name="title_backup_settings">Varmuuskopiointi ja palautus</string>
+    <string name="summary_backup_settings">Tallenna asetukset kansioon ja palauta ne esim. uudelleenasennuksen jälkeen</string>
+    <string name="title_backup_folder">Varmuuskopiokansio</string>
+    <string name="backup_folder_none">Ei asetettu. Valitse kansio napauttamalla (sisäinen tallennustila tai SD-kortti)</string>
+    <string name="title_backup_auto">Varmuuskopio muutosten jälkeen</string>
+    <string name="summary_backup_auto">Varmuuskopio noin minuutin kuluttua asetusten muutoksesta</string>
+    <string name="title_backup_keep">Säilytettävät yökopiot</string>
+    <string name="title_backup_daily">Öinen varmuuskopio</string>
+    <string name="title_backup_time">Varmuuskopion aika</string>
+    <string name="title_backup_keep_auto">Säilytettävät muutosten jälkeiset kopiot</string>
+    <string name="backup_kind_nightly">öinen</string>
+    <string name="backup_kind_manual">manuaalinen</string>
+    <string name="backup_kind_auto">auto</string>
+    <string name="title_backup_now">Varmuuskopioi nyt</string>
+    <string name="backup_last">Viimeisin varmuuskopio: %s</string>
+    <string name="title_backup_restore">Palauta</string>
+    <string name="summary_backup_restore">Valitse varmuuskopio ja palauta sen asetukset</string>
+    <string name="backup_restore_choose">Valitse varmuuskopio</string>
+    <string name="backup_restore_title">Palautetaanko asetukset?</string>
+    <string name="backup_found_title">Varmuuskopio löytyi</string>
+    <string name="backup_restore_message">Korvataanko kaikki nykyiset asetukset varmuuskopiolla ajalta %s?</string>
+    <string name="backup_restore_button">Palauta</string>
+    <string name="backup_done">Asetukset tallennettu</string>
+    <string name="backup_failed">Varmuuskopiointi epäonnistui</string>
+    <string name="backup_restored">Asetukset palautettu</string>
+    <string name="backup_restore_failed">Palautus epäonnistui</string>
+    <string name="backup_none_found">Kansiossa ei ole varmuuskopioita</string>
+    <string name="backup_no_picker">Laitteessa ei ole kansionvalitsinta</string>
 </resources>

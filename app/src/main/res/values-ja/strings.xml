@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"キーボードテーマ"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"キーボード"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"音声"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Hacker\'s Keyboard の設定</string>
+    <string name="title_keyboard_view_settings">キーボードの表示</string>
+    <string name="title_keyboard_height_portrait">キーボードの高さ（縦向き）</string>
+    <string name="title_keyboard_height_landscape">キーボードの高さ（横向き）</string>
+    <string name="title_key_layout_options">キー配列のオプション</string>
+    <string name="title_key_behavior_settings">キーの動作</string>
+    <string name="title_long_press_alternate_keys">代替キー（長押し）</string>
+    <string name="title_suggested_punctuation">句読点の候補</string>
+    <string name="title_input_mode_settings">入力モード</string>
+    <string name="title_debugging">デバッグ</string>
+    <string name="title_input_connection_details">入力接続の詳細</string>
+    <string name="title_version">バージョン</string>
+    <string name="title_swipe_gestures">スワイプ操作（試験運用）</string>
+    <string name="title_hardware_key_actions">ハードウェアキーの操作</string>
+    <string name="pref_screen_feedback_title">キーのフィードバック</string>
+    <string name="pref_screen_feedback_title_summary">音、バイブレーション、キーのプレビューなど</string>
+    <string name="pref_screen_view_title">テーマとラベル</string>
+    <string name="pref_screen_view_title_summary">テーマとキーラベルの表示</string>
+    <string name="title_keyboard_mode_portrait">キーボードモード（縦向き）</string>
+    <string name="title_keyboard_mode_landscape">キーボードモード（横向き）</string>
+    <string-array name="keyboard_mode_entries">
+        <item>4 段の Gingerbread 配列</item>
+        <item>5 段のコンパクト配列（US QWERTY のみ）</item>
+        <item>5 段のフル配列</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Ctrl-A（すべて選択）の置き換え</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A は無効です。Ctrl-Alt-A を使うか、設定で有効にしてください。</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Ctrl-A を無効にして Ctrl-Alt-A を使う</item>
+        <item>Ctrl-A を完全に無効にする</item>
+        <item>Ctrl-A を使う（置き換えなし）</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Ctrl キーのコード</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>なし（他のキーがなければ無視）</item>
+        <item>左 Ctrl</item>
+        <item>右 Ctrl</item>
+    </string-array>
+    <string name="title_chording_alt_key">Alt キーのコード</string>
+    <string-array name="chording_alt_key_entries">
+        <item>なし（他のキーがなければ無視）</item>
+        <item>左 Alt</item>
+        <item>右 Alt</item>
+    </string-array>
+    <string name="title_chording_meta_key">Meta キーのコード</string>
+    <string-array name="chording_meta_key_entries">
+        <item>なし（他のキーがなければ無視）</item>
+        <item>左 Meta</item>
+        <item>右 Meta</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">横向きでの候補</string>
+    <string name="summary_suggestions_in_landscape_true">縦向きと同じ</string>
+    <string name="summary_suggestions_in_landscape_false">横向きでは候補を表示しない</string>
+    <string name="title_fullscreen_override">横向きの全画面エディタ</string>
+    <string name="summary_fullscreen_override_true">無効（通常表示）</string>
+    <string name="summary_fullscreen_override_false">小さい端末で有効</string>
+    <string name="title_force_keyboard_on">画面キーボードを表示</string>
+    <string name="summary_force_keyboard_on_true">常に表示</string>
+    <string name="summary_force_keyboard_on_false">物理キーボードがないとき</string>
+    <string name="title_keyboard_notification">常駐通知</string>
+    <string name="summary_keyboard_notification_true">通知をタップしてキーボードを開く</string>
+    <string name="summary_keyboard_notification_false">通知なし</string>
+    <string name="title_application_category">アプリごとの設定</string>
+    <string name="title_connectbot_tab_hack">ConnectBot 用 Tab キー</string>
+    <string name="summary_connectbot_tab_hack_true">互換性の回避策を有効にする</string>
+    <string name="summary_connectbot_tab_hack_false">通常の Tab キーを送信</string>
+    <string name="title_caps_lock">Shift のダブルタップ</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">修飾キーにも Shift Lock を適用しますか？</string>
+    <string name="summary_shift_lock_modifiers_true">はい、矢印キーも含む</string>
+    <string name="summary_shift_lock_modifiers_false">いいえ、通常のキーのみ</string>
+    <string name="title_hint_mode">代替キーのラベル</string>
+    <string-array name="hint_modes">
+        <item>ラベルを表示しない</item>
+        <item>ASCII 句読点を表示</item>
+        <item>すべてのラベルを表示</item>
+    </string-array>
+    <string name="title_touch_pos">タッチ位置のデバッグ</string>
+    <string name="summary_touch_pos_true">画面のタッチ位置を表示</string>
+    <string name="summary_touch_pos_false">オフ</string>
+    <string name="title_slide_keys">スライド中のキー</string>
+    <string-array name="slide_keys_entries">
+        <item>スライド中のキーを無視（推奨）</item>
+        <item>最初に触れたキーを送信</item>
+        <item>最後に触れたキーを送信</item>
+        <item>最初と最後のキーを送信</item>
+        <item>スライド中に触れたすべてのキーを送信</item>
+    </string-array>
+    <string name="percent">パーセント</string>
+    <string name="title_top_row_scale">5 段目の高さ</string>
+    <string name="title_label_scale">キーラベルのサイズ</string>
+    <string name="title_candidate_scale">候補のサイズ</string>
+    <string name="title_vibrate_len">バイブレーションの長さ</string>
+    <string name="title_click_volume">キークリック音の音量</string>
+    <string name="title_click_method">クリック音量の制御</string>
+    <string-array name="click_method_entries">
+        <item>システムの既定（クリック音量を無視）</item>
+        <item>固定のクリック音量</item>
+        <item>メディア音量に従う</item>
+        <item>メディア音量の逆</item>
+    </string-array>
+    <string name="title_popup_duration">プレビューの表示時間</string>
+    <string name="title_long_press_duration">長押しの時間</string>
+    <string name="title_render_mode">描画方法</string>
+    <string name="render_mode_unavailable">（この端末では変更できません）</string>
+    <string-array name="render_mode_entries">
+        <item>直接描画（メモリ節約）</item>
+        <item>ソフトウェアバッファ（既定）</item>
+        <item>ハードウェアアクセラレーション（試験運用）</item>
+    </string-array>
+    <string name="pref_screen_actions_title">ジェスチャーとキー操作</string>
+    <string name="pref_screen_actions_title_summary">スワイプ操作とハードウェアキーの動作</string>
+    <string name="title_swipe_up">上にスワイプ</string>
+    <string name="title_swipe_down">下にスワイプ</string>
+    <string name="title_swipe_left">左にスワイプ</string>
+    <string name="title_swipe_right">右にスワイプ</string>
+    <string name="title_vol_up">音量アップ</string>
+    <string name="title_vol_down">音量ダウン</string>
+    <string-array name="swipe_action_entries">
+        <item>（操作なし）</item>
+        <item>キーボードを閉じる</item>
+        <item>拡張段の表示切替</item>
+        <item>設定を開く</item>
+        <item>候補の表示切替</item>
+        <item>音声入力</item>
+        <item>キー配列を切り替え</item>
+        <item>高くする</item>
+        <item>低くする</item>
+        <item>前の言語</item>
+        <item>次の言語</item>
+    </string-array>
+    <string name="title_popup_content">ミニキーボードの内容</string>
+    <string-array name="popup_content_entries">
+        <item>ミニキーボードなし</item>
+        <item>ミニキーボードなし、自動リピート</item>
+        <item>特殊文字のみ: 3 ⇒ ³, e ⇒ é</item>
+        <item>Shift 付き: 3 ⇒ #³, e ⇒ é</item>
+        <item>大文字付き: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>キー自体も: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">このバージョンでは音声入力を利用できません。</string>
+    <string name="recorrect_warning">注: Gingerbread より前ではシステムが対応していないため、再修正は正しく動作しません。</string>
+    <string name="no_market_warning">Play ストアを開けません。</string>
+    <string name="main_setup_configure_imes">キーボードを有効にする</string>
+    <string name="main_setup_set_ime">入力方法を選択</string>
+    <string name="main_setup_get_dicts">その他</string>
+    <string name="main_setup_input_lang">入力言語</string>
+    <string name="main_setup_settings">設定</string>
+    <string name="main_setup_test">テスト</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Hacker's Keyboard を有効にする</h2>
+
+        <p><i>Hacker's Keyboard</i> は Android に新しい入力方法を追加します。<b>初期状態では無効</b>で、セキュリティ上の理由から Android はアプリが入力設定を変更することを許可していません。次の手順で有効にしてください。<p>
+
+        <h3>キーボードを入力方法の一覧に追加:</h3>
+        <blockquote>
+          <p>&#8226; 上の<b>キーボードを有効にする</b>ボタンでシステムの入力設定を開きます。</p>
+          <p>&#8226; 一覧で <i>Hacker's Keyboard</i> を見つけてオンにします。</p>
+          <p>&#8226; システムの警告を確認します。他社製キーボードを有効にするときは必ず表示されます。</p>
+          <p>&#8226; <i>戻る</i>を押してこのページに戻ります。</p>
+        </blockquote>
+
+        <h3>使用する入力方法を選択:</h3>
+        <blockquote>
+          <p>&#8226; 上の<b>入力方法を選択</b>ボタンを押します。</p>
+          <p>&#8226; 一覧から <i>Hacker's Keyboard</i> を選びます。</p>
+        </blockquote>
+
+        <h3>任意: 入力言語を選択:</h3>
+        <blockquote>
+          <p>&#8226; 上の<b>入力言語</b>を押して、使うキー配列を選びます。システムの言語以外の言語や配列を使う場合は<b>必須</b>です。</p>
+          <p>&#8226; <i>戻る</i>を押してこのページに戻ります。</p>
+          <p>&#8226; 入力中にスペースキーを横にスライドすると、選んだ配列を切り替えられます。</p>
+        </blockquote>
+
+        <h2>Hacker's Keyboard NG について</h2>
+        <p>これは Klaus Weidner による <i>Hacker's Keyboard</i> の個人的な最新化版で、Jean-Pierre Rasquin (Yank555.lu) がメンテナンスしています。オリジナルは 2019 年以降更新されていません。NG は現在の Android でキーボードが動くように保ち、新機能を追加しています: 検索付き絵文字パネル、E-ink モード、Plain Black テーマ、設定のバックアップと復元、そして翻訳です。</p>
+
+        <h2>詳細情報</h2>
+        <p>ガイド、課題管理、ディスカッショングループなどの詳細は<a href='https://github.com/klausw/hackerskeyboard'>プロジェクトのページ</a>をご覧ください。</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">テスト</string>
+    <string name="notification_action_settings">設定</string>
+    <string name="title_app_language">アプリの言語</string>
+    <string name="app_language_system">システムの言語</string>
+    <string name="title_emoji_settings">絵文字</string>
+    <string name="title_settings_key_action">設定キーで開くもの</string>
+    <string-array name="settings_key_action_entries">
+        <item>設定</item>
+        <item>絵文字</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">絵文字の肌の色</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>既定（黄色）</item>
+        <item>明るい</item>
+        <item>やや明るい</item>
+        <item>中間</item>
+        <item>やや暗い</item>
+        <item>暗い</item>
+    </string-array>
+    <string name="emoji_search_hint">絵文字を検索</string>
+    <string name="emoji_remove_recent">削除</string>
+    <string name="emoji_no_results">絵文字が見つかりません</string>
+    <string name="title_eink_mode">E-ink モード</string>
+    <string name="summary_eink_mode">白黒のキー、キーのプレビューやアニメーションなし。テーマの代わりに使われます。</string>
+    <string name="title_backup_settings">バックアップと復元</string>
+    <string name="summary_backup_settings">設定をフォルダに保存し、再インストール後などに復元します</string>
+    <string name="title_backup_folder">バックアップフォルダ</string>
+    <string name="backup_folder_none">未設定。タップしてフォルダを選択（内部ストレージまたは SD カード）</string>
+    <string name="title_backup_auto">変更後にバックアップ</string>
+    <string name="summary_backup_auto">設定の変更から約 1 分後にバックアップ</string>
+    <string name="title_backup_keep">夜間バックアップの保存数</string>
+    <string name="title_backup_daily">夜間バックアップ</string>
+    <string name="title_backup_time">バックアップ時刻</string>
+    <string name="title_backup_keep_auto">変更後バックアップの保存数</string>
+    <string name="backup_kind_nightly">夜間</string>
+    <string name="backup_kind_manual">手動</string>
+    <string name="backup_kind_auto">自動</string>
+    <string name="title_backup_now">今すぐバックアップ</string>
+    <string name="backup_last">前回のバックアップ: %s</string>
+    <string name="title_backup_restore">復元</string>
+    <string name="summary_backup_restore">バックアップを選んで設定を復元します</string>
+    <string name="backup_restore_choose">バックアップを選択</string>
+    <string name="backup_restore_title">設定を復元しますか？</string>
+    <string name="backup_found_title">バックアップが見つかりました</string>
+    <string name="backup_restore_message">現在の設定をすべて %s のバックアップで置き換えますか？</string>
+    <string name="backup_restore_button">復元</string>
+    <string name="backup_done">設定をバックアップしました</string>
+    <string name="backup_failed">バックアップに失敗しました</string>
+    <string name="backup_restored">設定を復元しました</string>
+    <string name="backup_restore_failed">復元に失敗しました</string>
+    <string name="backup_none_found">このフォルダにバックアップはありません</string>
+    <string name="backup_no_picker">この端末にはフォルダ選択がありません</string>
 </resources>

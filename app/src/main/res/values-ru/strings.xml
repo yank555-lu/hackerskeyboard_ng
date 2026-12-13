@@ -484,41 +484,94 @@
     <string name="main_setup_get_dicts">Дополнительно</string>
     <string name="main_setup_input_lang">Языки ввода</string>
     <string name="main_setup_settings">Настройки</string>
+    <string name="text_test">Тест</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="title_popup_duration">Длительность показа подсказки</string>
+    <string name="main_setup_test">Тест</string>
     <string name="main_body"><Data>
       <![CDATA["
-        <h2>Включение Hacker\'s Keyboard</h2>
+        <h2>Включение Hacker's Keyboard</h2>
 
-        <p><i>Hacker\'s Keyboard</i> предоставляет новый метод ввода Android. По умолчанию <b>отключен</b> по соображениям безопасности Android и не позволяет программам изменять настройки метода ввода. Для его активации выполните следующие действия.<p>
+        <p><i>Hacker's Keyboard</i> добавляет в Android новый метод ввода. Он <b>отключён по умолчанию</b>, а из соображений безопасности Android не позволяет приложениям менять настройки ввода. Чтобы включить его, выполните следующие шаги.<p>
 
-        <h3>Добавьте клавиатуру в список методов ввода системы:</h3>
+        <h3>Добавьте клавиатуру в список методов ввода:</h3>
         <blockquote>
-          <p>&#8226; Откройте в настройках системы Язык и ввод, и выберите <b>Включить клавиатуру</b></p>
-          <p>&#8226; Найдите <i>Hacker\'s Keyboard</i> в списке методов ввода и нажмите галочку, чтобы включить.</p>
-          <p>&#8226; Подтвердите предупреждение, отображаемое системой. Система всегда показывает это сообщение при использовании сторонней клавиатуры.</p>
-          <p>&#8226; Нажмите кнопку <i>Назад</i>, чтобы вернуться на эту страницу..</p>
+          <p>&#8226; Откройте системные настройки ввода кнопкой <b>Включить клавиатуру</b> выше.</p>
+          <p>&#8226; Найдите <i>Hacker's Keyboard</i> в списке и включите её.</p>
+          <p>&#8226; Подтвердите предупреждение системы. Оно всегда появляется при включении сторонней клавиатуры.</p>
+          <p>&#8226; Нажмите <i>Назад</i>, чтобы вернуться на эту страницу.</p>
         </blockquote>
 
-        <h3>Выберите клавиатуру:</h3>
+        <h3>Выберите активный метод ввода:</h3>
         <blockquote>
-          <p>&#8226; Выберете <b>Клавиатуру и метод ввода</b></p>
-          <p>&#8226; Выберете <i>Hacker\'s Keyboard</i> в списке.</p>
+          <p>&#8226; Нажмите кнопку <b>Установить метод ввода</b> выше.</p>
+          <p>&#8226; Выберите <i>Hacker's Keyboard</i> в списке.</p>
         </blockquote>
 
-        <h3>Дополнительно: выберите языки ввода:</h3>
+        <h3>Необязательно: выберите языки ввода:</h3>
         <blockquote>
-          <p>&#8226; Нажмите кнопку <b>Язык ввода</b>, чтобы выбрать, какие раскладки клавиатуры вы хотите использовать. Вы <b>должны</b> сделать это, если хотите использовать язык, отличный от языка системы.</p>
-          <p>&#8226; Нажмите кнопку <i>Назад</i>, чтобы вернуться на эту страницу.</p>
-          <p>&#8226; При наборе текста проведите вправо или влево по пробелу для переключаться между выбранными языками.
+          <p>&#8226; Нажмите <b>Языки ввода</b> выше, чтобы выбрать раскладки. Это <b>нужно</b>, если вы хотите использовать язык или раскладку, отличные от языка системы.</p>
+          <p>&#8226; Нажмите <i>Назад</i>, чтобы вернуться на эту страницу.</p>
+          <p>&#8226; Во время набора проведите по пробелу по горизонтали, чтобы переключаться между выбранными раскладками.</p>
         </blockquote>
 
-        <h3>Необязательно: установите словари:</h3>
-        <blockquote>
-          <p>&#8226; Вверху, нажмите кнопку <b>Дополнительно</b>, чтобы сделать поиск в Play Store по имени разработчика клавиатуры. Это покажет бесплатные пакеты словарей.</p>
-        </blockquote>
+        <h2>О Hacker's Keyboard NG</h2>
+        <p>Это личная, обновлённая версия <i>Hacker's Keyboard</i> Клауса Вайднера, которую поддерживает Jean-Pierre Rasquin (Yank555.lu). Оригинал не обновляется с 2019 года; NG сохраняет работоспособность клавиатуры на современных версиях Android и добавляет новые функции: панель эмодзи с поиском, режим e-ink, тему Plain Black, резервное копирование и восстановление настроек, а также переводы.</p>
 
         <h2>Дополнительная информация</h2>
-        <p>Пожалуйста, посетите <a href='https://github.com/klausw/hackerskeyboard'>страницу проекта</a> для получения дополнительной информации, включая руководство пользователя, отслеживание проблем и дискуссионную группу.</p>
+        <p>Подробнее, включая руководство, трекер ошибок и группу обсуждения, — на <a href='https://github.com/klausw/hackerskeyboard'>странице проекта</a>.</p>
       "]]>
     </Data></string>
-    <string name="text_test">Тест</string>
+    <string name="notification_action_settings">Настройки</string>
+    <string name="title_app_language">Язык приложения</string>
+    <string name="app_language_system">Язык системы</string>
+    <string name="title_emoji_settings">Эмодзи</string>
+    <string name="title_settings_key_action">Клавиша настроек открывает</string>
+    <string-array name="settings_key_action_entries">
+        <item>Настройки</item>
+        <item>Эмодзи</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Цвет кожи эмодзи</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>По умолчанию (жёлтый)</item>
+        <item>Светлый</item>
+        <item>Средне-светлый</item>
+        <item>Средний</item>
+        <item>Средне-тёмный</item>
+        <item>Тёмный</item>
+    </string-array>
+    <string name="emoji_search_hint">Поиск эмодзи</string>
+    <string name="emoji_remove_recent">Удалить</string>
+    <string name="emoji_no_results">Эмодзи не найдены</string>
+    <string name="title_eink_mode">Режим e-ink</string>
+    <string name="summary_eink_mode">Чёрно-белые клавиши, без предпросмотра и анимаций. Заменяет тему.</string>
+    <string name="title_backup_settings">Резервное копирование</string>
+    <string name="summary_backup_settings">Сохранять настройки в папку и восстанавливать их, например после переустановки</string>
+    <string name="title_backup_folder">Папка для копий</string>
+    <string name="backup_folder_none">Не задана. Нажмите, чтобы выбрать папку (внутренняя память или SD-карта)</string>
+    <string name="title_backup_auto">Копия после изменений</string>
+    <string name="summary_backup_auto">Копия примерно через минуту после изменения настроек</string>
+    <string name="title_backup_keep">Хранить ночных копий</string>
+    <string name="title_backup_daily">Ночная копия</string>
+    <string name="title_backup_time">Время копирования</string>
+    <string name="title_backup_keep_auto">Хранить копий после изменений</string>
+    <string name="backup_kind_nightly">ночная</string>
+    <string name="backup_kind_manual">ручная</string>
+    <string name="backup_kind_auto">авто</string>
+    <string name="title_backup_now">Создать копию сейчас</string>
+    <string name="backup_last">Последняя копия: %s</string>
+    <string name="title_backup_restore">Восстановить</string>
+    <string name="summary_backup_restore">Выбрать копию и восстановить её настройки</string>
+    <string name="backup_restore_choose">Выберите копию</string>
+    <string name="backup_restore_title">Восстановить настройки?</string>
+    <string name="backup_found_title">Найдена копия</string>
+    <string name="backup_restore_message">Заменить все текущие настройки копией от %s?</string>
+    <string name="backup_restore_button">Восстановить</string>
+    <string name="backup_done">Настройки сохранены</string>
+    <string name="backup_failed">Ошибка копирования</string>
+    <string name="backup_restored">Настройки восстановлены</string>
+    <string name="backup_restore_failed">Ошибка восстановления</string>
+    <string name="backup_none_found">В этой папке нет копий</string>
+    <string name="backup_no_picker">На этом устройстве нет выбора папок</string>
 </resources>

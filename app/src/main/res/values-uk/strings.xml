@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Тема клавіатури"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"клавіатура"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"голос."</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Налаштування Hacker\'s Keyboard</string>
+    <string name="title_keyboard_view_settings">Вигляд клавіатури</string>
+    <string name="title_keyboard_height_portrait">Висота клавіатури, вертикально</string>
+    <string name="title_keyboard_height_landscape">Висота клавіатури, горизонтально</string>
+    <string name="title_key_layout_options">Параметри розкладки клавіш</string>
+    <string name="title_key_behavior_settings">Поведінка клавіш</string>
+    <string name="title_long_press_alternate_keys">Альтернативні клавіші (довге натискання)</string>
+    <string name="title_suggested_punctuation">Пропонована пунктуація</string>
+    <string name="title_input_mode_settings">Режим введення</string>
+    <string name="title_debugging">Налагодження</string>
+    <string name="title_input_connection_details">Подробиці з\'єднання введення</string>
+    <string name="title_version">Версія</string>
+    <string name="title_swipe_gestures">Жести проведення (експериментально)</string>
+    <string name="title_hardware_key_actions">Дії апаратних клавіш</string>
+    <string name="pref_screen_feedback_title">Відгук клавіш</string>
+    <string name="pref_screen_feedback_title_summary">Звук, вібрація, перегляд клавіш тощо</string>
+    <string name="pref_screen_view_title">Тема й підписи</string>
+    <string name="pref_screen_view_title_summary">Тема й показ підписів клавіш</string>
+    <string name="title_keyboard_mode_portrait">Режим клавіатури, вертикально</string>
+    <string name="title_keyboard_mode_landscape">Режим клавіатури, горизонтально</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Розкладка Gingerbread на 4 ряди</item>
+        <item>Компактна розкладка на 5 рядів (лише US QWERTY!)</item>
+        <item>Повна розкладка на 5 рядів</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Заміна Ctrl-A (виділити все)</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A вимкнено. Використовуйте Ctrl-Alt-A або увімкніть його в налаштуваннях.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Вимкнути Ctrl-A, використовувати Ctrl-Alt-A</item>
+        <item>Повністю вимкнути Ctrl-A</item>
+        <item>Використовувати Ctrl-A (без заміни)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Код клавіші Ctrl</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Немає (ігнорується без іншої клавіші)</item>
+        <item>Лівий Ctrl</item>
+        <item>Правий Ctrl</item>
+    </string-array>
+    <string name="title_chording_alt_key">Код клавіші Alt</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Немає (ігнорується без іншої клавіші)</item>
+        <item>Лівий Alt</item>
+        <item>Правий Alt</item>
+    </string-array>
+    <string name="title_chording_meta_key">Код клавіші Meta</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Немає (ігнорується без іншої клавіші)</item>
+        <item>Лівий Meta</item>
+        <item>Правий Meta</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Підказки в горизонтальному режимі</string>
+    <string name="summary_suggestions_in_landscape_true">Як у вертикальному</string>
+    <string name="summary_suggestions_in_landscape_false">Ховати підказки в горизонтальному режимі</string>
+    <string name="title_fullscreen_override">Повноекранний редактор горизонтально</string>
+    <string name="summary_fullscreen_override_true">Вимкнено, звичайний вигляд</string>
+    <string name="summary_fullscreen_override_false">Увімкнено на малих пристроях</string>
+    <string name="title_force_keyboard_on">Показувати екранну клавіатуру</string>
+    <string name="summary_force_keyboard_on_true">Завжди</string>
+    <string name="summary_force_keyboard_on_false">Коли немає апаратної клавіатури</string>
+    <string name="title_keyboard_notification">Постійне сповіщення</string>
+    <string name="summary_keyboard_notification_true">Торкніться сповіщення, щоб відкрити клавіатуру</string>
+    <string name="summary_keyboard_notification_false">Без сповіщення</string>
+    <string name="title_application_category">Налаштування для застосунків</string>
+    <string name="title_connectbot_tab_hack">Клавіша Tab для ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Увімкнути обхід сумісності</string>
+    <string name="summary_connectbot_tab_hack_false">Надсилати звичайну клавішу Tab</string>
+    <string name="title_caps_lock">Подвійне торкання Shift</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Застосовувати Shift Lock до клавіш-модифікаторів?</string>
+    <string name="summary_shift_lock_modifiers_true">Так, і до стрілок</string>
+    <string name="summary_shift_lock_modifiers_false">Ні, лише до звичайних клавіш</string>
+    <string name="title_hint_mode">Підписи альтернативних клавіш</string>
+    <string-array name="hint_modes">
+        <item>Ховати підписи</item>
+        <item>Показувати пунктуацію ASCII</item>
+        <item>Показувати всі підписи</item>
+    </string-array>
+    <string name="title_touch_pos">Налагодження позиції дотику</string>
+    <string name="summary_touch_pos_true">Показувати місце дотику на екрані</string>
+    <string name="summary_touch_pos_false">Вимкнено</string>
+    <string name="title_slide_keys">Клавіші під час проведення</string>
+    <string-array name="slide_keys_entries">
+        <item>Ігнорувати клавіші під час проведення (рекомендовано)</item>
+        <item>Надсилати першу торкнуту клавішу</item>
+        <item>Надсилати останню торкнуту клавішу</item>
+        <item>Надсилати першу й останню клавішу</item>
+        <item>Надсилати всі клавіші, торкнуті під час проведення</item>
+    </string-array>
+    <string name="percent">відсотків</string>
+    <string name="title_top_row_scale">Висота 5-го ряду</string>
+    <string name="title_label_scale">Розмір підписів клавіш</string>
+    <string name="title_candidate_scale">Розмір підказок</string>
+    <string name="title_vibrate_len">Тривалість вібрації</string>
+    <string name="title_click_volume">Гучність клацання клавіш</string>
+    <string name="title_click_method">Керування гучністю клацання</string>
+    <string-array name="click_method_entries">
+        <item>Системне (ігнорувати гучність клацання)</item>
+        <item>Фіксована гучність клацання</item>
+        <item>За гучністю медіа</item>
+        <item>Протилежно гучності медіа</item>
+    </string-array>
+    <string name="title_popup_duration">Тривалість перегляду</string>
+    <string name="title_long_press_duration">Тривалість довгого натискання</string>
+    <string name="title_render_mode">Спосіб малювання</string>
+    <string name="render_mode_unavailable">(не можна змінити на цьому пристрої)</string>
+    <string-array name="render_mode_entries">
+        <item>Пряме малювання (економить пам\'ять)</item>
+        <item>Програмний буфер (типово)</item>
+        <item>Апаратне прискорення (експериментально)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Жести й дії клавіш</string>
+    <string name="pref_screen_actions_title_summary">Дії для жестів проведення та апаратних клавіш</string>
+    <string name="title_swipe_up">Провести вгору</string>
+    <string name="title_swipe_down">Провести вниз</string>
+    <string name="title_swipe_left">Провести вліво</string>
+    <string name="title_swipe_right">Провести вправо</string>
+    <string name="title_vol_up">Гучніше</string>
+    <string name="title_vol_down">Тихіше</string>
+    <string-array name="swipe_action_entries">
+        <item>(без дії)</item>
+        <item>Закрити клавіатуру</item>
+        <item>Показати/сховати додатковий ряд</item>
+        <item>Відкрити налаштування</item>
+        <item>Показати/сховати підказки</item>
+        <item>Голосове введення</item>
+        <item>Змінити розкладку</item>
+        <item>Вище</item>
+        <item>Нижче</item>
+        <item>Попередня мова</item>
+        <item>Наступна мова</item>
+    </string-array>
+    <string name="title_popup_content">Вміст міні-клавіатури</string>
+    <string-array name="popup_content_entries">
+        <item>Без міні-клавіатури</item>
+        <item>Без міні-клавіатури, автоповтор</item>
+        <item>Лише спеціальні: 3 ⇒ ³, e ⇒ é</item>
+        <item>З Shift: 3 ⇒ #³, e ⇒ é</item>
+        <item>З великою літерою: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>З самою клавішею: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">Голосове введення недоступне в цій версії.</string>
+    <string name="recorrect_warning">Примітка: повторне виправлення не працює належно до Gingerbread, бо система його не підтримує.</string>
+    <string name="no_market_warning">Не вдається відкрити Play Маркет.</string>
+    <string name="main_setup_configure_imes">Увімкнути клавіатуру</string>
+    <string name="main_setup_set_ime">Вибрати метод введення</string>
+    <string name="main_setup_get_dicts">Більше</string>
+    <string name="main_setup_input_lang">Мови введення</string>
+    <string name="main_setup_settings">Налаштування</string>
+    <string name="main_setup_test">Тест</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Увімкнення Hacker's Keyboard</h2>
+
+        <p><i>Hacker's Keyboard</i> додає до Android новий метод введення. Він <b>типово вимкнений</b>, а з міркувань безпеки Android не дозволяє застосункам змінювати налаштування введення. Щоб увімкнути його, виконайте ці кроки.<p>
+
+        <h3>Додайте клавіатуру до списку методів введення:</h3>
+        <blockquote>
+          <p>&#8226; Відкрийте системні налаштування введення кнопкою <b>Увімкнути клавіатуру</b> вище.</p>
+          <p>&#8226; Знайдіть <i>Hacker's Keyboard</i> у списку та увімкніть її.</p>
+          <p>&#8226; Підтвердьте попередження системи. Воно з'являється завжди, коли вмикають сторонню клавіатуру.</p>
+          <p>&#8226; Натисніть <i>Назад</i>, щоб повернутися на цю сторінку.</p>
+        </blockquote>
+
+        <h3>Виберіть активний метод введення:</h3>
+        <blockquote>
+          <p>&#8226; Натисніть кнопку <b>Вибрати метод введення</b> вище.</p>
+          <p>&#8226; Виберіть <i>Hacker's Keyboard</i> у списку.</p>
+        </blockquote>
+
+        <h3>Необов'язково: виберіть мови введення:</h3>
+        <blockquote>
+          <p>&#8226; Натисніть <b>Мови введення</b> вище, щоб вибрати розкладки. Це <b>потрібно</b>, якщо ви хочете використовувати мову чи розкладку, відмінну від мови системи.</p>
+          <p>&#8226; Натисніть <i>Назад</i>, щоб повернутися на цю сторінку.</p>
+          <p>&#8226; Під час набору проведіть по пробілу горизонтально, щоб перемикатися між вибраними розкладками.</p>
+        </blockquote>
+
+        <h2>Про Hacker's Keyboard NG</h2>
+        <p>Це особиста, оновлена версія <i>Hacker's Keyboard</i> Клауса Вайднера, яку підтримує Jean-Pierre Rasquin (Yank555.lu). Оригінал не оновлюється з 2019 року; NG підтримує роботу клавіатури на сучасних версіях Android і додає нові функції: панель емодзі з пошуком, режим e-ink, тему Plain Black, резервне копіювання й відновлення налаштувань, а також переклади.</p>
+
+        <h2>Додаткова інформація</h2>
+        <p>Докладніше, зокрема посібник, трекер помилок і групу обговорення, — на <a href='https://github.com/klausw/hackerskeyboard'>сторінці проєкту</a>.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Тест</string>
+    <string name="notification_action_settings">Налаштування</string>
+    <string name="title_app_language">Мова застосунку</string>
+    <string name="app_language_system">Мова системи</string>
+    <string name="title_emoji_settings">Емодзі</string>
+    <string name="title_settings_key_action">Клавіша налаштувань відкриває</string>
+    <string-array name="settings_key_action_entries">
+        <item>Налаштування</item>
+        <item>Емодзі</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Колір шкіри емодзі</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Типовий (жовтий)</item>
+        <item>Світлий</item>
+        <item>Середньо-світлий</item>
+        <item>Середній</item>
+        <item>Середньо-темний</item>
+        <item>Темний</item>
+    </string-array>
+    <string name="emoji_search_hint">Пошук емодзі</string>
+    <string name="emoji_remove_recent">Видалити</string>
+    <string name="emoji_no_results">Емодзі не знайдено</string>
+    <string name="title_eink_mode">Режим e-ink</string>
+    <string name="summary_eink_mode">Чорно-білі клавіші, без перегляду клавіш і анімацій. Замінює тему.</string>
+    <string name="title_backup_settings">Резервне копіювання</string>
+    <string name="summary_backup_settings">Зберігати налаштування в папку та відновлювати їх, наприклад після перевстановлення</string>
+    <string name="title_backup_folder">Папка для копій</string>
+    <string name="backup_folder_none">Не задано. Торкніться, щоб вибрати папку (внутрішня пам\'ять або SD-карта)</string>
+    <string name="title_backup_auto">Копія після змін</string>
+    <string name="summary_backup_auto">Копія приблизно через хвилину після зміни налаштувань</string>
+    <string name="title_backup_keep">Зберігати нічних копій</string>
+    <string name="title_backup_daily">Нічна копія</string>
+    <string name="title_backup_time">Час копіювання</string>
+    <string name="title_backup_keep_auto">Зберігати копій після змін</string>
+    <string name="backup_kind_nightly">нічна</string>
+    <string name="backup_kind_manual">ручна</string>
+    <string name="backup_kind_auto">авто</string>
+    <string name="title_backup_now">Створити копію зараз</string>
+    <string name="backup_last">Остання копія: %s</string>
+    <string name="title_backup_restore">Відновити</string>
+    <string name="summary_backup_restore">Вибрати копію та відновити її налаштування</string>
+    <string name="backup_restore_choose">Виберіть копію</string>
+    <string name="backup_restore_title">Відновити налаштування?</string>
+    <string name="backup_found_title">Знайдено копію</string>
+    <string name="backup_restore_message">Замінити всі поточні налаштування копією від %s?</string>
+    <string name="backup_restore_button">Відновити</string>
+    <string name="backup_done">Налаштування збережено</string>
+    <string name="backup_failed">Помилка копіювання</string>
+    <string name="backup_restored">Налаштування відновлено</string>
+    <string name="backup_restore_failed">Помилка відновлення</string>
+    <string name="backup_none_found">У цій папці немає копій</string>
+    <string name="backup_no_picker">На цьому пристрої немає вибору папок</string>
 </resources>

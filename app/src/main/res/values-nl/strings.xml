@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Toetsenbordthema"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"toetsenbord"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"spraak"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Instellingen van Hacker\'s Keyboard</string>
+    <string name="title_keyboard_view_settings">Weergave van het toetsenbord</string>
+    <string name="title_keyboard_height_portrait">Hoogte toetsenbord, staand</string>
+    <string name="title_keyboard_height_landscape">Hoogte toetsenbord, liggend</string>
+    <string name="title_key_layout_options">Opties voor de toetsindeling</string>
+    <string name="title_key_behavior_settings">Gedrag van de toetsen</string>
+    <string name="title_long_press_alternate_keys">Alternatieve toetsen (lang indrukken)</string>
+    <string name="title_suggested_punctuation">Voorgestelde leestekens</string>
+    <string name="title_input_mode_settings">Invoermodus</string>
+    <string name="title_debugging">Foutopsporing</string>
+    <string name="title_input_connection_details">Details van de invoerverbinding</string>
+    <string name="title_version">Versie</string>
+    <string name="title_swipe_gestures">Veeggebaren (experimenteel)</string>
+    <string name="title_hardware_key_actions">Acties van hardwaretoetsen</string>
+    <string name="pref_screen_feedback_title">Toetsfeedback</string>
+    <string name="pref_screen_feedback_title_summary">Toetsgeluid, trillen, toetsvoorbeeld enz.</string>
+    <string name="pref_screen_view_title">Thema en labels</string>
+    <string name="pref_screen_view_title_summary">Thema en weergave van de toetslabels</string>
+    <string name="title_keyboard_mode_portrait">Toetsenbordmodus, staand</string>
+    <string name="title_keyboard_mode_landscape">Toetsenbordmodus, liggend</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Gingerbread-indeling met 4 rijen</item>
+        <item>Compacte indeling met 5 rijen (alleen US QWERTY!)</item>
+        <item>Volledige indeling met 5 rijen</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Ctrl-A (alles selecteren) vervangen</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A is uitgeschakeld. Gebruik Ctrl-Alt-A of schakel het in bij de instellingen.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Ctrl-A uit, Ctrl-Alt-A gebruiken</item>
+        <item>Ctrl-A helemaal uit</item>
+        <item>Ctrl-A gebruiken (niet vervangen)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Toetscode voor Ctrl</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Geen (genegeerd zonder andere toets)</item>
+        <item>Linker Ctrl</item>
+        <item>Rechter Ctrl</item>
+    </string-array>
+    <string name="title_chording_alt_key">Toetscode voor Alt</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Geen (genegeerd zonder andere toets)</item>
+        <item>Linker Alt</item>
+        <item>Rechter Alt</item>
+    </string-array>
+    <string name="title_chording_meta_key">Toetscode voor Meta</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Geen (genegeerd zonder andere toets)</item>
+        <item>Linker Meta</item>
+        <item>Rechter Meta</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Suggesties in liggende stand</string>
+    <string name="summary_suggestions_in_landscape_true">Zoals in staande stand</string>
+    <string name="summary_suggestions_in_landscape_false">Suggesties verbergen in liggende stand</string>
+    <string name="title_fullscreen_override">Volledig scherm in liggende stand</string>
+    <string name="summary_fullscreen_override_true">Uit, normale weergave</string>
+    <string name="summary_fullscreen_override_false">Aan op kleine apparaten</string>
+    <string name="title_force_keyboard_on">Schermtoetsenbord tonen</string>
+    <string name="summary_force_keyboard_on_true">Altijd</string>
+    <string name="summary_force_keyboard_on_false">Als er geen hardwaretoetsenbord is</string>
+    <string name="title_keyboard_notification">Permanente melding</string>
+    <string name="summary_keyboard_notification_true">Tik op de melding om het toetsenbord te openen</string>
+    <string name="summary_keyboard_notification_false">Geen melding</string>
+    <string name="title_application_category">Instellingen per app</string>
+    <string name="title_connectbot_tab_hack">Tab-toets voor ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Compatibiliteitsoplossing inschakelen</string>
+    <string name="summary_connectbot_tab_hack_false">Gewone Tab-toets sturen</string>
+    <string name="title_caps_lock">Twee keer op Shift tikken</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Shift Lock ook op aanpassingstoetsen?</string>
+    <string name="summary_shift_lock_modifiers_true">Ja, ook op pijltjestoetsen</string>
+    <string name="summary_shift_lock_modifiers_false">Nee, alleen gewone toetsen</string>
+    <string name="title_hint_mode">Labels van alternatieve toetsen</string>
+    <string-array name="hint_modes">
+        <item>Labels verbergen</item>
+        <item>ASCII-leestekens tonen</item>
+        <item>Alle labels tonen</item>
+    </string-array>
+    <string name="title_touch_pos">Aanraakpositie debuggen</string>
+    <string name="summary_touch_pos_true">Tonen waar het scherm is aangeraakt</string>
+    <string name="summary_touch_pos_false">Uit</string>
+    <string name="title_slide_keys">Toetsen bij het vegen</string>
+    <string-array name="slide_keys_entries">
+        <item>Toetsen bij het vegen negeren (aanbevolen)</item>
+        <item>Eerste aangeraakte toets sturen</item>
+        <item>Laatste aangeraakte toets sturen</item>
+        <item>Eerste en laatste toets sturen</item>
+        <item>Alle toetsen sturen die bij het vegen zijn aangeraakt</item>
+    </string-array>
+    <string name="percent">procent</string>
+    <string name="title_top_row_scale">Hoogte van de 5e rij</string>
+    <string name="title_label_scale">Grootte van de toetslabels</string>
+    <string name="title_candidate_scale">Grootte van de suggesties</string>
+    <string name="title_vibrate_len">Trillingsduur</string>
+    <string name="title_click_volume">Volume van de toetsklik</string>
+    <string name="title_click_method">Regeling van het klikvolume</string>
+    <string-array name="click_method_entries">
+        <item>Systeemstandaard (klikvolume negeren)</item>
+        <item>Vast klikvolume</item>
+        <item>Mediavolume volgen</item>
+        <item>Omgekeerd mediavolume</item>
+    </string-array>
+    <string name="title_popup_duration">Duur van het voorbeeld</string>
+    <string name="title_long_press_duration">Duur van lang indrukken</string>
+    <string name="title_render_mode">Tekenmethode</string>
+    <string name="render_mode_unavailable">(niet te wijzigen op dit apparaat)</string>
+    <string-array name="render_mode_entries">
+        <item>Direct tekenen (bespaart geheugen)</item>
+        <item>Softwarebuffer (standaard)</item>
+        <item>Hardwareversnelling (experimenteel)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Gebaren en toetsacties</string>
+    <string name="pref_screen_actions_title_summary">Acties voor veeggebaren en hardwaretoetsen</string>
+    <string name="title_swipe_up">Omhoog vegen</string>
+    <string name="title_swipe_down">Omlaag vegen</string>
+    <string name="title_swipe_left">Naar links vegen</string>
+    <string name="title_swipe_right">Naar rechts vegen</string>
+    <string name="title_vol_up">Volume omhoog</string>
+    <string name="title_vol_down">Volume omlaag</string>
+    <string-array name="swipe_action_entries">
+        <item>(geen actie)</item>
+        <item>Toetsenbord sluiten</item>
+        <item>Extra rij aan/uit</item>
+        <item>Instellingen openen</item>
+        <item>Suggesties aan/uit</item>
+        <item>Spraakinvoer</item>
+        <item>Toetsenbordindeling wisselen</item>
+        <item>Hoger</item>
+        <item>Lager</item>
+        <item>Vorige taal</item>
+        <item>Volgende taal</item>
+    </string-array>
+    <string name="title_popup_content">Inhoud van het minitoetsenbord</string>
+    <string-array name="popup_content_entries">
+        <item>Geen minitoetsenbord</item>
+        <item>Geen minitoetsenbord, automatisch herhalen</item>
+        <item>Alleen speciale tekens: 3 ⇒ ³, e ⇒ é</item>
+        <item>Met Shift: 3 ⇒ #³, e ⇒ é</item>
+        <item>Met hoofdletter: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Met de toets zelf: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">Spraakinvoer is niet beschikbaar in deze versie.</string>
+    <string name="recorrect_warning">Let op: hercorrectie werkt vóór Gingerbread niet goed, omdat het systeem het niet ondersteunt.</string>
+    <string name="no_market_warning">Kan de Play Store niet openen.</string>
+    <string name="main_setup_configure_imes">Toetsenbord inschakelen</string>
+    <string name="main_setup_set_ime">Invoermethode kiezen</string>
+    <string name="main_setup_get_dicts">Meer</string>
+    <string name="main_setup_input_lang">Invoertalen</string>
+    <string name="main_setup_settings">Instellingen</string>
+    <string name="main_setup_test">Testen</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Hacker's Keyboard inschakelen</h2>
+
+        <p><i>Hacker's Keyboard</i> voegt een nieuwe invoermethode toe aan Android. Deze is <b>standaard uitgeschakeld</b>, en om veiligheidsredenen mogen apps de invoerinstellingen niet wijzigen. Volg deze stappen om hem in te schakelen.<p>
+
+        <h3>Het toetsenbord aan de lijst met invoermethoden toevoegen:</h3>
+        <blockquote>
+          <p>&#8226; Open de invoerinstellingen van het systeem met de knop <b>Toetsenbord inschakelen</b> hierboven.</p>
+          <p>&#8226; Zoek <i>Hacker's Keyboard</i> in de lijst en schakel het in.</p>
+          <p>&#8226; Bevestig de waarschuwing van het systeem. Die verschijnt altijd bij het inschakelen van een toetsenbord van derden.</p>
+          <p>&#8226; Tik op <i>Terug</i> om naar deze pagina terug te gaan.</p>
+        </blockquote>
+
+        <h3>De actieve invoermethode kiezen:</h3>
+        <blockquote>
+          <p>&#8226; Tik hierboven op <b>Invoermethode kiezen</b>.</p>
+          <p>&#8226; Kies <i>Hacker's Keyboard</i> uit de lijst.</p>
+        </blockquote>
+
+        <h3>Optioneel: invoertalen kiezen:</h3>
+        <blockquote>
+          <p>&#8226; Tik hierboven op <b>Invoertalen</b> om de gewenste toetsenbordindelingen te kiezen. Dit is <b>nodig</b> als je een andere taal of indeling dan de systeemtaal wilt gebruiken.</p>
+          <p>&#8226; Tik op <i>Terug</i> om naar deze pagina terug te gaan.</p>
+          <p>&#8226; Veeg tijdens het typen horizontaal over de spatiebalk om tussen de gekozen indelingen te wisselen.</p>
+        </blockquote>
+
+        <h2>Over Hacker's Keyboard NG</h2>
+        <p>Dit is een persoonlijke, gemoderniseerde versie van <i>Hacker's Keyboard</i> van Klaus Weidner, onderhouden door Jean-Pierre Rasquin (Yank555.lu). Het origineel wordt sinds 2019 niet meer bijgewerkt; NG houdt het toetsenbord werkend op huidige Android-versies en voegt nieuwe functies toe: een emojipaneel met zoeken, een e-ink-modus, het thema Plain Black, back-up en herstel van de instellingen, en vertalingen.</p>
+
+        <h2>Meer informatie</h2>
+        <p>Zie de <a href='https://github.com/klausw/hackerskeyboard'>projectpagina</a> voor meer informatie, waaronder de handleiding, de issuetracker en de discussiegroep.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Testen</string>
+    <string name="notification_action_settings">Instellingen</string>
+    <string name="title_app_language">Taal van de app</string>
+    <string name="app_language_system">Systeemtaal</string>
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">Instellingentoets opent</string>
+    <string-array name="settings_key_action_entries">
+        <item>Instellingen</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Huidskleur van emoji</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Standaard (geel)</item>
+        <item>Licht</item>
+        <item>Middellicht</item>
+        <item>Middel</item>
+        <item>Middeldonker</item>
+        <item>Donker</item>
+    </string-array>
+    <string name="emoji_search_hint">Emoji zoeken</string>
+    <string name="emoji_remove_recent">Verwijderen</string>
+    <string name="emoji_no_results">Geen emoji gevonden</string>
+    <string name="title_eink_mode">E-ink-modus</string>
+    <string name="summary_eink_mode">Zwart-witte toetsen, zonder toetsvoorbeeld of animaties. Vervangt het thema.</string>
+    <string name="title_backup_settings">Back-up en herstel</string>
+    <string name="summary_backup_settings">Instellingen in een map opslaan en terugzetten, bijv. na een herinstallatie</string>
+    <string name="title_backup_folder">Back-upmap</string>
+    <string name="backup_folder_none">Niet ingesteld. Tik om een map te kiezen (interne opslag of SD-kaart)</string>
+    <string name="title_backup_auto">Back-up na wijzigingen</string>
+    <string name="summary_backup_auto">Back-up ongeveer een minuut na een wijziging van de instellingen</string>
+    <string name="title_backup_keep">Nachtelijke back-ups bewaren</string>
+    <string name="title_backup_daily">Nachtelijke back-up</string>
+    <string name="title_backup_time">Tijd van de back-up</string>
+    <string name="title_backup_keep_auto">Back-ups na wijzigingen bewaren</string>
+    <string name="backup_kind_nightly">nachtelijk</string>
+    <string name="backup_kind_manual">handmatig</string>
+    <string name="backup_kind_auto">auto</string>
+    <string name="title_backup_now">Nu back-up maken</string>
+    <string name="backup_last">Laatste back-up: %s</string>
+    <string name="title_backup_restore">Herstellen</string>
+    <string name="summary_backup_restore">Een back-up kiezen en de instellingen terugzetten</string>
+    <string name="backup_restore_choose">Back-up kiezen</string>
+    <string name="backup_restore_title">Instellingen herstellen?</string>
+    <string name="backup_found_title">Back-up gevonden</string>
+    <string name="backup_restore_message">Alle huidige instellingen vervangen door de back-up van %s?</string>
+    <string name="backup_restore_button">Herstellen</string>
+    <string name="backup_done">Instellingen opgeslagen</string>
+    <string name="backup_failed">Back-up mislukt</string>
+    <string name="backup_restored">Instellingen hersteld</string>
+    <string name="backup_restore_failed">Herstellen mislukt</string>
+    <string name="backup_none_found">Geen back-ups in deze map</string>
+    <string name="backup_no_picker">Geen mapkiezer beschikbaar op dit apparaat</string>
 </resources>
