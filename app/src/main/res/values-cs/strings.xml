@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Motiv klávesnice"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"klávesnice"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"hlas"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Nastavení Hacker\'s Keyboard</string>
+    <string name="title_keyboard_view_settings">Vzhled klávesnice</string>
+    <string name="title_keyboard_height_portrait">Výška klávesnice, na výšku</string>
+    <string name="title_keyboard_height_landscape">Výška klávesnice, na šířku</string>
+    <string name="title_key_layout_options">Možnosti rozložení kláves</string>
+    <string name="title_key_behavior_settings">Chování kláves</string>
+    <string name="title_long_press_alternate_keys">Alternativní klávesy (dlouhé stisknutí)</string>
+    <string name="title_suggested_punctuation">Navrhovaná interpunkce</string>
+    <string name="title_input_mode_settings">Režim zadávání</string>
+    <string name="title_debugging">Ladění</string>
+    <string name="title_input_connection_details">Podrobnosti připojení zadávání</string>
+    <string name="title_version">Verze</string>
+    <string name="title_swipe_gestures">Gesta přejetí (experimentální)</string>
+    <string name="title_hardware_key_actions">Akce hardwarových kláves</string>
+    <string name="pref_screen_feedback_title">Odezva kláves</string>
+    <string name="pref_screen_feedback_title_summary">Zvuk, vibrace, náhled kláves atd.</string>
+    <string name="pref_screen_view_title">Motiv a popisky</string>
+    <string name="pref_screen_view_title_summary">Motiv a zobrazení popisků kláves</string>
+    <string name="title_keyboard_mode_portrait">Režim klávesnice, na výšku</string>
+    <string name="title_keyboard_mode_landscape">Režim klávesnice, na šířku</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Rozložení Gingerbread se 4 řadami</item>
+        <item>Kompaktní rozložení s 5 řadami (jen US QWERTY!)</item>
+        <item>Úplné rozložení s 5 řadami</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Náhrada Ctrl-A (vybrat vše)</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A je vypnuto. Použijte Ctrl-Alt-A nebo ho zapněte v nastavení.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Vypnout Ctrl-A, použít Ctrl-Alt-A</item>
+        <item>Úplně vypnout Ctrl-A</item>
+        <item>Používat Ctrl-A (bez náhrady)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Kód klávesy Ctrl</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Žádný (ignorováno bez jiné klávesy)</item>
+        <item>Levý Ctrl</item>
+        <item>Pravý Ctrl</item>
+    </string-array>
+    <string name="title_chording_alt_key">Kód klávesy Alt</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Žádný (ignorováno bez jiné klávesy)</item>
+        <item>Levý Alt</item>
+        <item>Pravý Alt</item>
+    </string-array>
+    <string name="title_chording_meta_key">Kód klávesy Meta</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Žádný (ignorováno bez jiné klávesy)</item>
+        <item>Levý Meta</item>
+        <item>Pravý Meta</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Návrhy na šířku</string>
+    <string name="summary_suggestions_in_landscape_true">Stejně jako na výšku</string>
+    <string name="summary_suggestions_in_landscape_false">Skrýt návrhy na šířku</string>
+    <string name="title_fullscreen_override">Editor na celou obrazovku na šířku</string>
+    <string name="summary_fullscreen_override_true">Vypnuto, běžné zobrazení</string>
+    <string name="summary_fullscreen_override_false">Zapnuto na malých zařízeních</string>
+    <string name="title_force_keyboard_on">Zobrazit softwarovou klávesnici</string>
+    <string name="summary_force_keyboard_on_true">Vždy</string>
+    <string name="summary_force_keyboard_on_false">Když není připojena hardwarová klávesnice</string>
+    <string name="title_keyboard_notification">Trvalé oznámení</string>
+    <string name="summary_keyboard_notification_true">Klepnutím na oznámení otevřete klávesnici</string>
+    <string name="summary_keyboard_notification_false">Žádné oznámení</string>
+    <string name="title_application_category">Nastavení pro aplikace</string>
+    <string name="title_connectbot_tab_hack">Klávesa Tab pro ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Zapnout řešení kompatibility</string>
+    <string name="summary_connectbot_tab_hack_false">Posílat běžnou klávesu Tab</string>
+    <string name="title_caps_lock">Dvojité klepnutí na Shift</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Použít Shift Lock i na modifikátory?</string>
+    <string name="summary_shift_lock_modifiers_true">Ano, včetně šipek</string>
+    <string name="summary_shift_lock_modifiers_false">Ne, jen běžné klávesy</string>
+    <string name="title_hint_mode">Popisky alternativních kláves</string>
+    <string-array name="hint_modes">
+        <item>Skrýt popisky</item>
+        <item>Zobrazit interpunkci ASCII</item>
+        <item>Zobrazit všechny popisky</item>
+    </string-array>
+    <string name="title_touch_pos">Ladění pozice dotyku</string>
+    <string name="summary_touch_pos_true">Zobrazit místo dotyku na obrazovce</string>
+    <string name="summary_touch_pos_false">Vypnuto</string>
+    <string name="title_slide_keys">Klávesy při přejíždění</string>
+    <string-array name="slide_keys_entries">
+        <item>Ignorovat klávesy při přejíždění (doporučeno)</item>
+        <item>Poslat první dotčenou klávesu</item>
+        <item>Poslat poslední dotčenou klávesu</item>
+        <item>Poslat první a poslední klávesu</item>
+        <item>Poslat všechny klávesy dotčené při přejíždění</item>
+    </string-array>
+    <string name="percent">procent</string>
+    <string name="title_top_row_scale">Výška 5. řady</string>
+    <string name="title_label_scale">Velikost popisků kláves</string>
+    <string name="title_candidate_scale">Velikost návrhů</string>
+    <string name="title_vibrate_len">Délka vibrace</string>
+    <string name="title_click_volume">Hlasitost cvaknutí kláves</string>
+    <string name="title_click_method">Ovládání hlasitosti cvaknutí</string>
+    <string-array name="click_method_entries">
+        <item>Výchozí systému (ignorovat hlasitost cvaknutí)</item>
+        <item>Pevná hlasitost cvaknutí</item>
+        <item>Podle hlasitosti médií</item>
+        <item>Opačně k hlasitosti médií</item>
+    </string-array>
+    <string name="title_popup_duration">Délka náhledu</string>
+    <string name="title_long_press_duration">Délka dlouhého stisknutí</string>
+    <string name="title_render_mode">Způsob vykreslování</string>
+    <string name="render_mode_unavailable">(na tomto zařízení nelze změnit)</string>
+    <string-array name="render_mode_entries">
+        <item>Přímé kreslení (šetří paměť)</item>
+        <item>Softwarová vyrovnávací paměť (výchozí)</item>
+        <item>Hardwarová akcelerace (experimentální)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Gesta a akce kláves</string>
+    <string name="pref_screen_actions_title_summary">Akce pro gesta přejetí a hardwarové klávesy</string>
+    <string name="title_swipe_up">Přejetí nahoru</string>
+    <string name="title_swipe_down">Přejetí dolů</string>
+    <string name="title_swipe_left">Přejetí doleva</string>
+    <string name="title_swipe_right">Přejetí doprava</string>
+    <string name="title_vol_up">Zvýšit hlasitost</string>
+    <string name="title_vol_down">Snížit hlasitost</string>
+    <string-array name="swipe_action_entries">
+        <item>(žádná akce)</item>
+        <item>Zavřít klávesnici</item>
+        <item>Zobrazit/skrýt řadu navíc</item>
+        <item>Otevřít nastavení</item>
+        <item>Zobrazit/skrýt návrhy</item>
+        <item>Hlasové zadávání</item>
+        <item>Přepnout rozložení</item>
+        <item>Zvýšit</item>
+        <item>Snížit</item>
+        <item>Předchozí jazyk</item>
+        <item>Další jazyk</item>
+    </string-array>
+    <string name="title_popup_content">Obsah mini klávesnice</string>
+    <string-array name="popup_content_entries">
+        <item>Bez mini klávesnice</item>
+        <item>Bez mini klávesnice, automatické opakování</item>
+        <item>Jen speciální: 3 ⇒ ³, e ⇒ é</item>
+        <item>Se Shiftem: 3 ⇒ #³, e ⇒ é</item>
+        <item>S velkým písmenem: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Se samotnou klávesou: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">Hlasové zadávání není v této verzi k dispozici.</string>
+    <string name="recorrect_warning">Pozor: opětovná oprava nefunguje správně před verzí Gingerbread, protože ji systém nepodporuje.</string>
+    <string name="no_market_warning">Obchod Play nelze otevřít.</string>
+    <string name="main_setup_configure_imes">Zapnout klávesnici</string>
+    <string name="main_setup_set_ime">Vybrat metodu zadávání</string>
+    <string name="main_setup_get_dicts">Více</string>
+    <string name="main_setup_input_lang">Jazyky zadávání</string>
+    <string name="main_setup_settings">Nastavení</string>
+    <string name="main_setup_test">Test</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Zapnutí Hacker's Keyboard</h2>
+
+        <p><i>Hacker's Keyboard</i> přidává do Androidu novou metodu zadávání. Ve <b>výchozím stavu je vypnutá</b> a z bezpečnostních důvodů Android nedovolí aplikacím měnit nastavení zadávání. Zapnete ji takto.<p>
+
+        <h3>Přidejte klávesnici do seznamu metod zadávání:</h3>
+        <blockquote>
+          <p>&#8226; Otevřete systémová nastavení zadávání tlačítkem <b>Zapnout klávesnici</b> výše.</p>
+          <p>&#8226; Najděte v seznamu <i>Hacker's Keyboard</i> a zapněte ji.</p>
+          <p>&#8226; Potvrďte varování systému. Zobrazí se vždy při zapnutí klávesnice třetí strany.</p>
+          <p>&#8226; Stisknutím <i>Zpět</i> se vrátíte na tuto stránku.</p>
+        </blockquote>
+
+        <h3>Vyberte aktivní metodu zadávání:</h3>
+        <blockquote>
+          <p>&#8226; Stiskněte tlačítko <b>Vybrat metodu zadávání</b> výše.</p>
+          <p>&#8226; Vyberte ze seznamu <i>Hacker's Keyboard</i>.</p>
+        </blockquote>
+
+        <h3>Volitelně: vyberte jazyky zadávání:</h3>
+        <blockquote>
+          <p>&#8226; Stisknutím <b>Jazyky zadávání</b> výše vyberte rozložení klávesnice. Je to <b>nutné</b>, pokud chcete používat jiný jazyk nebo rozložení než jazyk systému.</p>
+          <p>&#8226; Stisknutím <i>Zpět</i> se vrátíte na tuto stránku.</p>
+          <p>&#8226; Při psaní přejeďte vodorovně po mezerníku a přepnete mezi vybranými rozloženími.</p>
+        </blockquote>
+
+        <h2>O Hacker's Keyboard NG</h2>
+        <p>Toto je osobní, modernizovaná verze <i>Hacker's Keyboard</i> od Klause Weidnera, kterou udržuje Jean-Pierre Rasquin (Yank555.lu). Originál se od roku 2019 neaktualizuje; NG udržuje klávesnici funkční na současných verzích Androidu a přidává nové funkce: panel emoji s vyhledáváním, režim e-ink, motiv Plain Black, zálohu a obnovení nastavení a překlady.</p>
+
+        <h2>Další informace</h2>
+        <p>Další informace, včetně návodu, sledování chyb a diskusní skupiny, najdete na <a href='https://github.com/klausw/hackerskeyboard'>stránce projektu</a>.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Test</string>
+    <string name="notification_action_settings">Nastavení</string>
+    <string name="title_app_language">Jazyk aplikace</string>
+    <string name="app_language_system">Jazyk systému</string>
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">Klávesa nastavení otevře</string>
+    <string-array name="settings_key_action_entries">
+        <item>Nastavení</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Odstín pleti emoji</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Výchozí (žlutý)</item>
+        <item>Světlý</item>
+        <item>Středně světlý</item>
+        <item>Střední</item>
+        <item>Středně tmavý</item>
+        <item>Tmavý</item>
+    </string-array>
+    <string name="emoji_search_hint">Hledat emoji</string>
+    <string name="emoji_remove_recent">Odstranit</string>
+    <string name="emoji_no_results">Žádné emoji nenalezeno</string>
+    <string name="title_eink_mode">Režim e-ink</string>
+    <string name="summary_eink_mode">Černobílé klávesy, bez náhledu kláves a animací. Nahrazuje motiv.</string>
+    <string name="title_backup_settings">Záloha a obnovení</string>
+    <string name="summary_backup_settings">Uložit nastavení do složky a obnovit je, např. po přeinstalaci</string>
+    <string name="title_backup_folder">Složka záloh</string>
+    <string name="backup_folder_none">Nenastaveno. Klepnutím vyberte složku (interní úložiště nebo SD karta)</string>
+    <string name="title_backup_auto">Záloha po změnách</string>
+    <string name="summary_backup_auto">Záloha zhruba minutu po změně nastavení</string>
+    <string name="title_backup_keep">Počet nočních záloh</string>
+    <string name="title_backup_daily">Noční záloha</string>
+    <string name="title_backup_time">Čas zálohy</string>
+    <string name="title_backup_keep_auto">Počet záloh po změnách</string>
+    <string name="backup_kind_nightly">noční</string>
+    <string name="backup_kind_manual">ruční</string>
+    <string name="backup_kind_auto">auto</string>
+    <string name="title_backup_now">Zálohovat nyní</string>
+    <string name="backup_last">Poslední záloha: %s</string>
+    <string name="title_backup_restore">Obnovit</string>
+    <string name="summary_backup_restore">Vybrat zálohu a obnovit její nastavení</string>
+    <string name="backup_restore_choose">Vyberte zálohu</string>
+    <string name="backup_restore_title">Obnovit nastavení?</string>
+    <string name="backup_found_title">Nalezena záloha</string>
+    <string name="backup_restore_message">Nahradit všechna současná nastavení zálohou z %s?</string>
+    <string name="backup_restore_button">Obnovit</string>
+    <string name="backup_done">Nastavení uložena</string>
+    <string name="backup_failed">Záloha se nezdařila</string>
+    <string name="backup_restored">Nastavení obnovena</string>
+    <string name="backup_restore_failed">Obnovení se nezdařilo</string>
+    <string name="backup_none_found">V této složce nejsou žádné zálohy</string>
+    <string name="backup_no_picker">Na tomto zařízení není výběr složek</string>
 </resources>

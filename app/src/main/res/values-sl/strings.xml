@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Tema tipkovnice"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"tipkovnica"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"govor"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Nastavitve za Hacker\'s Keyboard</string>
+    <string name="title_keyboard_view_settings">Prikaz tipkovnice</string>
+    <string name="title_keyboard_height_portrait">Višina tipkovnice, pokončno</string>
+    <string name="title_keyboard_height_landscape">Višina tipkovnice, ležeče</string>
+    <string name="title_key_layout_options">Možnosti razporeda tipk</string>
+    <string name="title_key_behavior_settings">Delovanje tipk</string>
+    <string name="title_long_press_alternate_keys">Nadomestne tipke (dolg pritisk)</string>
+    <string name="title_suggested_punctuation">Predlagana ločila</string>
+    <string name="title_input_mode_settings">Način vnosa</string>
+    <string name="title_debugging">Odpravljanje napak</string>
+    <string name="title_input_connection_details">Podrobnosti povezave za vnos</string>
+    <string name="title_version">Različica</string>
+    <string name="title_swipe_gestures">Kretnje vlečenja (preizkusno)</string>
+    <string name="title_hardware_key_actions">Dejanja fizičnih tipk</string>
+    <string name="pref_screen_feedback_title">Odziv tipk</string>
+    <string name="pref_screen_feedback_title_summary">Zvok, vibriranje, predogled tipk itd.</string>
+    <string name="pref_screen_view_title">Tema in oznake</string>
+    <string name="pref_screen_view_title_summary">Tema in prikaz oznak tipk</string>
+    <string name="title_keyboard_mode_portrait">Način tipkovnice, pokončno</string>
+    <string name="title_keyboard_mode_landscape">Način tipkovnice, ležeče</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Razpored Gingerbread s 4 vrsticami</item>
+        <item>Strnjen razpored s 5 vrsticami (samo ameriški QWERTY!)</item>
+        <item>Poln razpored s 5 vrsticami</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Nadomestilo za Ctrl-A (izberi vse)</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A je izklopljen. Uporabite Ctrl-Alt-A ali ga vklopite v nastavitvah.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Izklopi Ctrl-A, uporabi Ctrl-Alt-A</item>
+        <item>Popolnoma izklopi Ctrl-A</item>
+        <item>Uporabi Ctrl-A (brez nadomestila)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Koda tipke Ctrl</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Brez (prezrto brez druge tipke)</item>
+        <item>Levi Ctrl</item>
+        <item>Desni Ctrl</item>
+    </string-array>
+    <string name="title_chording_alt_key">Koda tipke Alt</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Brez (prezrto brez druge tipke)</item>
+        <item>Levi Alt</item>
+        <item>Desni Alt</item>
+    </string-array>
+    <string name="title_chording_meta_key">Koda tipke Meta</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Brez (prezrto brez druge tipke)</item>
+        <item>Levi Meta</item>
+        <item>Desni Meta</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Predlogi v ležečem položaju</string>
+    <string name="summary_suggestions_in_landscape_true">Enako kot pokončno</string>
+    <string name="summary_suggestions_in_landscape_false">Skrij predloge v ležečem položaju</string>
+    <string name="title_fullscreen_override">Urejevalnik čez cel zaslon v ležečem položaju</string>
+    <string name="summary_fullscreen_override_true">Izklopljeno, običajen prikaz</string>
+    <string name="summary_fullscreen_override_false">Vklopljeno na majhnih napravah</string>
+    <string name="title_force_keyboard_on">Pokaži zaslonsko tipkovnico</string>
+    <string name="summary_force_keyboard_on_true">Vedno</string>
+    <string name="summary_force_keyboard_on_false">Če ni fizične tipkovnice</string>
+    <string name="title_keyboard_notification">Trajno obvestilo</string>
+    <string name="summary_keyboard_notification_true">Tapnite obvestilo, da odprete tipkovnico</string>
+    <string name="summary_keyboard_notification_false">Brez obvestila</string>
+    <string name="title_application_category">Nastavitve po aplikacijah</string>
+    <string name="title_connectbot_tab_hack">Tipka Tab za ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Vklopi obvod</string>
+    <string name="summary_connectbot_tab_hack_false">Pošlji običajno tipko Tab</string>
+    <string name="title_caps_lock">Dvojni dotik tipke Shift</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Uporabi Shift Lock tudi za modifikatorske tipke?</string>
+    <string name="summary_shift_lock_modifiers_true">Da, tudi za puščice</string>
+    <string name="summary_shift_lock_modifiers_false">Ne, samo za običajne tipke</string>
+    <string name="title_hint_mode">Oznake nadomestnih tipk</string>
+    <string-array name="hint_modes">
+        <item>Skrij oznake</item>
+        <item>Pokaži ločila ASCII</item>
+        <item>Pokaži vse oznake</item>
+    </string-array>
+    <string name="title_touch_pos">Odpravljanje napak položaja dotika</string>
+    <string name="summary_touch_pos_true">Pokaži, kje je bil zaslon dotaknjen</string>
+    <string name="summary_touch_pos_false">Izklopljeno</string>
+    <string name="title_slide_keys">Tipke pri vlečenju</string>
+    <string-array name="slide_keys_entries">
+        <item>Prezri tipke pri vlečenju (priporočeno)</item>
+        <item>Pošlji prvo dotaknjeno tipko</item>
+        <item>Pošlji zadnjo dotaknjeno tipko</item>
+        <item>Pošlji prvo in zadnjo tipko</item>
+        <item>Pošlji vse tipke, dotaknjene pri vlečenju</item>
+    </string-array>
+    <string name="percent">odstotkov</string>
+    <string name="title_top_row_scale">Višina 5. vrstice</string>
+    <string name="title_label_scale">Velikost oznak tipk</string>
+    <string name="title_candidate_scale">Velikost predlogov</string>
+    <string name="title_vibrate_len">Trajanje vibriranja</string>
+    <string name="title_click_volume">Glasnost klika tipk</string>
+    <string name="title_click_method">Upravljanje glasnosti klika</string>
+    <string-array name="click_method_entries">
+        <item>Sistemsko privzeto (prezri glasnost klika)</item>
+        <item>Stalna glasnost klika</item>
+        <item>Sledi glasnosti predstavnosti</item>
+        <item>Obratno od glasnosti predstavnosti</item>
+    </string-array>
+    <string name="title_popup_duration">Trajanje predogleda</string>
+    <string name="title_long_press_duration">Trajanje dolgega pritiska</string>
+    <string name="title_render_mode">Način izrisa</string>
+    <string name="render_mode_unavailable">(na tej napravi ni mogoče spremeniti)</string>
+    <string-array name="render_mode_entries">
+        <item>Neposredni izris (varčuje s pomnilnikom)</item>
+        <item>Programski medpomnilnik (privzeto)</item>
+        <item>Strojno pospeševanje (preizkusno)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Kretnje in dejanja tipk</string>
+    <string name="pref_screen_actions_title_summary">Dejanja za kretnje vlečenja in fizične tipke</string>
+    <string name="title_swipe_up">Vlečenje navzgor</string>
+    <string name="title_swipe_down">Vlečenje navzdol</string>
+    <string name="title_swipe_left">Vlečenje v levo</string>
+    <string name="title_swipe_right">Vlečenje v desno</string>
+    <string name="title_vol_up">Povečanje glasnosti</string>
+    <string name="title_vol_down">Zmanjšanje glasnosti</string>
+    <string-array name="swipe_action_entries">
+        <item>(brez dejanja)</item>
+        <item>Zapri tipkovnico</item>
+        <item>Pokaži/skrij dodatno vrstico</item>
+        <item>Odpri nastavitve</item>
+        <item>Pokaži/skrij predloge</item>
+        <item>Glasovni vnos</item>
+        <item>Zamenjaj razpored</item>
+        <item>Povečaj višino</item>
+        <item>Zmanjšaj višino</item>
+        <item>Prejšnji jezik</item>
+        <item>Naslednji jezik</item>
+    </string-array>
+    <string name="title_popup_content">Vsebina mini tipkovnice</string>
+    <string-array name="popup_content_entries">
+        <item>Brez mini tipkovnice</item>
+        <item>Brez mini tipkovnice, samodejno ponavljanje</item>
+        <item>Samo posebni znaki: 3 ⇒ ³, e ⇒ é</item>
+        <item>S tipko Shift: 3 ⇒ #³, e ⇒ é</item>
+        <item>Z veliko črko: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>S samo tipko: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">Glasovni vnos v tej različici ni na voljo.</string>
+    <string name="recorrect_warning">Opomba: ponovno popravljanje pred Gingerbreadom ne deluje dobro, ker ga sistem ne podpira.</string>
+    <string name="no_market_warning">Trgovine Play ni mogoče odpreti.</string>
+    <string name="main_setup_configure_imes">Vklopi tipkovnico</string>
+    <string name="main_setup_set_ime">Izberi način vnosa</string>
+    <string name="main_setup_get_dicts">Več</string>
+    <string name="main_setup_input_lang">Jeziki vnosa</string>
+    <string name="main_setup_settings">Nastavitve</string>
+    <string name="main_setup_test">Preizkusi</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Vklopite Hacker's Keyboard</h2>
+
+        <p><i>Hacker's Keyboard</i> Androidu doda nov način vnosa. <b>Privzeto je izklopljen</b>, Android pa iz varnostnih razlogov aplikacijam ne dovoli spreminjanja nastavitev vnosa. Sledite tem korakom, da ga vklopite.<p>
+
+        <h3>Dodajte tipkovnico na seznam načinov vnosa:</h3>
+        <blockquote>
+          <p>&#8226; Odprite sistemske nastavitve vnosa z gumbom <b>Vklopi tipkovnico</b> zgoraj.</p>
+          <p>&#8226; Na seznamu poiščite <i>Hacker's Keyboard</i> in ga vklopite.</p>
+          <p>&#8226; Sprejmite sistemsko opozorilo. Prikaže se vedno, ko vklopite tipkovnico drugega ponudnika.</p>
+          <p>&#8226; Pritisnite <i>Nazaj</i> za vrnitev na to stran.</p>
+        </blockquote>
+
+        <h3>Izberite dejavni način vnosa:</h3>
+        <blockquote>
+          <p>&#8226; Pritisnite gumb <b>Izberi način vnosa</b> zgoraj.</p>
+          <p>&#8226; Na seznamu izberite <i>Hacker's Keyboard</i>.</p>
+        </blockquote>
+
+        <h3>Izbirno: izberite jezike vnosa:</h3>
+        <blockquote>
+          <p>&#8226; Pritisnite <b>Jeziki vnosa</b> zgoraj, da izberete razporede tipkovnice. To je <b>potrebno</b>, če želite uporabljati jezik ali razpored, ki se razlikuje od sistemskega jezika.</p>
+          <p>&#8226; Pritisnite <i>Nazaj</i> za vrnitev na to stran.</p>
+          <p>&#8226; Med tipkanjem povlecite preslednico vodoravno, da preklopite med izbranimi razporedi.</p>
+        </blockquote>
+
+        <h2>O aplikaciji Hacker's Keyboard NG</h2>
+        <p>To je osebna, posodobljena različica aplikacije <i>Hacker's Keyboard</i> Klausa Weidnerja, ki jo vzdržuje Jean-Pierre Rasquin (Yank555.lu). Izvirnik se ne posodablja od leta 2019; NG ohranja tipkovnico delujočo v trenutnih različicah Androida in dodaja nove funkcije: ploščo z emojiji z iskanjem, način e-ink, temo Plain Black, varnostno kopiranje in obnovitev nastavitev ter prevode.</p>
+
+        <h2>Več informacij</h2>
+        <p>Oglejte si <a href='https://github.com/klausw/hackerskeyboard'>stran projekta</a> za več informacij, vključno z vodnikom, sledilnikom težav in skupino za razpravo.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Preizkusi</string>
+    <string name="notification_action_settings">Nastavitve</string>
+    <string name="title_app_language">Jezik aplikacije</string>
+    <string name="app_language_system">Sistemski jezik</string>
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">Tipka za nastavitve odpre</string>
+    <string-array name="settings_key_action_entries">
+        <item>Nastavitve</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Barva kože emojijev</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Privzeto (rumena)</item>
+        <item>Svetla</item>
+        <item>Srednje svetla</item>
+        <item>Srednja</item>
+        <item>Srednje temna</item>
+        <item>Temna</item>
+    </string-array>
+    <string name="emoji_search_hint">Iskanje emojijev</string>
+    <string name="emoji_remove_recent">Odstrani</string>
+    <string name="emoji_no_results">Ni najdenih emojijev</string>
+    <string name="title_eink_mode">Način e-ink</string>
+    <string name="summary_eink_mode">Črno-bele tipke, brez predogleda in animacij. Nadomesti temo.</string>
+    <string name="title_backup_settings">Varnostno kopiranje in obnovitev</string>
+    <string name="summary_backup_settings">Shranite nastavitve v mapo in jih obnovite, npr. po ponovni namestitvi</string>
+    <string name="title_backup_folder">Mapa za kopije</string>
+    <string name="backup_folder_none">Ni nastavljeno. Tapnite za izbiro mape (notranji pomnilnik ali kartica SD)</string>
+    <string name="title_backup_auto">Kopija po spremembah</string>
+    <string name="summary_backup_auto">Kopija približno minuto po spremembi nastavitev</string>
+    <string name="title_backup_keep">Število nočnih kopij za hrambo</string>
+    <string name="title_backup_daily">Nočna kopija</string>
+    <string name="title_backup_time">Čas kopije</string>
+    <string name="title_backup_keep_auto">Število kopij po spremembah za hrambo</string>
+    <string name="backup_kind_nightly">nočna</string>
+    <string name="backup_kind_manual">ročna</string>
+    <string name="backup_kind_auto">samodejna</string>
+    <string name="title_backup_now">Naredi kopijo zdaj</string>
+    <string name="backup_last">Zadnja kopija: %s</string>
+    <string name="title_backup_restore">Obnovi</string>
+    <string name="summary_backup_restore">Izberite kopijo in obnovite njene nastavitve</string>
+    <string name="backup_restore_choose">Izberite kopijo</string>
+    <string name="backup_restore_title">Obnovim nastavitve?</string>
+    <string name="backup_found_title">Najdena kopija</string>
+    <string name="backup_restore_message">Želite vse trenutne nastavitve zamenjati s kopijo z dne %s?</string>
+    <string name="backup_restore_button">Obnovi</string>
+    <string name="backup_done">Nastavitve shranjene</string>
+    <string name="backup_failed">Kopiranje ni uspelo</string>
+    <string name="backup_restored">Nastavitve obnovljene</string>
+    <string name="backup_restore_failed">Obnovitev ni uspela</string>
+    <string name="backup_none_found">V tej mapi ni kopij</string>
+    <string name="backup_no_picker">Na tej napravi ni izbirnika map</string>
 </resources>

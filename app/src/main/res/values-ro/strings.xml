@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Temă pentru tastatură"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"tastatură"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"voce"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Setări Hacker\'s Keyboard</string>
+    <string name="title_keyboard_view_settings">Aspectul tastaturii</string>
+    <string name="title_keyboard_height_portrait">Înălțimea tastaturii, portret</string>
+    <string name="title_keyboard_height_landscape">Înălțimea tastaturii, peisaj</string>
+    <string name="title_key_layout_options">Opțiuni pentru aranjarea tastelor</string>
+    <string name="title_key_behavior_settings">Comportamentul tastelor</string>
+    <string name="title_long_press_alternate_keys">Taste alternative (apăsare lungă)</string>
+    <string name="title_suggested_punctuation">Punctuație sugerată</string>
+    <string name="title_input_mode_settings">Modul de introducere</string>
+    <string name="title_debugging">Depanare</string>
+    <string name="title_input_connection_details">Detaliile conexiunii de introducere</string>
+    <string name="title_version">Versiune</string>
+    <string name="title_swipe_gestures">Gesturi de glisare (experimental)</string>
+    <string name="title_hardware_key_actions">Acțiuni ale tastelor fizice</string>
+    <string name="pref_screen_feedback_title">Răspunsul tastelor</string>
+    <string name="pref_screen_feedback_title_summary">Sunet, vibrație, previzualizarea tastelor etc.</string>
+    <string name="pref_screen_view_title">Temă și etichete</string>
+    <string name="pref_screen_view_title_summary">Tema și afișarea etichetelor tastelor</string>
+    <string name="title_keyboard_mode_portrait">Modul tastaturii, portret</string>
+    <string name="title_keyboard_mode_landscape">Modul tastaturii, peisaj</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Aranjare Gingerbread cu 4 rânduri</item>
+        <item>Aranjare compactă cu 5 rânduri (doar QWERTY SUA!)</item>
+        <item>Aranjare completă cu 5 rânduri</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Înlocuire Ctrl-A (selectează tot)</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A este dezactivat. Folosiți Ctrl-Alt-A sau activați-l în setări.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Dezactivează Ctrl-A, folosește Ctrl-Alt-A</item>
+        <item>Dezactivează complet Ctrl-A</item>
+        <item>Folosește Ctrl-A (fără înlocuire)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Codul tastei Ctrl</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Niciunul (ignorat fără altă tastă)</item>
+        <item>Ctrl stânga</item>
+        <item>Ctrl dreapta</item>
+    </string-array>
+    <string name="title_chording_alt_key">Codul tastei Alt</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Niciunul (ignorat fără altă tastă)</item>
+        <item>Alt stânga</item>
+        <item>Alt dreapta</item>
+    </string-array>
+    <string name="title_chording_meta_key">Codul tastei Meta</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Niciunul (ignorat fără altă tastă)</item>
+        <item>Meta stânga</item>
+        <item>Meta dreapta</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Sugestii în modul peisaj</string>
+    <string name="summary_suggestions_in_landscape_true">Ca în modul portret</string>
+    <string name="summary_suggestions_in_landscape_false">Ascunde sugestiile în modul peisaj</string>
+    <string name="title_fullscreen_override">Editor pe tot ecranul în peisaj</string>
+    <string name="summary_fullscreen_override_true">Dezactivat, vizualizare normală</string>
+    <string name="summary_fullscreen_override_false">Activat pe dispozitive mici</string>
+    <string name="title_force_keyboard_on">Afișează tastatura de pe ecran</string>
+    <string name="summary_force_keyboard_on_true">Întotdeauna</string>
+    <string name="summary_force_keyboard_on_false">Când nu există tastatură fizică</string>
+    <string name="title_keyboard_notification">Notificare permanentă</string>
+    <string name="summary_keyboard_notification_true">Atingeți notificarea pentru a deschide tastatura</string>
+    <string name="summary_keyboard_notification_false">Fără notificare</string>
+    <string name="title_application_category">Setări pentru aplicații</string>
+    <string name="title_connectbot_tab_hack">Tasta Tab pentru ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Activează soluția de compatibilitate</string>
+    <string name="summary_connectbot_tab_hack_false">Trimite tasta Tab normală</string>
+    <string name="title_caps_lock">Atingere dublă pe Shift</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Se aplică Shift Lock și tastelor modificatoare?</string>
+    <string name="summary_shift_lock_modifiers_true">Da, inclusiv săgeților</string>
+    <string name="summary_shift_lock_modifiers_false">Nu, doar tastelor normale</string>
+    <string name="title_hint_mode">Etichetele tastelor alternative</string>
+    <string-array name="hint_modes">
+        <item>Ascunde etichetele</item>
+        <item>Afișează punctuația ASCII</item>
+        <item>Afișează toate etichetele</item>
+    </string-array>
+    <string name="title_touch_pos">Depanarea poziției atingerii</string>
+    <string name="summary_touch_pos_true">Arată unde a fost atins ecranul</string>
+    <string name="summary_touch_pos_false">Dezactivat</string>
+    <string name="title_slide_keys">Taste la glisare</string>
+    <string-array name="slide_keys_entries">
+        <item>Ignoră tastele la glisare (recomandat)</item>
+        <item>Trimite prima tastă atinsă</item>
+        <item>Trimite ultima tastă atinsă</item>
+        <item>Trimite prima și ultima tastă</item>
+        <item>Trimite toate tastele atinse la glisare</item>
+    </string-array>
+    <string name="percent">procent</string>
+    <string name="title_top_row_scale">Înălțimea rândului 5</string>
+    <string name="title_label_scale">Dimensiunea etichetelor tastelor</string>
+    <string name="title_candidate_scale">Dimensiunea sugestiilor</string>
+    <string name="title_vibrate_len">Durata vibrației</string>
+    <string name="title_click_volume">Volumul clicului tastelor</string>
+    <string name="title_click_method">Controlul volumului clicului</string>
+    <string-array name="click_method_entries">
+        <item>Implicit sistem (ignoră volumul clicului)</item>
+        <item>Volum fix al clicului</item>
+        <item>Urmează volumul media</item>
+        <item>Invers față de volumul media</item>
+    </string-array>
+    <string name="title_popup_duration">Durata previzualizării</string>
+    <string name="title_long_press_duration">Durata apăsării lungi</string>
+    <string name="title_render_mode">Metoda de desenare</string>
+    <string name="render_mode_unavailable">(nu poate fi schimbat pe acest dispozitiv)</string>
+    <string-array name="render_mode_entries">
+        <item>Desenare directă (economisește memorie)</item>
+        <item>Buffer software (implicit)</item>
+        <item>Accelerare hardware (experimental)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Gesturi și acțiuni ale tastelor</string>
+    <string name="pref_screen_actions_title_summary">Acțiuni pentru gesturi de glisare și taste fizice</string>
+    <string name="title_swipe_up">Glisare în sus</string>
+    <string name="title_swipe_down">Glisare în jos</string>
+    <string name="title_swipe_left">Glisare la stânga</string>
+    <string name="title_swipe_right">Glisare la dreapta</string>
+    <string name="title_vol_up">Volum sus</string>
+    <string name="title_vol_down">Volum jos</string>
+    <string-array name="swipe_action_entries">
+        <item>(nicio acțiune)</item>
+        <item>Închide tastatura</item>
+        <item>Afișează/ascunde rândul suplimentar</item>
+        <item>Deschide setările</item>
+        <item>Afișează/ascunde sugestiile</item>
+        <item>Introducere vocală</item>
+        <item>Schimbă aranjarea</item>
+        <item>Mai înaltă</item>
+        <item>Mai joasă</item>
+        <item>Limba anterioară</item>
+        <item>Limba următoare</item>
+    </string-array>
+    <string name="title_popup_content">Conținutul mini-tastaturii</string>
+    <string-array name="popup_content_entries">
+        <item>Fără mini-tastatură</item>
+        <item>Fără mini-tastatură, repetare automată</item>
+        <item>Doar speciale: 3 ⇒ ³, e ⇒ é</item>
+        <item>Cu Shift: 3 ⇒ #³, e ⇒ é</item>
+        <item>Cu majusculă: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Cu tasta însăși: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">Introducerea vocală nu este disponibilă în această versiune.</string>
+    <string name="recorrect_warning">Notă: recorectarea nu funcționează corect înainte de Gingerbread, deoarece sistemul nu o acceptă.</string>
+    <string name="no_market_warning">Magazinul Play nu poate fi deschis.</string>
+    <string name="main_setup_configure_imes">Activează tastatura</string>
+    <string name="main_setup_set_ime">Alege metoda de introducere</string>
+    <string name="main_setup_get_dicts">Mai multe</string>
+    <string name="main_setup_input_lang">Limbi de introducere</string>
+    <string name="main_setup_settings">Setări</string>
+    <string name="main_setup_test">Test</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Activarea Hacker's Keyboard</h2>
+
+        <p><i>Hacker's Keyboard</i> adaugă o nouă metodă de introducere în Android. Este <b>dezactivată implicit</b>, iar din motive de securitate Android nu permite aplicațiilor să modifice setările de introducere. Urmați pașii de mai jos pentru a o activa.<p>
+
+        <h3>Adăugați tastatura în lista metodelor de introducere:</h3>
+        <blockquote>
+          <p>&#8226; Deschideți setările de introducere ale sistemului cu butonul <b>Activează tastatura</b> de mai sus.</p>
+          <p>&#8226; Găsiți <i>Hacker's Keyboard</i> în listă și activați-o.</p>
+          <p>&#8226; Confirmați avertismentul sistemului. Apare mereu la activarea unei tastaturi terțe.</p>
+          <p>&#8226; Apăsați <i>Înapoi</i> pentru a reveni la această pagină.</p>
+        </blockquote>
+
+        <h3>Alegeți metoda de introducere activă:</h3>
+        <blockquote>
+          <p>&#8226; Apăsați butonul <b>Alege metoda de introducere</b> de mai sus.</p>
+          <p>&#8226; Selectați <i>Hacker's Keyboard</i> din listă.</p>
+        </blockquote>
+
+        <h3>Opțional: alegeți limbile de introducere:</h3>
+        <blockquote>
+          <p>&#8226; Apăsați <b>Limbi de introducere</b> mai sus pentru a alege aranjările tastaturii. Este <b>necesar</b> dacă doriți altă limbă sau aranjare decât limba sistemului.</p>
+          <p>&#8226; Apăsați <i>Înapoi</i> pentru a reveni la această pagină.</p>
+          <p>&#8226; În timp ce scrieți, glisați orizontal pe bara de spațiu pentru a comuta între aranjările alese.</p>
+        </blockquote>
+
+        <h2>Despre Hacker's Keyboard NG</h2>
+        <p>Aceasta este o versiune personală și modernizată a <i>Hacker's Keyboard</i> de Klaus Weidner, întreținută de Jean-Pierre Rasquin (Yank555.lu). Originalul nu mai este actualizat din 2019; NG menține tastatura funcțională pe versiunile actuale de Android și adaugă funcții noi: un panou de emoji cu căutare, un mod e-ink, tema Plain Black, backup și restabilirea setărilor, precum și traduceri.</p>
+
+        <h2>Mai multe informații</h2>
+        <p>Consultați <a href='https://github.com/klausw/hackerskeyboard'>pagina proiectului</a> pentru mai multe informații, inclusiv ghidul, sistemul de raportare a problemelor și grupul de discuții.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Test</string>
+    <string name="notification_action_settings">Setări</string>
+    <string name="title_app_language">Limba aplicației</string>
+    <string name="app_language_system">Limba sistemului</string>
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">Tasta de setări deschide</string>
+    <string-array name="settings_key_action_entries">
+        <item>Setări</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Nuanța pielii pentru emoji</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Implicit (galben)</item>
+        <item>Deschis</item>
+        <item>Mediu-deschis</item>
+        <item>Mediu</item>
+        <item>Mediu-închis</item>
+        <item>Închis</item>
+    </string-array>
+    <string name="emoji_search_hint">Caută emoji</string>
+    <string name="emoji_remove_recent">Elimină</string>
+    <string name="emoji_no_results">Nu s-au găsit emoji</string>
+    <string name="title_eink_mode">Mod e-ink</string>
+    <string name="summary_eink_mode">Taste alb-negru, fără previzualizare și animații. Înlocuiește tema.</string>
+    <string name="title_backup_settings">Backup și restabilire</string>
+    <string name="summary_backup_settings">Salvează setările într-un dosar și restabilește-le, de ex. după reinstalare</string>
+    <string name="title_backup_folder">Dosarul de backup</string>
+    <string name="backup_folder_none">Nesetat. Atingeți pentru a alege un dosar (memorie internă sau card SD)</string>
+    <string name="title_backup_auto">Backup după modificări</string>
+    <string name="summary_backup_auto">Backup la aproximativ un minut după modificarea setărilor</string>
+    <string name="title_backup_keep">Backupuri nocturne păstrate</string>
+    <string name="title_backup_daily">Backup nocturn</string>
+    <string name="title_backup_time">Ora backupului</string>
+    <string name="title_backup_keep_auto">Backupuri după modificări păstrate</string>
+    <string name="backup_kind_nightly">nocturn</string>
+    <string name="backup_kind_manual">manual</string>
+    <string name="backup_kind_auto">auto</string>
+    <string name="title_backup_now">Fă backup acum</string>
+    <string name="backup_last">Ultimul backup: %s</string>
+    <string name="title_backup_restore">Restabilește</string>
+    <string name="summary_backup_restore">Alegeți un backup și restabiliți setările lui</string>
+    <string name="backup_restore_choose">Alegeți un backup</string>
+    <string name="backup_restore_title">Restabiliți setările?</string>
+    <string name="backup_found_title">Backup găsit</string>
+    <string name="backup_restore_message">Înlocuiți toate setările actuale cu backupul din %s?</string>
+    <string name="backup_restore_button">Restabilește</string>
+    <string name="backup_done">Setări salvate</string>
+    <string name="backup_failed">Backupul a eșuat</string>
+    <string name="backup_restored">Setări restabilite</string>
+    <string name="backup_restore_failed">Restabilirea a eșuat</string>
+    <string name="backup_none_found">Niciun backup în acest dosar</string>
+    <string name="backup_no_picker">Niciun selector de dosare pe acest dispozitiv</string>
 </resources>

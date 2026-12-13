@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Billentyűzettéma"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"billentyűzet"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"hang"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">A Hacker\'s Keyboard beállításai</string>
+    <string name="title_keyboard_view_settings">A billentyűzet megjelenése</string>
+    <string name="title_keyboard_height_portrait">Billentyűzet magassága, álló</string>
+    <string name="title_keyboard_height_landscape">Billentyűzet magassága, fekvő</string>
+    <string name="title_key_layout_options">Billentyűkiosztás beállításai</string>
+    <string name="title_key_behavior_settings">Billentyűk működése</string>
+    <string name="title_long_press_alternate_keys">Alternatív billentyűk (hosszú nyomás)</string>
+    <string name="title_suggested_punctuation">Javasolt írásjelek</string>
+    <string name="title_input_mode_settings">Beviteli mód</string>
+    <string name="title_debugging">Hibakeresés</string>
+    <string name="title_input_connection_details">A beviteli kapcsolat részletei</string>
+    <string name="title_version">Verzió</string>
+    <string name="title_swipe_gestures">Csúsztatási kézmozdulatok (kísérleti)</string>
+    <string name="title_hardware_key_actions">Fizikai gombok műveletei</string>
+    <string name="pref_screen_feedback_title">Billentyű-visszajelzés</string>
+    <string name="pref_screen_feedback_title_summary">Hang, rezgés, billentyű-előnézet stb.</string>
+    <string name="pref_screen_view_title">Téma és feliratok</string>
+    <string name="pref_screen_view_title_summary">Téma és a billentyűfeliratok megjelenítése</string>
+    <string name="title_keyboard_mode_portrait">Billentyűzetmód, álló</string>
+    <string name="title_keyboard_mode_landscape">Billentyűzetmód, fekvő</string>
+    <string-array name="keyboard_mode_entries">
+        <item>4 soros Gingerbread-kiosztás</item>
+        <item>Tömör 5 soros kiosztás (csak US QWERTY!)</item>
+        <item>Teljes 5 soros kiosztás</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Ctrl-A (összes kijelölése) helyettesítése</string>
+    <string name="toast_ctrl_a_override_info">A Ctrl-A ki van kapcsolva. Használja a Ctrl-Alt-A-t, vagy kapcsolja be a beállításokban.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Ctrl-A ki, Ctrl-Alt-A használata</item>
+        <item>Ctrl-A teljesen ki</item>
+        <item>Ctrl-A használata (nincs helyettesítés)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Ctrl billentyűkód</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Nincs (más billentyű nélkül figyelmen kívül marad)</item>
+        <item>Bal Ctrl</item>
+        <item>Jobb Ctrl</item>
+    </string-array>
+    <string name="title_chording_alt_key">Alt billentyűkód</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Nincs (más billentyű nélkül figyelmen kívül marad)</item>
+        <item>Bal Alt</item>
+        <item>Jobb Alt</item>
+    </string-array>
+    <string name="title_chording_meta_key">Meta billentyűkód</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Nincs (más billentyű nélkül figyelmen kívül marad)</item>
+        <item>Bal Meta</item>
+        <item>Jobb Meta</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Javaslatok fekvő módban</string>
+    <string name="summary_suggestions_in_landscape_true">Mint álló módban</string>
+    <string name="summary_suggestions_in_landscape_false">Javaslatok elrejtése fekvő módban</string>
+    <string name="title_fullscreen_override">Teljes képernyős szerkesztő fekvő módban</string>
+    <string name="summary_fullscreen_override_true">Kikapcsolva, normál nézet</string>
+    <string name="summary_fullscreen_override_false">Bekapcsolva kis eszközökön</string>
+    <string name="title_force_keyboard_on">Képernyő-billentyűzet megjelenítése</string>
+    <string name="summary_force_keyboard_on_true">Mindig</string>
+    <string name="summary_force_keyboard_on_false">Ha nincs fizikai billentyűzet</string>
+    <string name="title_keyboard_notification">Állandó értesítés</string>
+    <string name="summary_keyboard_notification_true">Az értesítésre koppintva megnyílik a billentyűzet</string>
+    <string name="summary_keyboard_notification_false">Nincs értesítés</string>
+    <string name="title_application_category">Alkalmazásonkénti beállítások</string>
+    <string name="title_connectbot_tab_hack">Tab billentyű ConnectBothoz</string>
+    <string name="summary_connectbot_tab_hack_true">Kompatibilitási megoldás bekapcsolása</string>
+    <string name="summary_connectbot_tab_hack_false">Normál Tab billentyű küldése</string>
+    <string name="title_caps_lock">Dupla koppintás a Shiftre</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Vonatkozzon a Shift Lock a módosítókra is?</string>
+    <string name="summary_shift_lock_modifiers_true">Igen, a nyilakra is</string>
+    <string name="summary_shift_lock_modifiers_false">Nem, csak a normál billentyűkre</string>
+    <string name="title_hint_mode">Alternatív billentyűk feliratai</string>
+    <string-array name="hint_modes">
+        <item>Feliratok elrejtése</item>
+        <item>ASCII írásjelek megjelenítése</item>
+        <item>Összes felirat megjelenítése</item>
+    </string-array>
+    <string name="title_touch_pos">Érintési pozíció hibakeresése</string>
+    <string name="summary_touch_pos_true">Az érintés helyének mutatása</string>
+    <string name="summary_touch_pos_false">Ki</string>
+    <string name="title_slide_keys">Billentyűk csúsztatáskor</string>
+    <string-array name="slide_keys_entries">
+        <item>Billentyűk figyelmen kívül hagyása csúsztatáskor (ajánlott)</item>
+        <item>Az első érintett billentyű küldése</item>
+        <item>Az utolsó érintett billentyű küldése</item>
+        <item>Az első és az utolsó billentyű küldése</item>
+        <item>Minden csúsztatás közben érintett billentyű küldése</item>
+    </string-array>
+    <string name="percent">százalék</string>
+    <string name="title_top_row_scale">Az 5. sor magassága</string>
+    <string name="title_label_scale">Billentyűfeliratok mérete</string>
+    <string name="title_candidate_scale">Javaslatok mérete</string>
+    <string name="title_vibrate_len">Rezgés hossza</string>
+    <string name="title_click_volume">Billentyűkattanás hangereje</string>
+    <string name="title_click_method">Kattanási hangerő szabályozása</string>
+    <string-array name="click_method_entries">
+        <item>Rendszer alapértelmezése (kattanási hangerő figyelmen kívül)</item>
+        <item>Rögzített kattanási hangerő</item>
+        <item>Médiahangerő követése</item>
+        <item>Médiahangerővel ellentétes</item>
+    </string-array>
+    <string name="title_popup_duration">Előnézet időtartama</string>
+    <string name="title_long_press_duration">Hosszú nyomás időtartama</string>
+    <string name="title_render_mode">Rajzolási mód</string>
+    <string name="render_mode_unavailable">(ezen az eszközön nem módosítható)</string>
+    <string-array name="render_mode_entries">
+        <item>Közvetlen rajzolás (memóriát takarít meg)</item>
+        <item>Szoftveres puffer (alapértelmezett)</item>
+        <item>Hardveres gyorsítás (kísérleti)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Kézmozdulatok és billentyűműveletek</string>
+    <string name="pref_screen_actions_title_summary">Műveletek csúsztatáshoz és fizikai gombokhoz</string>
+    <string name="title_swipe_up">Csúsztatás felfelé</string>
+    <string name="title_swipe_down">Csúsztatás lefelé</string>
+    <string name="title_swipe_left">Csúsztatás balra</string>
+    <string name="title_swipe_right">Csúsztatás jobbra</string>
+    <string name="title_vol_up">Hangerő fel</string>
+    <string name="title_vol_down">Hangerő le</string>
+    <string-array name="swipe_action_entries">
+        <item>(nincs művelet)</item>
+        <item>Billentyűzet bezárása</item>
+        <item>Extra sor be/ki</item>
+        <item>Beállítások megnyitása</item>
+        <item>Javaslatok be/ki</item>
+        <item>Hangbevitel</item>
+        <item>Kiosztás váltása</item>
+        <item>Magasabb</item>
+        <item>Alacsonyabb</item>
+        <item>Előző nyelv</item>
+        <item>Következő nyelv</item>
+    </string-array>
+    <string name="title_popup_content">A mini-billentyűzet tartalma</string>
+    <string-array name="popup_content_entries">
+        <item>Nincs mini-billentyűzet</item>
+        <item>Nincs mini-billentyűzet, automatikus ismétlés</item>
+        <item>Csak különleges: 3 ⇒ ³, e ⇒ é</item>
+        <item>Shifttel: 3 ⇒ #³, e ⇒ é</item>
+        <item>Nagybetűvel: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Magával a billentyűvel: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">A hangbevitel ebben a verzióban nem érhető el.</string>
+    <string name="recorrect_warning">Megjegyzés: az utólagos javítás Gingerbread előtt nem működik jól, mert a rendszer nem támogatja.</string>
+    <string name="no_market_warning">A Play Áruház nem nyitható meg.</string>
+    <string name="main_setup_configure_imes">Billentyűzet bekapcsolása</string>
+    <string name="main_setup_set_ime">Beviteli mód kiválasztása</string>
+    <string name="main_setup_get_dicts">Továbbiak</string>
+    <string name="main_setup_input_lang">Beviteli nyelvek</string>
+    <string name="main_setup_settings">Beállítások</string>
+    <string name="main_setup_test">Próba</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>A Hacker's Keyboard bekapcsolása</h2>
+
+        <p>A <i>Hacker's Keyboard</i> új beviteli módot ad az Androidhoz. <b>Alapértelmezés szerint ki van kapcsolva</b>, és biztonsági okokból az Android nem engedi, hogy alkalmazások módosítsák a beviteli beállításokat. Az alábbi lépésekkel kapcsolhatja be.<p>
+
+        <h3>A billentyűzet hozzáadása a beviteli módok listájához:</h3>
+        <blockquote>
+          <p>&#8226; Nyissa meg a rendszer beviteli beállításait a fenti <b>Billentyűzet bekapcsolása</b> gombbal.</p>
+          <p>&#8226; Keresse meg a listában a <i>Hacker's Keyboard</i> elemet, és kapcsolja be.</p>
+          <p>&#8226; Fogadja el a rendszer figyelmeztetését. Ez mindig megjelenik külső billentyűzet bekapcsolásakor.</p>
+          <p>&#8226; A <i>Vissza</i> gombbal térhet vissza erre az oldalra.</p>
+        </blockquote>
+
+        <h3>Az aktív beviteli mód kiválasztása:</h3>
+        <blockquote>
+          <p>&#8226; Nyomja meg a fenti <b>Beviteli mód kiválasztása</b> gombot.</p>
+          <p>&#8226; Válassza a listából a <i>Hacker's Keyboard</i> elemet.</p>
+        </blockquote>
+
+        <h3>Nem kötelező: beviteli nyelvek kiválasztása:</h3>
+        <blockquote>
+          <p>&#8226; A fenti <b>Beviteli nyelvek</b> gombbal választhatja ki a kiosztásokat. Ez <b>szükséges</b>, ha a rendszer nyelvétől eltérő nyelvet vagy kiosztást szeretne használni.</p>
+          <p>&#8226; A <i>Vissza</i> gombbal térhet vissza erre az oldalra.</p>
+          <p>&#8226; Gépelés közben a szóköz vízszintes csúsztatásával válthat a kiválasztott kiosztások között.</p>
+        </blockquote>
+
+        <h2>A Hacker's Keyboard NG-ről</h2>
+        <p>Ez Klaus Weidner <i>Hacker's Keyboard</i> billentyűzetének személyes, modernizált változata, amelyet Jean-Pierre Rasquin (Yank555.lu) tart karban. Az eredetit 2019 óta nem frissítik; az NG működőképesen tartja a billentyűzetet a mai Android-verziókon, és új funkciókat ad hozzá: emojipanelt kereséssel, e-ink módot, a Plain Black témát, a beállítások mentését és visszaállítását, valamint fordításokat.</p>
+
+        <h2>További információ</h2>
+        <p>További információkért, például útmutatóért, hibakövetőért és vitacsoportért lásd a <a href='https://github.com/klausw/hackerskeyboard'>projekt oldalát</a>.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Próba</string>
+    <string name="notification_action_settings">Beállítások</string>
+    <string name="title_app_language">Alkalmazás nyelve</string>
+    <string name="app_language_system">Rendszer nyelve</string>
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">A beállítások gomb megnyitja</string>
+    <string-array name="settings_key_action_entries">
+        <item>Beállítások</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Emojik bőrszíne</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Alapértelmezett (sárga)</item>
+        <item>Világos</item>
+        <item>Közepesen világos</item>
+        <item>Közepes</item>
+        <item>Közepesen sötét</item>
+        <item>Sötét</item>
+    </string-array>
+    <string name="emoji_search_hint">Emoji keresése</string>
+    <string name="emoji_remove_recent">Eltávolítás</string>
+    <string name="emoji_no_results">Nincs találat</string>
+    <string name="title_eink_mode">E-ink mód</string>
+    <string name="summary_eink_mode">Fekete-fehér billentyűk, előnézet és animációk nélkül. Felülírja a témát.</string>
+    <string name="title_backup_settings">Biztonsági mentés és visszaállítás</string>
+    <string name="summary_backup_settings">A beállítások mentése mappába és visszaállítása, pl. újratelepítés után</string>
+    <string name="title_backup_folder">Mentési mappa</string>
+    <string name="backup_folder_none">Nincs megadva. Koppintson egy mappa kiválasztásához (belső tárhely vagy SD-kártya)</string>
+    <string name="title_backup_auto">Mentés változtatások után</string>
+    <string name="summary_backup_auto">Mentés kb. egy perccel a beállítások módosítása után</string>
+    <string name="title_backup_keep">Megtartott éjszakai mentések</string>
+    <string name="title_backup_daily">Éjszakai mentés</string>
+    <string name="title_backup_time">Mentés időpontja</string>
+    <string name="title_backup_keep_auto">Megtartott változtatás utáni mentések</string>
+    <string name="backup_kind_nightly">éjszakai</string>
+    <string name="backup_kind_manual">kézi</string>
+    <string name="backup_kind_auto">auto</string>
+    <string name="title_backup_now">Mentés most</string>
+    <string name="backup_last">Utolsó mentés: %s</string>
+    <string name="title_backup_restore">Visszaállítás</string>
+    <string name="summary_backup_restore">Mentés kiválasztása és a beállításai visszaállítása</string>
+    <string name="backup_restore_choose">Mentés kiválasztása</string>
+    <string name="backup_restore_title">Visszaállítja a beállításokat?</string>
+    <string name="backup_found_title">Mentés található</string>
+    <string name="backup_restore_message">Lecseréli az összes jelenlegi beállítást a(z) %s mentésre?</string>
+    <string name="backup_restore_button">Visszaállítás</string>
+    <string name="backup_done">Beállítások mentve</string>
+    <string name="backup_failed">A mentés nem sikerült</string>
+    <string name="backup_restored">Beállítások visszaállítva</string>
+    <string name="backup_restore_failed">A visszaállítás nem sikerült</string>
+    <string name="backup_none_found">Nincs mentés ebben a mappában</string>
+    <string name="backup_no_picker">Ezen az eszközön nincs mappaválasztó</string>
 </resources>

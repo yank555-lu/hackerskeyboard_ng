@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Θέμα πληκτρολογίου"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"πληκτρολόγιο"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"φωνητική"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Ρυθμίσεις Hacker\'s Keyboard</string>
+    <string name="title_keyboard_view_settings">Εμφάνιση πληκτρολογίου</string>
+    <string name="title_keyboard_height_portrait">Ύψος πληκτρολογίου, κατακόρυφα</string>
+    <string name="title_keyboard_height_landscape">Ύψος πληκτρολογίου, οριζόντια</string>
+    <string name="title_key_layout_options">Επιλογές διάταξης πλήκτρων</string>
+    <string name="title_key_behavior_settings">Συμπεριφορά πλήκτρων</string>
+    <string name="title_long_press_alternate_keys">Εναλλακτικά πλήκτρα (παρατεταμένο πάτημα)</string>
+    <string name="title_suggested_punctuation">Προτεινόμενη στίξη</string>
+    <string name="title_input_mode_settings">Λειτουργία εισαγωγής</string>
+    <string name="title_debugging">Εντοπισμός σφαλμάτων</string>
+    <string name="title_input_connection_details">Λεπτομέρειες σύνδεσης εισαγωγής</string>
+    <string name="title_version">Έκδοση</string>
+    <string name="title_swipe_gestures">Χειρονομίες σάρωσης (πειραματικό)</string>
+    <string name="title_hardware_key_actions">Ενέργειες φυσικών πλήκτρων</string>
+    <string name="pref_screen_feedback_title">Απόκριση πλήκτρων</string>
+    <string name="pref_screen_feedback_title_summary">Ήχος, δόνηση, προεπισκόπηση πλήκτρων κ.λπ.</string>
+    <string name="pref_screen_view_title">Θέμα και ετικέτες</string>
+    <string name="pref_screen_view_title_summary">Θέμα και εμφάνιση ετικετών πλήκτρων</string>
+    <string name="title_keyboard_mode_portrait">Λειτουργία πληκτρολογίου, κατακόρυφα</string>
+    <string name="title_keyboard_mode_landscape">Λειτουργία πληκτρολογίου, οριζόντια</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Διάταξη Gingerbread 4 σειρών</item>
+        <item>Συμπαγής διάταξη 5 σειρών (μόνο US QWERTY!)</item>
+        <item>Πλήρης διάταξη 5 σειρών</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Αντικατάσταση Ctrl-A (επιλογή όλων)</string>
+    <string name="toast_ctrl_a_override_info">Το Ctrl-A είναι απενεργοποιημένο. Χρησιμοποιήστε Ctrl-Alt-A ή ενεργοποιήστε το στις ρυθμίσεις.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Απενεργοποίηση Ctrl-A, χρήση Ctrl-Alt-A</item>
+        <item>Πλήρης απενεργοποίηση Ctrl-A</item>
+        <item>Χρήση Ctrl-A (χωρίς αντικατάσταση)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Κωδικός πλήκτρου Ctrl</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Κανένας (αγνοείται χωρίς άλλο πλήκτρο)</item>
+        <item>Αριστερό Ctrl</item>
+        <item>Δεξί Ctrl</item>
+    </string-array>
+    <string name="title_chording_alt_key">Κωδικός πλήκτρου Alt</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Κανένας (αγνοείται χωρίς άλλο πλήκτρο)</item>
+        <item>Αριστερό Alt</item>
+        <item>Δεξί Alt</item>
+    </string-array>
+    <string name="title_chording_meta_key">Κωδικός πλήκτρου Meta</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Κανένας (αγνοείται χωρίς άλλο πλήκτρο)</item>
+        <item>Αριστερό Meta</item>
+        <item>Δεξί Meta</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Προτάσεις σε οριζόντια θέση</string>
+    <string name="summary_suggestions_in_landscape_true">Όπως σε κατακόρυφη θέση</string>
+    <string name="summary_suggestions_in_landscape_false">Απόκρυψη προτάσεων σε οριζόντια θέση</string>
+    <string name="title_fullscreen_override">Επεξεργασία πλήρους οθόνης σε οριζόντια θέση</string>
+    <string name="summary_fullscreen_override_true">Ανενεργό, κανονική προβολή</string>
+    <string name="summary_fullscreen_override_false">Ενεργό σε μικρές συσκευές</string>
+    <string name="title_force_keyboard_on">Εμφάνιση πληκτρολογίου οθόνης</string>
+    <string name="summary_force_keyboard_on_true">Πάντα</string>
+    <string name="summary_force_keyboard_on_false">Όταν δεν υπάρχει φυσικό πληκτρολόγιο</string>
+    <string name="title_keyboard_notification">Μόνιμη ειδοποίηση</string>
+    <string name="summary_keyboard_notification_true">Πατήστε την ειδοποίηση για να ανοίξει το πληκτρολόγιο</string>
+    <string name="summary_keyboard_notification_false">Χωρίς ειδοποίηση</string>
+    <string name="title_application_category">Ρυθμίσεις ανά εφαρμογή</string>
+    <string name="title_connectbot_tab_hack">Πλήκτρο Tab για ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Ενεργοποίηση λύσης συμβατότητας</string>
+    <string name="summary_connectbot_tab_hack_false">Αποστολή κανονικού πλήκτρου Tab</string>
+    <string name="title_caps_lock">Διπλό πάτημα στο Shift</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Εφαρμογή του Shift Lock και στα πλήκτρα τροποποίησης;</string>
+    <string name="summary_shift_lock_modifiers_true">Ναι, και στα βέλη</string>
+    <string name="summary_shift_lock_modifiers_false">Όχι, μόνο στα κανονικά πλήκτρα</string>
+    <string name="title_hint_mode">Ετικέτες εναλλακτικών πλήκτρων</string>
+    <string-array name="hint_modes">
+        <item>Απόκρυψη ετικετών</item>
+        <item>Εμφάνιση στίξης ASCII</item>
+        <item>Εμφάνιση όλων των ετικετών</item>
+    </string-array>
+    <string name="title_touch_pos">Εντοπισμός σφαλμάτων θέσης αφής</string>
+    <string name="summary_touch_pos_true">Εμφάνιση του σημείου αφής στην οθόνη</string>
+    <string name="summary_touch_pos_false">Ανενεργό</string>
+    <string name="title_slide_keys">Πλήκτρα κατά τη σάρωση</string>
+    <string-array name="slide_keys_entries">
+        <item>Παράβλεψη πλήκτρων κατά τη σάρωση (συνιστάται)</item>
+        <item>Αποστολή του πρώτου πλήκτρου</item>
+        <item>Αποστολή του τελευταίου πλήκτρου</item>
+        <item>Αποστολή πρώτου και τελευταίου πλήκτρου</item>
+        <item>Αποστολή όλων των πλήκτρων της σάρωσης</item>
+    </string-array>
+    <string name="percent">τοις εκατό</string>
+    <string name="title_top_row_scale">Ύψος 5ης σειράς</string>
+    <string name="title_label_scale">Μέγεθος ετικετών πλήκτρων</string>
+    <string name="title_candidate_scale">Μέγεθος προτάσεων</string>
+    <string name="title_vibrate_len">Διάρκεια δόνησης</string>
+    <string name="title_click_volume">Ένταση κλικ πλήκτρων</string>
+    <string name="title_click_method">Έλεγχος έντασης κλικ</string>
+    <string-array name="click_method_entries">
+        <item>Προεπιλογή συστήματος (παράβλεψη έντασης κλικ)</item>
+        <item>Σταθερή ένταση κλικ</item>
+        <item>Ακολουθεί την ένταση πολυμέσων</item>
+        <item>Αντίστροφα από την ένταση πολυμέσων</item>
+    </string-array>
+    <string name="title_popup_duration">Διάρκεια προεπισκόπησης</string>
+    <string name="title_long_press_duration">Διάρκεια παρατεταμένου πατήματος</string>
+    <string name="title_render_mode">Μέθοδος σχεδίασης</string>
+    <string name="render_mode_unavailable">(δεν αλλάζει σε αυτή τη συσκευή)</string>
+    <string-array name="render_mode_entries">
+        <item>Άμεση σχεδίαση (εξοικονόμηση μνήμης)</item>
+        <item>Buffer λογισμικού (προεπιλογή)</item>
+        <item>Επιτάχυνση υλικού (πειραματικό)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Χειρονομίες και ενέργειες πλήκτρων</string>
+    <string name="pref_screen_actions_title_summary">Ενέργειες για χειρονομίες σάρωσης και φυσικά πλήκτρα</string>
+    <string name="title_swipe_up">Σάρωση πάνω</string>
+    <string name="title_swipe_down">Σάρωση κάτω</string>
+    <string name="title_swipe_left">Σάρωση αριστερά</string>
+    <string name="title_swipe_right">Σάρωση δεξιά</string>
+    <string name="title_vol_up">Αύξηση έντασης</string>
+    <string name="title_vol_down">Μείωση έντασης</string>
+    <string-array name="swipe_action_entries">
+        <item>(καμία ενέργεια)</item>
+        <item>Κλείσιμο πληκτρολογίου</item>
+        <item>Εμφάνιση/απόκρυψη επιπλέον σειράς</item>
+        <item>Άνοιγμα ρυθμίσεων</item>
+        <item>Εμφάνιση/απόκρυψη προτάσεων</item>
+        <item>Φωνητική εισαγωγή</item>
+        <item>Αλλαγή διάταξης</item>
+        <item>Ψηλότερο</item>
+        <item>Χαμηλότερο</item>
+        <item>Προηγούμενη γλώσσα</item>
+        <item>Επόμενη γλώσσα</item>
+    </string-array>
+    <string name="title_popup_content">Περιεχόμενο μίνι πληκτρολογίου</string>
+    <string-array name="popup_content_entries">
+        <item>Χωρίς μίνι πληκτρολόγιο</item>
+        <item>Χωρίς μίνι πληκτρολόγιο, αυτόματη επανάληψη</item>
+        <item>Μόνο ειδικά: 3 ⇒ ³, e ⇒ é</item>
+        <item>Με Shift: 3 ⇒ #³, e ⇒ é</item>
+        <item>Με κεφαλαίο: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Με το ίδιο το πλήκτρο: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">Η φωνητική εισαγωγή δεν είναι διαθέσιμη σε αυτή την έκδοση.</string>
+    <string name="recorrect_warning">Σημείωση: η επαναδιόρθωση δεν λειτουργεί σωστά πριν από το Gingerbread, γιατί το σύστημα δεν την υποστηρίζει.</string>
+    <string name="no_market_warning">Δεν είναι δυνατό το άνοιγμα του Play Store.</string>
+    <string name="main_setup_configure_imes">Ενεργοποίηση πληκτρολογίου</string>
+    <string name="main_setup_set_ime">Επιλογή μεθόδου εισαγωγής</string>
+    <string name="main_setup_get_dicts">Περισσότερα</string>
+    <string name="main_setup_input_lang">Γλώσσες εισαγωγής</string>
+    <string name="main_setup_settings">Ρυθμίσεις</string>
+    <string name="main_setup_test">Δοκιμή</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Ενεργοποίηση του Hacker's Keyboard</h2>
+
+        <p>Το <i>Hacker's Keyboard</i> προσθέτει μια νέα μέθοδο εισαγωγής στο Android. Είναι <b>απενεργοποιημένο από προεπιλογή</b> και για λόγους ασφαλείας το Android δεν επιτρέπει σε εφαρμογές να αλλάζουν τις ρυθμίσεις εισαγωγής. Ακολουθήστε τα παρακάτω βήματα για να το ενεργοποιήσετε.<p>
+
+        <h3>Προσθήκη του πληκτρολογίου στη λίστα μεθόδων εισαγωγής:</h3>
+        <blockquote>
+          <p>&#8226; Ανοίξτε τις ρυθμίσεις εισαγωγής του συστήματος με το κουμπί <b>Ενεργοποίηση πληκτρολογίου</b> παραπάνω.</p>
+          <p>&#8226; Βρείτε το <i>Hacker's Keyboard</i> στη λίστα και ενεργοποιήστε το.</p>
+          <p>&#8226; Αποδεχτείτε την προειδοποίηση του συστήματος. Εμφανίζεται πάντα όταν ενεργοποιείται πληκτρολόγιο τρίτου.</p>
+          <p>&#8226; Πατήστε <i>Πίσω</i> για να επιστρέψετε σε αυτή τη σελίδα.</p>
+        </blockquote>
+
+        <h3>Επιλογή της ενεργής μεθόδου εισαγωγής:</h3>
+        <blockquote>
+          <p>&#8226; Πατήστε το κουμπί <b>Επιλογή μεθόδου εισαγωγής</b> παραπάνω.</p>
+          <p>&#8226; Επιλέξτε το <i>Hacker's Keyboard</i> από τη λίστα.</p>
+        </blockquote>
+
+        <h3>Προαιρετικά: επιλογή γλωσσών εισαγωγής:</h3>
+        <blockquote>
+          <p>&#8226; Πατήστε <b>Γλώσσες εισαγωγής</b> παραπάνω για να επιλέξετε διατάξεις πληκτρολογίου. Είναι <b>απαραίτητο</b> αν θέλετε γλώσσα ή διάταξη διαφορετική από τη γλώσσα του συστήματος.</p>
+          <p>&#8226; Πατήστε <i>Πίσω</i> για να επιστρέψετε σε αυτή τη σελίδα.</p>
+          <p>&#8226; Κατά την πληκτρολόγηση, σύρετε οριζόντια το πλήκτρο διαστήματος για εναλλαγή μεταξύ των επιλεγμένων διατάξεων.</p>
+        </blockquote>
+
+        <h2>Σχετικά με το Hacker's Keyboard NG</h2>
+        <p>Αυτή είναι μια προσωπική, εκσυγχρονισμένη έκδοση του <i>Hacker's Keyboard</i> του Klaus Weidner, που συντηρεί ο Jean-Pierre Rasquin (Yank555.lu). Το πρωτότυπο δεν ενημερώνεται από το 2019· το NG κρατά το πληκτρολόγιο λειτουργικό στις τρέχουσες εκδόσεις Android και προσθέτει νέες λειτουργίες: πίνακα emoji με αναζήτηση, λειτουργία e-ink, το θέμα Plain Black, αντίγραφο ασφαλείας και επαναφορά ρυθμίσεων, καθώς και μεταφράσεις.</p>
+
+        <h2>Περισσότερες πληροφορίες</h2>
+        <p>Δείτε τη <a href='https://github.com/klausw/hackerskeyboard'>σελίδα του έργου</a> για περισσότερες πληροφορίες, όπως οδηγό, παρακολούθηση σφαλμάτων και ομάδα συζήτησης.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Δοκιμή</string>
+    <string name="notification_action_settings">Ρυθμίσεις</string>
+    <string name="title_app_language">Γλώσσα εφαρμογής</string>
+    <string name="app_language_system">Γλώσσα συστήματος</string>
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">Το πλήκτρο ρυθμίσεων ανοίγει</string>
+    <string-array name="settings_key_action_entries">
+        <item>Ρυθμίσεις</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Τόνος δέρματος emoji</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Προεπιλογή (κίτρινο)</item>
+        <item>Ανοιχτό</item>
+        <item>Μεσαίο ανοιχτό</item>
+        <item>Μεσαίο</item>
+        <item>Μεσαίο σκούρο</item>
+        <item>Σκούρο</item>
+    </string-array>
+    <string name="emoji_search_hint">Αναζήτηση emoji</string>
+    <string name="emoji_remove_recent">Αφαίρεση</string>
+    <string name="emoji_no_results">Δεν βρέθηκαν emoji</string>
+    <string name="title_eink_mode">Λειτουργία e-ink</string>
+    <string name="summary_eink_mode">Ασπρόμαυρα πλήκτρα, χωρίς προεπισκόπηση και κινούμενα εφέ. Αντικαθιστά το θέμα.</string>
+    <string name="title_backup_settings">Αντίγραφο ασφαλείας και επαναφορά</string>
+    <string name="summary_backup_settings">Αποθήκευση των ρυθμίσεων σε φάκελο και επαναφορά τους, π.χ. μετά από επανεγκατάσταση</string>
+    <string name="title_backup_folder">Φάκελος αντιγράφων</string>
+    <string name="backup_folder_none">Δεν έχει οριστεί. Πατήστε για επιλογή φακέλου (εσωτερικός χώρος ή κάρτα SD)</string>
+    <string name="title_backup_auto">Αντίγραφο μετά από αλλαγές</string>
+    <string name="summary_backup_auto">Αντίγραφο περίπου ένα λεπτό μετά από αλλαγή ρυθμίσεων</string>
+    <string name="title_backup_keep">Νυχτερινά αντίγραφα που διατηρούνται</string>
+    <string name="title_backup_daily">Νυχτερινό αντίγραφο</string>
+    <string name="title_backup_time">Ώρα αντιγράφου</string>
+    <string name="title_backup_keep_auto">Αντίγραφα μετά από αλλαγές που διατηρούνται</string>
+    <string name="backup_kind_nightly">νυχτερινό</string>
+    <string name="backup_kind_manual">χειροκίνητο</string>
+    <string name="backup_kind_auto">αυτόματο</string>
+    <string name="title_backup_now">Αντίγραφο τώρα</string>
+    <string name="backup_last">Τελευταίο αντίγραφο: %s</string>
+    <string name="title_backup_restore">Επαναφορά</string>
+    <string name="summary_backup_restore">Επιλέξτε αντίγραφο και επαναφέρετε τις ρυθμίσεις του</string>
+    <string name="backup_restore_choose">Επιλογή αντιγράφου</string>
+    <string name="backup_restore_title">Επαναφορά ρυθμίσεων;</string>
+    <string name="backup_found_title">Βρέθηκε αντίγραφο</string>
+    <string name="backup_restore_message">Αντικατάσταση όλων των τρεχουσών ρυθμίσεων με το αντίγραφο της %s;</string>
+    <string name="backup_restore_button">Επαναφορά</string>
+    <string name="backup_done">Οι ρυθμίσεις αποθηκεύτηκαν</string>
+    <string name="backup_failed">Το αντίγραφο απέτυχε</string>
+    <string name="backup_restored">Οι ρυθμίσεις επαναφέρθηκαν</string>
+    <string name="backup_restore_failed">Η επαναφορά απέτυχε</string>
+    <string name="backup_none_found">Κανένα αντίγραφο σε αυτόν τον φάκελο</string>
+    <string name="backup_no_picker">Δεν υπάρχει επιλογέας φακέλων σε αυτή τη συσκευή</string>
 </resources>

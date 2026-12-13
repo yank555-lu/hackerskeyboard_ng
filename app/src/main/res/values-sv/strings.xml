@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Tangentbordstema"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"tangentbord"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"röst"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Inställningar för Hacker\'s Keyboard</string>
+    <string name="title_keyboard_view_settings">Tangentbordets utseende</string>
+    <string name="title_keyboard_height_portrait">Tangentbordets höjd, stående</string>
+    <string name="title_keyboard_height_landscape">Tangentbordets höjd, liggande</string>
+    <string name="title_key_layout_options">Alternativ för tangentlayout</string>
+    <string name="title_key_behavior_settings">Tangenternas beteende</string>
+    <string name="title_long_press_alternate_keys">Alternativa tangenter (långt tryck)</string>
+    <string name="title_suggested_punctuation">Föreslagna skiljetecken</string>
+    <string name="title_input_mode_settings">Inmatningsläge</string>
+    <string name="title_debugging">Felsökning</string>
+    <string name="title_input_connection_details">Detaljer om inmatningsanslutningen</string>
+    <string name="title_version">Version</string>
+    <string name="title_swipe_gestures">Svepgester (experimentellt)</string>
+    <string name="title_hardware_key_actions">Åtgärder för fysiska tangenter</string>
+    <string name="pref_screen_feedback_title">Tangentrespons</string>
+    <string name="pref_screen_feedback_title_summary">Ljud, vibration, tangentförhandsvisning m.m.</string>
+    <string name="pref_screen_view_title">Tema och etiketter</string>
+    <string name="pref_screen_view_title_summary">Tema och visning av tangentetiketter</string>
+    <string name="title_keyboard_mode_portrait">Tangentbordsläge, stående</string>
+    <string name="title_keyboard_mode_landscape">Tangentbordsläge, liggande</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Gingerbread-layout med 4 rader</item>
+        <item>Kompakt layout med 5 rader (endast US QWERTY!)</item>
+        <item>Full layout med 5 rader</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Ersätt Ctrl-A (markera allt)</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A är avstängt. Använd Ctrl-Alt-A eller slå på det i inställningarna.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Stäng av Ctrl-A, använd Ctrl-Alt-A</item>
+        <item>Stäng av Ctrl-A helt</item>
+        <item>Använd Ctrl-A (ingen ersättning)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Tangentkod för Ctrl</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Ingen (ignoreras utan annan tangent)</item>
+        <item>Vänster Ctrl</item>
+        <item>Höger Ctrl</item>
+    </string-array>
+    <string name="title_chording_alt_key">Tangentkod för Alt</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Ingen (ignoreras utan annan tangent)</item>
+        <item>Vänster Alt</item>
+        <item>Höger Alt</item>
+    </string-array>
+    <string name="title_chording_meta_key">Tangentkod för Meta</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Ingen (ignoreras utan annan tangent)</item>
+        <item>Vänster Meta</item>
+        <item>Höger Meta</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Förslag i liggande läge</string>
+    <string name="summary_suggestions_in_landscape_true">Som i stående läge</string>
+    <string name="summary_suggestions_in_landscape_false">Dölj förslag i liggande läge</string>
+    <string name="title_fullscreen_override">Helskärmsredigerare i liggande läge</string>
+    <string name="summary_fullscreen_override_true">Av, normal vy</string>
+    <string name="summary_fullscreen_override_false">På för små enheter</string>
+    <string name="title_force_keyboard_on">Visa skärmtangentbord</string>
+    <string name="summary_force_keyboard_on_true">Alltid</string>
+    <string name="summary_force_keyboard_on_false">När inget fysiskt tangentbord finns</string>
+    <string name="title_keyboard_notification">Permanent avisering</string>
+    <string name="summary_keyboard_notification_true">Tryck på aviseringen för att öppna tangentbordet</string>
+    <string name="summary_keyboard_notification_false">Ingen avisering</string>
+    <string name="title_application_category">Inställningar per app</string>
+    <string name="title_connectbot_tab_hack">Tabbtangent för ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Slå på kompatibilitetslösning</string>
+    <string name="summary_connectbot_tab_hack_false">Skicka vanlig tabbtangent</string>
+    <string name="title_caps_lock">Dubbeltryck på Shift</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Använd Shift Lock på modifierartangenter?</string>
+    <string name="summary_shift_lock_modifiers_true">Ja, även piltangenter</string>
+    <string name="summary_shift_lock_modifiers_false">Nej, bara vanliga tangenter</string>
+    <string name="title_hint_mode">Etiketter för alternativa tangenter</string>
+    <string-array name="hint_modes">
+        <item>Dölj etiketter</item>
+        <item>Visa ASCII-skiljetecken</item>
+        <item>Visa alla etiketter</item>
+    </string-array>
+    <string name="title_touch_pos">Felsök tryckposition</string>
+    <string name="summary_touch_pos_true">Visa var skärmen trycktes</string>
+    <string name="summary_touch_pos_false">Av</string>
+    <string name="title_slide_keys">Tangenter vid svepning</string>
+    <string-array name="slide_keys_entries">
+        <item>Ignorera tangenter vid svepning (rekommenderas)</item>
+        <item>Skicka första tangenten</item>
+        <item>Skicka sista tangenten</item>
+        <item>Skicka första och sista tangenten</item>
+        <item>Skicka alla tangenter som berördes vid svepningen</item>
+    </string-array>
+    <string name="percent">procent</string>
+    <string name="title_top_row_scale">Höjd på 5:e raden</string>
+    <string name="title_label_scale">Storlek på tangentetiketter</string>
+    <string name="title_candidate_scale">Storlek på förslag</string>
+    <string name="title_vibrate_len">Vibrationens längd</string>
+    <string name="title_click_volume">Volym för tangentklick</string>
+    <string name="title_click_method">Styrning av klickvolym</string>
+    <string-array name="click_method_entries">
+        <item>Systemstandard (ignorera klickvolym)</item>
+        <item>Fast klickvolym</item>
+        <item>Följ medievolymen</item>
+        <item>Omvänd medievolym</item>
+    </string-array>
+    <string name="title_popup_duration">Förhandsvisningens längd</string>
+    <string name="title_long_press_duration">Längd för långt tryck</string>
+    <string name="title_render_mode">Ritmetod</string>
+    <string name="render_mode_unavailable">(kan inte ändras på den här enheten)</string>
+    <string-array name="render_mode_entries">
+        <item>Direkt ritning (sparar minne)</item>
+        <item>Programvarubuffert (standard)</item>
+        <item>Hårdvaruacceleration (experimentellt)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Gester och tangentåtgärder</string>
+    <string name="pref_screen_actions_title_summary">Åtgärder för svepgester och fysiska tangenter</string>
+    <string name="title_swipe_up">Svep uppåt</string>
+    <string name="title_swipe_down">Svep nedåt</string>
+    <string name="title_swipe_left">Svep åt vänster</string>
+    <string name="title_swipe_right">Svep åt höger</string>
+    <string name="title_vol_up">Volym upp</string>
+    <string name="title_vol_down">Volym ned</string>
+    <string-array name="swipe_action_entries">
+        <item>(ingen åtgärd)</item>
+        <item>Stäng tangentbordet</item>
+        <item>Visa/dölj extrarad</item>
+        <item>Öppna inställningar</item>
+        <item>Visa/dölj förslag</item>
+        <item>Röstinmatning</item>
+        <item>Byt tangentbordslayout</item>
+        <item>Högre</item>
+        <item>Lägre</item>
+        <item>Föregående språk</item>
+        <item>Nästa språk</item>
+    </string-array>
+    <string name="title_popup_content">Minitangentbordets innehåll</string>
+    <string-array name="popup_content_entries">
+        <item>Inget minitangentbord</item>
+        <item>Inget minitangentbord, autorepetition</item>
+        <item>Endast specialtecken: 3 ⇒ ³, e ⇒ é</item>
+        <item>Med Shift: 3 ⇒ #³, e ⇒ é</item>
+        <item>Med versal: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Med tangenten själv: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">Röstinmatning är inte tillgänglig i den här versionen.</string>
+    <string name="recorrect_warning">Obs: omkorrigering fungerar inte korrekt före Gingerbread eftersom systemet saknar stöd.</string>
+    <string name="no_market_warning">Det går inte att öppna Play Butik.</string>
+    <string name="main_setup_configure_imes">Aktivera tangentbord</string>
+    <string name="main_setup_set_ime">Välj inmatningsmetod</string>
+    <string name="main_setup_get_dicts">Mer</string>
+    <string name="main_setup_input_lang">Inmatningsspråk</string>
+    <string name="main_setup_settings">Inställningar</string>
+    <string name="main_setup_test">Testa</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Aktivera Hacker's Keyboard</h2>
+
+        <p><i>Hacker's Keyboard</i> lägger till en ny inmatningsmetod i Android. Den är <b>avstängd som standard</b>, och av säkerhetsskäl låter Android inte appar ändra inmatningsinställningarna. Följ stegen nedan för att aktivera den.<p>
+
+        <h3>Lägg till tangentbordet i listan över inmatningsmetoder:</h3>
+        <blockquote>
+          <p>&#8226; Öppna systemets inmatningsinställningar med knappen <b>Aktivera tangentbord</b> ovan.</p>
+          <p>&#8226; Leta upp <i>Hacker's Keyboard</i> i listan och slå på det.</p>
+          <p>&#8226; Bekräfta systemets varning. Den visas alltid när ett tangentbord från tredje part aktiveras.</p>
+          <p>&#8226; Tryck på <i>Tillbaka</i> för att återgå till den här sidan.</p>
+        </blockquote>
+
+        <h3>Välj aktiv inmatningsmetod:</h3>
+        <blockquote>
+          <p>&#8226; Tryck på knappen <b>Välj inmatningsmetod</b> ovan.</p>
+          <p>&#8226; Välj <i>Hacker's Keyboard</i> i listan.</p>
+        </blockquote>
+
+        <h3>Valfritt: välj inmatningsspråk:</h3>
+        <blockquote>
+          <p>&#8226; Tryck på <b>Inmatningsspråk</b> ovan för att välja tangentbordslayouter. Det <b>krävs</b> om du vill använda ett annat språk eller en annan layout än systemspråket.</p>
+          <p>&#8226; Tryck på <i>Tillbaka</i> för att återgå till den här sidan.</p>
+          <p>&#8226; När du skriver sveper du vågrätt över mellanslagstangenten för att byta mellan valda layouter.</p>
+        </blockquote>
+
+        <h2>Om Hacker's Keyboard NG</h2>
+        <p>Det här är en personlig, moderniserad version av <i>Hacker's Keyboard</i> av Klaus Weidner, som underhålls av Jean-Pierre Rasquin (Yank555.lu). Originalet har inte uppdaterats sedan 2019; NG håller tangentbordet fungerande på aktuella Android-versioner och lägger till nya funktioner: en emojipanel med sökning, ett e-ink-läge, temat Plain Black, säkerhetskopiering och återställning av inställningar samt översättningar.</p>
+
+        <h2>Mer information</h2>
+        <p>Se <a href='https://github.com/klausw/hackerskeyboard'>projektsidan</a> för mer information, bland annat användarguide, ärendehantering och diskussionsgrupp.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Testa</string>
+    <string name="notification_action_settings">Inställningar</string>
+    <string name="title_app_language">Appens språk</string>
+    <string name="app_language_system">Systemspråk</string>
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">Inställningstangenten öppnar</string>
+    <string-array name="settings_key_action_entries">
+        <item>Inställningar</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Hudton för emoji</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Standard (gul)</item>
+        <item>Ljus</item>
+        <item>Mellanljus</item>
+        <item>Mellan</item>
+        <item>Mellanmörk</item>
+        <item>Mörk</item>
+    </string-array>
+    <string name="emoji_search_hint">Sök emoji</string>
+    <string name="emoji_remove_recent">Ta bort</string>
+    <string name="emoji_no_results">Inga emoji hittades</string>
+    <string name="title_eink_mode">E-ink-läge</string>
+    <string name="summary_eink_mode">Svartvita tangenter, ingen förhandsvisning eller animationer. Ersätter temat.</string>
+    <string name="title_backup_settings">Säkerhetskopiering</string>
+    <string name="summary_backup_settings">Spara inställningarna i en mapp och återställ dem, t.ex. efter ominstallation</string>
+    <string name="title_backup_folder">Mapp för säkerhetskopior</string>
+    <string name="backup_folder_none">Inte vald. Tryck för att välja mapp (internminne eller SD-kort)</string>
+    <string name="title_backup_auto">Säkerhetskopiera efter ändringar</string>
+    <string name="summary_backup_auto">Säkerhetskopiera ungefär en minut efter att inställningar ändrats</string>
+    <string name="title_backup_keep">Antal nattliga kopior att spara</string>
+    <string name="title_backup_daily">Nattlig säkerhetskopia</string>
+    <string name="title_backup_time">Tid för säkerhetskopia</string>
+    <string name="title_backup_keep_auto">Antal kopior efter ändringar att spara</string>
+    <string name="backup_kind_nightly">nattlig</string>
+    <string name="backup_kind_manual">manuell</string>
+    <string name="backup_kind_auto">auto</string>
+    <string name="title_backup_now">Säkerhetskopiera nu</string>
+    <string name="backup_last">Senaste säkerhetskopia: %s</string>
+    <string name="title_backup_restore">Återställ</string>
+    <string name="summary_backup_restore">Välj en säkerhetskopia och återställ dess inställningar</string>
+    <string name="backup_restore_choose">Välj säkerhetskopia</string>
+    <string name="backup_restore_title">Återställa inställningarna?</string>
+    <string name="backup_found_title">Säkerhetskopia hittad</string>
+    <string name="backup_restore_message">Ersätta alla nuvarande inställningar med säkerhetskopian från %s?</string>
+    <string name="backup_restore_button">Återställ</string>
+    <string name="backup_done">Inställningarna sparade</string>
+    <string name="backup_failed">Säkerhetskopieringen misslyckades</string>
+    <string name="backup_restored">Inställningarna återställda</string>
+    <string name="backup_restore_failed">Återställningen misslyckades</string>
+    <string name="backup_none_found">Inga säkerhetskopior i den här mappen</string>
+    <string name="backup_no_picker">Ingen mappväljare finns på den här enheten</string>
 </resources>

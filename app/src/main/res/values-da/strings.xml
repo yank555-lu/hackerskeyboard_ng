@@ -139,4 +139,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Tastaturtema"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"tastatur"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"stemme"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Indstillinger for Hacker\'s Keyboard</string>
+    <string name="title_keyboard_view_settings">Tastaturets udseende</string>
+    <string name="title_keyboard_height_portrait">Tastaturets højde, stående</string>
+    <string name="title_keyboard_height_landscape">Tastaturets højde, liggende</string>
+    <string name="title_key_layout_options">Indstillinger for tastlayout</string>
+    <string name="title_key_behavior_settings">Tasternes adfærd</string>
+    <string name="title_long_press_alternate_keys">Alternative taster (langt tryk)</string>
+    <string name="title_suggested_punctuation">Foreslåede tegn</string>
+    <string name="title_input_mode_settings">Inputtilstand</string>
+    <string name="title_debugging">Fejlfinding</string>
+    <string name="title_input_connection_details">Detaljer om inputforbindelsen</string>
+    <string name="title_version">Version</string>
+    <string name="title_swipe_gestures">Strygebevægelser (eksperimentelt)</string>
+    <string name="title_hardware_key_actions">Handlinger for fysiske taster</string>
+    <string name="pref_screen_feedback_title">Tastrespons</string>
+    <string name="pref_screen_feedback_title_summary">Lyd, vibration, forhåndsvisning af taster osv.</string>
+    <string name="pref_screen_view_title">Tema og etiketter</string>
+    <string name="pref_screen_view_title_summary">Tema og visning af tastetiketter</string>
+    <string name="title_keyboard_mode_portrait">Tastaturtilstand, stående</string>
+    <string name="title_keyboard_mode_landscape">Tastaturtilstand, liggende</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Gingerbread-layout med 4 rækker</item>
+        <item>Kompakt layout med 5 rækker (kun US QWERTY!)</item>
+        <item>Fuldt layout med 5 rækker</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Erstat Ctrl-A (vælg alt)</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A er slået fra. Brug Ctrl-Alt-A, eller slå det til i indstillingerne.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Slå Ctrl-A fra, brug Ctrl-Alt-A</item>
+        <item>Slå Ctrl-A helt fra</item>
+        <item>Brug Ctrl-A (ingen erstatning)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Tastkode for Ctrl</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Ingen (ignoreres uden anden tast)</item>
+        <item>Venstre Ctrl</item>
+        <item>Højre Ctrl</item>
+    </string-array>
+    <string name="title_chording_alt_key">Tastkode for Alt</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Ingen (ignoreres uden anden tast)</item>
+        <item>Venstre Alt</item>
+        <item>Højre Alt</item>
+    </string-array>
+    <string name="title_chording_meta_key">Tastkode for Meta</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Ingen (ignoreres uden anden tast)</item>
+        <item>Venstre Meta</item>
+        <item>Højre Meta</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Forslag i liggende format</string>
+    <string name="summary_suggestions_in_landscape_true">Som i stående format</string>
+    <string name="summary_suggestions_in_landscape_false">Skjul forslag i liggende format</string>
+    <string name="title_fullscreen_override">Fuldskærmseditor i liggende format</string>
+    <string name="summary_fullscreen_override_true">Fra, normal visning</string>
+    <string name="summary_fullscreen_override_false">Til på små enheder</string>
+    <string name="title_force_keyboard_on">Vis skærmtastatur</string>
+    <string name="summary_force_keyboard_on_true">Altid</string>
+    <string name="summary_force_keyboard_on_false">Når der ikke er et fysisk tastatur</string>
+    <string name="title_keyboard_notification">Permanent notifikation</string>
+    <string name="summary_keyboard_notification_true">Tryk på notifikationen for at åbne tastaturet</string>
+    <string name="summary_keyboard_notification_false">Ingen notifikation</string>
+    <string name="title_application_category">Indstillinger pr. app</string>
+    <string name="title_connectbot_tab_hack">Tab-tast til ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Slå kompatibilitetsløsning til</string>
+    <string name="summary_connectbot_tab_hack_false">Send almindelig Tab-tast</string>
+    <string name="title_caps_lock">Dobbelttryk på Shift</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Brug Shift Lock på modifikatortaster?</string>
+    <string name="summary_shift_lock_modifiers_true">Ja, også piletaster</string>
+    <string name="summary_shift_lock_modifiers_false">Nej, kun almindelige taster</string>
+    <string name="title_hint_mode">Etiketter på alternative taster</string>
+    <string-array name="hint_modes">
+        <item>Skjul etiketter</item>
+        <item>Vis ASCII-tegn</item>
+        <item>Vis alle etiketter</item>
+    </string-array>
+    <string name="title_touch_pos">Fejlfind berøringsposition</string>
+    <string name="summary_touch_pos_true">Vis hvor skærmen blev berørt</string>
+    <string name="summary_touch_pos_false">Fra</string>
+    <string name="title_slide_keys">Taster ved strygning</string>
+    <string-array name="slide_keys_entries">
+        <item>Ignorer taster ved strygning (anbefales)</item>
+        <item>Send første berørte tast</item>
+        <item>Send sidste berørte tast</item>
+        <item>Send første og sidste tast</item>
+        <item>Send alle taster berørt under strygningen</item>
+    </string-array>
+    <string name="percent">procent</string>
+    <string name="title_top_row_scale">Højde på 5. række</string>
+    <string name="title_label_scale">Størrelse på tastetiketter</string>
+    <string name="title_candidate_scale">Størrelse på forslag</string>
+    <string name="title_vibrate_len">Vibrationens varighed</string>
+    <string name="title_click_volume">Lydstyrke for tastklik</string>
+    <string name="title_click_method">Styring af kliklydstyrke</string>
+    <string-array name="click_method_entries">
+        <item>Systemstandard (ignorer kliklydstyrke)</item>
+        <item>Fast kliklydstyrke</item>
+        <item>Følg medielydstyrken</item>
+        <item>Omvendt medielydstyrke</item>
+    </string-array>
+    <string name="title_popup_duration">Forhåndsvisningens varighed</string>
+    <string name="title_long_press_duration">Varighed af langt tryk</string>
+    <string name="title_render_mode">Tegnemetode</string>
+    <string name="render_mode_unavailable">(kan ikke ændres på denne enhed)</string>
+    <string-array name="render_mode_entries">
+        <item>Direkte tegning (sparer hukommelse)</item>
+        <item>Softwarebuffer (standard)</item>
+        <item>Hardwareacceleration (eksperimentelt)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Bevægelser og tasthandlinger</string>
+    <string name="pref_screen_actions_title_summary">Handlinger for strygebevægelser og fysiske taster</string>
+    <string name="title_swipe_up">Stryg op</string>
+    <string name="title_swipe_down">Stryg ned</string>
+    <string name="title_swipe_left">Stryg til venstre</string>
+    <string name="title_swipe_right">Stryg til højre</string>
+    <string name="title_vol_up">Lydstyrke op</string>
+    <string name="title_vol_down">Lydstyrke ned</string>
+    <string-array name="swipe_action_entries">
+        <item>(ingen handling)</item>
+        <item>Luk tastaturet</item>
+        <item>Vis/skjul ekstra række</item>
+        <item>Åbn indstillinger</item>
+        <item>Vis/skjul forslag</item>
+        <item>Taleinput</item>
+        <item>Skift tastaturlayout</item>
+        <item>Højere</item>
+        <item>Lavere</item>
+        <item>Forrige sprog</item>
+        <item>Næste sprog</item>
+    </string-array>
+    <string name="title_popup_content">Minitastaturets indhold</string>
+    <string-array name="popup_content_entries">
+        <item>Intet minitastatur</item>
+        <item>Intet minitastatur, autogentagelse</item>
+        <item>Kun specialtegn: 3 ⇒ ³, e ⇒ é</item>
+        <item>Med Shift: 3 ⇒ #³, e ⇒ é</item>
+        <item>Med stort bogstav: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Med selve tasten: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">Taleinput er ikke tilgængeligt i denne version.</string>
+    <string name="recorrect_warning">Bemærk: genkorrektur virker ikke korrekt før Gingerbread, fordi systemet ikke understøtter det.</string>
+    <string name="no_market_warning">Play Butik kan ikke åbnes.</string>
+    <string name="main_setup_configure_imes">Aktivér tastatur</string>
+    <string name="main_setup_set_ime">Vælg inputmetode</string>
+    <string name="main_setup_get_dicts">Mere</string>
+    <string name="main_setup_input_lang">Inputsprog</string>
+    <string name="main_setup_settings">Indstillinger</string>
+    <string name="main_setup_test">Test</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Aktivér Hacker's Keyboard</h2>
+
+        <p><i>Hacker's Keyboard</i> tilføjer en ny inputmetode til Android. Den er <b>slået fra som standard</b>, og af sikkerhedshensyn tillader Android ikke apps at ændre inputindstillingerne. Følg trinene nedenfor for at aktivere den.<p>
+
+        <h3>Tilføj tastaturet til listen over inputmetoder:</h3>
+        <blockquote>
+          <p>&#8226; Åbn systemets inputindstillinger med knappen <b>Aktivér tastatur</b> ovenfor.</p>
+          <p>&#8226; Find <i>Hacker's Keyboard</i> på listen, og slå det til.</p>
+          <p>&#8226; Bekræft systemets advarsel. Den vises altid, når et tastatur fra tredjepart aktiveres.</p>
+          <p>&#8226; Tryk på <i>Tilbage</i> for at vende tilbage til denne side.</p>
+        </blockquote>
+
+        <h3>Vælg den aktive inputmetode:</h3>
+        <blockquote>
+          <p>&#8226; Tryk på knappen <b>Vælg inputmetode</b> ovenfor.</p>
+          <p>&#8226; Vælg <i>Hacker's Keyboard</i> på listen.</p>
+        </blockquote>
+
+        <h3>Valgfrit: vælg inputsprog:</h3>
+        <blockquote>
+          <p>&#8226; Tryk på <b>Inputsprog</b> ovenfor for at vælge tastaturlayouts. Det er <b>nødvendigt</b>, hvis du vil bruge et andet sprog eller layout end systemsproget.</p>
+          <p>&#8226; Tryk på <i>Tilbage</i> for at vende tilbage til denne side.</p>
+          <p>&#8226; Når du skriver, kan du stryge vandret over mellemrumstasten for at skifte mellem de valgte layouts.</p>
+        </blockquote>
+
+        <h2>Om Hacker's Keyboard NG</h2>
+        <p>Dette er en personlig, moderniseret version af <i>Hacker's Keyboard</i> af Klaus Weidner, vedligeholdt af Jean-Pierre Rasquin (Yank555.lu). Originalen er ikke blevet opdateret siden 2019; NG holder tastaturet kørende på nuværende Android-versioner og tilføjer nye funktioner: et emojipanel med søgning, en e-ink-tilstand, temaet Plain Black, sikkerhedskopi og gendannelse af indstillinger samt oversættelser.</p>
+
+        <h2>Flere oplysninger</h2>
+        <p>Se <a href='https://github.com/klausw/hackerskeyboard'>projektsiden</a> for flere oplysninger, bl.a. brugervejledning, fejlsporing og diskussionsgruppe.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Test</string>
+    <string name="notification_action_settings">Indstillinger</string>
+    <string name="title_app_language">Appens sprog</string>
+    <string name="app_language_system">Systemsprog</string>
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">Indstillingstasten åbner</string>
+    <string-array name="settings_key_action_entries">
+        <item>Indstillinger</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Hudfarve for emoji</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Standard (gul)</item>
+        <item>Lys</item>
+        <item>Mellemlys</item>
+        <item>Mellem</item>
+        <item>Mellemmørk</item>
+        <item>Mørk</item>
+    </string-array>
+    <string name="emoji_search_hint">Søg emoji</string>
+    <string name="emoji_remove_recent">Fjern</string>
+    <string name="emoji_no_results">Ingen emoji fundet</string>
+    <string name="title_eink_mode">E-ink-tilstand</string>
+    <string name="summary_eink_mode">Sort-hvide taster, ingen forhåndsvisning eller animationer. Erstatter temaet.</string>
+    <string name="title_backup_settings">Sikkerhedskopi og gendannelse</string>
+    <string name="summary_backup_settings">Gem indstillingerne i en mappe, og gendan dem, f.eks. efter geninstallation</string>
+    <string name="title_backup_folder">Mappe til sikkerhedskopier</string>
+    <string name="backup_folder_none">Ikke valgt. Tryk for at vælge en mappe (intern lagerplads eller SD-kort)</string>
+    <string name="title_backup_auto">Sikkerhedskopi efter ændringer</string>
+    <string name="summary_backup_auto">Sikkerhedskopi cirka et minut efter ændringer i indstillingerne</string>
+    <string name="title_backup_keep">Antal natlige kopier, der gemmes</string>
+    <string name="title_backup_daily">Natlig sikkerhedskopi</string>
+    <string name="title_backup_time">Tidspunkt for sikkerhedskopi</string>
+    <string name="title_backup_keep_auto">Antal kopier efter ændringer, der gemmes</string>
+    <string name="backup_kind_nightly">natlig</string>
+    <string name="backup_kind_manual">manuel</string>
+    <string name="backup_kind_auto">auto</string>
+    <string name="title_backup_now">Tag sikkerhedskopi nu</string>
+    <string name="backup_last">Seneste sikkerhedskopi: %s</string>
+    <string name="title_backup_restore">Gendan</string>
+    <string name="summary_backup_restore">Vælg en sikkerhedskopi, og gendan dens indstillinger</string>
+    <string name="backup_restore_choose">Vælg sikkerhedskopi</string>
+    <string name="backup_restore_title">Gendan indstillinger?</string>
+    <string name="backup_found_title">Sikkerhedskopi fundet</string>
+    <string name="backup_restore_message">Erstat alle nuværende indstillinger med sikkerhedskopien fra %s?</string>
+    <string name="backup_restore_button">Gendan</string>
+    <string name="backup_done">Indstillingerne er gemt</string>
+    <string name="backup_failed">Sikkerhedskopiering mislykkedes</string>
+    <string name="backup_restored">Indstillingerne er gendannet</string>
+    <string name="backup_restore_failed">Gendannelse mislykkedes</string>
+    <string name="backup_none_found">Ingen sikkerhedskopier i denne mappe</string>
+    <string name="backup_no_picker">Ingen mappevælger på denne enhed</string>
 </resources>

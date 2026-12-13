@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Tema del teclat"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"teclat"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"veu"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Configuració de Hacker\'s Keyboard</string>
+    <string name="title_keyboard_view_settings">Vista del teclat</string>
+    <string name="title_keyboard_height_portrait">Alçada del teclat, vertical</string>
+    <string name="title_keyboard_height_landscape">Alçada del teclat, horitzontal</string>
+    <string name="title_key_layout_options">Opcions de distribució de tecles</string>
+    <string name="title_key_behavior_settings">Comportament de les tecles</string>
+    <string name="title_long_press_alternate_keys">Tecles alternatives (pulsació llarga)</string>
+    <string name="title_suggested_punctuation">Puntuació suggerida</string>
+    <string name="title_input_mode_settings">Mode d\'entrada</string>
+    <string name="title_debugging">Depuració</string>
+    <string name="title_input_connection_details">Detalls de la connexió d\'entrada</string>
+    <string name="title_version">Versió</string>
+    <string name="title_swipe_gestures">Gestos de lliscament (experimental)</string>
+    <string name="title_hardware_key_actions">Accions de les tecles físiques</string>
+    <string name="pref_screen_feedback_title">Resposta de les tecles</string>
+    <string name="pref_screen_feedback_title_summary">So, vibració, previsualització de tecles, etc.</string>
+    <string name="pref_screen_view_title">Tema i etiquetes</string>
+    <string name="pref_screen_view_title_summary">Tema i visualització de les etiquetes de les tecles</string>
+    <string name="title_keyboard_mode_portrait">Mode del teclat, vertical</string>
+    <string name="title_keyboard_mode_landscape">Mode del teclat, horitzontal</string>
+    <string-array name="keyboard_mode_entries">
+        <item>Distribució Gingerbread de 4 files</item>
+        <item>Distribució compacta de 5 files (només QWERTY dels EUA!)</item>
+        <item>Distribució completa de 5 files</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Substituir Ctrl-A (seleccionar-ho tot)</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A està desactivat. Fes servir Ctrl-Alt-A o activa\'l a la configuració.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Desactivar Ctrl-A, fer servir Ctrl-Alt-A</item>
+        <item>Desactivar Ctrl-A del tot</item>
+        <item>Fer servir Ctrl-A (sense substitució)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Codi de la tecla Ctrl</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Cap (s\'ignora sense una altra tecla)</item>
+        <item>Ctrl esquerre</item>
+        <item>Ctrl dret</item>
+    </string-array>
+    <string name="title_chording_alt_key">Codi de la tecla Alt</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Cap (s\'ignora sense una altra tecla)</item>
+        <item>Alt esquerre</item>
+        <item>Alt dret</item>
+    </string-array>
+    <string name="title_chording_meta_key">Codi de la tecla Meta</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Cap (s\'ignora sense una altra tecla)</item>
+        <item>Meta esquerre</item>
+        <item>Meta dret</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Suggeriments en horitzontal</string>
+    <string name="summary_suggestions_in_landscape_true">Igual que en vertical</string>
+    <string name="summary_suggestions_in_landscape_false">Amagar els suggeriments en horitzontal</string>
+    <string name="title_fullscreen_override">Editor a pantalla completa en horitzontal</string>
+    <string name="summary_fullscreen_override_true">Desactivat, vista normal</string>
+    <string name="summary_fullscreen_override_false">Activat en dispositius petits</string>
+    <string name="title_force_keyboard_on">Mostrar el teclat en pantalla</string>
+    <string name="summary_force_keyboard_on_true">Sempre</string>
+    <string name="summary_force_keyboard_on_false">Si no hi ha teclat físic</string>
+    <string name="title_keyboard_notification">Notificació permanent</string>
+    <string name="summary_keyboard_notification_true">Toca la notificació per obrir el teclat</string>
+    <string name="summary_keyboard_notification_false">Sense notificació</string>
+    <string name="title_application_category">Configuració per aplicació</string>
+    <string name="title_connectbot_tab_hack">Tecla Tab per a ConnectBot</string>
+    <string name="summary_connectbot_tab_hack_true">Activar la solució de compatibilitat</string>
+    <string name="summary_connectbot_tab_hack_false">Enviar una tecla Tab normal</string>
+    <string name="title_caps_lock">Doble toc a Maj</string>
+    <string name="summary_caps_lock_true">Bloq Maj (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Bloqueig de Maj (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Aplicar el bloqueig de Maj a les tecles modificadores?</string>
+    <string name="summary_shift_lock_modifiers_true">Sí, també a les fletxes</string>
+    <string name="summary_shift_lock_modifiers_false">No, només a les tecles normals</string>
+    <string name="title_hint_mode">Etiquetes de tecles alternatives</string>
+    <string-array name="hint_modes">
+        <item>Amagar les etiquetes</item>
+        <item>Mostrar la puntuació ASCII</item>
+        <item>Mostrar totes les etiquetes</item>
+    </string-array>
+    <string name="title_touch_pos">Depurar la posició del toc</string>
+    <string name="summary_touch_pos_true">Mostrar on s\'ha tocat la pantalla</string>
+    <string name="summary_touch_pos_false">Desactivat</string>
+    <string name="title_slide_keys">Tecles en lliscar</string>
+    <string-array name="slide_keys_entries">
+        <item>Ignorar les tecles en lliscar (recomanat)</item>
+        <item>Enviar la primera tecla tocada</item>
+        <item>Enviar l\'última tecla tocada</item>
+        <item>Enviar la primera i l\'última tecla</item>
+        <item>Enviar totes les tecles tocades en lliscar</item>
+    </string-array>
+    <string name="percent">per cent</string>
+    <string name="title_top_row_scale">Alçada de la 5a fila</string>
+    <string name="title_label_scale">Mida de les etiquetes de les tecles</string>
+    <string name="title_candidate_scale">Mida dels suggeriments</string>
+    <string name="title_vibrate_len">Durada de la vibració</string>
+    <string name="title_click_volume">Volum del clic de les tecles</string>
+    <string name="title_click_method">Control del volum del clic</string>
+    <string-array name="click_method_entries">
+        <item>Predeterminat del sistema (ignorar el volum del clic)</item>
+        <item>Volum del clic fix</item>
+        <item>Seguir el volum multimèdia</item>
+        <item>Invers al volum multimèdia</item>
+    </string-array>
+    <string name="title_popup_duration">Durada de la previsualització</string>
+    <string name="title_long_press_duration">Durada de la pulsació llarga</string>
+    <string name="title_render_mode">Mètode de dibuix</string>
+    <string name="render_mode_unavailable">(no es pot canviar en aquest dispositiu)</string>
+    <string-array name="render_mode_entries">
+        <item>Dibuix directe (estalvia memòria)</item>
+        <item>Memòria intermèdia per programari (predeterminat)</item>
+        <item>Acceleració per maquinari (experimental)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Gestos i accions de tecles</string>
+    <string name="pref_screen_actions_title_summary">Accions per als gestos de lliscament i les tecles físiques</string>
+    <string name="title_swipe_up">Lliscar cap amunt</string>
+    <string name="title_swipe_down">Lliscar cap avall</string>
+    <string name="title_swipe_left">Lliscar a l\'esquerra</string>
+    <string name="title_swipe_right">Lliscar a la dreta</string>
+    <string name="title_vol_up">Apujar el volum</string>
+    <string name="title_vol_down">Abaixar el volum</string>
+    <string-array name="swipe_action_entries">
+        <item>(cap acció)</item>
+        <item>Tancar el teclat</item>
+        <item>Mostrar/amagar la fila extra</item>
+        <item>Obrir la configuració</item>
+        <item>Mostrar/amagar els suggeriments</item>
+        <item>Entrada de veu</item>
+        <item>Canviar la distribució</item>
+        <item>Augmentar l\'alçada</item>
+        <item>Reduir l\'alçada</item>
+        <item>Idioma anterior</item>
+        <item>Idioma següent</item>
+    </string-array>
+    <string name="title_popup_content">Contingut del miniteclat</string>
+    <string-array name="popup_content_entries">
+        <item>Sense miniteclat</item>
+        <item>Sense miniteclat, repetició automàtica</item>
+        <item>Només especials: 3 ⇒ ³, e ⇒ é</item>
+        <item>Amb Maj: 3 ⇒ #³, e ⇒ é</item>
+        <item>Amb majúscula: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Amb la tecla mateixa: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">L\'entrada de veu no està disponible en aquesta versió.</string>
+    <string name="recorrect_warning">Nota: la recorrecció no funciona bé abans de Gingerbread perquè el sistema no la admet.</string>
+    <string name="no_market_warning">No es pot obrir Play Store.</string>
+    <string name="main_setup_configure_imes">Activar el teclat</string>
+    <string name="main_setup_set_ime">Triar el mètode d\'entrada</string>
+    <string name="main_setup_get_dicts">Més</string>
+    <string name="main_setup_input_lang">Idiomes d\'entrada</string>
+    <string name="main_setup_settings">Configuració</string>
+    <string name="main_setup_test">Provar</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Activar Hacker's Keyboard</h2>
+
+        <p><i>Hacker's Keyboard</i> afegeix un nou mètode d'entrada a Android. Està <b>desactivat per defecte</b> i, per seguretat, Android no permet que les aplicacions canviïn la configuració d'entrada. Segueix aquests passos per activar-lo.<p>
+
+        <h3>Afegir el teclat a la llista de mètodes d'entrada:</h3>
+        <blockquote>
+          <p>&#8226; Obre la configuració d'entrada del sistema amb el botó <b>Activar el teclat</b> de dalt.</p>
+          <p>&#8226; Cerca <i>Hacker's Keyboard</i> a la llista i activa'l.</p>
+          <p>&#8226; Accepta l'avís del sistema. Sempre apareix en activar un teclat de tercers.</p>
+          <p>&#8226; Prem <i>Enrere</i> per tornar a aquesta pàgina.</p>
+        </blockquote>
+
+        <h3>Triar el mètode d'entrada actiu:</h3>
+        <blockquote>
+          <p>&#8226; Prem el botó <b>Triar el mètode d'entrada</b> de dalt.</p>
+          <p>&#8226; Selecciona <i>Hacker's Keyboard</i> a la llista.</p>
+        </blockquote>
+
+        <h3>Opcional: triar els idiomes d'entrada:</h3>
+        <blockquote>
+          <p>&#8226; Prem <b>Idiomes d'entrada</b> a dalt per triar les distribucions de teclat. És <b>necessari</b> si vols fer servir un idioma o una distribució diferent de l'idioma del sistema.</p>
+          <p>&#8226; Prem <i>Enrere</i> per tornar a aquesta pàgina.</p>
+          <p>&#8226; Mentre escrius, llisca la barra espaiadora en horitzontal per canviar entre les distribucions triades.</p>
+        </blockquote>
+
+        <h2>Quant a Hacker's Keyboard NG</h2>
+        <p>Aquesta és una versió personal i modernitzada de <i>Hacker's Keyboard</i> de Klaus Weidner, mantinguda per Jean-Pierre Rasquin (Yank555.lu). L'original no s'actualitza des del 2019; NG manté el teclat funcionant a les versions actuals d'Android i afegeix funcions noves: un panell d'emoji amb cerca, un mode e-ink, el tema Plain Black, còpia de seguretat i restauració de la configuració, i traduccions.</p>
+
+        <h2>Més informació</h2>
+        <p>Consulta la <a href='https://github.com/klausw/hackerskeyboard'>pàgina del projecte</a> per a més informació, inclosa la guia, el registre d'incidències i el grup de debat.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Provar</string>
+    <string name="notification_action_settings">Configuració</string>
+    <string name="title_app_language">Idioma de l\'aplicació</string>
+    <string name="app_language_system">Idioma del sistema</string>
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">La tecla de configuració obre</string>
+    <string-array name="settings_key_action_entries">
+        <item>Configuració</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">To de pell dels emoji</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Predeterminat (groc)</item>
+        <item>Clar</item>
+        <item>Mitjà clar</item>
+        <item>Mitjà</item>
+        <item>Mitjà fosc</item>
+        <item>Fosc</item>
+    </string-array>
+    <string name="emoji_search_hint">Cercar emoji</string>
+    <string name="emoji_remove_recent">Treure</string>
+    <string name="emoji_no_results">No s\'ha trobat cap emoji</string>
+    <string name="title_eink_mode">Mode e-ink</string>
+    <string name="summary_eink_mode">Tecles en blanc i negre, sense previsualització ni animacions. Substitueix el tema.</string>
+    <string name="title_backup_settings">Còpia de seguretat i restauració</string>
+    <string name="summary_backup_settings">Desa la configuració en una carpeta i restaura-la, p. ex. després de reinstal·lar</string>
+    <string name="title_backup_folder">Carpeta de còpies</string>
+    <string name="backup_folder_none">Sense definir. Toca per triar una carpeta (emmagatzematge intern o targeta SD)</string>
+    <string name="title_backup_auto">Còpia després dels canvis</string>
+    <string name="summary_backup_auto">Còpia aproximadament un minut després de canviar la configuració</string>
+    <string name="title_backup_keep">Còpies nocturnes que es conserven</string>
+    <string name="title_backup_daily">Còpia nocturna</string>
+    <string name="title_backup_time">Hora de la còpia</string>
+    <string name="title_backup_keep_auto">Còpies després de canvis que es conserven</string>
+    <string name="backup_kind_nightly">nocturna</string>
+    <string name="backup_kind_manual">manual</string>
+    <string name="backup_kind_auto">auto</string>
+    <string name="title_backup_now">Fer una còpia ara</string>
+    <string name="backup_last">Última còpia: %s</string>
+    <string name="title_backup_restore">Restaurar</string>
+    <string name="summary_backup_restore">Tria una còpia i restaura\'n la configuració</string>
+    <string name="backup_restore_choose">Triar una còpia</string>
+    <string name="backup_restore_title">Restaurar la configuració?</string>
+    <string name="backup_found_title">Còpia trobada</string>
+    <string name="backup_restore_message">Substituir tota la configuració actual per la còpia del %s?</string>
+    <string name="backup_restore_button">Restaurar</string>
+    <string name="backup_done">Configuració desada</string>
+    <string name="backup_failed">Error en la còpia</string>
+    <string name="backup_restored">Configuració restaurada</string>
+    <string name="backup_restore_failed">Error en restaurar</string>
+    <string name="backup_none_found">No hi ha còpies en aquesta carpeta</string>
+    <string name="backup_no_picker">No hi ha selector de carpetes en aquest dispositiu</string>
 </resources>

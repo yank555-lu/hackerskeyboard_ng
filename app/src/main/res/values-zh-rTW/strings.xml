@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"鍵盤主題"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"鍵盤"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"語音"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Hacker\'s Keyboard 設定</string>
+    <string name="title_keyboard_view_settings">鍵盤外觀</string>
+    <string name="title_keyboard_height_portrait">鍵盤高度（直向）</string>
+    <string name="title_keyboard_height_landscape">鍵盤高度（橫向）</string>
+    <string name="title_key_layout_options">按鍵配置選項</string>
+    <string name="title_key_behavior_settings">按鍵行為</string>
+    <string name="title_long_press_alternate_keys">替代按鍵（長按）</string>
+    <string name="title_suggested_punctuation">建議的標點符號</string>
+    <string name="title_input_mode_settings">輸入模式</string>
+    <string name="title_debugging">偵錯</string>
+    <string name="title_input_connection_details">輸入連線詳細資料</string>
+    <string name="title_version">版本</string>
+    <string name="title_swipe_gestures">滑動手勢（實驗性）</string>
+    <string name="title_hardware_key_actions">實體按鍵動作</string>
+    <string name="pref_screen_feedback_title">按鍵回饋</string>
+    <string name="pref_screen_feedback_title_summary">聲音、震動、按鍵預覽等</string>
+    <string name="pref_screen_view_title">主題和標籤</string>
+    <string name="pref_screen_view_title_summary">主題和按鍵標籤顯示</string>
+    <string name="title_keyboard_mode_portrait">鍵盤模式（直向）</string>
+    <string name="title_keyboard_mode_landscape">鍵盤模式（橫向）</string>
+    <string-array name="keyboard_mode_entries">
+        <item>4 列 Gingerbread 配置</item>
+        <item>5 列精簡配置（僅限美式 QWERTY！）</item>
+        <item>5 列完整配置</item>
+    </string-array>
+    <string name="title_ctrl_a_override">取代 Ctrl-A（全選）</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A 已停用。請使用 Ctrl-Alt-A，或在設定中啟用。</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>停用 Ctrl-A，使用 Ctrl-Alt-A</item>
+        <item>完全停用 Ctrl-A</item>
+        <item>使用 Ctrl-A（不取代）</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Ctrl 鍵碼</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>無（沒有其他按鍵時忽略）</item>
+        <item>左 Ctrl</item>
+        <item>右 Ctrl</item>
+    </string-array>
+    <string name="title_chording_alt_key">Alt 鍵碼</string>
+    <string-array name="chording_alt_key_entries">
+        <item>無（沒有其他按鍵時忽略）</item>
+        <item>左 Alt</item>
+        <item>右 Alt</item>
+    </string-array>
+    <string name="title_chording_meta_key">Meta 鍵碼</string>
+    <string-array name="chording_meta_key_entries">
+        <item>無（沒有其他按鍵時忽略）</item>
+        <item>左 Meta</item>
+        <item>右 Meta</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">橫向時的建議</string>
+    <string name="summary_suggestions_in_landscape_true">與直向相同</string>
+    <string name="summary_suggestions_in_landscape_false">橫向時隱藏建議</string>
+    <string name="title_fullscreen_override">橫向全螢幕編輯器</string>
+    <string name="summary_fullscreen_override_true">關閉，使用一般檢視</string>
+    <string name="summary_fullscreen_override_false">在小型裝置上開啟</string>
+    <string name="title_force_keyboard_on">顯示螢幕鍵盤</string>
+    <string name="summary_force_keyboard_on_true">一律</string>
+    <string name="summary_force_keyboard_on_false">沒有實體鍵盤時</string>
+    <string name="title_keyboard_notification">常駐通知</string>
+    <string name="summary_keyboard_notification_true">輕觸通知即可開啟鍵盤</string>
+    <string name="summary_keyboard_notification_false">不顯示通知</string>
+    <string name="title_application_category">個別應用程式設定</string>
+    <string name="title_connectbot_tab_hack">ConnectBot 的 Tab 鍵</string>
+    <string name="summary_connectbot_tab_hack_true">啟用相容性解決方法</string>
+    <string name="summary_connectbot_tab_hack_false">傳送一般 Tab 鍵</string>
+    <string name="title_caps_lock">連按兩下 Shift</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">將 Shift Lock 套用到輔助鍵？</string>
+    <string name="summary_shift_lock_modifiers_true">是，包括方向鍵</string>
+    <string name="summary_shift_lock_modifiers_false">否，僅限一般按鍵</string>
+    <string name="title_hint_mode">替代按鍵標籤</string>
+    <string-array name="hint_modes">
+        <item>隱藏標籤</item>
+        <item>顯示 ASCII 標點符號</item>
+        <item>顯示所有標籤</item>
+    </string-array>
+    <string name="title_touch_pos">偵錯觸控位置</string>
+    <string name="summary_touch_pos_true">顯示螢幕上的觸控位置</string>
+    <string name="summary_touch_pos_false">關閉</string>
+    <string name="title_slide_keys">滑動時的按鍵</string>
+    <string-array name="slide_keys_entries">
+        <item>滑動時忽略按鍵（建議）</item>
+        <item>傳送第一個觸碰的按鍵</item>
+        <item>傳送最後一個觸碰的按鍵</item>
+        <item>傳送第一個和最後一個按鍵</item>
+        <item>傳送滑動時觸碰的所有按鍵</item>
+    </string-array>
+    <string name="percent">百分比</string>
+    <string name="title_top_row_scale">第 5 列高度</string>
+    <string name="title_label_scale">按鍵標籤大小</string>
+    <string name="title_candidate_scale">建議字詞大小</string>
+    <string name="title_vibrate_len">震動時間長度</string>
+    <string name="title_click_volume">按鍵點擊音量</string>
+    <string name="title_click_method">點擊音量控制方式</string>
+    <string-array name="click_method_entries">
+        <item>系統預設（忽略點擊音量）</item>
+        <item>固定點擊音量</item>
+        <item>跟隨媒體音量</item>
+        <item>與媒體音量相反</item>
+    </string-array>
+    <string name="title_popup_duration">預覽時間長度</string>
+    <string name="title_long_press_duration">長按時間長度</string>
+    <string name="title_render_mode">繪製方式</string>
+    <string name="render_mode_unavailable">（此裝置無法變更）</string>
+    <string-array name="render_mode_entries">
+        <item>直接繪製（節省記憶體）</item>
+        <item>軟體緩衝（預設）</item>
+        <item>硬體加速（實驗性）</item>
+    </string-array>
+    <string name="pref_screen_actions_title">手勢和按鍵動作</string>
+    <string name="pref_screen_actions_title_summary">滑動手勢和實體按鍵的動作</string>
+    <string name="title_swipe_up">向上滑動</string>
+    <string name="title_swipe_down">向下滑動</string>
+    <string name="title_swipe_left">向左滑動</string>
+    <string name="title_swipe_right">向右滑動</string>
+    <string name="title_vol_up">音量+</string>
+    <string name="title_vol_down">音量-</string>
+    <string-array name="swipe_action_entries">
+        <item>（無動作）</item>
+        <item>關閉鍵盤</item>
+        <item>顯示/隱藏額外列</item>
+        <item>開啟設定</item>
+        <item>顯示/隱藏建議</item>
+        <item>語音輸入</item>
+        <item>切換鍵盤配置</item>
+        <item>增加高度</item>
+        <item>降低高度</item>
+        <item>上一個語言</item>
+        <item>下一個語言</item>
+    </string-array>
+    <string name="title_popup_content">迷你鍵盤內容</string>
+    <string-array name="popup_content_entries">
+        <item>無迷你鍵盤</item>
+        <item>無迷你鍵盤，自動重複</item>
+        <item>僅特殊字元：3 ⇒ ³, e ⇒ é</item>
+        <item>含 Shift：3 ⇒ #³, e ⇒ é</item>
+        <item>含大寫：3 ⇒ #³, e ⇒ Eé</item>
+        <item>含按鍵本身：3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">此版本不支援語音輸入。</string>
+    <string name="recorrect_warning">注意：由於系統不支援，Gingerbread 之前的版本無法正常重新修正。</string>
+    <string name="no_market_warning">無法開啟 Play 商店。</string>
+    <string name="main_setup_configure_imes">啟用鍵盤</string>
+    <string name="main_setup_set_ime">選擇輸入法</string>
+    <string name="main_setup_get_dicts">更多</string>
+    <string name="main_setup_input_lang">輸入語言</string>
+    <string name="main_setup_settings">設定</string>
+    <string name="main_setup_test">測試</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>啟用 Hacker's Keyboard</h2>
+
+        <p><i>Hacker's Keyboard</i> 為 Android 新增一種輸入法。它<b>預設為停用</b>，而且基於安全考量，Android 不允許應用程式變更輸入設定。請依照下列步驟啟用。<p>
+
+        <h3>將鍵盤新增到輸入法清單：</h3>
+        <blockquote>
+          <p>&#8226; 使用上方的<b>啟用鍵盤</b>按鈕開啟系統輸入設定。</p>
+          <p>&#8226; 在清單中找到 <i>Hacker's Keyboard</i> 並開啟。</p>
+          <p>&#8226; 確認系統警告。啟用第三方鍵盤時一律會顯示此警告。</p>
+          <p>&#8226; 按<i>返回</i>鍵回到此頁面。</p>
+        </blockquote>
+
+        <h3>選擇目前的輸入法：</h3>
+        <blockquote>
+          <p>&#8226; 按上方的<b>選擇輸入法</b>按鈕。</p>
+          <p>&#8226; 從清單中選擇 <i>Hacker's Keyboard</i>。</p>
+        </blockquote>
+
+        <h3>選用：選擇輸入語言：</h3>
+        <blockquote>
+          <p>&#8226; 按上方的<b>輸入語言</b>選擇要使用的鍵盤配置。如果要使用系統語言以外的語言或配置，這個步驟是<b>必要的</b>。</p>
+          <p>&#8226; 按<i>返回</i>鍵回到此頁面。</p>
+          <p>&#8226; 輸入時，在空白鍵上橫向滑動即可在所選配置之間切換。</p>
+        </blockquote>
+
+        <h2>關於 Hacker's Keyboard NG</h2>
+        <p>這是 Klaus Weidner 的 <i>Hacker's Keyboard</i> 的個人現代化版本，由 Jean-Pierre Rasquin (Yank555.lu) 維護。原版自 2019 年起已不再更新；NG 讓鍵盤能在目前的 Android 版本上繼續運作，並加入新功能：可搜尋的表情符號面板、電子紙模式、Plain Black 主題、設定備份與還原，以及多語言翻譯。</p>
+
+        <h2>更多資訊</h2>
+        <p>如需更多資訊，包括使用指南、問題追蹤和討論群組，請前往<a href='https://github.com/klausw/hackerskeyboard'>專案頁面</a>。</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">測試</string>
+    <string name="notification_action_settings">設定</string>
+    <string name="title_app_language">應用程式語言</string>
+    <string name="app_language_system">系統語言</string>
+    <string name="title_emoji_settings">表情符號</string>
+    <string name="title_settings_key_action">設定鍵開啟</string>
+    <string-array name="settings_key_action_entries">
+        <item>設定</item>
+        <item>表情符號</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">表情符號膚色</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>預設（黃色）</item>
+        <item>淺色</item>
+        <item>中淺色</item>
+        <item>中等</item>
+        <item>中深色</item>
+        <item>深色</item>
+    </string-array>
+    <string name="emoji_search_hint">搜尋表情符號</string>
+    <string name="emoji_remove_recent">移除</string>
+    <string name="emoji_no_results">找不到表情符號</string>
+    <string name="title_eink_mode">電子紙模式</string>
+    <string name="summary_eink_mode">黑白按鍵，沒有按鍵預覽和動畫。取代主題。</string>
+    <string name="title_backup_settings">備份與還原</string>
+    <string name="summary_backup_settings">將設定儲存到資料夾，並在重新安裝後等情況下還原</string>
+    <string name="title_backup_folder">備份資料夾</string>
+    <string name="backup_folder_none">未設定。輕觸以選擇資料夾（內部儲存空間或 SD 卡）</string>
+    <string name="title_backup_auto">變更後備份</string>
+    <string name="summary_backup_auto">設定變更約一分鐘後備份</string>
+    <string name="title_backup_keep">保留的夜間備份數</string>
+    <string name="title_backup_daily">夜間備份</string>
+    <string name="title_backup_time">備份時間</string>
+    <string name="title_backup_keep_auto">保留的變更後備份數</string>
+    <string name="backup_kind_nightly">夜間</string>
+    <string name="backup_kind_manual">手動</string>
+    <string name="backup_kind_auto">自動</string>
+    <string name="title_backup_now">立即備份</string>
+    <string name="backup_last">上次備份：%s</string>
+    <string name="title_backup_restore">還原</string>
+    <string name="summary_backup_restore">選擇備份並還原其設定</string>
+    <string name="backup_restore_choose">選擇備份</string>
+    <string name="backup_restore_title">要還原設定嗎？</string>
+    <string name="backup_found_title">找到備份</string>
+    <string name="backup_restore_message">要以 %s 的備份取代目前所有設定嗎？</string>
+    <string name="backup_restore_button">還原</string>
+    <string name="backup_done">設定已備份</string>
+    <string name="backup_failed">備份失敗</string>
+    <string name="backup_restored">設定已還原</string>
+    <string name="backup_restore_failed">還原失敗</string>
+    <string name="backup_none_found">此資料夾中沒有備份</string>
+    <string name="backup_no_picker">此裝置沒有資料夾選擇器</string>
 </resources>

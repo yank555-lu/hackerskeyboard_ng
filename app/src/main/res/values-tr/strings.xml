@@ -137,4 +137,242 @@
     <string name="keyboard_layout" msgid="437433231038683666">"Klavye Teması"</string>
     <string name="subtype_mode_keyboard" msgid="2242090416595003881">"klavye"</string>
     <string name="subtype_mode_voice" msgid="4394113125441627771">"ses"</string>
+
+    <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
+    <string name="english_ime_settings">Hacker\'s Keyboard ayarları</string>
+    <string name="title_keyboard_view_settings">Klavye görünümü</string>
+    <string name="title_keyboard_height_portrait">Klavye yüksekliği, dikey</string>
+    <string name="title_keyboard_height_landscape">Klavye yüksekliği, yatay</string>
+    <string name="title_key_layout_options">Tuş düzeni seçenekleri</string>
+    <string name="title_key_behavior_settings">Tuş davranışı</string>
+    <string name="title_long_press_alternate_keys">Alternatif tuşlar (uzun basma)</string>
+    <string name="title_suggested_punctuation">Önerilen noktalama</string>
+    <string name="title_input_mode_settings">Giriş modu</string>
+    <string name="title_debugging">Hata ayıklama</string>
+    <string name="title_input_connection_details">Giriş bağlantısı ayrıntıları</string>
+    <string name="title_version">Sürüm</string>
+    <string name="title_swipe_gestures">Kaydırma hareketleri (deneysel)</string>
+    <string name="title_hardware_key_actions">Donanım tuşu eylemleri</string>
+    <string name="pref_screen_feedback_title">Tuş geri bildirimi</string>
+    <string name="pref_screen_feedback_title_summary">Ses, titreşim, tuş önizlemesi vb.</string>
+    <string name="pref_screen_view_title">Tema ve etiketler</string>
+    <string name="pref_screen_view_title_summary">Tema ve tuş etiketlerinin gösterimi</string>
+    <string name="title_keyboard_mode_portrait">Klavye modu, dikey</string>
+    <string name="title_keyboard_mode_landscape">Klavye modu, yatay</string>
+    <string-array name="keyboard_mode_entries">
+        <item>4 sıralı Gingerbread düzeni</item>
+        <item>5 sıralı kompakt düzen (yalnızca ABD QWERTY!)</item>
+        <item>5 sıralı tam düzen</item>
+    </string-array>
+    <string name="title_ctrl_a_override">Ctrl-A (tümünü seç) yerine geçme</string>
+    <string name="toast_ctrl_a_override_info">Ctrl-A devre dışı. Ctrl-Alt-A kullanın veya ayarlardan etkinleştirin.</string>
+    <string-array name="ctrl_a_override_entries">
+        <item>Ctrl-A kapalı, Ctrl-Alt-A kullan</item>
+        <item>Ctrl-A tamamen kapalı</item>
+        <item>Ctrl-A kullan (değiştirme yok)</item>
+    </string-array>
+    <string name="title_chording_ctrl_key">Ctrl tuş kodu</string>
+    <string-array name="chording_ctrl_key_entries">
+        <item>Yok (başka tuş olmadan yok sayılır)</item>
+        <item>Sol Ctrl</item>
+        <item>Sağ Ctrl</item>
+    </string-array>
+    <string name="title_chording_alt_key">Alt tuş kodu</string>
+    <string-array name="chording_alt_key_entries">
+        <item>Yok (başka tuş olmadan yok sayılır)</item>
+        <item>Sol Alt</item>
+        <item>Sağ Alt</item>
+    </string-array>
+    <string name="title_chording_meta_key">Meta tuş kodu</string>
+    <string-array name="chording_meta_key_entries">
+        <item>Yok (başka tuş olmadan yok sayılır)</item>
+        <item>Sol Meta</item>
+        <item>Sağ Meta</item>
+    </string-array>
+    <string name="title_suggestions_in_landscape">Yatay modda öneriler</string>
+    <string name="summary_suggestions_in_landscape_true">Dikey moddaki gibi</string>
+    <string name="summary_suggestions_in_landscape_false">Yatay modda önerileri gizle</string>
+    <string name="title_fullscreen_override">Yatay modda tam ekran düzenleyici</string>
+    <string name="summary_fullscreen_override_true">Kapalı, normal görünüm</string>
+    <string name="summary_fullscreen_override_false">Küçük cihazlarda açık</string>
+    <string name="title_force_keyboard_on">Ekran klavyesini göster</string>
+    <string name="summary_force_keyboard_on_true">Her zaman</string>
+    <string name="summary_force_keyboard_on_false">Donanım klavyesi yoksa</string>
+    <string name="title_keyboard_notification">Kalıcı bildirim</string>
+    <string name="summary_keyboard_notification_true">Klavyeyi açmak için bildirime dokunun</string>
+    <string name="summary_keyboard_notification_false">Bildirim yok</string>
+    <string name="title_application_category">Uygulamaya özel ayarlar</string>
+    <string name="title_connectbot_tab_hack">ConnectBot için Tab tuşu</string>
+    <string name="summary_connectbot_tab_hack_true">Uyumluluk çözümünü etkinleştir</string>
+    <string name="summary_connectbot_tab_hack_false">Normal Tab tuşu gönder</string>
+    <string name="title_caps_lock">Shift\'e çift dokunma</string>
+    <string name="summary_caps_lock_true">Caps Lock (q1 =&gt; Q1)</string>
+    <string name="summary_caps_lock_false">Shift Lock (q1 =&gt; Q!)</string>
+    <string name="title_shift_lock_modifiers">Shift Lock değiştirici tuşlara da uygulansın mı?</string>
+    <string name="summary_shift_lock_modifiers_true">Evet, ok tuşları dahil</string>
+    <string name="summary_shift_lock_modifiers_false">Hayır, yalnızca normal tuşlar</string>
+    <string name="title_hint_mode">Alternatif tuş etiketleri</string>
+    <string-array name="hint_modes">
+        <item>Etiketleri gizle</item>
+        <item>ASCII noktalamayı göster</item>
+        <item>Tüm etiketleri göster</item>
+    </string-array>
+    <string name="title_touch_pos">Dokunma konumunda hata ayıklama</string>
+    <string name="summary_touch_pos_true">Ekranda dokunulan yeri göster</string>
+    <string name="summary_touch_pos_false">Kapalı</string>
+    <string name="title_slide_keys">Kaydırırken tuşlar</string>
+    <string-array name="slide_keys_entries">
+        <item>Kaydırırken tuşları yok say (önerilir)</item>
+        <item>İlk dokunulan tuşu gönder</item>
+        <item>Son dokunulan tuşu gönder</item>
+        <item>İlk ve son tuşu gönder</item>
+        <item>Kaydırma sırasında dokunulan tüm tuşları gönder</item>
+    </string-array>
+    <string name="percent">yüzde</string>
+    <string name="title_top_row_scale">5. sıranın yüksekliği</string>
+    <string name="title_label_scale">Tuş etiketi boyutu</string>
+    <string name="title_candidate_scale">Öneri boyutu</string>
+    <string name="title_vibrate_len">Titreşim süresi</string>
+    <string name="title_click_volume">Tuş tıklama sesi</string>
+    <string name="title_click_method">Tıklama sesi denetimi</string>
+    <string-array name="click_method_entries">
+        <item>Sistem varsayılanı (tıklama sesini yok say)</item>
+        <item>Sabit tıklama sesi</item>
+        <item>Medya sesini izle</item>
+        <item>Medya sesinin tersi</item>
+    </string-array>
+    <string name="title_popup_duration">Önizleme süresi</string>
+    <string name="title_long_press_duration">Uzun basma süresi</string>
+    <string name="title_render_mode">Çizim yöntemi</string>
+    <string name="render_mode_unavailable">(bu cihazda değiştirilemez)</string>
+    <string-array name="render_mode_entries">
+        <item>Doğrudan çizim (bellek tasarrufu)</item>
+        <item>Yazılım arabelleği (varsayılan)</item>
+        <item>Donanım hızlandırma (deneysel)</item>
+    </string-array>
+    <string name="pref_screen_actions_title">Hareketler ve tuş eylemleri</string>
+    <string name="pref_screen_actions_title_summary">Kaydırma hareketleri ve donanım tuşları için eylemler</string>
+    <string name="title_swipe_up">Yukarı kaydır</string>
+    <string name="title_swipe_down">Aşağı kaydır</string>
+    <string name="title_swipe_left">Sola kaydır</string>
+    <string name="title_swipe_right">Sağa kaydır</string>
+    <string name="title_vol_up">Sesi aç</string>
+    <string name="title_vol_down">Sesi kıs</string>
+    <string-array name="swipe_action_entries">
+        <item>(eylem yok)</item>
+        <item>Klavyeyi kapat</item>
+        <item>Ek sırayı aç/kapat</item>
+        <item>Ayarları aç</item>
+        <item>Önerileri aç/kapat</item>
+        <item>Sesle giriş</item>
+        <item>Klavye düzenini değiştir</item>
+        <item>Daha yüksek</item>
+        <item>Daha alçak</item>
+        <item>Önceki dil</item>
+        <item>Sonraki dil</item>
+    </string-array>
+    <string name="title_popup_content">Mini klavye içeriği</string>
+    <string-array name="popup_content_entries">
+        <item>Mini klavye yok</item>
+        <item>Mini klavye yok, otomatik tekrar</item>
+        <item>Yalnızca özel: 3 ⇒ ³, e ⇒ é</item>
+        <item>Shift ile: 3 ⇒ #³, e ⇒ é</item>
+        <item>Büyük harfle: 3 ⇒ #³, e ⇒ Eé</item>
+        <item>Tuşun kendisiyle: 3 ⇒ 3#³, e ⇒ eEé</item>
+    </string-array>
+    <string name="voice_not_enabled_warning">Sesle giriş bu sürümde kullanılamıyor.</string>
+    <string name="recorrect_warning">Not: yeniden düzeltme, sistem desteklemediği için Gingerbread öncesinde düzgün çalışmaz.</string>
+    <string name="no_market_warning">Play Store açılamıyor.</string>
+    <string name="main_setup_configure_imes">Klavyeyi etkinleştir</string>
+    <string name="main_setup_set_ime">Giriş yöntemini seç</string>
+    <string name="main_setup_get_dicts">Daha fazla</string>
+    <string name="main_setup_input_lang">Giriş dilleri</string>
+    <string name="main_setup_settings">Ayarlar</string>
+    <string name="main_setup_test">Dene</string>
+    <string name="main_body"><Data>
+      <![CDATA["
+        <h2>Hacker's Keyboard'u etkinleştirme</h2>
+
+        <p><i>Hacker's Keyboard</i>, Android'e yeni bir giriş yöntemi ekler. <b>Varsayılan olarak kapalıdır</b> ve güvenlik nedeniyle Android, uygulamaların giriş ayarlarını değiştirmesine izin vermez. Etkinleştirmek için aşağıdaki adımları izleyin.<p>
+
+        <h3>Klavyeyi giriş yöntemleri listesine ekleyin:</h3>
+        <blockquote>
+          <p>&#8226; Yukarıdaki <b>Klavyeyi etkinleştir</b> düğmesiyle sistemin giriş ayarlarını açın.</p>
+          <p>&#8226; Listede <i>Hacker's Keyboard</i>'u bulun ve açın.</p>
+          <p>&#8226; Sistemin uyarısını onaylayın. Üçüncü taraf bir klavye etkinleştirilirken bu uyarı her zaman görünür.</p>
+          <p>&#8226; Bu sayfaya dönmek için <i>Geri</i>'ye basın.</p>
+        </blockquote>
+
+        <h3>Etkin giriş yöntemini seçin:</h3>
+        <blockquote>
+          <p>&#8226; Yukarıdaki <b>Giriş yöntemini seç</b> düğmesine basın.</p>
+          <p>&#8226; Listeden <i>Hacker's Keyboard</i>'u seçin.</p>
+        </blockquote>
+
+        <h3>İsteğe bağlı: giriş dillerini seçin:</h3>
+        <blockquote>
+          <p>&#8226; Klavye düzenlerini seçmek için yukarıdaki <b>Giriş dilleri</b>'ne basın. Sistem dilinden farklı bir dil veya düzen kullanmak istiyorsanız bu <b>gereklidir</b>.</p>
+          <p>&#8226; Bu sayfaya dönmek için <i>Geri</i>'ye basın.</p>
+          <p>&#8226; Yazarken seçili düzenler arasında geçiş yapmak için boşluk çubuğunu yatay olarak kaydırın.</p>
+        </blockquote>
+
+        <h2>Hacker's Keyboard NG hakkında</h2>
+        <p>Bu, Klaus Weidner'in <i>Hacker's Keyboard</i>'unun Jean-Pierre Rasquin (Yank555.lu) tarafından sürdürülen kişisel, modernleştirilmiş bir sürümüdür. Orijinali 2019'dan beri güncellenmiyor; NG klavyeyi güncel Android sürümlerinde çalışır durumda tutar ve yeni özellikler ekler: aramalı emoji paneli, e-ink modu, Plain Black teması, ayarların yedeklenmesi ve geri yüklenmesi ile çeviriler.</p>
+
+        <h2>Ek bilgiler</h2>
+        <p>Kılavuz, hata takibi ve tartışma grubu dahil daha fazla bilgi için <a href='https://github.com/klausw/hackerskeyboard'>proje sayfasına</a> bakın.</p>
+      "]]>
+    </Data></string>
+    <string name="text_test">Dene</string>
+    <string name="notification_action_settings">Ayarlar</string>
+    <string name="title_app_language">Uygulama dili</string>
+    <string name="app_language_system">Sistem dili</string>
+    <string name="title_emoji_settings">Emoji</string>
+    <string name="title_settings_key_action">Ayarlar tuşu şunu açar</string>
+    <string-array name="settings_key_action_entries">
+        <item>Ayarlar</item>
+        <item>Emoji</item>
+    </string-array>
+    <string name="title_emoji_skin_tone">Emoji ten rengi</string>
+    <string-array name="emoji_skin_tone_entries">
+        <item>Varsayılan (sarı)</item>
+        <item>Açık</item>
+        <item>Orta açık</item>
+        <item>Orta</item>
+        <item>Orta koyu</item>
+        <item>Koyu</item>
+    </string-array>
+    <string name="emoji_search_hint">Emoji ara</string>
+    <string name="emoji_remove_recent">Kaldır</string>
+    <string name="emoji_no_results">Emoji bulunamadı</string>
+    <string name="title_eink_mode">E-ink modu</string>
+    <string name="summary_eink_mode">Siyah beyaz tuşlar, tuş önizlemesi ve animasyon yok. Temanın yerine geçer.</string>
+    <string name="title_backup_settings">Yedekleme ve geri yükleme</string>
+    <string name="summary_backup_settings">Ayarları bir klasöre kaydedin ve örneğin yeniden kurulumdan sonra geri yükleyin</string>
+    <string name="title_backup_folder">Yedek klasörü</string>
+    <string name="backup_folder_none">Ayarlanmadı. Klasör seçmek için dokunun (dahili depolama veya SD kart)</string>
+    <string name="title_backup_auto">Değişikliklerden sonra yedekle</string>
+    <string name="summary_backup_auto">Ayarlar değiştikten yaklaşık bir dakika sonra yedekle</string>
+    <string name="title_backup_keep">Saklanacak gece yedekleri</string>
+    <string name="title_backup_daily">Gece yedeği</string>
+    <string name="title_backup_time">Yedekleme saati</string>
+    <string name="title_backup_keep_auto">Saklanacak değişiklik sonrası yedekler</string>
+    <string name="backup_kind_nightly">gece</string>
+    <string name="backup_kind_manual">elle</string>
+    <string name="backup_kind_auto">otomatik</string>
+    <string name="title_backup_now">Şimdi yedekle</string>
+    <string name="backup_last">Son yedek: %s</string>
+    <string name="title_backup_restore">Geri yükle</string>
+    <string name="summary_backup_restore">Bir yedek seçin ve ayarlarını geri yükleyin</string>
+    <string name="backup_restore_choose">Yedek seçin</string>
+    <string name="backup_restore_title">Ayarlar geri yüklensin mi?</string>
+    <string name="backup_found_title">Yedek bulundu</string>
+    <string name="backup_restore_message">Tüm geçerli ayarlar %s tarihli yedekle değiştirilsin mi?</string>
+    <string name="backup_restore_button">Geri yükle</string>
+    <string name="backup_done">Ayarlar yedeklendi</string>
+    <string name="backup_failed">Yedekleme başarısız oldu</string>
+    <string name="backup_restored">Ayarlar geri yüklendi</string>
+    <string name="backup_restore_failed">Geri yükleme başarısız oldu</string>
+    <string name="backup_none_found">Bu klasörde yedek yok</string>
+    <string name="backup_no_picker">Bu cihazda klasör seçici yok</string>
 </resources>
