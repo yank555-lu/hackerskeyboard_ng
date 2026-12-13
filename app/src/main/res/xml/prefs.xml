@@ -326,6 +326,20 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+            android:title="@string/title_backup_settings"
+            android:key="backup_category">
+
+    <PreferenceScreen
+            android:title="@string/title_backup_settings"
+            android:summary="@string/summary_backup_settings">
+        <intent
+                android:action="org.pocketworkstation.pckeyboard.PREFS_BACKUP"
+                android:targetPackage="org.pocketworkstation.pckeyboard"
+                android:targetClass="org.pocketworkstation.pckeyboard.PrefScreenBackup"/>
+    </PreferenceScreen>
+    </PreferenceCategory>
+
+    <PreferenceCategory
             android:title="@string/title_debugging"
             android:key="debugging">
 

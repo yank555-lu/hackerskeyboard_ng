@@ -3194,6 +3194,8 @@ public class LatinIME extends InputMethodService implements
 
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences,
             String key) {
+        // Auto-backup of the settings (if set up), a minute after the last change.
+        SettingsBackup.onSettingChanged(this, key);
         Log.i("PCKeyboard", "onSharedPreferenceChanged()");
         boolean needReload = false;
         Resources res = getResources();

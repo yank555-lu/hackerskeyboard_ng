@@ -89,6 +89,17 @@
             </intent-filter>
         </activity>
 
+        <activity android:name="PrefScreenBackup"
+                android:theme="@style/SettingsTheme"
+                android:exported="false"
+                android:label="@string/title_backup_settings">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <action android:name="org.pocketworkstation.pckeyboard.PREFS_BACKUP"/>
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <activity android:name="PrefScreenFeedback"
                 android:theme="@style/SettingsTheme"
                 android:exported="false"
