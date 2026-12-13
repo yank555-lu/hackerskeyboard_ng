@@ -667,6 +667,9 @@
           <p>&#8226; When typing, slide the space bar horizontally to switch between selected layouts.
         </blockquote>
 
+        <h2>About Hacker's Keyboard NG</h2>
+        <p>This is a personal, modernized version of <i>Hacker's Keyboard</i> by Klaus Weidner, maintained by Yank555.lu. The original has not been updated since 2019; NG keeps the keyboard working on current Android versions and adds new features: an emoji panel with search, an e-ink mode, the Plain Black theme, settings backup and restore, and translations into Luxembourgish, French and German.</p>
+
         <h2>Additional information</h2>
         <p>Please refer to the <a href='https://github.com/klausw/hackerskeyboard'>project web page</a> for more information, including the user's guide, issue tracker, and discussion group.</p>
       "]]>
