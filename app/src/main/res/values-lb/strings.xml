@@ -144,7 +144,7 @@
     <string name="voice_speech_timeout">Näischt gehéiert</string>
     <string name="voice_no_match">Näischt fonnt</string>
     <string name="voice_not_installed">Sproochsich net installéiert</string>
-    <string name="voice_swipe_hint"><b>Tipp:</b> Iwwer d'Tastatur wëschen, fir ze schwätzen</string>
+    <string name="voice_swipe_hint"><b>Tipp:</b> Iwwer d\'Tastatur wëschen, fir ze schwätzen</string>
     <string name="voice_punctuation_hint"><b>Tipp:</b> Probéier d\'nächst Kéier Satzzeechen ze soen, wéi \"Punkt\", \"Komma\" oder \"Froezeechen\".</string>
     <string name="cancel">Ofbriechen</string>
     <string name="voice_input">Sproochagab</string>
