@@ -183,6 +183,22 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
         }
     }
 
+    /**
+     * The keys of some layouts add up to slightly less than the screen width. Stretch the
+     * main keyboard over the whole width offered, so its background covers the spare strip
+     * instead of letting the app show through. The keys keep their size and position.
+     * (Long-press popups use LatinKeyboardBaseView and keep their natural width.)
+     */
+    @Override
+    public void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+        int mode = MeasureSpec.getMode(widthMeasureSpec);
+        int available = MeasureSpec.getSize(widthMeasureSpec);
+        if (mode != MeasureSpec.UNSPECIFIED && available > getMeasuredWidth()) {
+            setMeasuredDimension(available, getMeasuredHeight());
+        }
+    }
+
     public void setPhoneKeyboard(Keyboard phoneKeyboard) {
         mPhoneKeyboard = phoneKeyboard;
     }
