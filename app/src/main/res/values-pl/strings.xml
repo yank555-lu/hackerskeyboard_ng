@@ -317,7 +317,7 @@
         </blockquote>
 
         <h2>O Hacker's Keyboard NG</h2>
-        <p>To osobista, unowocześniona wersja <i>Hacker's Keyboard</i> Klausa Weidnera, rozwijana przez Jean-Pierre'a Rasquina (Yank555.lu). Oryginał nie jest aktualizowany od 2019 roku; NG utrzymuje klawiaturę w działaniu na obecnych wersjach Androida i dodaje nowe funkcje: panel emoji z wyszukiwaniem, tryb e-ink, motyw Plain Black, kopię zapasową i przywracanie ustawień oraz tłumaczenia.</p>
+        <p>To osobista, unowocześniona wersja <i>Hacker's Keyboard</i> Klausa Weidnera, rozwijana przez Jean-Pierre'a Rasquina (Yank555.lu). Oryginał nie jest aktualizowany od 2019 roku; NG utrzymuje klawiaturę w działaniu na obecnych wersjach Androida i dodaje nowe funkcje: panel emoji z wyszukiwaniem, tryb e-ink, motyw „Zwykły czarny”, kopię zapasową i przywracanie ustawień oraz tłumaczenia.</p>
 
         <h2>Więcej informacji</h2>
         <p>Więcej informacji, w tym instrukcję, zgłaszanie błędów i grupę dyskusyjną, znajdziesz na <a href='https://github.com/klausw/hackerskeyboard'>stronie projektu</a>.</p>
@@ -375,4 +375,13 @@
     <string name="backup_restore_failed">Przywracanie nie powiodło się</string>
     <string name="backup_none_found">Brak kopii w tym folderze</string>
     <string name="backup_no_picker">Brak wyboru folderów na tym urządzeniu</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich (jasne etykiety)</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich (ciemne etykiety)</string>
+    <string name="layout_material_light">Material jasny</string>
+    <string name="layout_material_dark">Material ciemny</string>
+    <string name="layout_material_black">Material czarny</string>
+    <string name="layout_plain_black">Zwykły czarny</string>
+    <string name="layout_stone_bold">Kamień (pogrubiony)</string>
+    <string name="layout_trans_neon">Przezroczysty (eksperymentalny)</string>
 </resources>

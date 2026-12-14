@@ -306,17 +306,6 @@
 
     <!-- Description for keyboard theme switcher -->
     <string name="keyboard_layout">Тема клавиатуры</string>
-    <string name="layout_basic" translatable="false">Простая</string>
-    <string name="layout_high_contrast" translatable="false">Простая (Высокий контраст)</string>
-    <string name="layout_stone_bold"  translatable="false">Кость (жирный)</string>
-    <string name="layout_stone_normal"  translatable="false">Кость (нормальный)</string>
-    <string name="layout_gingerbread"  translatable="false">Имбирный пряник</string>
-    <string name="layout_ics"  translatable="false">Сэндвич с мороженым (светлые подсказки)</string>
-    <string name="layout_ics_darker"  translatable="false">Сэндвич с мороженым (тёмн. подсказки)</string>
-    <string name="layout_trans"  translatable="false">Прозрачная</string>
-    <string name="layout_trans_neon"  translatable="false">Прозрачная (эксперимент)</string>
-    <string name="layout_material_dark" translatable="false">Материал (тёмная)</string>
-    <string name="layout_material_light" translatable="false">Материал (светлая)</string>
 
     <string name="subtype_mode_keyboard">клавиатура</string>
     <string name="subtype_mode_voice">голосовой</string>
@@ -517,7 +506,7 @@
         </blockquote>
 
         <h2>О Hacker's Keyboard NG</h2>
-        <p>Это личная, обновлённая версия <i>Hacker's Keyboard</i> Клауса Вайднера, которую поддерживает Jean-Pierre Rasquin (Yank555.lu). Оригинал не обновляется с 2019 года; NG сохраняет работоспособность клавиатуры на современных версиях Android и добавляет новые функции: панель эмодзи с поиском, режим e-ink, тему Plain Black, резервное копирование и восстановление настроек, а также переводы.</p>
+        <p>Это личная, обновлённая версия <i>Hacker's Keyboard</i> Клауса Вайднера, которую поддерживает Jean-Pierre Rasquin (Yank555.lu). Оригинал не обновляется с 2019 года; NG сохраняет работоспособность клавиатуры на современных версиях Android и добавляет новые функции: панель эмодзи с поиском, режим e-ink, тему «Простая чёрная», резервное копирование и восстановление настроек, а также переводы.</p>
 
         <h2>Дополнительная информация</h2>
         <p>Подробнее, включая руководство, трекер ошибок и группу обсуждения, — на <a href='https://github.com/klausw/hackerskeyboard'>странице проекта</a>.</p>
@@ -574,4 +563,13 @@
     <string name="backup_restore_failed">Ошибка восстановления</string>
     <string name="backup_none_found">В этой папке нет копий</string>
     <string name="backup_no_picker">На этом устройстве нет выбора папок</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich (светлые подписи)</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich (тёмные подписи)</string>
+    <string name="layout_material_light">Material светлая</string>
+    <string name="layout_material_dark">Material тёмная</string>
+    <string name="layout_material_black">Material чёрная</string>
+    <string name="layout_plain_black">Простая чёрная</string>
+    <string name="layout_stone_bold">Камень (жирный)</string>
+    <string name="layout_trans_neon">Прозрачная (эксперимент)</string>
 </resources>

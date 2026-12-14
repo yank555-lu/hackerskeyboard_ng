@@ -317,7 +317,7 @@
         </blockquote>
 
         <h2>O aplikaciji Hacker's Keyboard NG</h2>
-        <p>Ovo je osobna, modernizirana verzija aplikacije <i>Hacker's Keyboard</i> Klausa Weidnera koju održava Jean-Pierre Rasquin (Yank555.lu). Izvornik se ne ažurira od 2019.; NG održava tipkovnicu funkcionalnom na trenutnim verzijama Androida i dodaje nove značajke: ploču s emojijima s pretraživanjem, e-ink način, temu Plain Black, sigurnosnu kopiju i vraćanje postavki te prijevode.</p>
+        <p>Ovo je osobna, modernizirana verzija aplikacije <i>Hacker's Keyboard</i> Klausa Weidnera koju održava Jean-Pierre Rasquin (Yank555.lu). Izvornik se ne ažurira od 2019.; NG održava tipkovnicu funkcionalnom na trenutnim verzijama Androida i dodaje nove značajke: ploču s emojijima s pretraživanjem, e-ink način, temu „Obična crna“, sigurnosnu kopiju i vraćanje postavki te prijevode.</p>
 
         <h2>Više informacija</h2>
         <p>Pogledajte <a href='https://github.com/klausw/hackerskeyboard'>stranicu projekta</a> za više informacija, uključujući vodič, praćenje problema i grupu za raspravu.</p>
@@ -375,4 +375,13 @@
     <string name="backup_restore_failed">Vraćanje nije uspjelo</string>
     <string name="backup_none_found">U ovoj mapi nema kopija</string>
     <string name="backup_no_picker">Na ovom uređaju nema odabira mapa</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich (svijetle oznake)</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich (tamne oznake)</string>
+    <string name="layout_material_light">Material svijetla</string>
+    <string name="layout_material_dark">Material tamna</string>
+    <string name="layout_material_black">Material crna</string>
+    <string name="layout_plain_black">Obična crna</string>
+    <string name="layout_stone_bold">Kamen (podebljano)</string>
+    <string name="layout_trans_neon">Prozirna (eksperimentalno)</string>
 </resources>

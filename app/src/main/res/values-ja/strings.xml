@@ -317,7 +317,7 @@
         </blockquote>
 
         <h2>Hacker's Keyboard NG について</h2>
-        <p>これは Klaus Weidner による <i>Hacker's Keyboard</i> の個人的な最新化版で、Jean-Pierre Rasquin (Yank555.lu) がメンテナンスしています。オリジナルは 2019 年以降更新されていません。NG は現在の Android でキーボードが動くように保ち、新機能を追加しています: 検索付き絵文字パネル、E-ink モード、Plain Black テーマ、設定のバックアップと復元、そして翻訳です。</p>
+        <p>これは Klaus Weidner による <i>Hacker's Keyboard</i> の個人的な最新化版で、Jean-Pierre Rasquin (Yank555.lu) がメンテナンスしています。オリジナルは 2019 年以降更新されていません。NG は現在の Android でキーボードが動くように保ち、新機能を追加しています: 検索付き絵文字パネル、E-ink モード、「シンプルブラック」 テーマ、設定のバックアップと復元、そして翻訳です。</p>
 
         <h2>詳細情報</h2>
         <p>ガイド、課題管理、ディスカッショングループなどの詳細は<a href='https://github.com/klausw/hackerskeyboard'>プロジェクトのページ</a>をご覧ください。</p>
@@ -375,4 +375,13 @@
     <string name="backup_restore_failed">復元に失敗しました</string>
     <string name="backup_none_found">このフォルダにバックアップはありません</string>
     <string name="backup_no_picker">この端末にはフォルダ選択がありません</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich（明るいラベル）</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich（暗いラベル）</string>
+    <string name="layout_material_light">Material ライト</string>
+    <string name="layout_material_dark">Material ダーク</string>
+    <string name="layout_material_black">Material ブラック</string>
+    <string name="layout_plain_black">シンプルブラック</string>
+    <string name="layout_stone_bold">ストーン（太字）</string>
+    <string name="layout_trans_neon">透明（試験的）</string>
 </resources>

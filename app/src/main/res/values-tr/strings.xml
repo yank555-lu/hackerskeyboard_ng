@@ -317,7 +317,7 @@
         </blockquote>
 
         <h2>Hacker's Keyboard NG hakkında</h2>
-        <p>Bu, Klaus Weidner'in <i>Hacker's Keyboard</i>'unun Jean-Pierre Rasquin (Yank555.lu) tarafından sürdürülen kişisel, modernleştirilmiş bir sürümüdür. Orijinali 2019'dan beri güncellenmiyor; NG klavyeyi güncel Android sürümlerinde çalışır durumda tutar ve yeni özellikler ekler: aramalı emoji paneli, e-ink modu, Plain Black teması, ayarların yedeklenmesi ve geri yüklenmesi ile çeviriler.</p>
+        <p>Bu, Klaus Weidner'in <i>Hacker's Keyboard</i>'unun Jean-Pierre Rasquin (Yank555.lu) tarafından sürdürülen kişisel, modernleştirilmiş bir sürümüdür. Orijinali 2019'dan beri güncellenmiyor; NG klavyeyi güncel Android sürümlerinde çalışır durumda tutar ve yeni özellikler ekler: aramalı emoji paneli, e-ink modu, “Sade siyah” teması, ayarların yedeklenmesi ve geri yüklenmesi ile çeviriler.</p>
 
         <h2>Ek bilgiler</h2>
         <p>Kılavuz, hata takibi ve tartışma grubu dahil daha fazla bilgi için <a href='https://github.com/klausw/hackerskeyboard'>proje sayfasına</a> bakın.</p>
@@ -375,4 +375,13 @@
     <string name="backup_restore_failed">Geri yükleme başarısız oldu</string>
     <string name="backup_none_found">Bu klasörde yedek yok</string>
     <string name="backup_no_picker">Bu cihazda klasör seçici yok</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich (açık etiketler)</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich (koyu etiketler)</string>
+    <string name="layout_material_light">Material açık</string>
+    <string name="layout_material_dark">Material koyu</string>
+    <string name="layout_material_black">Material siyah</string>
+    <string name="layout_plain_black">Sade siyah</string>
+    <string name="layout_stone_bold">Taş (kalın)</string>
+    <string name="layout_trans_neon">Saydam (deneysel)</string>
 </resources>

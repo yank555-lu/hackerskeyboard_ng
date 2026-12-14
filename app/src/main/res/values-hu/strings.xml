@@ -317,7 +317,7 @@
         </blockquote>
 
         <h2>A Hacker's Keyboard NG-ről</h2>
-        <p>Ez Klaus Weidner <i>Hacker's Keyboard</i> billentyűzetének személyes, modernizált változata, amelyet Jean-Pierre Rasquin (Yank555.lu) tart karban. Az eredetit 2019 óta nem frissítik; az NG működőképesen tartja a billentyűzetet a mai Android-verziókon, és új funkciókat ad hozzá: emojipanelt kereséssel, e-ink módot, a Plain Black témát, a beállítások mentését és visszaállítását, valamint fordításokat.</p>
+        <p>Ez Klaus Weidner <i>Hacker's Keyboard</i> billentyűzetének személyes, modernizált változata, amelyet Jean-Pierre Rasquin (Yank555.lu) tart karban. Az eredetit 2019 óta nem frissítik; az NG működőképesen tartja a billentyűzetet a mai Android-verziókon, és új funkciókat ad hozzá: emojipanelt kereséssel, e-ink módot, az „Egyszerű fekete” témát, a beállítások mentését és visszaállítását, valamint fordításokat.</p>
 
         <h2>További információ</h2>
         <p>További információkért, például útmutatóért, hibakövetőért és vitacsoportért lásd a <a href='https://github.com/klausw/hackerskeyboard'>projekt oldalát</a>.</p>
@@ -375,4 +375,13 @@
     <string name="backup_restore_failed">A visszaállítás nem sikerült</string>
     <string name="backup_none_found">Nincs mentés ebben a mappában</string>
     <string name="backup_no_picker">Ezen az eszközön nincs mappaválasztó</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich (világos feliratok)</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich (sötét feliratok)</string>
+    <string name="layout_material_light">Material világos</string>
+    <string name="layout_material_dark">Material sötét</string>
+    <string name="layout_material_black">Material fekete</string>
+    <string name="layout_plain_black">Egyszerű fekete</string>
+    <string name="layout_stone_bold">Kő (félkövér)</string>
+    <string name="layout_trans_neon">Átlátszó (kísérleti)</string>
 </resources>

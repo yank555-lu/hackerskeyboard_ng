@@ -317,7 +317,7 @@
         </blockquote>
 
         <h2>Acerca de Hacker's Keyboard NG</h2>
-        <p>Esta es una versión personal y modernizada de <i>Hacker's Keyboard</i> de Klaus Weidner, mantenida por Jean-Pierre Rasquin (Yank555.lu). El original no se actualiza desde 2019; NG mantiene el teclado funcionando en las versiones actuales de Android y añade funciones nuevas: un panel de emoji con búsqueda, un modo e-ink, el tema Plain Black, copia de seguridad y restauración de los ajustes, y traducciones.</p>
+        <p>Esta es una versión personal y modernizada de <i>Hacker's Keyboard</i> de Klaus Weidner, mantenida por Jean-Pierre Rasquin (Yank555.lu). El original no se actualiza desde 2019; NG mantiene el teclado funcionando en las versiones actuales de Android y añade funciones nuevas: un panel de emoji con búsqueda, un modo e-ink, el tema «Negro sencillo», copia de seguridad y restauración de los ajustes, y traducciones.</p>
 
         <h2>Más información</h2>
         <p>Consulta la <a href='https://github.com/klausw/hackerskeyboard'>página del proyecto</a> para más información, incluida la guía, el registro de incidencias y el grupo de debate.</p>
@@ -375,4 +375,13 @@
     <string name="backup_restore_failed">Error al restaurar</string>
     <string name="backup_none_found">No hay copias en esta carpeta</string>
     <string name="backup_no_picker">No hay selector de carpetas en este dispositivo</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich (etiquetas claras)</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich (etiquetas oscuras)</string>
+    <string name="layout_material_light">Material claro</string>
+    <string name="layout_material_dark">Material oscuro</string>
+    <string name="layout_material_black">Material negro</string>
+    <string name="layout_plain_black">Negro sencillo</string>
+    <string name="layout_stone_bold">Piedra (negrita)</string>
+    <string name="layout_trans_neon">Transparente (experimental)</string>
 </resources>

@@ -317,7 +317,7 @@
         </blockquote>
 
         <h2>Om Hacker's Keyboard NG</h2>
-        <p>Dette er en personlig, modernisert versjon av <i>Hacker's Keyboard</i> av Klaus Weidner, vedlikeholdt av Jean-Pierre Rasquin (Yank555.lu). Originalen har ikke blitt oppdatert siden 2019; NG holder tastaturet i gang på dagens Android-versjoner og legger til nye funksjoner: et emojipanel med søk, en e-ink-modus, temaet Plain Black, sikkerhetskopi og gjenoppretting av innstillinger, og oversettelser.</p>
+        <p>Dette er en personlig, modernisert versjon av <i>Hacker's Keyboard</i> av Klaus Weidner, vedlikeholdt av Jean-Pierre Rasquin (Yank555.lu). Originalen har ikke blitt oppdatert siden 2019; NG holder tastaturet i gang på dagens Android-versjoner og legger til nye funksjoner: et emojipanel med søk, en e-ink-modus, temaet «Enkelt svart», sikkerhetskopi og gjenoppretting av innstillinger, og oversettelser.</p>
 
         <h2>Mer informasjon</h2>
         <p>Se <a href='https://github.com/klausw/hackerskeyboard'>prosjektsiden</a> for mer informasjon, blant annet brukerveiledning, feilsporing og diskusjonsgruppe.</p>
@@ -375,4 +375,13 @@
     <string name="backup_restore_failed">Gjenopprettingen mislyktes</string>
     <string name="backup_none_found">Ingen sikkerhetskopier i denne mappen</string>
     <string name="backup_no_picker">Ingen mappevelger på denne enheten</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich (lyse etiketter)</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich (mørke etiketter)</string>
+    <string name="layout_material_light">Material lyst</string>
+    <string name="layout_material_dark">Material mørkt</string>
+    <string name="layout_material_black">Material svart</string>
+    <string name="layout_plain_black">Enkelt svart</string>
+    <string name="layout_stone_bold">Stein (fet)</string>
+    <string name="layout_trans_neon">Gjennomsiktig (eksperimentelt)</string>
 </resources>

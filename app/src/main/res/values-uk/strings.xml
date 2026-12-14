@@ -317,7 +317,7 @@
         </blockquote>
 
         <h2>Про Hacker's Keyboard NG</h2>
-        <p>Це особиста, оновлена версія <i>Hacker's Keyboard</i> Клауса Вайднера, яку підтримує Jean-Pierre Rasquin (Yank555.lu). Оригінал не оновлюється з 2019 року; NG підтримує роботу клавіатури на сучасних версіях Android і додає нові функції: панель емодзі з пошуком, режим e-ink, тему Plain Black, резервне копіювання й відновлення налаштувань, а також переклади.</p>
+        <p>Це особиста, оновлена версія <i>Hacker's Keyboard</i> Клауса Вайднера, яку підтримує Jean-Pierre Rasquin (Yank555.lu). Оригінал не оновлюється з 2019 року; NG підтримує роботу клавіатури на сучасних версіях Android і додає нові функції: панель емодзі з пошуком, режим e-ink, тему «Проста чорна», резервне копіювання й відновлення налаштувань, а також переклади.</p>
 
         <h2>Додаткова інформація</h2>
         <p>Докладніше, зокрема посібник, трекер помилок і групу обговорення, — на <a href='https://github.com/klausw/hackerskeyboard'>сторінці проєкту</a>.</p>
@@ -375,4 +375,13 @@
     <string name="backup_restore_failed">Помилка відновлення</string>
     <string name="backup_none_found">У цій папці немає копій</string>
     <string name="backup_no_picker">На цьому пристрої немає вибору папок</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich (світлі підписи)</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich (темні підписи)</string>
+    <string name="layout_material_light">Material світла</string>
+    <string name="layout_material_dark">Material темна</string>
+    <string name="layout_material_black">Material чорна</string>
+    <string name="layout_plain_black">Проста чорна</string>
+    <string name="layout_stone_bold">Камінь (жирний)</string>
+    <string name="layout_trans_neon">Прозора (експериментальна)</string>
 </resources>
