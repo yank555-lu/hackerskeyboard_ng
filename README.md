@@ -1,6 +1,6 @@
 # Hacker's Keyboard NG
 
-<img src="app/src/main/res/drawable-nodpi/about_avatar.png" alt="Yank555.lu avatar" width="96" align="right">
+<img src="app/src/main/res/drawable-nodpi/about_avatar.webp" alt="Yank555.lu avatar" width="96" align="right">
 
 A personal, modernized fork of [Hacker's Keyboard](https://github.com/klausw/hackerskeyboard) by Klaus Weidner, maintained by Jean-Pierre Rasquin (yank555.lu@gmail.com). Upstream has been inactive since 2019; NG keeps the keyboard working on current Android versions.
 
@@ -16,6 +16,7 @@ Claude, Anthropic's AI, does the heavy lifting on NG: code, translations and bui
 - E-ink mode for e-paper devices (switches on by itself on Onyx Boox): black and white keys, no key preview, no animations, only changed keys redrawn. On Onyx Boox the keyboard also uses a fast refresh waveform through the Onyx SDK (Fast or Fastest, set in Appearance), with an optional ghosting cleanup each time it opens.
 - Plain Black theme: the e-ink look in black and dark grey, with normal animations. Theme names are translated.
 - Keyboard stretched evenly to the full screen width, with equal side margins.
+- Smaller download: release builds are shrunk with R8, key icons are sharp vector drawings, only ARM processors are built for, and the emoji search words are stored compactly.
 - Settings backup and restore to a folder of your choice: nightly, manual and after-change backups, each with its own keep count.
 - Settings and main page translated into 28 languages, with an App language setting to override the system language.
 - Includes all upstream changes up to v1.41.1, Material Black theme and the Esperanto alternate characters.

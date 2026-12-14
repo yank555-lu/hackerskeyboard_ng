@@ -27,6 +27,11 @@ android {
                 cppFlags ""
             }
         }
+        // Only ARM processors: all Android tablets and phones the keyboard is used on.
+        // (x86 builds were for emulators and a few old Intel tablets.)
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a'
+        }
     }
 
     // The permanent app key: the old Android Studio debug key that signed the keyboard
@@ -54,7 +59,12 @@ android {
             if (hasAppKey) signingConfig signingConfigs.app
         }
         release {
-            minifyEnabled false
+            // R8 removes the library code the keyboard never uses (AndroidX, RxJava, Onyx
+            // SDK) and then the unused resources. Names are kept (no obfuscation), so crash
+            // logs stay readable. Rules: proguard-rules.pro.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig hasAppKey ? signingConfigs.app : signingConfigs.debug
         }
     }

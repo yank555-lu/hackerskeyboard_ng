@@ -1,1299 +1,1914 @@
-😀	Gesiicht|Grinsen|Grinsgesiicht
-😃	Gesiicht|Laachen|laachend Gesiicht mat oppenem Mond|Mond|oppen
-😄	A|Gesiicht|Laachen|laachend Gesiicht mat oppenem Mond a laachenden Aen|Mond|oppen
-😁	A|Gesiicht|Grinsen|Grinsgesiicht mat laachenden Aen|Laachen
-😆	Gesiicht|Laachen|laachend Gesiicht mat oppenem Mond an zouen Aen|Mond|oppen|zefridden
-😅	Gesiicht|kal|Laachen|laachend Gesiicht mat oppenem Mond a kalem Schweess|oppen|Schweess
-🤣	Buedem|Gesiicht|laachen|rullen|vu Laache rullend
-😂	Freed|Gesiicht|Gesiicht mat Freedtréinen|Laachen|Tréin
-🙂	Gesiicht|Gesiicht mat engem liichte Laachen|Laachen
-🙃	Gesiicht|op der Kopp
-😉	A zoudrécken|A zoudréckend|Gesiicht
-😊	A|Gesiicht|Laachen|laachend Gesiicht mat laachenden Aen|rout ginn
-😇	Engel|Fantasie|Gesiicht|Hellegeschäin|Laachen|laachend Gesiicht mat Hellegeschäin|Mäerchen|onschëlleg
-😍	A|Gesiicht|Laachen|laachend Gesiicht mat Häerzeraen|Léift
-🤩	Aen|Gesiicht|grinsend|Stär|Stärenaen
-😘	e Kuss schéckend|Gesiicht|Kuss
-😗	Gesiicht|Kuss|kussend
-☺️	Gesiicht|Laachen|laachend Gesiicht|relax|stiliséiert
-😚	A|Gesiicht|Kuss|kussend mat zouen Aen|zouen
-😙	A|Gesiicht|Kuss|kussend mat laachenden Aen|Laachen
-😋	genéissen|Gesiicht|gutt|gutt Iesse genéissend|Laachen|mmh
-😛	d’Zong erausstreckend|Gesiicht|Zong
-😜	A|A zoudrécken|d’Zong erausstreckend mat zougedrécktem A|Gesiicht|Witz|Zong
-🤪	A|grouss|kleng|verréckt Gesiicht
-😝	A|d’Zong erausstreckend mat zouen Aen|Gesiicht|Goût|schrecklech|Zong
-🤑	geldgiereg|Gesiicht|Mond|Suen
-🤗	ëmaarmen|Ëmaarmung|Gesiicht
-🤭	Gesiicht mat Hand virum Mond|Oups|Uups
-🤫	Gesiicht mam Fanger virum Mond|pscht|roueg
-🤔	Gesiicht|nodenklech
-🤐	Gesiicht|Mond|Tirett|verschlossene Mond
-🤨	Gesiicht mat gehuewenem Aperhoer|mësstrauesch|skeptesch
-😐	Gesiicht|neutraalt Gesiicht|neutral|ouni Ausdrock
-😑	Gesiicht|Gesiicht ouni Ausdrock|inexpressiv|onexpressiv|ouni Ausdrock
-😶	Gesiicht|Gesiicht ouni Mond|Mond|roueg
-😏	Gesiicht|schmunzelen|schmunzelend
-😒	Gesiicht|onglécklech|onzefridden
-🙄	Ae verdréinend|Aen|Gesiicht|verdréinen
-😬	Gesiicht|Grimass|Grimass schneidend Gesiicht
-🤥	Gesiicht|léien|Ligenergesiicht|Pinocchio
-😌	erliichtert|Gesiicht
-😔	bedréckt|besuergt|Gesiicht
-😪	Gesiicht|schléifreg|Schlof
-🤤	sabbelend Gesiicht|Gesiicht|sabbelend
-😴	ageschlof|Gesiicht|Schlof|zzz
-😷	Dokter|Gesiicht|Gesiicht mat Doktersmask|kal|krank|Mask|Medezin
-🤒	Gesiicht|Gesiicht mat Thermometer|krank|Thermometer
-🤕	Gesiicht|Gesiicht mat Kappverband|Verband|verletzt|Verletzung
-🤢	Gesiicht|iwwel|iwwelt Gesiicht|sech iwwerginn
-🤮	Gesiicht wat sech iwwergëtt|iwwerginn|krank
-🤧	Gesiicht|Gesondheet|néitsen|néitsend Gesiicht
-😵	Gesiicht|schwindeleg|schwindelegt Gesiicht
-🤯	explodéierende Kapp|schockéiert
-🤠	Cowboy|Cowgirl|Gesiicht|Gesiicht mat Cowboyshutt|Hutt
-😎	A|Brëll|cool|Gesiicht|hell|Laachen|laachend Gesiicht mat Sonnebrëll|Sonn|Sonnebrëll
-🤓	Geek|Gesiicht|Nerd
-🧐	Gesiicht mat Monokel|langweileg
-😕	Gesiicht|konfus
-😟	beonrouegt|Gesiicht
-🙁	d’Stir liicht fronzend|Gesiicht|Stir fronzen
-☹️	d’Stir fronzend|Gesiicht|Stir fronzen
-😮	Gesiicht|Gesiicht mat oppenem Mond|Matgefill|Mond|oppen
-😯	erstaunt|flüsterend|Gesiicht|iwwerrascht
-😲	absolut|erstaunt|Gesiicht|schockéiert
-😳	beniwwelt|Gesiicht|rout ugelaf|rout ugelafent Gesiicht
-😦	d’Stir fronzend Gesiicht mat oppenem Mond|Gesiicht|Mond|oppen|Stir fronzen
-😧	gequäält Gesiicht|gequäält|Gesiicht
-😨	verängschtegt Gesiicht|Angscht|baang|Gesiicht|verängschtegt
-😰	blo|Gesiicht|Gesiicht mat oppenem Mond a kalem Schweess|kal|Mond|oppen|presséiert|Schweess
-😥	enttäuscht|enttäuscht mä erliichtert|erliichtert|Gesiicht|ouf
-😢	Gesiicht|kräischen|kräischend|traureg|Tréin
-😭	Gesiicht|haart kräischend Gesiicht|kräischen|schluchzen|traureg|Tréin
-😱	Angscht|baang|Gesiicht|jäizen|verängschtegt|verschléngen|vun Angscht jäizend Gesiicht
-😖	frustréiert|Gesiicht
-😣	duerhalen|duerhalend|Gesiicht
-😞	enttäuscht|Gesiicht
-😓	Gesiicht|kal|mat kalem Schweess eroflafend|Schweess
-😩	erschëpft Gesiicht|erschëpft|Gesiicht|midd
-😫	Gesiicht|midd
-😤	Gesiicht|gewonnen|mat Damp aus der Nues|Triumph
-😡	Gesiicht|motzen|motzend Gesiicht|queesch|rosen|Roserei|rout
-😠	Gesiicht|queesch|rosen|rosent Gesiicht
-🤬	fluchend|Gesiicht mat Zeeche virum Mond
-😈	Fantasie|Gesiicht|Haren|Laachen|laachend Gesiicht mat Haren|Mäerchen
-👿	Däiwel|Dämon|Fantasie|Gesiicht|Kobold|Mäerchen|rosent Gesiicht mat Haren
-💀	Doud|Doudekapp|Gesiicht|Mäerchen|Monster
-☠️	Doud|Doudekapp|Doudekapp a gekräizt Schanken|gekräizt Schanken|Gesiicht|Monster
-💩	Gesiicht|Kaka|Koup Schäiss|Mëscht|Monster|Schäiss|witzeg
-🤡	Clown|Clownegesiicht|Gesiicht
-👹	Fantasie|Gesiicht|Kreatur|Mäerchen|Monster|Ongeheier
-👺	Fantasie|Gesiicht|Kobold|Kreatur|Mäerchen|Monster
-👻	Fantasie|Geescht|Gesiicht|Kreatur|Mäerchen|Monster
-👽	Alien|ausserierdesch|Fantasie|Gesiicht|Kreatur|Mäerchen|Monster|Ufo
-👾	Alien|Alienmonster|ausserierdesch|Fantasie|Gesiicht|Kreatur|Mäerchen|Monster|Ufo
-🤖	Gesiicht|Monster|Roboter
-😺	Gesiicht|Kaz|Laachen|laachend Kazegesiicht mat oppenem Mond|Mond|oppen
-😸	A|Gesiicht|Grinsen|grinsend Kazegesiicht mat laachenden Aen|Kaz|Laachen
-😹	Freed|Gesiicht|Kaz|Kazegesiicht mat Freedtréinen|Tréin
-😻	A|Gesiicht|Kaz|Laachen|laachend Kazegesiicht mat Häerzeraen|Léift
-😼	dreckeg|Gesiicht|Grinsen|ironesch|Kaz|Kazegesiicht mat dreckegem Grinsen
-😽	A|Gesiicht|Kaz|Kuss|kussend Kazegesiicht mat zouen Aen
-🙀	erschëpft|erschëpft Kazegesiicht|Gesiicht|iwwerrascht|Kaz|oh
-😿	Gesiicht|Kaz|kräischen|kräischend Kazegesiicht|traureg|Tréin
-😾	Gesiicht|Kaz|motzend|motzend Kazegesiicht
-🙈	Aen|Aen zouhalenden Af|Af|béis|Gesiicht|gesinn|Geste|net|verbueden|zouhalen
-🙉	Af|béis|Gesiicht|Geste|héieren|net|Oueren|Oueren zouhalenden Af|verbueden|zouhalen
-🙊	Af|béis|Gesiicht|Geste|Mond|Mond zouhalenden Af|net|schwätzen|verbueden|zouhalen
-💌	Bréif|Häerz|Léift|Libesbréif|Post
-💘	Cupidon|Feil|Häerz mat Feil
-💝	Häerz mat Putsch|Putsch|Valentin
-💖	glënneren|glënnerend Häerz|opgereegt
-💗	nervös|opgereegt|Schlag|wuessend|wuessend Häerz
-💓	Häerzklappen|klappend|klappend Häerz|Schlag|schloend
-💞	dréiend|dréiend Häerzer
-💕	Léift|zwee Häerzer
-💟	Häerz|Häerzdekoratioun
-❣️	Ausruff|fettgedréckt Häerzausruffzeechen|Interpunktioun|Zeechen
-💔	briechen|gebrach|gebrachent Häerz
-❤️	Häerz|rout Häerz
-🧡	orange|oranget Häerz
-💛	giel|gielt Häerz
-💚	gréng|gréngt Häerz
-💙	blo|blot Häerz
-💜	mof|mooft Häerz
-🖤	béis|schlecht|schwaarz|schwaarzt Häerz
-💋	Kuss|Kussmond|Lëpsen
-💯	100|honnert|honnert Punkten|Score|voll
-💢	béis|Comic|rosen|Rosereiszeechen
-💥	Boom|Comic|Kollisioun
-💫	Comic|Schwindel|Stär
-💦	Comic|platschen|Schweess|Schweessdrëpsen
-💨	Comic|jauwen|lafen|séier fort
-🕳️	Lach
-💬	Ball|Blos|Comic|Dialog|schwätzen|Spriechblos
-👁️‍🗨️	A|A an enger Spriechblos|erkennen|gesinn|Spriechblos
-🗨️	Dialog|lénks Spriechblos|schwätzen
-🗯️	Ball|béis|Blos|riets Rosereispriechblos|rosen
-💭	Ball|Blos|Comic|Denkblos|Gedanken
-💤	Comic|Schlof|zzz
-👋	wénkend Hand|Hand|wénken|wénkend
-🤚	Handréck|héichgehalen|héichgehalenen Handréck
-🖐️	ausgestreckt|Fanger|gehuewen Hand mat ausgestreckte Fanger|Hand
-✋	Hand|héichgehalen Hand
-🖖	Fanger|Hand|Spock|Vulcan|Vulcan-Grouss
-👌	Hand|OK|OK-Handzeechen|Zeechen
-✌️	Hand|V|Victoire|Victoire-Handzeechen
-🤞	Fanger|gekräizt Fanger|Gléck|Hand|kräizen
-🤟	Hand|ILY|Léift-Geste
-🤘	Fanger|Hand|Haren|Harenzeechen|Mano cornuta|Mano cornuta, Harenzeechen|rocken
-🤙	Hand|Telefon-Handzeechen|uruffen
-👈	Fanger|Hand|no lénks weisende Fanger vun hanne gesinn|Réckhand|weisen|Zeigefanger
-👉	Fanger|Hand|no riets weisende Fanger vun hanne gesinn|Réckhand|weisen|Zeigefanger
-👆	Fanger|Hand|no uewe weisende Fanger vun hanne gesinn|no uewen|Réckhand|weisen|Zeigefanger
-🖕	Fanger|Hand|Mëttelfanger
-👇	Fanger|Hand|no ënne weisende Fanger vun hanne gesinn|no ënnen|Réckhand|weisen|Zeigefanger
-☝️	Fanger|Hand|no uewe weisende Fanger|no uewen|weisen|Zeigefanger
-👍	+1|Daum|Daum no uewen|Hand|no uewen
-👎	-1|Daum|Daum no ënnen|Hand|no ënnen
-✊	boxen|Fauscht|Hand|héichgehale Fauscht|zouen
-👊	boxen|entgéintkommend Fauscht|Fauscht|Hand|zouen
-🤛	lénksgeriicht Fauscht|Fauscht|lénksgeriicht
-🤜	rietsgeriicht Fauscht|Fauscht|rietsgeriicht
-👏	Hand|klappen|klappend Hänn
-🙌	an der Luucht|Feier|Geste|Hand|Hänn an d’Luucht|hurra
-👐	Hand|oppen|oppen Hänn
-🤲	Gebiet|zesummegefaalten Hänn
-🤝	drécken|Hand|Handdrock|Ofkommes|Reunioun
-🙏	bieden|froen|gefaalt|gefaalten Hänn|Geste|Hand|Merci|vernäipen|wann ech gelift
-✍️	Hand|schreiwen|schreiwend Hand
-💅	fleegen|Kosmetik|Lack|Manikür|Neel|Neellack
-🤳	Handy|Kamera|Selfie
-💪	Bizeps|Comic|Muskel|ugespaante Bizeps|uspanen
-👂	Kierper|Ouer
-👃	Kierper|Nues
-🧠	Gehir|intelligent
-👀	A|Aen|Gesiicht
-👁️	A|Kierper
-👅	Kierper|Zong
-👄	Lëpsen|Mond
-👶	Bëbee|jonk|Puppelchen
-🧒	jonk|Kand|neutral
-👦	Jong|jonk|klengen
-👧	Jongfra|jonk|Meedchen|Stärzeechen
-🧑	Erwuessenen|neutral
-👱	blond|blond Persoun
-👨	Mann
-🧔	Baart|Persoun mat Baart
-👩	Fra
-👱‍♀️	blond|Blondin|Fra
-👱‍♂️	blond|blonde Mann|Mann
-🧓	al|eeleren Erwuessenen|neutral
-👴	al|ale Mann|Mann
-👵	al Fra|al|Fra
-🙍	d’Stir fronzend Persoun|fronzen|Geste|Stir
-🙍‍♂️	d’Stir fronzende Mann|fronzen|Geste|Mann|Stir
-🙍‍♀️	d’Stir fronzend Fra|Fra|fronzen|Geste|Stir
-🙎	Geste|motzen|motzend Persoun
-🙎‍♂️	Geste|Mann|motzend|motzende Mann
-🙎‍♀️	Fra|Geste|motzen|motzend Fra
-🙅	déi NEEN weist|Geste|Hand|neen|net|Persoun|Persoun, déi NEEN weist|Verbueden
-🙅‍♂️	deen NEEN weist|Geste|Hand|Mann|Mann, deen NEEN weist|neen|net|verbueden
-🙅‍♀️	déi NEEN weist|Fra|Fra, déi NEEN weist|Geste|Hand|neen|net|verbueden
-🙆	déi OK weist|Geste|Hand|OK|Persoun|Persoun, déi OK weist
-🙆‍♂️	deen OK weist|Geste|Hand|Mann|Mann, deen OK weist|OK
-🙆‍♀️	déi OK weist|Fra|Fra, déi OK weist|Geste|Hand|OK
-💁	déi d’Hand op hält|frech|Hand|Hëllef|Informatiounen|ophalen|Persoun|Persoun, déi d’Hand op hält
-💁‍♂️	deen d’Hand op hält|frech|Mann|Mann, deen d’Hand op hält|opgehalen Hand
-💁‍♀️	déi d’Hand op hält|Fra|Fra, déi d’Hand op hält|frech|opgehalen Hand
-🙋	déi d’Hand hieft|gehuewen|Geste|glécklech|Hand|Persoun|Persoun, déi d’Hand hieft
-🙋‍♂️	deen d’Hand hieft|gehuewen Hand|Geste|Mann|Mann, deen d’Hand hieft
-🙋‍♀️	déi d’Hand hieft|Fra|Fra, déi d’Hand hieft|gehuewen Hand|Geste
-🙇	entschëllegt|Entschëllegung|Geste|sech vernäipend Persoun|Verneigung
-🙇‍♂️	entschëllegt|Entschëllegung|Gefalen|Geste|Mann|sech vernäipende Mann|vernäipen
-🙇‍♀️	entschëllegt|Entschëllegung|Fra|Gefalen|Geste|sech vernäipend Fra|vernäipen
-🤦	déi sech d’Hand widder de Kapp schléit|Frust|Gesiicht|Hand|Persoun|Persoun, déi sech d’Hand widder de Kapp schléit|Zweiwel
-🤦‍♂️	deen sech d’Hand widder de Kapp schléit|entsat|Frust|Mann|Mann, deen sech d’Hand widder de Kapp schléit|Zweiwel
-🤦‍♀️	déi sech d’Hand widder de Kapp schléit|entsat|Fra|Fra, déi sech d’Hand widder de Kapp schléit|Frust|Zweiwel
-🤷	déi d’Schëlleren hieft|Ignoranz|Indifferenz|Persoun|Persoun, déi d’Schëlleren hieft|Schëlleren hiewen|Zweiwel
-🤷‍♂️	deen d’Schëlleren hieft|Ignoranz|Indifferenz|Mann|Mann, deen d’Schëlleren hieft|Schëlleren hiewen|Zweiwel
-🤷‍♀️	déi d’Schëlleren hieft|Fra|Fra, déi d’Schëlleren hieft|Ignoranz|Indifferenz|Schëlleren hiewen|Zweiwel
-👨‍⚕️	Dokter|Gesondheet|Infirmier|Mann|Medeziner|Therapeut
-👩‍⚕️	Dokter|Fra|Gesondheet|Infirmière|Medezinerin|Therapeut
-👨‍🎓	Absolvent|diploméiert|Mann|Student
-👩‍🎓	Absolventin|diploméiert|Fra|Studentin
-👨‍🏫	Enseignant|Mann|Professer|Schoulmeeschter
-👩‍🏫	Enseignante|Fra|Professer|Schoulmeeschtesch
-👨‍⚖️	Geriicht|Justiz|Riichter|Wo
-👩‍⚖️	Fra|Riichterin|Wo
-👨‍🌾	Bauer|Gäertner|Mann|Véiziichter
-👩‍🌾	Bauerefra|Fra|Gäertnerin|Véiziichterin
-👨‍🍳	Chef|Chefkach|Kach|Mann
-👩‍🍳	Cheffin|Chefkächen|Fra|Kächen
-👨‍🔧	Elektriker|Handwierker|Installateur|Mann|Mecanicien
-👩‍🔧	Elektrikerin|Fra|Handwierkerin|Installatrice|Mecanicienne
-👨‍🏭	Aarbechter|Fabrik|Industrie|Mann|Montage
-👩‍🏭	Aarbechterin|Fabrik|Fra|Industrie|Montage
-👨‍💼	Architekt|Büro|Employé|Geschäft|Manager|Mann
-👩‍💼	Architektin|Büro|Employée|Fra|Geschäft|Managerin
-👨‍🔬	Biolog|Chemiker|Ingenieur|Mann|Mathematiker|Physiker|Wëssenschaftler
-👩‍🔬	Biolog|Chemikerin|Fra|Ingenieur|Mathematikerin|Physikerin|Wëssenschaftlerin
-👨‍💻	Coder|Entwéckler|Erfinder|Mann|Software|Techniker
-👩‍💻	Coderin|Entwécklerin|Erfinderin|Fra|Software|Technikerin
-👨‍🎤	Entertainer|Mann|Rock|Sänger|Schauspiller|Star
-👩‍🎤	Entertainerin|Fra|Rock|Sängerin|Schauspillerin|Star
-👨‍🎨	Kënschtler|Mann|Palett
-👩‍🎨	Fra|Kënschtlerin|Palett
-👨‍✈️	Fliger|Mann|Pilot
-👩‍✈️	Fliger|Fra|Pilotin
-👨‍🚀	Astronaut|Mann|Rakéit
-👩‍🚀	Astronautin|Fra|Rakéit
-👨‍🚒	Mann|Pompjee|Pompjeeswon
-👩‍🚒	Fra|Pompjee|Pompjeesfra|Pompjeeswon
-👮	Flick|Police|Polizist|Polizist(in)
-👮‍♂️	Flick|Mann|Police|Polizist
-👮‍♀️	Flick|Fra|Police|Polizistin
-🕵️	Detektiv|Detektiv(in)|Spioun
-🕵️‍♂️	Detektiv|Mann|Spioun
-🕵️‍♀️	Detektivin|Fra|Spiounin
-💂	Wiechter(in)
-💂‍♂️	Mann|Wiechter
-💂‍♀️	Fra|Wiechterin
-👷	Aarbechter|Bau|Bauaarbechter(in) mat Helm|Hutt
-👷‍♂️	Aarbechter|Bau|Bauaarbechter|Mann
-👷‍♀️	Aarbechterin|Bau|Bauaarbechterin|Fra
-🤴	Prënz
-👸	Fantasie|Mäerchen|Prinzessin
-👳	Persoun mat Turban|Turban
-👳‍♂️	Mann|Mann mat Turban|Turban
-👳‍♀️	Fra|Fra mat Turban|Turban
-👲	gua pi mao|Hutt|Mann|Mann mat chineseschem Hutt
-🧕	Fra mat Schleier|Hijab|Kappduch|Schleier|Voile
-🤵	Bräitchemann|Kostüm|Mann|Mann am Kostüm
-👰	Braut|Braut mat Schleier|Hochzäit|Schleier
-🤰	schwanger Fra|Fra|schwanger
-🤱	Bëbee|Broscht|fleegen|stëllend Fra
-👼	Bëbee|Engel|Engelchen|Fantasie|Gesiicht|Mäerchen|Puppelchen
-🎅	Chrëschtdag|Feier|Kleeschen|Papp
-🤶	Chrëschtdag|Dem Kleesche seng Fra|Feier|Fra|Kleeschen|Mamm
-🧙	Hex|Hexemeeschter|Zauberer|Zauberer(in)
-🧙‍♂️	Hexemeeschter|Zauberer
-🧙‍♀️	Hex
-🧚	Fee|Oberon|Puck|Titania
-🧚‍♂️	männlech Fee|Oberon|Puck
-🧚‍♀️	Titania|weiblech Fee
-🧛	Dracula|ondout|Vampir
-🧛‍♂️	Dracula|ondout|Vampirmann
-🧛‍♀️	ondout|Vampirfra
-🧜	Mierjonfra|Miermann|Mierpersoun
-🧜‍♂️	Miermann|Triton
-🧜‍♀️	Mierfra|Mierjongfra
-🧝	Elf|magesch
-🧝‍♂️	Elfemann|magesch
-🧝‍♀️	Elfefra|magesch
-🧞	Djinn|Genie
-🧞‍♂️	Djinn|Geniemann
-🧞‍♀️	Djinn|Geniefra
-🧟	ondout|Zombie
-🧟‍♂️	ondout|Zombie|Zombiemann
-🧟‍♀️	ondout|Zombie|Zombiefra
-💆	déi eng Kappmassage kritt|Gesiicht|Massage|Persoun|Persoun, déi eng Kappmassage kritt|Salon
-💆‍♂️	deen eng Kappmassage kritt|Gesiicht|Mann|Mann, deen eng Kappmassage kritt|Massage
-💆‍♀️	déi eng Kappmassage kritt|Fra|Fra, déi eng Kappmassage kritt|Gesiicht|Massage
-💇	Coiffer|Coupe|déi d’Hoer geschnidde kritt|Hoer|Persoun|Persoun, déi d’Hoer geschnidde kritt|Salon|Schéinheet|schneiden
-💇‍♂️	Coupe|deen d’Hoer geschnidde kritt|Hoer|Mann|Mann, deen d’Hoer geschnidde kritt|schneiden
-💇‍♀️	Coupe|déi d’Hoer geschnidde kritt|Fra|Fra, déi d’Hoer geschnidde kritt|Hoer|schneiden
-🚶	spadséieren|spadséierend|spadséierend Persoun|wanderen
-🚶‍♂️	Mann|spadséieren|spadséierende Mann|wanderen
-🚶‍♀️	Fra|spadséieren|spadséierend Fra|wanderen
-🏃	lafen|lafend Persoun|Marathon
-🏃‍♂️	Course|lafen|lafende Mann|Mann|Marathon
-🏃‍♀️	Course|Fra|lafen|lafend Fra|Marathon
-💃	danzend Fra|danzend|Fra
-🕺	danzen|danzende Mann|Mann
-🕴️	Geschäft|Kostüm|levitéierende Man am Kostüm|Mann
-👯	Dänzer|feieren|Huesoueren|Party|Persoun mat Huesoueren
-👯‍♂️	Dänzer|feieren|Huesoueren|Männer|Männer mat Huesoueren|Party
-👯‍♀️	Dänzerin|feieren|Frae mat Huesoueren|Fraen|Huesoueren|Party
-🧖	Dampbad|Persoun am Dampbad|Sauna
-🧖‍♂️	Dampbad|Mann am Dampbad|Sauna
-🧖‍♀️	Dampbad|Fra am Dampbad|Sauna
-🧗	Biergsteiger|Klëmmer(in)
-🧗‍♂️	Biergsteiger|Klëmmer
-🧗‍♀️	Biergsteiger|Klëmmerin
-🤺	fechten|fechtend Persoun|Fechter|Schwäert
-🏇	Course|Coursepäerd|Jockey|Päerd|Päerdscourse
-⛷️	Schnéi|Ski|Skifuerer
-🏂	Schnéi|Ski|Snowboard|Snowboarder
-🏌️	Ball|Golf|Golferspiller
-🏌️‍♂️	Golf|Golfer|Mann
-🏌️‍♀️	Fra|Golf|Golferin
-🏄	Surfen|Surfer(in)
-🏄‍♂️	Mann|Surfen|Surfer
-🏄‍♀️	Fra|Surfen|Surferin
-🚣	Boot|Rudderboot|rudderend Persoun
-🚣‍♂️	Boot|Mann|Rudderboot|rudderende Mann
-🚣‍♀️	Boot|Fra|Rudderboot|rudderend Fra
-🏊	schwammen|Schwëmmer(in)
-🏊‍♂️	Mann|schwammen|Schwëmmer
-🏊‍♀️	Fra|schwammen|Schwëmmerin
-⛹️	Ball|mam Ball dribbelend Persoun
-⛹️‍♂️	Ball|mam Ball dribbelende Mann|Mann
-⛹️‍♀️	Ball|Fra|mam Ball dribbelend Fra
-🏋️	Gewiicht|Gewiichthiewer(in)|Hiewer
-🏋️‍♂️	Gewiichthiewer|Mann
-🏋️‍♀️	Fra|Gewiichthiewer|Gewiichthiewerin
-🚴	Vëlo|Vëlofueren|Vëlosfuerer|Vëlosfuerer(in)
-🚴‍♂️	Mann|Vëlo|Vëlofueren|Vëlosfuerer
-🚴‍♀️	Fra|Vëlo|Vëlofueren|Vëlosfuerer|Vëlosfuererin
-🚵	Bierg|Mountainbike|Mountainbikesfuerer(in)|Vëlo|Vëlofueren|Vëlosfuerer
-🚵‍♂️	Bierg|Mann|Mountainbike|Mountainbikesfuerer|Vëlo|Vëlofueren|Vëlosfuerer
-🚵‍♀️	Bierg|Fra|Mountainbike|Mountainbikesfuererin|Vëlo|Vëlofueren|Vëlosfuerer
-🤸	déi d’Rad schléit|Persoun|Persoun, déi d’Rad schléit|Rad|Turnen
-🤸‍♂️	deen d’Rad schléit|Mann|Mann, deen d’Rad schléit|Rad|Turnen
-🤸‍♀️	déi d’Rad schléit|Fra|Fra, déi d’Rad schléit|Rad|Turnen
-🤼	catchen|Wrestler|Wrestling
-🤼‍♂️	catchen|Männer|Wrestler
-🤼‍♀️	catchen|Fraen|Wrestlerinnen
-🤽	Polo|Waasser|Waasserballspiller(in)
-🤽‍♂️	Mann|Waasserball|Waasserballspiller
-🤽‍♀️	Fra|Waasserball|Waasserballspillerin
-🤾	Ball|Handball|Handballspiller(in)
-🤾‍♂️	Handball|Handballspiller|Mann
-🤾‍♀️	Fra|Handball|Handballspillerin
-🤹	Geschéck|Gläichgewiicht|jongléieren|jongléierend Persoun|Multitasking
-🤹‍♂️	jongléieren|jongléierende Mann|Mann|Multitasking
-🤹‍♀️	Fra|jongléieren|jongléierend Fra|Multitasking
-🧘	Meditatioun|Persoun a Lotuspositioun|Yoga
-🧘‍♂️	Mann a Lotuspositioun|Meditatioun|Yoga
-🧘‍♀️	Fra a Lotuspositioun|Meditatioun|Yoga
-🛀	Bidden|Buedbidden|Persoun an der Bidden
-🛌	Hotel|Persoun am Bett|schlofen
-👭	Fra|halen|Hand|Koppel|zwou Fraen Hand an Hand
-👫	Fra|halen|Hand|Koppel|Mann|Mann a Fra Hand an Hand
-👬	halen|Hand|Koppel|Mann|Stärzeechen|zwee Männer Hand an Hand|Zwilling|Zwillingen
-💏	Koppel|Kuss
-👩‍❤️‍💋‍👨	Kuss: Fra, Mann|Fra|Koppel|Kuss|Mann
-👨‍❤️‍💋‍👨	Kuss: Mann, Mann|Koppel|Kuss|Mann
-👩‍❤️‍💋‍👩	Kuss: Fra, Fra|Fra|Koppel|Kuss
-💑	Koppel|Léift|verléift Koppel
-👩‍❤️‍👨	verléift Koppel: Fra, Mann|Fra|Koppel|Léift|Mann|verléift Koppel
-👨‍❤️‍👨	verléift Koppel: Mann, Mann|Koppel|Léift|Mann|verléift Koppel
-👩‍❤️‍👩	verléift Koppel: Fra, Fra|Fra|Koppel|Léift|verléift Koppel
-👨‍👩‍👦	Famill: Mann, Fra, Jong|Famill|Fra|Jong|Mann
-👨‍👩‍👧	Famill: Mann, Fra, Meedchen|Famill|Fra|Mann|Meedchen
-👨‍👩‍👧‍👦	Famill: Mann, Fra, Meedchen, Jong|Famill|Fra|Jong|Mann|Meedchen
-👨‍👩‍👦‍👦	Famill: Mann, Fra, Jong, Jong|Famill|Fra|Jong|Mann
-👨‍👩‍👧‍👧	Famill: Mann, Fra, Meedchen, Meedchen|Famill|Fra|Mann|Meedchen
-👨‍👨‍👦	Famill: Mann, Mann, Jong|Famill|Jong|Mann
-👨‍👨‍👧	Famill: Mann, Mann, Meedchen|Famill|Mann|Meedchen
-👨‍👨‍👧‍👦	Famill: Mann, Mann, Meedchen, Jong|Famill|Jong|Mann|Meedchen
-👨‍👨‍👦‍👦	Famill: Mann, Mann, Jong, Jong|Famill|Jong|Mann
-👨‍👨‍👧‍👧	Famill: Mann, Mann, Meedchen, Meedchen|Famill|Mann|Meedchen
-👩‍👩‍👦	Famill: Fra, Fra, Jong|Famill|Fra|Jong
-👩‍👩‍👧	Famill: Fra, Fra, Meedchen|Famill|Fra|Meedchen
-👩‍👩‍👧‍👦	Famill: Fra, Fra, Meedchen, Jong|Famill|Fra|Jong|Meedchen
-👩‍👩‍👦‍👦	Famill: Fra, Fra, Jong, Jong|Famill|Fra|Jong
-👩‍👩‍👧‍👧	Famill: Fra, Fra, Meedchen, Meedchen|Famill|Fra|Meedchen
-👨‍👦	Famill: Mann, Jong|Famill|Jong|Mann
-👨‍👦‍👦	Famill: Mann, Jong, Jong|Famill|Jong|Mann
-👨‍👧	Famill: Mann, Meedchen|Famill|Mann|Meedchen
-👨‍👧‍👦	Famill: Mann, Meedchen, Jong|Famill|Jong|Mann|Meedchen
-👨‍👧‍👧	Famill: Mann, Meedchen, Meedchen|Famill|Mann|Meedchen
-👩‍👦	Famill: Fra, Jong|Famill|Fra|Jong
-👩‍👦‍👦	Famill: Fra, Jong, Jong|Famill|Fra|Jong
-👩‍👧	Famill: Fra, Meedchen|Famill|Fra|Meedchen
-👩‍👧‍👦	Famill: Fra, Meedchen, Jong|Famill|Fra|Jong|Meedchen
-👩‍👧‍👧	Famill: Fra, Meedchen, Meedchen|Famill|Fra|Meedchen
-🗣️	Gesiicht|Kapp|schwätzen|schwätzend|schwätzende Kapp|Silhouette
-👤	mënschlech Silhouette|Büst|mënschlech|Silhouette
-👥	Büst|mënschlech|mënschlech Silhouetten|Silhouette
-👪	Famill
-👣	Foussofdréck|Foussofdrock|Kleeder|Ofdrock
-🐵	Af|Afegesiicht|Gesiicht
-🐒	Af
-🦍	Gorilla
-🐶	Gesiicht|Hausdéier|Hond|Hondsgesiicht
-🐕	Hausdéier|Hond
-🐩	Hond|Puddel
-🐺	Gesiicht|Wollef|Wollefsgesiicht
-🦊	Fuuss|Fuussgesiicht|Gesiicht
-🐱	Gesiicht|Hausdéier|Kaz|Kazegesiicht
-🐈	Hausdéier|Kaz
-🦁	Gesiicht|Léif|Léifsgesiicht|Stärzeechen
-🐯	Gesiicht|Tiger|Tigersgesiicht
-🐅	Tiger
-🐆	Leopard
-🐴	Gesiicht|Päerd|Päerdsgesiicht
-🐎	Course|Coursepäerd|Päerd|reiden
-🦄	Einhorn|Einhornsgesiicht|Gesiicht
-🦓	Sträif|Zebra
-🦌	Hirsch
-🐮	Gesiicht|Kou|Kousgesiicht
-🐂	Ochs|Stärzeechen|Stéier
-🐃	Büffel|Waasser|Waasserbüffel
-🐄	Kou
-🐷	Gesiicht|Schwäin|Schwéngsgesiicht
-🐖	Sau|Schwäin
-🐗	Schwäin|Wëllschwäin
-🐽	Gesiicht|Nues|Schwäin|Schwéngsnues
-🐏	Männchen|Schof|Stärzeechen|Widder
-🐑	Mudder|Mudderschof|Schof|Weibchen
-🐐	Geess|Stärzeechen|Steebock
-🐪	Bockel|Dromedar
-🐫	Bockel|Kaméil|zwee
-🦒	Flecken|Giraff
-🐘	Elefant
-🦏	Nashorn
-🐭	Gesiicht|Maus|Mausgesiicht
-🐁	Maus
-🐀	Rat
-🐹	Gesiicht|Hamster|Hamstersgesiicht|Hausdéier
-🐰	Gesiicht|Hausdéier|Hues|Huesgesiicht|Kanéngchen
-🐇	Hausdéier|Hues|Kanéngchen
-🐿️	Kaweechelchen
-🦔	däreg|Kéiseker
-🦇	Fliedermaus|Vampir
-🐻	Bier|Bieregesiicht|Gesiicht
-🐨	Bier|Koalabier
-🐼	Gesiicht|Panda|Pandasgesiicht
-🐾	Féiss|Ofdrock|Patt|Pattenofdréck
-🦃	Schnuddelhong|Vugel
-🐔	Hong|Vugel
-🐓	Hunn|Vugel
-🐣	am Ee|Bëbee|Hong|Jippelchen|Jippelchen am Ee|kleng|Vugel
-🐤	Bëbee|Hong|Jippelchen|Vugel
-🐥	Bëbee|Hong|Jippelche vu vir|Jippelchen|Vugel
-🐦	Vugel
-🐧	Pinguin|Vugel
-🕊️	Dauf|fléien|Fridden|Vugel
-🦅	Adler|Vugel
-🦆	Int|Vugel
-🦉	Eil|klug|Vugel
-🐸	Fräsch|Fräschegesiicht|Gesiicht
-🐊	Krokodil
-🐢	Deckelsmouk|Douseschildkröt|Schildkröt
-🦎	Eidechs|Reptil
-🐍	Ophiuchus|Schlaang|Schlaangenträger|Stärzeechen
-🐲	Draach|Draachegesiicht|Gesiicht|Mäerchen
-🐉	Draach|Mäerchen
-🦕	Brachiosaurus|Brontosaurus|Dinosaurier|Diplodokus
-🦖	T-Rex|Tyrannosaurus Rex
-🐳	Gesiicht|sprëtzend|sprëtzende Wal|Wal
-🐋	Wal
-🐬	Delfin|Flipper
-🐟	Fësch|Stärzeechen
-🐠	Fësch|tropesch|tropesche Fësch
-🐡	Fësch|Kugelfësch
-🦈	Fësch|Hai
-🐙	Tëntefësch
-🐚	Muschel|Spiral|Spiralmuschel
-🦀	Kriibs|Stärzeechen
-🦐	Crevette|Iessen|kleng|Mieresfruucht
-🦑	Calamar|Iessen|Mollusk
-🐌	Schleek
-🦋	Insekt|Päiperlek|schéin
-🐛	Insekt|Kiewerlek
-🐜	Insekt|Seejomes
-🐝	Bei|Insekt
-🐞	Himmelsdéierchen|Insekt|Kiewerlek
-🦗	Cricket|Heesprénger
-🕷️	Insekt|Spann
-🕸️	Netz|Spann|Spannennetz
-🦂	Skorpioun|Stärzeechen
-💐	Blumm|Blummebouquet
-🌸	Bléi|Blumm|Kiischt|Kiischtebléi
-💮	Blumm|wäiss Blumm
-🏵️	Planz|Rosett
-🌹	Blumm|Rous
-🥀	verwielegt Blumm|Blumm|verwielegt
-🌺	Blumm|Hibiskus
-🌻	Blumm|Sonn|Sonneblumm
-🌼	Blumm|Margréitchen
-🌷	Blumm|Tulp
-🌱	jonk|Keimling
-🌲	Bam|Dännebam
-🌳	Bam|falen|Laf|Lafbam
-🌴	Bam|Palm
-🌵	Kaktus|Planz
-🌾	Hallem|Kär|Räis|Räishallem
-🌿	Blat|Kräider
-☘️	Kléi|Planz
-🍀	4|Blat|Kléi|véier|véierbliederegt Kléiblat
-🍁	Ahorn|Ahornblat|Blat|falend
-🍂	Blat|falend|Hierschtblat
-🍃	am Wand fléiend Blat|Blat|blosen|fléien|Wand
-🍄	Champignon|Gëftpilz|Pilz
-🍇	Drauf|Drauwen|Uebst
-🍈	Meloun|Uebst
-🍉	Uebst|Waassermeloun
-🍊	Mandarine|Orange|Uebst
-🍋	Uebst|Zitroun|Zitrusfriicht
-🍌	Banann|Uebst
-🍍	Ananas|Uebst
-🍎	Apel|rouden Apel|rout|Uebst
-🍏	Apel|gréng|gréngen Apel|Uebst
-🍐	Bir (Fruucht)|Uebst
-🍑	Piisch|Uebst
-🍒	Kiischt|Kiischten|Uebst
-🍓	Äerdbier|Bier|Uebst
-🥝	Iessen|Kiwi|Uebst
-🍅	Geméis|Tomat|Uebst
-🥥	Kokosnoss|Palm|Piña Colada
-🥑	Avocado|Fruucht|Iessen
-🍆	Aubergine|Geméis
-🥔	Geméis|Gromper|Iessen
-🥕	Geméis|Iessen|Wuerzel
-🌽	Kolben|Labyrinth|Mais
-🌶️	Peperoni|schaarf
-🥒	Geméis|Iessen|Kornischong
-🥦	Brokkoli|wëlle Kabes
-🥜	Geméis|Iessen|Kakuett|Noss
-🌰	Käscht|Planz
-🍞	Brout
-🥐	Brout|Croissant|franséisch|Iessen
-🥖	Baguette|Brout|franséisch|Iessen
-🥨	Bretzel|gedréit
-🥞	Crêpe|Iessen|Paangech|Paangecher|Pancake
-🧀	Kéis|Stéck Kéis
-🍖	Fleesch|Fleeschschank|Schank
-🍗	Been|Poulet|Pouletssträmpel|Schank|Stämpel
-🥩	Bifdeck|Hämmelskotlett|Kotlett|Schwéngskotlett|Stéck Fleesch
-🥓	Fleesch|Iessen|Speck
-🍔	Burger|Hamburger
-🍟	Fritten
-🍕	Kéis|Pizza|Stéck
-🌭	Frankfurter|Hot Dog|Hotdog|Wurscht
-🥪	Brout|Sandwich
-🌮	mexikanesch|Taco
-🌯	Burrito|mexikanesch|Wrap
-🥙	Falafel|flaacht Brout|gefëllt|Gyros|Iessen|Kebab
-🥚	Ee|Iessen
-🍳	broden|Ee|Pan|Pan mat Spigelee
-🥘	flaach|Iessen|Kasseroll|Kasseroll mat Iessen|Paella|Pan
-🍲	Eintopf|Kasseroll|Plat an enger Kasseroll
-🥣	Boll mat Läffel|Frühstück|Kaffi|Müsli
-🥗	gréng Zalot|gréng|Iessen|Zalot
-🍿	Popcorn
-🥫	Béchs|Iessen an der Béchs
-🍱	Bento|Bento-Box|Box|Këscht
-🍘	Kichelchen|Räis|Räiskichelcher
-🍙	Ball|japanesch|Räis|Räisball
-🍚	gekacht|gekachte Räis|Räis
-🍛	Curry|Curry mat Räis|Räis
-🍜	dämpend|Nuddelen|Ramen|Schossel|Schossel mat Nuddelen
-🍝	Pasta|Spagetti
-🍠	gebroden|Gromper|séiss|Séissgromper
-🍢	Broschett|Kebab|Mieresfriichten|Oden
-🍣	Sushi
-🍤	Crevette|frittéiert|Scampi|Scampi-Tempura|Tempura
-🍥	Fësch|gerullt|gerullte Fëschkichelchen|Kichelchen|Kuch
-🍡	Brochett|Dango|Dessert|japanesch|séiss
-🥟	Empanada|Gyoza|Jiaozi|Pierogi|Ravioli
-🥠	Gléckskichelchen|Prophezeiung
-🥡	Austerkëscht|Takeout-Këscht
-🍦	Äis|Crème|Dessert|Glace|séiss|Softice
-🍧	Dessert|Glace|séiss|Waasser|Waasserglace
-🍨	Äis|Dessert|Glace|séiss
-🍩	Dessert|Donut|séiss
-🍪	Dessert|Kichelchen|séiss
-🎂	Dessert|Feier|Gebäck|Gebuertsdag|Gebuertsdagskuch|Kuch|séiss
-🍰	Stéck Kuch|Dessert|Gebäck|Kuch|séiss|Stéck
-🥧	Fëllung|Gebäck|Taart
-🍫	Dessert|Schokela|séiss|Tablett|Tablett Schockela
-🍬	Dessert|Kamell|séiss
-🍭	Dessert|Kamell|Lutsch|séiss
-🍮	Dessert|Pudding|séiss
-🍯	Glas|Hunneg|Hunnegglas|séiss
-🍼	Biberon|drénken|Fläsch|Mëllech|Puppelchen
-🥛	Glas Mëllech|Gedrénks|Glas|Mëllech
-☕	dämpend|drénken|Gedrénks|Kaffi|Téi|waarm|waarmt Gedrénks
-🍵	drénken|Gedrénks|Taass|Taass ouni Hänk|Téi|Téitaass
-🍶	Bar|drénken|Fläsch|Gedrénks|Sake|Taass
-🍾	Bar|drénken|Fläsch|Fläsch mat knallendem Stopp|knallend|Stopp
-🍷	Bar|drénken|Gedrénks|Glas|Wäiglas|Wäin
-🍸	Bar|Cocktail|Cocktailglas|Gedrénks|Glas
-🍹	Bar|exotesch|exotescht Gedrénks|Gedrénks
-🍺	Bar|Béier|Gedrénks|Klensch
-🍻	Bar|Béier|Gedrénks|Klensch|prosten|prostend Béierklenschen
-🥂	feieren|Gedrénks|Glas|prosten|prostend Glieser
-🥃	Alkohol|Glas|Shot|Whisky|Whiskyglas
-🥤	Glas mat Stréihallem|Jus|Softdrink
-🥢	asiatesch Béngelen|Hashi
-🍽️	Forschett|Forschett a Messer mat Teller|kachend|Messer|Teller
-🍴	Forschett|Forschett a Messer|kachend|Messer
-🥄	Geschir|Läffel
-🔪	kachen|Kichemesser|Kichen|Messer|Utensil|Waff
-🏺	Amphore|Gedrénks|kachend|Krou|Stärzeechen|Utensil|Waassermann|Waff
-🌍	Äerd|Afrika|Europa|Globus|Globus (zentréiert op Europa an Afrika)|Welt
-🌎	Äerd|Globus|Globus (zentréiert op Nord-/Südamerika)|Nordamerika|Südamerika|Welt
-🌏	Äerd|Asien|Australien|Globus|Globus (zentréiert op Asien an Australien)|Welt
-🌐	Äerd|Globus|Meridian|Meridianglobus|Welt
-🗺️	Kaart|Welt|Weltkaart
-🗾	Japan|Kaart|Kaart vu Japan
-🏔️	Bierg|kal|mat Schnéi bedeckte Bierg|Schnéi
-⛰️	Bierg
-🌋	Bierg|Eruptioun|Vulkan
-🗻	Bierg|Fuji|Mount Fuji
-🏕️	Camping
-🏖️	Plage|Plage mat Sonneprabbeli|Prabbeli
-🏜️	Wüst
-🏝️	Insel|Wüst|Wüsteninsel
-🏞️	Nationalpark|Park
-🏟️	Stadion
-🏛️	klassesch|klassescht Gebai
-🏗️	Aarbechten|Kran|Stroossebarrière
-🏘️	Haiser
-🏚️	eidel|eidelt Haus|Haus
-🏠	Doheem|Haus
-🏡	Doheem|Gaart|Haus|Haus mat Gaart
-🏢	Bürosgebai|Gebai
-🏣	japanesch|japanesche Postbüro|Post
-🏤	europäesch|Post|Postbüro
-🏥	Dokter|Medezin|Spidol
-🏦	Bank|Gebai
-🏨	Gebai|Hotel
-🏩	Hotel|Léift|Love Hotel
-🏪	Geschäft|Supermarché
-🏫	Gebai|Schoul
-🏬	Akafszenter|Geschäft
-🏭	Fabrik|Gebai
-🏯	japanesch|japanescht Schlass|Schlass
-🏰	europäesch|Schlass
-💒	Hochzäit|Kapell|Romanz
-🗼	Tokyo Tower|Tokyo|Tower|Tuerm
-🗽	Fräiheet|Fräiheetsstatu|Statu
-⛪	chrëschtlech|Kierch|Kräiz|Relioun
-🕌	Islam|Moschee|Moslem|Relioun
-🕍	jiddesch|Judd|Relioun|Synagog|Tempel
-⛩️	Relioun|Schräin|Shinto|Shinto-Schräin
-🕋	Islam|Kaaba|Moslem|Relioun
-⛲	Sprangbuer
-⛺	Camping|Zelt
-🌁	Niwwel|niwweleg
-🌃	Himmel|Nuecht|Stär|Stärenhimmel
-🏙️	Stad|Stadlandschaft
-🌄	Bierg|Moien|Sonn|Sonnenopgang|Sonnenopgang an de Bierger
-🌅	Moien|Sonn|Sonnenopgang
-🌆	Dämmerung|Landschaft|Owend|Sonn|Sonnenënnergang|Stad|Stad an der Dämmerung
-🌇	Dämmerung|Sonn|Sonnenënnergang
-🌉	Bréck nuets|Bréck|Nuecht|nuets
-♨️	waarm Quellen|dämpend|Quellen|waarm
-🎠	Karussell|Karussellpäerdchen|Päerdchen
-🎡	Fouer|Fräizäitpark|Rad|Riserad
-🎢	Achterbahn|Fräizäitpark
-💈	Coiffer|Coifferssail|Coupe|Sail
-🎪	Zelt|Zirkus|Zirkuszelt
-🚂	Damp|Eisebunn|Lokomotiv|Motor|Zuch
-🚃	Eisebunn|elektresch|Tram|Trolleybus|Waggon|Zuch|Zuchwaggon
-🚄	Eisebunn|Schnellzuch|Shinkansen|Vitess|Zuch
-🚅	Eisebunn|Fliger|Schnellzuch mat Fligernues|Shinkansen|Vitess|Zuch
-🚆	Eisebunn|Zuch
-🚇	Metro|U-Bahn
-🚈	Eisebunn|Stadbunn
-🚉	Eisebunn|Haltestell|Zuch
-🚊	Tram|Trolleybus
-🚝	Gefier|Monorail
-🚞	Bierg|Biergzuch|Eisebunn|Waggon
-🚋	Tram|Tramwaggon|Trolleybus|Waggon
-🚌	Bus|Gefier
-🚍	Bus|entgéintkommend|entgéintkommende Bus
-🚎	Bus|Tram|Trolley|Trolleybus
-🚐	Bus|Minibus
-🚑	Ambulanz|Gefier
-🚒	Camion|Feier|Motor|Pompjeeswon
-🚓	Auto|Patrull|Police|Policeauto
-🚔	Auto|entgéintkommend|entgéintkommende Policeauto|Police
-🚕	Gefier|Taxi
-🚖	entgéintkommend|entgéintkommenden Taxi|Taxi
-🚗	Auto|Automobil
-🚘	Auto|Automobil|entgéintkommend|entgéintkommenden Auto
-🚙	Fräizäit|Sportswon|SUV
-🚚	Liwwerung|Liwwerwon|Won
-🚛	Camion|Sattelschlepper|Schlepper|Semi
-🚜	Gefier|Trakter
-🏎️	Auto|Course|Courseauto
-🏍️	Course|Motorrad
-🛵	Motor|Scooter
-🚲	Vëlo
-🛴	stoussen|Trottinette
-🚏	Arrêt|Bus|Bushaltestell
-🛣️	Autobunn|Schnellstrooss|Strooss
-🛤️	Eisebunn|Schinnen|Zuch
-🛢️	Faass|Ueleg|Uelegfaass
-⛽	Bensin|Pompel|Statioun|Tankstell
-🚨	Auto|dréiend|Gyrophar|Luucht|Police|Signal
-🚥	horizontal rout Luucht|Luucht|Verkéier|Zeechen
-🚦	Luucht|Verkéier|vertikal rout Luucht|Zeechen
-🛑	aachteckeg|Schëld|Stopp|Stoppschëld
-🚧	Barrière|Stroossebarrière
-⚓	Anker|Handwierksgeschir|Schëff
-⛵	Boot|Mier|Resort|Segelboot|Yacht
-🛶	Boot|Kanu
-🚤	Boot|Schnellboot
-🛳️	Passagéier|Passagéierschëff|Schëff
-⛴️	Boot|Fähr|Passagéier
-🛥️	Boot|Motorboot
-🚢	Boot|Passagéier|Schëff
-✈️	Fliger
-🛩️	Fliger|klenge Fliger
-🛫	Check-In|Depart|Departen|Fliger|Fligersdepart
-🛬	Arrivéeeën|Fliger|Fligersarrivée|landend|ukommend
-💺	Sëtz|Sëtzplaz
-🚁	Gefier|Helikopter
-🚟	Bunn|Schwiefbunn|schwiewen
-🚠	Bierg|Biergseelbunn|Gondel|Kabel|Seelbunn
-🚡	Bunn|Gondel|Kabel|Loft|Loftseelbunn|Seel|Tram|Waggon
-🛰️	Satellit|Weltall
-🚀	Rakéit|Weltall
-🛸	UFO
-🛎️	Hotel|Hotelpage|Hotelpageschell|Schell
-⌛	Auer|Sand|Sandauer|Zäit
-⏳	Auer|Sand|Sandauer|Sandauer mat lafendem Sand|Zäit
-⌚	Auer
-⏰	Auer|Wecker
-⏱️	Auer|Stoppauer
-⏲️	Auer|Timer
-🕰️	Auer|Kamäinauer
-🕛	zwielef Auer|00|12|12:00|Auer|Auerzäit|zwielef
-🕧	hallwer eng|12|12:30|30|Auer|drësseg|eng|hallwer|zwielef
-🕐	eng Auer|00|1|1:00|Auer|Auerzäit|eng
-🕜	hallwer zwou|1|1:30|30|Auer|drësseg|eng|hallwer|zwou
-🕑	zwou Auer|00|2|2:00|Auer|Auerzäit|zwou
-🕝	hallwer dräi|2|2:30|30|Auer|dräi|drësseg|hallwer|zwou
-🕒	dräi Auer|00|3|3:00|Auer|Auerzäit|dräi
-🕞	hallwer véier|3|3:30|30|Auer|dräi|drësseg|hallwer|véier
-🕓	véier Auer|00|4|4:00|Auer|Auerzäit|véier
-🕟	hallwer fënnef|30|4|4:30|Auer|drësseg|fënnef|hallwer|véier
-🕔	fënnef Auer|00|5|5:00|Auer|Auerzäit|fënnef
-🕠	hallwer sechs|30|5|5:30|Auer|drësseg|fënnef|hallwer|sechs
-🕕	sechs Auer|00|6|6:00|Auer|Auerzäit|sechs
-🕡	hallwer siwen|30|6|6:30|Auer|drësseg|hallwer|sechs|siwen
-🕖	siwen Auer|00|7|7:00|Auer|Auerzäit|siwen
-🕢	hallwer aacht|30|7|7:30|aacht|Auer|drësseg|hallwer|siwen
-🕗	aacht Auer|00|8|8:00|aacht|Auer|Auerzäit
-🕣	hallwer néng|30|8|8:30|aacht|Auer|drësseg|hallwer|néng
-🕘	néng Auer|00|9|9:00|Auer|Auerzäit|néng
-🕤	hallwer zéng|30|9|9:30|Auer|drësseg|hallwer|néng|zéng
-🕙	zéng Auer|00|10|10:00|Auer|Auerzäit|zéng
-🕥	hallwer eelef|10|10:30|30|Auer|drësseg|eelef|hallwer|zéng
-🕚	eelef Auer|00|11|11:00|Auer|Auerzäit|eelef
-🕦	hallwer zwielef|11|11:30|30|Auer|drësseg|eelef|hallwer|zwielef
-🌑	däischter|Mound|Neimound
-🌒	éischte Véierel|Mound|Séchelmound|Séchelmound am éischte Véierel
-🌓	Hallef|Mound|Véierel|zouhuelenden Hallefmound
-🌔	Mound|Séchelmound|Séchelmound am zweete Véierel|zweete Véierel
-🌕	Mound|voll|Vollmound
-🌖	drëtte Véierel|Mound|Séchelmound|Séchelmound am drëtte Véierel
-🌗	Hallef|Mound|ofhuelenden Hallefmound|Véierel
-🌘	leschte Véierel|Mound|Séchelmound|Séchelmound am leschte Véierel
-🌙	Mound|Moundséchel|Séchel
-🌚	Gesiicht|Mound|Neimoundgesiicht
-🌛	Gesiicht|Hallef|Mound|Véierel|zouhuelenden Hallefmoundgesiicht
-🌜	Gesiicht|Hallef|Mound|ofhuelenden Hallefmoundgesiicht|Véierel
-🌡️	Thermometer|Wieder
-☀️	hell|Sonn|sonneg|Stralen
-🌝	Gesiicht|hell|Mound|voll|Vollmoundgesiicht
-🌞	Gesiicht|hell|Sonn|Sonnegesiicht
-⭐	mëttelgrousse wäisse Stär|Stär
-🌟	blénkeg|blénken|glënnerend|liichtend|liichtende Stär|Stär
-🌠	falend|Stär|Stäreschnäiz
-🌌	Mëllechstrooss|Weltall
-☁️	Wieder|Wollek
-⛅	Sonn|Sonn hannert Wolleken|Wollek
-⛈️	Donnerwieder|Reen|Wollek|Wollek mat Blëtz a Reen
-🌤️	Sonn|Sonn hannert kleng Wolleken|Wollek
-🌥️	Sonn|Sonn hannert grouss Wolleken|Wollek
-🌦️	Reen|Sonn|Sonn hannert Reewollek|Wollek
-🌧️	Reen|Wollek|Wollek mat Reen
-🌨️	kal|Schnéi|Wollek|Wollek mat Schnéi
-🌩️	Blëtz|Wollek|Wollek mat Blëtz
-🌪️	Tornado|Wirbelwand|Wollek
-🌫️	Niwwel|Wollek
-🌬️	blosen|Gesiicht|Wand|Wandgesiicht|Wollek
-🌀	Schwindel|Taifun|Twister|Zyklon
-🌈	Reebou|Reen
-🌂	Kleedung|Prabbeli|Reen|zoue Prabbeli
-☂️	Kleedung|Prabbeli|Reen
-☔	Drëps|Kleedung|Prabbeli|Prabbeli mat Reendrëpsen|Reen
-⛱️	Prabbeli|Prabbeli um Buedem|Reen|Sonn
-⚡	Blëtz|elektresch|Gefor|Héichspannung|Spannung|Stroum
-❄️	kal|Schnéi|Schnéiflack
-☃️	kal|Schnéi|Schnéimännchen
-⛄	kal|Schnéi|Schnéimännchen|Schnéimännchen ouni Schnéi
-☄️	Komet|Weltall
-🔥	Feier|Flam|Handwierksgeschir
-💧	Comic|Drëps|Drëpschen|kal|Schweess
-🌊	Ozean|Waasser|Waasserwell|Well
-🎃	Feier|Halloween|Halloweenkürbis|Kürbis|Lampion
-🎄	Bam|Chrëschtbeemchen|Chrëschtdag|Feier
-🎆	Feier|Freedefeier
-🎇	Feier|Fonken|Freedefeier|Späizmännchen
-✨	fonkelend Stären|Fonken|Stär
-🎈	Ballon|Feier
-🎉	Feier|Iwwerraschung|Party|Pochette|Pochette-surprise|Surprise
-🎊	Ball|Feier|Konfetti|Konfettiball
-🎋	Bam|Banner|Feier|japanesch|Tanabata-Bam
-🎍	Bambus|Dänn|Dännendekoratioun|Feier|japanesch
-🎎	Feier|Festival|japanesch|Japanesch Poppen|Popp
-🎏	Fändel|Feier|Kaarp|Koi-Kaarpe-Fändelen
-🎐	Feier|Klack|Klackespill|Wand|Wandspill
-🎑	Feier|Mound|Moundbetruechtungszeremonie|Zeremonie
-🎀	Band|Feier
-🎁	agepak|Feier|Geschenk|Kaddo|Këscht
-🎗️	Band|Commemoratioun|Commemoratiounsband|Erënnerung|Feier
-🎟️	Billjee|Entrée|Entréesticket|Ticket
-🎫	Billjee|Entrée
-🎖️	Feier|Medail|Militär|Militärmedail
-🏆	Coupe|Präis
-🏅	Medail|Sportsmedail
-🥇	éischt Plaz|Gold|Goldmedail|Medail
-🥈	Medail|Sëlwer|Sëlwermedail|zweet Plaz
-🥉	Bronze|Bronzemedail|drëtt Plaz|Medail
-⚽	Ball|Fussball
-⚾	Ball|Baseball
-🏀	Ball|Basketball|Kuerf|Reef
-🏐	Kugel|Spill|Volleyball
-🏈	American Football|amerikanesch|Ball|Fussball
-🏉	Ball|Fussball|Rugby
-🎾	Ball|Rackett|Tennis
-🎳	Bowling|Kugel|Spill
-🏏	Ball|Cricketmatch|Match|Schléier|Spill
-🏑	Ball|Feld|Feldhockey|Hockey|Match|Schléier|Spill
-🏒	Äis|Äishockey|Hockey|Match|Puck|Schléier|Spill
-🏓	Ball|Dëschtennis|Match|Pingpong|Rackett|Schléier|Spill
-🏸	Badminton|Fiederball|Match|Rackett|Spill|Volant
-🥊	Boxen|Boxhändchen|Händchen
-🥋	Judo|Kampfsport|Kampfsportstenue|Karate|Taekwondo|Tenue
-🥅	Goal|Goalnetz|Netz
-⛳	Golf|Golflach mat Fändel|Lach
-⛸️	Äis|Schlittschong
-🎣	Aangel|Fësch|Fëscheraangel
-🎽	lafen|Laftricot|Schärp|Sport|Tricot
-🎿	Schnéi|Ski|Skier
-🛷	Schlitt
-🥌	Curling-Steen|Spill|Steen
-🎯	an d’Mëtt getraff|Dart|Match|Mëtt|Spill|treffen|Volltreffer|Zilscheif
-🔫	Pistoul|Revolver|Utensil|Waff
-🎱	8|8-Ball|aacht|Billardkugel|Billiard|Kugel|Spill
-🔮	Fantasie|Kristall|Kristallkugel|Kugel|Mäerchen|Utensil|Zukunft
-🎮	Controller|Manette|Spill|Videospill
-🕹️	Joystick|Spill|Videospill
-🎰	Automat|Spill|Spillautomat
-🎲	Spill|Spillwierfel|Wierfel|wierfelen
-♠️	Kaart|Schëppen|Spill
-♥️	Häerzer|Kaart|Spill
-♦️	Kaart|Rauten|Spill
-♣️	Kaart|Kräizer|Spill
-🃏	Jocker|Joker|Kaart|Spill
-🀄	Mahjong|Rouden Draach (Mahjong)|rout|Spill
-🎴	Blumm|japanesch|Kaart|Spill|spillen|Spillkaarte mat Blummen
-🎭	duerstellend Konscht|duerstellend|Konscht|Mask|Theater
-🖼️	agerummt Bild|Bild|Konscht|Musée|Rumm|Tableau
-🎨	Bild|Faarfpalett|Konscht|Musée|Palett|Tableau
-👓	A|Brëll|Kleedung
-🕶️	A|Brëll|däischter|Sonnebrëll
-👔	Kleedung|Krawatt
-👕	Hiem|Kleedung|T-Shirt
-👖	Box|Jeans|Kleedung
-🧣	Hals|Schal
-🧤	Hand|Händchen
-🧥	Jackett|Mantel
-🧦	Collant|Strëmp
-👗	Kleedung|Rack
-👘	Kimono|Kleedung
-👙	Bikini|Kleedung|schwammen
-👚	Fra|Fraekleedung|Kleedung
-👛	Geld|Kleedung|Portmonni|Suen
-👜	Kleedung|Portmonni|Posch
-👝	Clutch|Kleedung|Posch
-🛍️	akafen|Akafstuten|Hotel|Shopping|Tut
-🎒	Posch|Schoul|Schoulsak
-👞	Kleedung|Mann|Männerschong|Schong
-👟	Kleedung|Lafschong|Schong|Sport|Turnschlappen
-👠	Fra|Kleedung|Schong|Tallek|Tallekeschong
-👡	Fra|Fraesandal|Kleedung|Sandal|Schong
-👢	Fra|Fraestiwwel|Kleedung|Schong|Stiwwel
-👑	Kinnek|Kinnigin|Kleedung|Kroun
-👒	Fra|Fraenhutt|Hutt|Kleedung
-🎩	héich|Hutt|Kleedung|Zilinder
-🎓	Diplomiwwerreechung|Diplomiwwerreechungshutt|Feier|Hutt|Kap|Kleedung
-🧢	Baseballkap|Kap mat Bild
-⛑️	Gesiicht|Hëllef|Helm|Hutt|Kräiz|Rettungsdéngscht
-📿	Gebiet|Ketten|Kleedung|Kranz|Pärelen|Relioun|Rousekranz
-💄	Kosmetik|Lëppestëft|Schmink
-💍	Diamant|Rank
-💎	Diamant|Juwel|Steen
-🔇	keen Toun|lautlos|Lautsprecher|Lautsprecher op lautlos|roueg
-🔈	Lautsprecher op lues agestallt|lues
-🔉	Lautsprecher op mëttel agestallt|mëttel
-🔊	haart|Lautsprecher op haart agestallt
-📢	ëffentlech Adress|haart|Lautsprecher
-📣	Megafon|ufeierend
-📯	Post|Posttroter|Troter
-🔔	Klack|Schell
-🔕	duerchgestrach|duerchgestrache Klack|keen Toun|Klack|lautlos|neen|net|roueg|verbueden
-🎼	Musek|Partitioun
-🎵	Musek|Museksnout|Nout
-🎶	Musek|Museksnouten|Nout|Nouten
-🎙️	Mikro|Musek|Studio|Studiosmikro
-🎚️	Musek|Niveau|Reegler
-🎛️	Knäppercher|Musek|Steierung|Steierungsknäppercher
-🎤	Karaoke|Mikro
-🎧	Kopfhörer
-📻	Radio|Video
-🎷	Instrument|Musek|Sax|Saxofon
-🎺	Instrument|Musek|Trompett
-🎸	Gittar|Instrument|Musek
-🎹	Instrument|Keyboard|Musek|Piano
-🎻	Gei|Instrument|Musek
-🥁	Bengelen|Musek|Trommel
-📱	Funk|Handy|Mobil|Telefon
-📲	empfänken|Feil|Funk|Handy|Handy mat feil|Mobil|Telefon|Uruff
-☎️	Telefon
-📞	Hörer|Telefon|Telefonshörer
-📟	Pager
-📠	Fax
-🔋	Batterie
-🔌	elektresch|Stecker|Stroum
-💻	Computer|Laptop|PC|perséinlech
-🖥️	Computer|Desktop|Desktopcomputer
-🖨️	Computer|Drécker
-⌨️	Computer|Tastatur
-🖱️	Computer|Computermaus
-🖲️	Computer|Trackball
-💽	Computer|Disk|Minidisk|optesch
-💾	Computer|Disk|Diskett
-💿	CD|Computer|Disk|optesch
-📀	Blu-ray|Computer|Disk|DVD|optesch
-🎥	Film|Kamera|Kino
-🎞️	Film|Filmklappen|Kino|Klappen
-📽️	Film|Filmprojekter|Kino|Projekter|Video
-🎬	Film|Filmklapp|Klapp
-📺	Fernseh|TV|Video
-📷	Fotoapparat|Video
-📸	Blëtz|Flash|Fotoapparat|Fotoapparat mat Blëtz|Kamera|Video
-📹	Kamera|Video|Videokamera
-📼	Kassett|VHS|Video|Videokassett
-🔍	Glas|Lupp|no lénks geriicht Lupp|sichen|Utensil
-🔎	Glas|Lupp|no riets geriicht Lupp|sichen|Utensil
-🕯️	Käerz|Luucht
-💡	Bir|Comic|elektresch|Iddi|Liicht|Luucht
-🔦	Apparat|elektresch|Luucht|Täsch|Täscheluucht
-🏮	Bar|Lampion|Lanter|Luucht|roude Lampion|rout
-📔	Buch|Deckel|dekoréiert|dekoréierten Notizblock|Notizblock
-📕	Buch|zou|zouent Buch
-📖	Buch|oppen|oppent Buch
-📗	Buch|gréng|gréngt Buch
-📘	blo|blot Buch|Buch
-📙	Buch|orange|oranget Buch
-📚	Bicher|Buch
-📓	Notizblock
-📒	Haaptbuch|Notizblock
-📃	Dokument|Kréngel|opgerullt|opgerullte Säit|Säit
-📜	Pabeier|Schrëftrullo
-📄	bedréckt Säit|Dokument|Säit
-📰	Neiegkeeten|Pabeier|Zeitung
-🗞️	gerullt|Neiegkeeten|opgerullt Zeitung|Pabeier|Zeitung
-📑	Lieszeechen|Lieszeechestickeren|Markéierung|Stickeren|Zeechen
-🔖	Lieszeechen|Zeechen
-🏷️	Etikett
-💰	Dollar|Geld|Geldsak|Sak|Suen
-💴	Bank|Geld|Geldschäin|Rechnung|Schäin|Suen|Währung|Yen
-💵	Bank|Dollar|Geld|Geldschäin|Rechnung|Schäin|Suen|Währung
-💶	Bank|Euro|Geld|Geldschäin|Rechnung|Schäin|Suen|Währung
-💷	Bank|Geld|Geldschäin|Pound|Rechnung|Schäin|Suen|Währung
-💸	Bank|Dollar|fléien|Flilleken|Geld|Geldschäin|Geldschäiner mat Flilleken|Rechnung|Schäin|Suen
-💳	Bank|Geld|Kaart|Kredit|Kreditkaart|Suen
-💹	Bank|Cours|Diagramm|Geld|Maart|Marché|Steierung|steigen|steigend|steigende Coursdiagramm mat Yen|Suen|Tendenz|Währung|Yen
-✉️	Bréif|E-Mail|Enveloppe
-📧	Bréif|E-Mail|Post
-📨	antreffend|antreffende Bréif|Bréif|E-Mail|emailen|empfänken|Enveloppe|Post
-📩	Bréif|E-Mail|emailen|Enveloppe|Enveloppe mat Feil|erausgoend|Feil|no ënnen|Post|schécken
-📤	Boîte|Bréif|erausgoend|Fach|Fach fir erausgoend Post|Post|schécken
-📥	Boîte|Bréif|empfänken|Fach|Fach fir erakommend Post|Inbox|Post
-📦	Këscht|Pak
-📫	Bréifboîte|Bréifkëscht|Post|zou|zoue Bréifkëscht mat Fändel no uewen
-📪	Bréifboîte|Bréifkëscht|no ënnen|Post|zou|zoue Bréifkëscht mat Fändel no ënnen
-📬	Bréifboîte|Bréifkëscht|oppe Bréifkëscht mat Fändel no uewen|oppen|Post
-📭	Bréifboîte|Bréifkëscht|no ënnen|oppe Bréifkëscht mat Fändel no ënnen|oppen|Post
-📮	Bréifboîte|Bréifkëscht|Post
-🗳️	Këscht|Urn|Urn mat Stëmmziedel
-✏️	Bläistëft
-✒️	Bic|Fieder|schwaarz Fieder|Spëtz
-🖋️	Bic|Füllfieder
-🖊️	Bic
-🖌️	molen|Pinsel
-🖍️	Faarf
-📝	Bläistëft|Memo
-💼	Aktekoffer
-📁	Dossier|Fichier|Fichiersdossier
-📂	Dossier|Fichier|oppen|oppene Fichiersdossier
-🗂️	Index|Intercalairen|Kaart
-📅	Datum|Kalenner
-📆	Kalenner|Ofräisskalenner
-🗒️	Block|Notiz|Réngelcher|Réngelchersnotizblock
-🗓️	Block|Kalenner|Réngelcher|Réngelcherskalenner
-📇	Index|Indexkaart|Kaart|Rolodex
-📈	Diagramm|Grafik|steigend|steigenden Diagramm|Steigerung|Tendenz
-📉	Diagramm|Grafik|senkend|senkenden Diagramm|Tendenz
-📊	Balken|Balkendiagramm|Diagramm|Grafik
-📋	Notizbriet
-📌	Punaise
-📍	Punaise|ronn Punaise
-📎	Bürosklamer
-🖇️	Bürosklamer|verbonne Bürosklameren|verbonnen
-📏	Lineal|riicht
-📐	Dräieck|Lineal|Zeechen|Zeechendräieck
-✂️	Handwierksgeschir|Schéier|schneiden
-🗃️	Fichier|Fichierskëscht|Kaart|Këscht
-🗄️	Fichier|Fichiersschaf|klasséieren|Schaf
-🗑️	Dreckskëscht
-🔒	zou|zouent Schlass
-🔓	entspären|oppen|oppent Schlass|Schlass|zou
-🔏	Bic|Fieder|privat|Schlass|Tënt|zou|zouent Schlass mat Bic
-🔐	Schlass|Schlëssel|sécher|zou|zouent Schlass mat Schlëssel
-🔑	Passwuert|Schlass|Schlëssel
-🗝️	al|ale Schlëssel|Hiwäis|Schlass|Schlëssel
-🔨	Handwierksgeschir|Hummer
-⛏️	Grouf|Handwierksgeschir|Piosch
-⚒️	Handwierksgeschir|Hummer|Hummer a Piosch|Piosch
-🛠️	Handwierksgeschir|Hummer|Hummer a Schrauweschlëssel|Schrauwenzéier|Schrauweschlëssel
-🗡️	Dolch|Messer|Waff
-⚔️	gekräizt Schwäerter|gekräizt|Schwäerter|Waff
-💣	Bomm|Comic
-🏹	Bou|Bou mat Feiler|Bouschéissen|Bouschéisser|Feil|Schütze|Stärzeechen|Utensil|Waff
-🛡️	Schëld|Waff
-🔧	Handwierksgeschir|Schrauwenzéier|Schrauweschlëssel
-🔩	Handwierksgeschir|Mudder|Mudder a Schrauf|Schrauf
-⚙️	Handwierksgeschir|Zännrad
-🗜️	Handwierksgeschir|Kompresser|Schraufstack
-⚖️	Apparat|Gewiicht|Gläichgewiicht|Justiz|Riichter|Stärzeechen|Wo
-🔗	Glidd
-⛓️	Ketten
-⚗️	Alembique|Chimie|Handwierksgeschir
-🔬	Apparat|Mikroskop|Wëssenschaft
-🔭	Apparat|Teleskop|Wëssenschaft
-📡	Antenn|Satellitt|Satellittenantenn|Teller
-💉	Dokter|krank|Medezin|Nol|Sprëtz|Utensil
-💊	Dokter|krank|Medezin|Pëll
-🚪	Dier
-🛏️	Bett|Hotel|schlofen
-🛋️	Couche|Couche a Luucht|Hotel|Luucht
-🚽	Toilett
-🚿	Dusch|Waasser
-🛁	Bidden|Buedbidden
-🛒	akafen|Akafsweenchen|Shopping|Weenchen
-🚬	fëmmen|Zigarett
-⚰️	Doud|Sarg
-⚱️	Äschen|Begriefnis|Doud|Urn
-🗿	Gesiicht|Moai-Statu|Moyai|Statu
-🏧	ATM|Bancomat|Bank|ophiewen
-🚮	Dreck|Poubelle|Poubelleszeechen
-🚰	drénkbar|drénken|Drénkwaasser|Waasser
-♿	Rollstullzeechen|Zougank
-🚹	Mann|Männer|Männertoilett|Toilett|WC
-🚺	Fra|Fraen|Fraentoilett|Toilett|WC
-🚻	Toilett|Toiletten|WC
-🚼	Bëbee|Bëbeeszeechen|wéckelen
-🚾	Toilett|Toiletten|Waasser|WC|WC-Zeechen
-🛂	Kontroll|Pass|Passkontroll
-🛃	Douane
-🛄	Ausgab|Gepäck|Gepäckausgab
-🛅	Casier|Gepäck|Gepäckschléissfach|Schléissfach
-⚠️	Warnung
-🚸	eriwwergoen|Foussgänger|Kand|opgepasst Kanner|Verkéier
-⛔	keen Accès|Accès|keen|neen|net|verbueden|Verkéier
-🚫	Accès|keen|neen|verbueden
-🚳	keng|keng Vëloen|neen|net|Vëlo|verbueden
-🚭	Fëmme verbueden|fëmmen|neen|net|verbueden
-🚯	keng Poubelle|keng|neen|net|Poubelle|verbueden
-🚱	keen|keen Drénkwaasser|net drénkbar|Waasser
-🚷	Foussgänger verbueden|Foussgänger|neen|net|verbueden
-📵	Funk|Handy|Handye verbueden|keen|Mobil|neen|net|Telefon|verbueden
-🔞	18|Altersbeschränkung|ënner|ënner uechzéng Joer verbueden|neen|net|uechzéng|verbueden
-☢️	radioaktiv|Zeechen
-☣️	Ëmweltgefor|Zeechen
-⬆️	Feil|Feil no uewen|Himmelsrichtung|Norden|Richtung
-↗️	Feil|Feil no uewen a riets|Himmelsrichtung|Nordosten|Richtung
-➡️	Feil|Feil no riets|Himmelsrichtung|Osten|Richtung
-↘️	Feil|Feil no ënnen a riets|Himmelsrichtung|Richtung|Südosten
-⬇️	Feil|Feil no ënnen|Himmelsrichtung|no ënnen|Richtung|Süden
-↙️	Feil|Feil no ënnen a lénks|Himmelsrichtung|Richtung|Südwesten
-⬅️	Feil|Feil no lénks|Himmelsrichtung|Richtung|Westen
-↖️	Feil|Feil no uewen a lénks|Himmelsrichtung|Nordwesten|Richtung
-↕️	Feil no uewen an ënnen|Feiler
-↔️	Feil no lénks a riets|Feiler
-↩️	Feiler|Rietsfeil mat Lénkskéier
-↪️	Feiler|Lénksfeil mat Rietskéier
-⤴️	Feiler|Rietsfeil mat Kéier no uewen
-⤵️	Feil|no ënnen|Rietsfeil mat Kéier no ënnen
-🔃	an Zärerichtung|Feil|opzéien|vertikal Feiler an Zärerichtung
-🔄	a géigegesat Richtung|counterclockwise|Feil|géint Zärerichtung|vertikal Feiler géint Zärerichtung
-🔙	Feil|zeréck|ZERÉCK-Feil
-🔚	Enn|ENN-Feil|Feil
-🔛	Feil|Markéierung|un|UN!-Feil
-🔜	Feil|geschwënn|GESCHWËNN-Feil
-🔝	Feil|no uewen|Top|TOP-Feil
-🛐	Gotteshaus|Relioun|Veréierung
-⚛️	Atheist|Atom|Atomzeechen
-🕉️	Hindu|OM|Relioun
-✡️	David|Davidstär|jiddesch|Judd|Relioun|Stär
-☸️	Buddhist|Dharma|Dharma-Rad|Rad|Relioun
-☯️	Relioun|Tao|Taoist|Yang|Yin|Yin-Yang
-✝️	chrëschtlech|Kräiz|latäinescht Kräiz|Relioun
-☦️	chrëschtlech|Kräiz|orthodoxt Kräiz|Relioun
-☪️	Islam|Moslem|Relioun|Stär an Hallefmound
-☮️	Fridden|Friddenszeechen
-🕎	Käerzestänner|Menorah|Relioun
-🔯	Gléck|sechszackege Stär mat Punkt an der Mëtt|Stär
-♈	Stärzeechen|Widder|Widder (Stärzeechen)
-♉	Ochs|Stärzeechen|Stéier
-♊	Stärzeechen|Zwilling
-♋	Kriibs|Kriibs (Stärzeechen)|Stärzeechen
-♌	Léif|Stärzeechen
-♍	Jongfra|Stärzeechen
-♎	Geriicht|Justiz|Stärzeechen|Wo|Wo (Stärzeechen)
-♏	Skorpioun|Skorpioun (Stärzeechen)|Stärzeechen
-♐	Bouschéisser|Schütze|Stärzeechen
-♑	Gees|Stärzeechen|Steebock
-♒	Stärzeechen|Träger|Waasser|Waassermann
-♓	Fësch|Fësch (Stärzeechen)|Stärzeechen
-⛎	Schlaang|Schlaangenträger|Schlaangenträger (Ophiuchus)|Stärzeechen|Träger
-🔀	Feil|gekräizt|Zoufallslecture-Knäppchen
-🔁	an Zärerichtung|Feil|widderhuelen|Widderhuelknäppchen
-🔂	an Zärerichtung|eemol|Feil|Widderhuelknäppche fir ee Lidd
-▶️	Dräieck|Feil|ofspillen|Ofspillknäppchen|riets
-⏩	duebel|Feil|schnell|Schnellvirlafknäppchen|Virlaf
-⏭️	Dräieck|Feil|Knäppche „Nächst Lidd“|nächst Kapitel|nächst Lidd
-⏯️	Dräieck|Feil|Ofspill- oder Pausknäppchen|ofspillen|pausen|riets
-◀️	Dräieck|Feil|lénks|Récklaf|Récklafknäppchen
-⏪	duebel|Feil|Récklaf|Schnellrécklafknäppchen
-⏮️	Dräieck|Feil|Knäppchen „Lescht Lidd“|viregt Kapitel|viregt Lidd
-🔼	Feil|Knäppchen|Knäppchen „No uewen“|rout
-⏫	duebel|Feil|Knäppchen „Séier no uewen“
-🔽	Feil|Knäppchen|Knäppchen „No ënnen“|no ënnen|rout
-⏬	duebel|Feil|Knäppchen „Séier no ënnen“|no ënnen
-⏸️	duebel|Paus|Pausknäppchen|Stréch|vertikal
-⏹️	Quadrat|Stop|Stoppknäppchen
-⏺️	Krees|ophuelen|Opnamknäppchen
-⏏️	auswerfen|Auswerfknäppchen
-🎦	Film|Kamera|Kino
-🔅	dimmen|Dimmerknäppchen|Hellegkeet|niddereg
-🔆	hell|Hellegkeet|Ophellknäppchen
-📶	Balken|Empfang|Empfangbalken|Funk|Handy|Mobil|Signal|Telefon
-📳	Funk|Handy|Mobil|Modus|Telefon|Vibratioun|Vibratiounsmodus
-📴	Handy aus|aus|Funk|Handy|Mobil|Telefon
-♀️	Fra|weiblecht Zeechen
-♂️	Mann|männlecht Zeechen
-✖️	fettgedrécktent Multiplikatiounszeechen|Multiplikatioun|multiplizéieren|ofbriechen|x
-➕	fettgedrécktent Pluszeechen|Mathematik|Plus
-➖	fettgedrécktent Minuszeechen|Mathematik|Minus
-➗	Divisioun|fettgedrécktent Divisiounszeechen|Mathematik
-‼️	Ausruff|duebelt Ausruffzeechen|Interpunktioun|Zeechen
-⁉️	Ausruff|Ausrufffragezeechen|Fragezeechen|Fro|Interpunktioun|Zeechen
-❓	Fragezeechen|Fro|Interpunktioun|Zeechen
-❔	Fro|Interpunktioun|Kontur|wäisst Fragezeechen|Zeechen
-❕	Ausruff|Interpunktioun|Kontur|wäisst Ausruffzeechen|Zeechen
-❗	Ausruff|Ausruffzeechen|Interpunktioun|Zeechen
-〰️	gewellt|gewellte Stréch|Interpunktioun|Stréch
-💱	Bank|Geld|Suen|Währung|Wiesselcours
-💲	déckt Dollarzeechen|Dollar|Geld|Suen|Währung
-⚕️	Asklepios|Medezin|medezinescht Symbol|Personal
-♻️	Recycling-Zeechen|recyléieren
-⚜️	Lilie
-🔱	Anker|Dräizack|Handwierksgeschir|Ofzeechen|Schëff
-📛	Numm|Nummschëld|Schëld
-🔰	Blat|giel|gréng|japanesch|Ufänger|Ufängerzeechen (Japan)|Wopen
-⭕	groussen décke Krees|Krees|o
-✅	fettgedréckte wäisse Kreepchen|Kreepchen|Krop
-☑️	Këscht|Kreepchen|Krop|Urn|Urn mat Kreepchen
-✔️	fettgedréckte Kreepchen|Kreepchen|Krop
-❌	Kräizzeechen|Multiplikatioun|multiplizéieren|ofbriechen|x|Zeechen
-❎	Quadrat|X-Knäppchen|Zeechen
-➰	Kréngel|Schleef
-➿	duebel Schleef|duebel|Kréngel|Schleef
-〽️	deelen|Deelzeechen|Zeechen
-✳️	aachtzackege Stärchen|Asterisk
-✴️	aachtzackege Stär|Stär
-❇️	Fonken
-©️	Copyright
-®️	agedroen
-™️	Markenzeechen|TM|Trademark|Zeechen
-0️⃣	0|keycap|null
-1️⃣	1|eent|keycap
-2️⃣	2|keycap|zwee
-3️⃣	3|dräi|keycap
-4️⃣	4|keycap|véier
-5️⃣	5|fënnef|keycap
-6️⃣	6|keycap|sechs
-7️⃣	7|keycap|siwen
-8️⃣	8|aacht|keycap
-9️⃣	9|keycap|néng
-🔠	ABCD|Buschtawen|Eingab|grouss|Groussbuschtawen (Latäin)|latäin
-🔡	abcd|Buschtawen|Eingab|kleng|Klengbuschtawen (Latäin)|latäin
-🔢	1234|Eingab|Zuelen|Zueleneingab
-🔣	〒♪&%|Eingab|Symbolereingab
-🔤	abc|Alphabet|Buschtawen|Buschtaweneingab (Latäin)|Eingab|latäin
-🅰️	A|A-Knäppchen (Bluttgrupp)|Bluttgrupp
-🆎	AB|AB-Knäppchen (Bluttgrupp)|Bluttgrupp
-🅱️	B|B-Knäppchen (Bluttgrupp)|Bluttgrupp
-🆑	CL|CL-Knäppchen
-🆒	cool|COOL-Knäppchen
-🆓	fräi|FRÄI-Knäppchen
-ℹ️	I|Informatioun
-🆔	ID|ID-Knäppchen|Identitéit
-Ⓜ️	agekreesten M|Krees|M
-🆕	nei|NEI-Knäppchen
-🆖	NG|NG-Knäppchen
-🅾️	Bluttgrupp|O|O-Knäppchen (Bluttgrupp)
-🆗	OK|OK-Knäppchen
-🅿️	P-Knäppchen|Parking
-🆘	Hëllef|SOS|SOS-Knäppchen
-🆙	no uewen|UP!-Knäppchen|Zeechen
-🆚	versus|VS|VS-Knäppchen
-🈁	’hei’|japanesch|japanesche Knäppchen ’hei’|Katakana|ココ
-🈂️	’Serviceännerung’|japanesch|japanesche Knäppchen ’Serviceännerung’|Katakana|サ
-🈷️	’mountleche Betrag’|Ideograf|japanesch|japanesche Knäppchen ’mountleche Betrag’|月
-🈶	’net gratis’|Ideograf|japanesch|japanesche Knäppchen ’net gratis’|有
-🈯	’reservéiert’|Ideograf|japanesch|japanesche Knäppchen ’reservéiert’|指
-🉐	’Schnäppchen’|Ideograf|japanesch|japanesche Knäppchen ’Schnäppchen’|得
-🈹	’Rabatt’|Ideograf|japanesch|japanesche Knäppchen ’Rabatt’|割
-🈚	’gratis’|Ideograf|japanesch|japanesche Knäppchen ’gratis’|無
-🈲	’verbueden’|Ideograf|japanesch|japanesche Knäppchen ’verbueden’|禁
-🉑	’acceptabel’|Ideograf|japanesch|japanesche Knäppchen ’acceptabel’|可
-🈸	’Applikatioun’|Ideograf|japanesch|japanesche Knäppchen ’Applikatioun’|申
-🈴	’Ofkommes’|Ideograf|japanesch|japanesche Knäppchen ’Ofkommes’|合
-🈳	’fräi’|Ideograf|japanesch|japanesche Knäppchen ’fräi’|空
-㊗️	’Gléckwënsch’|Ideograf|japanesch|japanesche Knäppchen ’Gléckwënsch’|祝
-㊙️	’Geheimnis’|Ideograf|japanesch|japanesche Knäppchen ’Geheimnis’|秘
-🈺	’op fir Geschäfter’|Ideograf|japanesch|japanesche Knäppchen ’op fir Geschäfter’|営
-🈵	’net fräi’|Ideograf|japanesch|japanesche Knäppchen ’net fräi’|満
-🔴	geometresch|Krees|roude Krees|rout
-🔵	blo|bloe Krees|geometresch|Krees
-⚫	geometresch|Krees|schwaarze Krees
-⚪	geometresch|Krees|wäisse Krees
-⬛	geometresch|Quadrat|schwaarze grousse Quadrat
-⬜	geometresch|Quadrat|wäisse grousse Quadrat
-◼️	geometresch|mëttelgrousse schwaarze Quadrat|Quadrat
-◻️	geometresch|mëttelgrousse wäisse Quadrat|Quadrat
-◾	geometresch|Quadrat|schwaarze mëttelklenge Quadrat
-◽	geometresch|Quadrat|wäisse mëttelklenge Quadrat
-▪️	geometresch|klenge schwaarze Quadrat|Quadrat
-▫️	geometresch|klenge wäisse Quadrat|Quadrat
-🔶	geometresch|grouss orange Raut|orange|Raut
-🔷	blo|geometresch|grouss blo Raut|Raut
-🔸	geometresch|kleng orange Raut|orange|Raut
-🔹	blo|geometresch|kleng blo Raut|Raut
-🔺	geometresch|rouden Dräieck mat der Spëtzt no uewen|rout
-🔻	geometresch|no ënnen|rouden Dräieck mat der Spëtzt no ënnen|rout
-💠	Comic|geometresch|Raut|Raut mat engem Punkt an der Mëtt|rout
-🔘	geometresch|Knäppchen|Optiounen|Optiounsknäppchen
-🔳	geometresch|Knäppchen|Kontur|Quadrat|wäisse véiereckege Knäppchen
-🔲	geometresch|Knäppchen|Quadrat|schwaarze véiereckege Knäppchen
-🏁	Course|karéiert|karéierte Fändel
-🚩	dräieckege Fändel|Post
-🎌	Feier|gekräizt|gekräizt Fändelen|japanesch|Kräiz
-🏴	schwaarze Fändel|wénkend
-🏳️	wäisse Fändel|wénkend
-🏳️‍🌈	Reebou|Reeboufändel
+gesiicht grinsen grinsgesiicht
+gesiicht laachen laachend mat oppenem mond oppen
+a gesiicht laachen laachend mat oppenem mond laachenden aen oppen
+a gesiicht grinsen grinsgesiicht mat laachenden aen laachen
+gesiicht laachen laachend mat oppenem mond an zouen aen oppen zefridden
+gesiicht kal laachen laachend mat oppenem mond a kalem schweess oppen
+buedem gesiicht laachen rullen vu laache rullend
+freed gesiicht mat freedtréinen laachen tréin
+gesiicht mat engem liichte laachen
+gesiicht op der kopp
+
+a zoudrécken zoudréckend gesiicht
+a gesiicht laachen laachend mat laachenden aen rout ginn
+engel fantasie gesiicht hellegeschäin laachen laachend mat mäerchen onschëlleg
+
+a gesiicht laachen laachend mat häerzeraen léift
+aen gesiicht grinsend stär stärenaen
+e kuss schéckend gesiicht
+gesiicht kuss kussend
+gesiicht laachen laachend relax stiliséiert
+a gesiicht kuss kussend mat zouen aen
+a gesiicht kuss kussend mat laachenden aen laachen
+
+genéissen gesiicht gutt iesse genéissend laachen mmh
+d’zong erausstreckend gesiicht zong
+a zoudrécken d’zong erausstreckend mat zougedrécktem gesiicht witz zong
+a grouss kleng verréckt gesiicht
+a d’zong erausstreckend mat zouen aen gesiicht goût schrecklech zong
+geldgiereg gesiicht mond suen
+ëmaarmen ëmaarmung gesiicht
+gesiicht mat hand virum mond oups uups
+
+
+gesiicht mam fanger virum mond pscht roueg
+gesiicht nodenklech
+
+gesiicht mond tirett verschlossene
+gesiicht mat gehuewenem aperhoer mësstrauesch skeptesch
+gesiicht neutraalt neutral ouni ausdrock
+gesiicht ouni ausdrock inexpressiv onexpressiv
+gesiicht ouni mond roueg
+
+
+gesiicht schmunzelen schmunzelend
+gesiicht onglécklech onzefridden
+ae verdréinend aen gesiicht verdréinen
+gesiicht grimass schneidend
+
+gesiicht léien ligenergesiicht pinocchio
+
+
+
+erliichtert gesiicht
+bedréckt besuergt gesiicht
+gesiicht schléifreg schlof
+sabbelend gesiicht
+ageschlof gesiicht schlof zzz
+
+dokter gesiicht mat doktersmask kal krank mask medezin
+gesiicht mat thermometer krank
+gesiicht mat kappverband verband verletzt verletzung
+gesiicht iwwel iwwelt sech iwwerginn
+gesiicht wat sech iwwergëtt iwwerginn krank
+gesiicht gesondheet néitsen néitsend
+
+
+
+gesiicht schwindeleg schwindelegt
+
+explodéierende kapp schockéiert
+cowboy cowgirl gesiicht mat cowboyshutt hutt
+
+
+a brëll cool gesiicht hell laachen laachend mat sonnebrëll sonn
+geek gesiicht nerd
+gesiicht mat monokel langweileg
+gesiicht konfus
+
+beonrouegt gesiicht
+d’stir liicht fronzend gesiicht stir fronzen
+d’stir fronzend gesiicht stir fronzen
+gesiicht mat oppenem mond matgefill oppen
+erstaunt flüsterend gesiicht iwwerrascht
+absolut erstaunt gesiicht schockéiert
+beniwwelt gesiicht rout ugelaf ugelafent
+
+
+
+d’stir fronzend gesiicht mat oppenem mond oppen stir fronzen
+gequäält gesiicht
+verängschtegt gesiicht angscht baang
+blo gesiicht mat oppenem mond a kalem schweess kal oppen presséiert
+enttäuscht mä erliichtert gesiicht ouf
+gesiicht kräischen kräischend traureg tréin
+gesiicht haart kräischend kräischen schluchzen traureg tréin
+angscht baang gesiicht jäizen verängschtegt verschléngen vun jäizend
+frustréiert gesiicht
+duerhalen duerhalend gesiicht
+enttäuscht gesiicht
+gesiicht kal mat kalem schweess eroflafend
+erschëpft gesiicht midd
+gesiicht midd
+
+gesiicht gewonnen mat damp aus der nues triumph
+gesiicht motzen motzend queesch rosen roserei rout
+gesiicht queesch rosen rosent
+fluchend gesiicht mat zeeche virum mond
+fantasie gesiicht haren laachen laachend mat mäerchen
+däiwel dämon fantasie gesiicht kobold mäerchen rosent mat haren
+doud doudekapp gesiicht mäerchen monster
+doud doudekapp a gekräizt schanken gesiicht monster
+gesiicht kaka koup schäiss mëscht monster witzeg
+clown clownegesiicht gesiicht
+fantasie gesiicht kreatur mäerchen monster ongeheier
+fantasie gesiicht kobold kreatur mäerchen monster
+fantasie geescht gesiicht kreatur mäerchen monster
+alien ausserierdesch fantasie gesiicht kreatur mäerchen monster ufo
+alien alienmonster ausserierdesch fantasie gesiicht kreatur mäerchen monster ufo
+gesiicht monster roboter
+gesiicht kaz laachen laachend kazegesiicht mat oppenem mond oppen
+a gesiicht grinsen grinsend kazegesiicht mat laachenden aen kaz laachen
+freed gesiicht kaz kazegesiicht mat freedtréinen tréin
+a gesiicht kaz laachen laachend kazegesiicht mat häerzeraen léift
+dreckeg gesiicht grinsen ironesch kaz kazegesiicht mat dreckegem
+a gesiicht kaz kuss kussend kazegesiicht mat zouen aen
+erschëpft kazegesiicht gesiicht iwwerrascht kaz oh
+gesiicht kaz kräischen kräischend kazegesiicht traureg tréin
+gesiicht kaz motzend kazegesiicht
+aen zouhalenden af béis gesiicht gesinn geste net verbueden zouhalen
+af béis gesiicht geste héieren net oueren zouhalenden verbueden zouhalen
+af béis gesiicht geste mond zouhalenden net schwätzen verbueden zouhalen
+bréif häerz léift libesbréif post
+cupidon feil häerz mat
+häerz mat putsch valentin
+glënneren glënnerend häerz opgereegt
+nervös opgereegt schlag wuessend häerz
+häerzklappen klappend häerz schlag schloend
+dréiend häerzer
+léift zwee häerzer
+häerz häerzdekoratioun
+ausruff fettgedréckt häerzausruffzeechen interpunktioun zeechen
+briechen gebrach gebrachent häerz
+
+
+häerz rout
+
+orange oranget häerz
+giel gielt häerz
+gréng gréngt häerz
+blo blot häerz
+
+mof mooft häerz
+
+béis schlecht schwaarz schwaarzt häerz
+
+
+kuss kussmond lëpsen
+100 honnert punkten score voll
+béis comic rosen rosereiszeechen
+
+boom comic kollisioun
+comic schwindel stär
+comic platschen schweess schweessdrëpsen
+comic jauwen lafen séier fort
+lach
+ball blos comic dialog schwätzen spriechblos
+a an enger spriechblos erkennen gesinn
+dialog lénks spriechblos schwätzen
+ball béis blos riets rosereispriechblos rosen
+ball blos comic denkblos gedanken
+comic schlof zzz
+wénkend hand wénken
+handréck héichgehalen héichgehalenen
+ausgestreckt fanger gehuewen hand mat ausgestreckte
+hand héichgehalen
+fanger hand spock vulcan vulcan-grouss
+
+
+
+
+
+
+hand ok ok-handzeechen zeechen
+
+
+hand v victoire victoire-handzeechen
+fanger gekräizt gléck hand kräizen
+
+hand ily léift-geste
+fanger hand haren harenzeechen mano cornuta cornuta, rocken
+hand telefon-handzeechen uruffen
+fanger hand no lénks weisende vun hanne gesinn réckhand weisen zeigefanger
+fanger hand no riets weisende vun hanne gesinn réckhand weisen zeigefanger
+fanger hand no uewe weisende vun hanne gesinn uewen réckhand weisen zeigefanger
+fanger hand mëttelfanger
+fanger hand no ënne weisende vun hanne gesinn ënnen réckhand weisen zeigefanger
+fanger hand no uewe weisende uewen weisen zeigefanger
+
++1 daum no uewen hand
+-1 daum no ënnen hand
+boxen fauscht hand héichgehale zouen
+boxen entgéintkommend fauscht hand zouen
+lénksgeriicht fauscht
+rietsgeriicht fauscht
+hand klappen klappend hänn
+an der luucht feier geste hand hänn d’luucht hurra
+
+hand oppen hänn
+gebiet zesummegefaalten hänn
+drécken hand handdrock ofkommes reunioun
+bieden froen gefaalt gefaalten hänn geste hand merci vernäipen wann ech gelift
+hand schreiwen schreiwend
+fleegen kosmetik lack manikür neel neellack
+handy kamera selfie
+bizeps comic muskel ugespaante uspanen
+
+
+
+
+kierper ouer
+
+kierper nues
+gehir intelligent
+
+
+
+
+a aen gesiicht
+a kierper
+kierper zong
+lëpsen mond
+
+bëbee jonk puppelchen
+jonk kand neutral
+jong jonk klengen
+jongfra jonk meedchen stärzeechen
+erwuessenen neutral
+blond persoun
+mann
+baart persoun mat
+
+
+
+
+
+
+fra
+
+
+
+
+
+
+
+
+blond blondin fra
+blond blonde mann
+al eeleren erwuessenen neutral
+al ale mann
+al fra
+d’stir fronzend persoun fronzen geste stir
+d’stir fronzende mann fronzen geste stir
+d’stir fronzend fra fronzen geste stir
+geste motzen motzend persoun
+geste mann motzend motzende
+fra geste motzen motzend
+déi neen weist geste hand net persoun persoun, verbueden
+deen neen weist geste hand mann mann, net verbueden
+déi neen weist fra fra, geste hand net verbueden
+déi ok weist geste hand persoun persoun,
+deen ok weist geste hand mann mann,
+déi ok weist fra fra, geste hand
+déi d’hand op hält frech hand hëllef informatiounen ophalen persoun persoun,
+deen d’hand op hält frech mann mann, opgehalen hand
+déi d’hand op hält fra fra, frech opgehalen hand
+déi d’hand hieft gehuewen geste glécklech hand persoun persoun,
+deen d’hand hieft gehuewen hand geste mann mann,
+déi d’hand hieft fra fra, gehuewen hand geste
+
+
+
+entschëllegt entschëllegung geste sech vernäipend persoun verneigung
+entschëllegt entschëllegung gefalen geste mann sech vernäipende vernäipen
+entschëllegt entschëllegung fra gefalen geste sech vernäipend vernäipen
+déi sech d’hand widder de kapp schléit frust gesiicht hand persoun persoun, zweiwel
+deen sech d’hand widder de kapp schléit entsat frust mann mann, zweiwel
+déi sech d’hand widder de kapp schléit entsat fra fra, frust zweiwel
+déi d’schëlleren hieft ignoranz indifferenz persoun persoun, schëlleren hiewen zweiwel
+deen d’schëlleren hieft ignoranz indifferenz mann mann, schëlleren hiewen zweiwel
+déi d’schëlleren hieft fra fra, ignoranz indifferenz schëlleren hiewen zweiwel
+
+dokter gesondheet infirmier mann medeziner therapeut
+dokter fra gesondheet infirmière medezinerin therapeut
+
+absolvent diploméiert mann student
+absolventin diploméiert fra studentin
+
+enseignant mann professer schoulmeeschter
+enseignante fra professer schoulmeeschtesch
+
+geriicht justiz riichter wo
+fra riichterin wo
+
+bauer gäertner mann véiziichter
+bauerefra fra gäertnerin véiziichterin
+
+chef chefkach kach mann
+cheffin chefkächen fra kächen
+
+elektriker handwierker installateur mann mecanicien
+elektrikerin fra handwierkerin installatrice mecanicienne
+
+aarbechter fabrik industrie mann montage
+aarbechterin fabrik fra industrie montage
+
+architekt büro employé geschäft manager mann
+architektin büro employée fra geschäft managerin
+
+biolog chemiker ingenieur mann mathematiker physiker wëssenschaftler
+biolog chemikerin fra ingenieur mathematikerin physikerin wëssenschaftlerin
+
+coder entwéckler erfinder mann software techniker
+coderin entwécklerin erfinderin fra software technikerin
+
+entertainer mann rock sänger schauspiller star
+entertainerin fra rock sängerin schauspillerin star
+
+kënschtler mann palett
+fra kënschtlerin palett
+
+fliger mann pilot
+fliger fra pilotin
+
+astronaut mann rakéit
+astronautin fra rakéit
+
+mann pompjee pompjeeswon
+fra pompjee pompjeesfra pompjeeswon
+flick police polizist polizist(in)
+flick mann police polizist
+flick fra police polizistin
+detektiv detektiv(in) spioun
+detektiv mann spioun
+detektivin fra spiounin
+wiechter(in)
+mann wiechter
+fra wiechterin
+
+aarbechter bau bauaarbechter(in) mat helm hutt
+aarbechter bau bauaarbechter mann
+aarbechterin bau bauaarbechterin fra
+
+prënz
+fantasie mäerchen prinzessin
+persoun mat turban
+mann mat turban
+fra mat turban
+gua pi mao hutt mann mat chineseschem
+fra mat schleier hijab kappduch voile
+bräitchemann kostüm mann am
+
+
+braut mat schleier hochzäit
+
+
+schwanger fra
+
+
+bëbee broscht fleegen stëllend fra
+
+
+
+bëbee engel engelchen fantasie gesiicht mäerchen puppelchen
+chrëschtdag feier kleeschen papp
+chrëschtdag dem kleesche seng fra feier kleeschen mamm
+
+
+
+
+
+
+
+hex hexemeeschter zauberer zauberer(in)
+hexemeeschter zauberer
+hex
+fee oberon puck titania
+männlech fee oberon puck
+titania weiblech fee
+dracula ondout vampir
+dracula ondout vampirmann
+ondout vampirfra
+mierjonfra miermann mierpersoun
+miermann triton
+mierfra mierjongfra
+elf magesch
+elfemann magesch
+elfefra magesch
+djinn genie
+djinn geniemann
+djinn geniefra
+ondout zombie
+ondout zombie zombiemann
+ondout zombie zombiefra
+
+
+déi eng kappmassage kritt gesiicht massage persoun persoun, salon
+deen eng kappmassage kritt gesiicht mann mann, massage
+déi eng kappmassage kritt fra fra, gesiicht massage
+coiffer coupe déi d’hoer geschnidde kritt hoer persoun persoun, salon schéinheet schneiden
+coupe deen d’hoer geschnidde kritt hoer mann mann, schneiden
+coupe déi d’hoer geschnidde kritt fra fra, hoer schneiden
+spadséieren spadséierend persoun wanderen
+mann spadséieren spadséierende wanderen
+fra spadséieren spadséierend wanderen
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+lafen lafend persoun marathon
+course lafen lafende mann marathon
+course fra lafen lafend marathon
+
+
+
+
+danzend fra
+danzen danzende mann
+geschäft kostüm levitéierende man am mann
+dänzer feieren huesoueren party persoun mat
+dänzer feieren huesoueren männer mat party
+dänzerin feieren frae mat huesoueren fraen party
+dampbad persoun am sauna
+dampbad mann am sauna
+dampbad fra am sauna
+biergsteiger klëmmer(in)
+biergsteiger klëmmer
+biergsteiger klëmmerin
+fechten fechtend persoun fechter schwäert
+course coursepäerd jockey päerd päerdscourse
+schnéi ski skifuerer
+schnéi ski snowboard snowboarder
+ball golf golferspiller
+golf golfer mann
+fra golf golferin
+surfen surfer(in)
+mann surfen surfer
+fra surfen surferin
+boot rudderboot rudderend persoun
+boot mann rudderboot rudderende
+boot fra rudderboot rudderend
+schwammen schwëmmer(in)
+mann schwammen schwëmmer
+fra schwammen schwëmmerin
+ball mam dribbelend persoun
+ball mam dribbelende mann
+ball fra mam dribbelend
+gewiicht gewiichthiewer(in) hiewer
+gewiichthiewer mann
+fra gewiichthiewer gewiichthiewerin
+vëlo vëlofueren vëlosfuerer vëlosfuerer(in)
+mann vëlo vëlofueren vëlosfuerer
+fra vëlo vëlofueren vëlosfuerer vëlosfuererin
+bierg mountainbike mountainbikesfuerer(in) vëlo vëlofueren vëlosfuerer
+bierg mann mountainbike mountainbikesfuerer vëlo vëlofueren vëlosfuerer
+bierg fra mountainbike mountainbikesfuererin vëlo vëlofueren vëlosfuerer
+déi d’rad schléit persoun persoun, rad turnen
+deen d’rad schléit mann mann, rad turnen
+déi d’rad schléit fra fra, rad turnen
+catchen wrestler wrestling
+catchen männer wrestler
+catchen fraen wrestlerinnen
+polo waasser waasserballspiller(in)
+mann waasserball waasserballspiller
+fra waasserball waasserballspillerin
+ball handball handballspiller(in)
+handball handballspiller mann
+fra handball handballspillerin
+geschéck gläichgewiicht jongléieren jongléierend persoun multitasking
+jongléieren jongléierende mann multitasking
+fra jongléieren jongléierend multitasking
+meditatioun persoun a lotuspositioun yoga
+mann a lotuspositioun meditatioun yoga
+fra a lotuspositioun meditatioun yoga
+bidden buedbidden persoun an der
+hotel persoun am bett schlofen
+
+fra halen hand koppel zwou fraen an
+fra halen hand koppel mann a an
+halen hand koppel mann stärzeechen zwee männer an zwilling zwillingen
+koppel kuss
+kuss: fra, mann fra koppel kuss
+kuss: mann, mann koppel kuss
+kuss: fra, fra koppel kuss
+koppel léift verléift
+verléift koppel: fra, mann fra koppel léift
+verléift koppel: mann, mann koppel léift
+verléift koppel: fra, fra koppel léift
+famill: mann, fra, jong famill fra mann
+famill: mann, fra, meedchen famill fra mann
+famill: mann, fra, meedchen, jong famill fra mann meedchen
+famill: mann, fra, jong, jong famill fra mann
+famill: mann, fra, meedchen, meedchen famill fra mann
+famill: mann, jong famill mann
+famill: mann, meedchen famill mann
+famill: mann, meedchen, jong famill mann meedchen
+famill: mann, jong, jong famill mann
+famill: mann, meedchen, meedchen famill mann
+famill: fra, jong famill fra
+famill: fra, meedchen famill fra
+famill: fra, meedchen, jong famill fra meedchen
+famill: fra, jong, jong famill fra
+famill: fra, meedchen, meedchen famill fra
+famill: mann, jong famill mann
+famill: mann, jong, jong famill mann
+famill: mann, meedchen famill mann
+famill: mann, meedchen, jong famill mann meedchen
+famill: mann, meedchen, meedchen famill mann
+famill: fra, jong famill fra
+famill: fra, jong, jong famill fra
+famill: fra, meedchen famill fra
+famill: fra, meedchen, jong famill fra meedchen
+famill: fra, meedchen, meedchen famill fra
+gesiicht kapp schwätzen schwätzend schwätzende silhouette
+mënschlech silhouette büst
+büst mënschlech silhouetten silhouette
+
+famill
+
+
+
+
+foussofdréck foussofdrock kleeder ofdrock
+
+af afegesiicht gesiicht
+af
+gorilla
+
+gesiicht hausdéier hond hondsgesiicht
+hausdéier hond
+
+
+hond puddel
+gesiicht wollef wollefsgesiicht
+fuuss fuussgesiicht gesiicht
+
+gesiicht hausdéier kaz kazegesiicht
+hausdéier kaz
+
+gesiicht léif léifsgesiicht stärzeechen
+gesiicht tiger tigersgesiicht
+tiger
+leopard
+gesiicht päerd päerdsgesiicht
+
+
+course coursepäerd päerd reiden
+einhorn einhornsgesiicht gesiicht
+sträif zebra
+hirsch
+
+gesiicht kou kousgesiicht
+ochs stärzeechen stéier
+büffel waasser waasserbüffel
+kou
+gesiicht schwäin schwéngsgesiicht
+sau schwäin
+schwäin wëllschwäin
+gesiicht nues schwäin schwéngsnues
+männchen schof stärzeechen widder
+mudder mudderschof schof weibchen
+geess stärzeechen steebock
+bockel dromedar
+bockel kaméil zwee
+
+flecken giraff
+elefant
+
+nashorn
+
+gesiicht maus mausgesiicht
+maus
+rat
+gesiicht hamster hamstersgesiicht hausdéier
+gesiicht hausdéier hues huesgesiicht kanéngchen
+hausdéier hues kanéngchen
+kaweechelchen
+
+däreg kéiseker
+fliedermaus vampir
+bier bieregesiicht gesiicht
+
+bier koalabier
+gesiicht panda pandasgesiicht
+
+
+
+
+
+féiss ofdrock patt pattenofdréck
+schnuddelhong vugel
+hong vugel
+hunn vugel
+am ee bëbee hong jippelchen kleng vugel
+bëbee hong jippelchen vugel
+bëbee hong jippelche vu vir jippelchen vugel
+vugel
+pinguin vugel
+dauf fléien fridden vugel
+adler vugel
+int vugel
+
+eil klug vugel
+
+
+
+
+
+
+
+
+
+fräsch fräschegesiicht gesiicht
+krokodil
+deckelsmouk douseschildkröt schildkröt
+eidechs reptil
+ophiuchus schlaang schlaangenträger stärzeechen
+draach draachegesiicht gesiicht mäerchen
+draach mäerchen
+brachiosaurus brontosaurus dinosaurier diplodokus
+t-rex tyrannosaurus rex
+gesiicht sprëtzend sprëtzende wal
+wal
+delfin flipper
+
+
+fësch stärzeechen
+fësch tropesch tropesche
+fësch kugelfësch
+fësch hai
+tëntefësch
+muschel spiral spiralmuschel
+
+
+kriibs stärzeechen
+
+crevette iessen kleng mieresfruucht
+calamar iessen mollusk
+
+schleek
+insekt päiperlek schéin
+insekt kiewerlek
+insekt seejomes
+bei insekt
+
+himmelsdéierchen insekt kiewerlek
+cricket heesprénger
+
+insekt spann
+netz spann spannennetz
+skorpioun stärzeechen
+
+
+
+
+blumm blummebouquet
+bléi blumm kiischt kiischtebléi
+blumm wäiss
+
+planz rosett
+blumm rous
+verwielegt blumm
+blumm hibiskus
+blumm sonn sonneblumm
+blumm margréitchen
+blumm tulp
+
+jonk keimling
+
+bam dännebam
+bam falen laf lafbam
+bam palm
+kaktus planz
+hallem kär räis räishallem
+blat kräider
+kléi planz
+4 blat kléi véier véierbliederegt kléiblat
+ahorn ahornblat blat falend
+blat falend hierschtblat
+am wand fléiend blat blosen fléien
+
+
+champignon gëftpilz pilz
+
+drauf drauwen uebst
+meloun uebst
+uebst waassermeloun
+mandarine orange uebst
+uebst zitroun zitrusfriicht
+
+banann uebst
+ananas uebst
+
+apel rouden rout uebst
+apel gréng gréngen uebst
+bir (fruucht) uebst
+piisch uebst
+kiischt kiischten uebst
+äerdbier bier uebst
+
+iessen kiwi uebst
+geméis tomat uebst
+
+kokosnoss palm piña colada
+avocado fruucht iessen
+aubergine geméis
+geméis gromper iessen
+geméis iessen wuerzel
+kolben labyrinth mais
+peperoni schaarf
+
+geméis iessen kornischong
+
+brokkoli wëlle kabes
+
+
+geméis iessen kakuett noss
+
+käscht planz
+
+
+
+
+brout
+brout croissant franséisch iessen
+baguette brout franséisch iessen
+
+bretzel gedréit
+
+crêpe iessen paangech paangecher pancake
+
+kéis stéck
+fleesch fleeschschank schank
+been poulet pouletssträmpel schank stämpel
+bifdeck hämmelskotlett kotlett schwéngskotlett stéck fleesch
+fleesch iessen speck
+burger hamburger
+fritten
+kéis pizza stéck
+frankfurter hot dog hotdog wurscht
+brout sandwich
+mexikanesch taco
+burrito mexikanesch wrap
+
+falafel flaacht brout gefëllt gyros iessen kebab
+
+ee iessen
+broden ee pan mat spigelee
+flaach iessen kasseroll mat paella pan
+eintopf kasseroll plat an enger
+
+boll mat läffel frühstück kaffi müsli
+gréng zalot iessen
+popcorn
+
+
+béchs iessen an der
+bento bento-box box këscht
+kichelchen räis räiskichelcher
+ball japanesch räis räisball
+gekacht gekachte räis
+curry mat räis
+dämpend nuddelen ramen schossel mat
+pasta spagetti
+gebroden gromper séiss séissgromper
+broschett kebab mieresfriichten oden
+sushi
+crevette frittéiert scampi scampi-tempura tempura
+fësch gerullt gerullte fëschkichelchen kichelchen kuch
+
+brochett dango dessert japanesch séiss
+empanada gyoza jiaozi pierogi ravioli
+gléckskichelchen prophezeiung
+austerkëscht takeout-këscht
+äis crème dessert glace séiss softice
+dessert glace séiss waasser waasserglace
+äis dessert glace séiss
+dessert donut séiss
+dessert kichelchen séiss
+dessert feier gebäck gebuertsdag gebuertsdagskuch kuch séiss
+stéck kuch dessert gebäck séiss
+
+fëllung gebäck taart
+dessert schokela séiss tablett schockela
+dessert kamell séiss
+dessert kamell lutsch séiss
+dessert pudding séiss
+glas hunneg hunnegglas séiss
+biberon drénken fläsch mëllech puppelchen
+glas mëllech gedrénks
+dämpend drénken gedrénks kaffi téi waarm waarmt
+
+drénken gedrénks taass ouni hänk téi téitaass
+bar drénken fläsch gedrénks sake taass
+bar drénken fläsch mat knallendem stopp knallend
+bar drénken gedrénks glas wäiglas wäin
+bar cocktail cocktailglas gedrénks glas
+bar exotesch exotescht gedrénks
+bar béier gedrénks klensch
+bar béier gedrénks klensch prosten prostend béierklenschen
+feieren gedrénks glas prosten prostend glieser
+alkohol glas shot whisky whiskyglas
+
+glas mat stréihallem jus softdrink
+
+
+
+
+asiatesch béngelen hashi
+forschett a messer mat teller kachend
+forschett a messer kachend
+geschir läffel
+kachen kichemesser kichen messer utensil waff
+
+amphore gedrénks kachend krou stärzeechen utensil waassermann waff
+äerd afrika europa globus (zentréiert op an afrika) welt
+äerd globus (zentréiert op nord-/südamerika) nordamerika südamerika welt
+äerd asien australien globus (zentréiert op an australien) welt
+äerd globus meridian meridianglobus welt
+kaart welt weltkaart
+japan kaart vu
+
+bierg kal mat schnéi bedeckte
+bierg
+
+bierg eruptioun vulkan
+bierg fuji mount
+camping
+plage mat sonneprabbeli prabbeli
+wüst
+insel wüst wüsteninsel
+nationalpark park
+stadion
+klassesch klassescht gebai
+aarbechten kran stroossebarrière
+
+
+
+
+haiser
+eidel eidelt haus
+doheem haus
+doheem gaart haus mat
+bürosgebai gebai
+japanesch japanesche postbüro post
+europäesch post postbüro
+dokter medezin spidol
+bank gebai
+gebai hotel
+hotel léift love
+geschäft supermarché
+gebai schoul
+akafszenter geschäft
+fabrik gebai
+japanesch japanescht schlass
+europäesch schlass
+hochzäit kapell romanz
+tokyo tower tuerm
+fräiheet fräiheetsstatu statu
+chrëschtlech kierch kräiz relioun
+islam moschee moslem relioun
+
+jiddesch judd relioun synagog tempel
+relioun schräin shinto shinto-schräin
+islam kaaba moslem relioun
+sprangbuer
+camping zelt
+niwwel niwweleg
+himmel nuecht stär stärenhimmel
+stad stadlandschaft
+bierg moien sonn sonnenopgang an de bierger
+moien sonn sonnenopgang
+dämmerung landschaft owend sonn sonnenënnergang stad an der
+dämmerung sonn sonnenënnergang
+bréck nuets nuecht
+waarm quellen dämpend
+karussell karussellpäerdchen päerdchen
+
+fouer fräizäitpark rad riserad
+achterbahn fräizäitpark
+coiffer coifferssail coupe sail
+zelt zirkus zirkuszelt
+damp eisebunn lokomotiv motor zuch
+eisebunn elektresch tram trolleybus waggon zuch zuchwaggon
+eisebunn schnellzuch shinkansen vitess zuch
+eisebunn fliger schnellzuch mat fligernues shinkansen vitess zuch
+eisebunn zuch
+metro u-bahn
+eisebunn stadbunn
+eisebunn haltestell zuch
+tram trolleybus
+gefier monorail
+bierg biergzuch eisebunn waggon
+tram tramwaggon trolleybus waggon
+bus gefier
+bus entgéintkommend entgéintkommende
+bus tram trolley trolleybus
+bus minibus
+ambulanz gefier
+camion feier motor pompjeeswon
+auto patrull police policeauto
+auto entgéintkommend entgéintkommende policeauto police
+gefier taxi
+entgéintkommend entgéintkommenden taxi
+auto automobil
+auto automobil entgéintkommend entgéintkommenden
+fräizäit sportswon suv
+
+liwwerung liwwerwon won
+camion sattelschlepper schlepper semi
+gefier trakter
+auto course courseauto
+course motorrad
+motor scooter
+
+
+
+vëlo
+stoussen trottinette
+
+
+arrêt bus bushaltestell
+autobunn schnellstrooss strooss
+eisebunn schinnen zuch
+faass ueleg uelegfaass
+bensin pompel statioun tankstell
+
+auto dréiend gyrophar luucht police signal
+horizontal rout luucht verkéier zeechen
+luucht verkéier vertikal rout zeechen
+aachteckeg schëld stopp stoppschëld
+barrière stroossebarrière
+anker handwierksgeschir schëff
+
+boot mier resort segelboot yacht
+boot kanu
+boot schnellboot
+passagéier passagéierschëff schëff
+boot fähr passagéier
+boot motorboot
+boot passagéier schëff
+fliger
+fliger klenge
+check-in depart departen fliger fligersdepart
+arrivéeeën fliger fligersarrivée landend ukommend
+
+sëtz sëtzplaz
+gefier helikopter
+bunn schwiefbunn schwiewen
+bierg biergseelbunn gondel kabel seelbunn
+bunn gondel kabel loft loftseelbunn seel tram waggon
+satellit weltall
+rakéit weltall
+ufo
+hotel hotelpage hotelpageschell schell
+
+auer sand sandauer zäit
+auer sand sandauer mat lafendem zäit
+auer
+auer wecker
+auer stoppauer
+auer timer
+auer kamäinauer
+zwielef auer 00 12 12:00 auerzäit
+hallwer eng 12 12:30 30 auer drësseg zwielef
+eng auer 00 1 1:00 auerzäit
+hallwer zwou 1 1:30 30 auer drësseg eng
+zwou auer 00 2 2:00 auerzäit
+hallwer dräi 2 2:30 30 auer drësseg zwou
+dräi auer 00 3 3:00 auerzäit
+hallwer véier 3 3:30 30 auer dräi drësseg
+véier auer 00 4 4:00 auerzäit
+hallwer fënnef 30 4 4:30 auer drësseg véier
+fënnef auer 00 5 5:00 auerzäit
+hallwer sechs 30 5 5:30 auer drësseg fënnef
+sechs auer 00 6 6:00 auerzäit
+hallwer siwen 30 6 6:30 auer drësseg sechs
+siwen auer 00 7 7:00 auerzäit
+hallwer aacht 30 7 7:30 auer drësseg siwen
+aacht auer 00 8 8:00 auerzäit
+hallwer néng 30 8 8:30 aacht auer drësseg
+néng auer 00 9 9:00 auerzäit
+hallwer zéng 30 9 9:30 auer drësseg néng
+zéng auer 00 10 10:00 auerzäit
+hallwer eelef 10 10:30 30 auer drësseg zéng
+eelef auer 00 11 11:00 auerzäit
+hallwer zwielef 11 11:30 30 auer drësseg eelef
+däischter mound neimound
+éischte véierel mound séchelmound am
+hallef mound véierel zouhuelenden hallefmound
+mound séchelmound am zweete véierel
+mound voll vollmound
+drëtte véierel mound séchelmound am
+hallef mound ofhuelenden hallefmound véierel
+leschte véierel mound séchelmound am
+mound moundséchel séchel
+gesiicht mound neimoundgesiicht
+gesiicht hallef mound véierel zouhuelenden hallefmoundgesiicht
+gesiicht hallef mound ofhuelenden hallefmoundgesiicht véierel
+thermometer wieder
+hell sonn sonneg stralen
+gesiicht hell mound voll vollmoundgesiicht
+gesiicht hell sonn sonnegesiicht
+
+mëttelgrousse wäisse stär
+blénkeg blénken glënnerend liichtend liichtende stär
+falend stär stäreschnäiz
+mëllechstrooss weltall
+wieder wollek
+sonn hannert wolleken wollek
+donnerwieder reen wollek mat blëtz a
+sonn hannert kleng wolleken wollek
+sonn hannert grouss wolleken wollek
+reen sonn hannert reewollek wollek
+reen wollek mat
+kal schnéi wollek mat
+blëtz wollek mat
+tornado wirbelwand wollek
+niwwel wollek
+blosen gesiicht wand wandgesiicht wollek
+schwindel taifun twister zyklon
+reebou reen
+kleedung prabbeli reen zoue
+kleedung prabbeli reen
+drëps kleedung prabbeli mat reendrëpsen reen
+prabbeli um buedem reen sonn
+blëtz elektresch gefor héichspannung spannung stroum
+kal schnéi schnéiflack
+kal schnéi schnéimännchen
+kal schnéi schnéimännchen ouni
+komet weltall
+feier flam handwierksgeschir
+comic drëps drëpschen kal schweess
+ozean waasser waasserwell well
+feier halloween halloweenkürbis kürbis lampion
+bam chrëschtbeemchen chrëschtdag feier
+feier freedefeier
+feier fonken freedefeier späizmännchen
+
+fonkelend stären fonken stär
+ballon feier
+feier iwwerraschung party pochette pochette-surprise surprise
+ball feier konfetti konfettiball
+bam banner feier japanesch tanabata-bam
+bambus dänn dännendekoratioun feier japanesch
+feier festival japanesch poppen popp
+fändel feier kaarp koi-kaarpe-fändelen
+feier klack klackespill wand wandspill
+feier mound moundbetruechtungszeremonie zeremonie
+
+band feier
+agepak feier geschenk kaddo këscht
+band commemoratioun commemoratiounsband erënnerung feier
+billjee entrée entréesticket ticket
+billjee entrée
+feier medail militär militärmedail
+coupe präis
+medail sportsmedail
+éischt plaz gold goldmedail medail
+medail sëlwer sëlwermedail zweet plaz
+bronze bronzemedail drëtt plaz medail
+ball fussball
+ball baseball
+
+ball basketball kuerf reef
+kugel spill volleyball
+american football amerikanesch ball fussball
+ball fussball rugby
+ball rackett tennis
+
+bowling kugel spill
+ball cricketmatch match schléier spill
+ball feld feldhockey hockey match schléier spill
+äis äishockey hockey match puck schléier spill
+
+ball dëschtennis match pingpong rackett schléier spill
+badminton fiederball match rackett spill volant
+boxen boxhändchen händchen
+judo kampfsport kampfsportstenue karate taekwondo tenue
+goal goalnetz netz
+golf golflach mat fändel lach
+äis schlittschong
+aangel fësch fëscheraangel
+
+lafen laftricot schärp sport tricot
+schnéi ski skier
+schlitt
+curling-steen spill steen
+an d’mëtt getraff dart match mëtt spill treffen volltreffer zilscheif
+
+
+pistoul revolver utensil waff
+8 8-ball aacht billardkugel billiard kugel spill
+fantasie kristall kristallkugel kugel mäerchen utensil zukunft
+
+controller manette spill videospill
+joystick spill videospill
+automat spill spillautomat
+spill spillwierfel wierfel wierfelen
+
+
+
+
+
+kaart schëppen spill
+häerzer kaart spill
+kaart rauten spill
+kaart kräizer spill
+
+jocker joker kaart spill
+mahjong rouden draach (mahjong) rout spill
+blumm japanesch kaart spill spillen spillkaarte mat blummen
+duerstellend konscht mask theater
+agerummt bild konscht musée rumm tableau
+bild faarfpalett konscht musée palett tableau
+
+
+
+
+a brëll kleedung
+a brëll däischter sonnebrëll
+
+
+
+kleedung krawatt
+hiem kleedung t-shirt
+box jeans kleedung
+hals schal
+hand händchen
+jackett mantel
+collant strëmp
+kleedung rack
+kimono kleedung
+
+
+
+
+bikini kleedung schwammen
+fra fraekleedung kleedung
+
+geld kleedung portmonni suen
+kleedung portmonni posch
+clutch kleedung posch
+akafen akafstuten hotel shopping tut
+posch schoul schoulsak
+
+kleedung mann männerschong schong
+kleedung lafschong schong sport turnschlappen
+
+
+fra kleedung schong tallek tallekeschong
+fra fraesandal kleedung sandal schong
+
+fra fraestiwwel kleedung schong stiwwel
+
+kinnek kinnigin kleedung kroun
+fra fraenhutt hutt kleedung
+héich hutt kleedung zilinder
+diplomiwwerreechung diplomiwwerreechungshutt feier hutt kap kleedung
+baseballkap kap mat bild
+
+gesiicht hëllef helm hutt kräiz rettungsdéngscht
+gebiet ketten kleedung kranz pärelen relioun rousekranz
+kosmetik lëppestëft schmink
+diamant rank
+diamant juwel steen
+keen toun lautlos lautsprecher op roueg
+lautsprecher op lues agestallt
+lautsprecher op mëttel agestallt
+haart lautsprecher op agestallt
+ëffentlech adress haart lautsprecher
+megafon ufeierend
+post posttroter troter
+klack schell
+duerchgestrach duerchgestrache klack keen toun lautlos neen net roueg verbueden
+musek partitioun
+musek museksnout nout
+musek museksnouten nout nouten
+mikro musek studio studiosmikro
+musek niveau reegler
+knäppercher musek steierung steierungsknäppercher
+karaoke mikro
+kopfhörer
+radio video
+instrument musek sax saxofon
+instrument musek trompett
+
+
+gittar instrument musek
+instrument keyboard musek piano
+gei instrument musek
+
+bengelen musek trommel
+
+
+
+
+funk handy mobil telefon
+empfänken feil funk handy mat mobil telefon uruff
+telefon
+hörer telefon telefonshörer
+pager
+fax
+batterie
+
+elektresch stecker stroum
+computer laptop pc perséinlech
+computer desktop desktopcomputer
+computer drécker
+computer tastatur
+computer computermaus
+computer trackball
+computer disk minidisk optesch
+computer disk diskett
+cd computer disk optesch
+blu-ray computer disk dvd optesch
+
+film kamera kino
+film filmklappen kino klappen
+film filmprojekter kino projekter video
+film filmklapp klapp
+fernseh tv video
+fotoapparat video
+blëtz flash fotoapparat mat kamera video
+kamera video videokamera
+kassett vhs video videokassett
+glas lupp no lénks geriicht sichen utensil
+glas lupp no riets geriicht sichen utensil
+käerz luucht
+bir comic elektresch iddi liicht luucht
+apparat elektresch luucht täsch täscheluucht
+bar lampion lanter luucht roude rout
+
+buch deckel dekoréiert dekoréierten notizblock
+buch zou zouent
+buch oppen oppent
+buch gréng gréngt
+blo blot buch
+buch orange oranget
+bicher buch
+notizblock
+haaptbuch notizblock
+dokument kréngel opgerullt opgerullte säit
+pabeier schrëftrullo
+bedréckt säit dokument
+neiegkeeten pabeier zeitung
+gerullt neiegkeeten opgerullt zeitung pabeier
+lieszeechen lieszeechestickeren markéierung stickeren zeechen
+lieszeechen zeechen
+etikett
+
+dollar geld geldsak sak suen
+
+bank geld geldschäin rechnung schäin suen währung yen
+bank dollar geld geldschäin rechnung schäin suen währung
+bank euro geld geldschäin rechnung schäin suen währung
+bank geld geldschäin pound rechnung schäin suen währung
+bank dollar fléien flilleken geld geldschäin geldschäiner mat rechnung schäin suen
+bank geld kaart kredit kreditkaart suen
+
+bank cours diagramm geld maart marché steierung steigen steigend steigende coursdiagramm mat yen suen tendenz währung
+bréif e-mail enveloppe
+bréif e-mail post
+antreffend antreffende bréif e-mail emailen empfänken enveloppe post
+bréif e-mail emailen enveloppe mat feil erausgoend no ënnen post schécken
+boîte bréif erausgoend fach fir post schécken
+boîte bréif empfänken fach fir erakommend post inbox
+këscht pak
+bréifboîte bréifkëscht post zou zoue mat fändel no uewen
+bréifboîte bréifkëscht no ënnen post zou zoue mat fändel
+bréifboîte bréifkëscht oppe mat fändel no uewen oppen post
+bréifboîte bréifkëscht no ënnen oppe mat fändel oppen post
+bréifboîte bréifkëscht post
+këscht urn mat stëmmziedel
+bläistëft
+bic fieder schwaarz spëtz
+bic füllfieder
+bic
+molen pinsel
+faarf
+bläistëft memo
+aktekoffer
+dossier fichier fichiersdossier
+dossier fichier oppen oppene fichiersdossier
+index intercalairen kaart
+datum kalenner
+kalenner ofräisskalenner
+block notiz réngelcher réngelchersnotizblock
+block kalenner réngelcher réngelcherskalenner
+index indexkaart kaart rolodex
+diagramm grafik steigend steigenden steigerung tendenz
+diagramm grafik senkend senkenden tendenz
+balken balkendiagramm diagramm grafik
+notizbriet
+punaise
+punaise ronn
+bürosklamer
+bürosklamer verbonne bürosklameren verbonnen
+lineal riicht
+dräieck lineal zeechen zeechendräieck
+handwierksgeschir schéier schneiden
+fichier fichierskëscht kaart këscht
+fichier fichiersschaf klasséieren schaf
+dreckskëscht
+zou zouent schlass
+entspären oppen oppent schlass zou
+bic fieder privat schlass tënt zou zouent mat
+schlass schlëssel sécher zou zouent mat
+passwuert schlass schlëssel
+al ale schlëssel hiwäis schlass
+handwierksgeschir hummer
+
+grouf handwierksgeschir piosch
+handwierksgeschir hummer a piosch
+handwierksgeschir hummer a schrauweschlëssel schrauwenzéier
+dolch messer waff
+gekräizt schwäerter waff
+bomm comic
+
+bou mat feiler bouschéissen bouschéisser feil schütze stärzeechen utensil waff
+schëld waff
+
+handwierksgeschir schrauwenzéier schrauweschlëssel
+
+handwierksgeschir mudder a schrauf
+handwierksgeschir zännrad
+handwierksgeschir kompresser schraufstack
+apparat gewiicht gläichgewiicht justiz riichter stärzeechen wo
+
+glidd
+
+ketten
+
+
+
+
+
+alembique chimie handwierksgeschir
+
+
+
+apparat mikroskop wëssenschaft
+apparat teleskop wëssenschaft
+antenn satellitt satellittenantenn teller
+dokter krank medezin nol sprëtz utensil
+
+dokter krank medezin pëll
+
+
+
+
+dier
+
+
+
+bett hotel schlofen
+couche a luucht hotel
+
+toilett
+
+dusch waasser
+bidden buedbidden
+
+
+
+
+
+
+
+
+
+
+
+
+
+akafen akafsweenchen shopping weenchen
+fëmmen zigarett
+doud sarg
+
+äschen begriefnis doud urn
+
+
+gesiicht moai-statu moyai statu
+
+
+atm bancomat bank ophiewen
+dreck poubelle poubelleszeechen
+drénkbar drénken drénkwaasser waasser
+rollstullzeechen zougank
+mann männer männertoilett toilett wc
+fra fraen fraentoilett toilett wc
+toilett toiletten wc
+bëbee bëbeeszeechen wéckelen
+toilett toiletten waasser wc wc-zeechen
+kontroll pass passkontroll
+douane
+ausgab gepäck gepäckausgab
+casier gepäck gepäckschléissfach schléissfach
+warnung
+eriwwergoen foussgänger kand opgepasst kanner verkéier
+keen accès neen net verbueden verkéier
+accès keen neen verbueden
+keng vëloen neen net vëlo verbueden
+fëmme verbueden fëmmen neen net
+keng poubelle neen net verbueden
+keen drénkwaasser net drénkbar waasser
+foussgänger verbueden neen net
+funk handy handye verbueden keen mobil neen net telefon
+18 altersbeschränkung ënner uechzéng joer verbueden neen net
+radioaktiv zeechen
+ëmweltgefor zeechen
+feil no uewen himmelsrichtung norden richtung
+feil no uewen a riets himmelsrichtung nordosten richtung
+feil no riets himmelsrichtung osten richtung
+feil no ënnen a riets himmelsrichtung richtung südosten
+feil no ënnen himmelsrichtung richtung süden
+feil no ënnen a lénks himmelsrichtung richtung südwesten
+feil no lénks himmelsrichtung richtung westen
+feil no uewen a lénks himmelsrichtung nordwesten richtung
+feil no uewen an ënnen feiler
+feil no lénks a riets feiler
+feiler rietsfeil mat lénkskéier
+feiler lénksfeil mat rietskéier
+feiler rietsfeil mat kéier no uewen
+feil no ënnen rietsfeil mat kéier
+an zärerichtung feil opzéien vertikal feiler
+a géigegesat richtung counterclockwise feil géint zärerichtung vertikal feiler
+feil zeréck zeréck-feil
+enn enn-feil feil
+feil markéierung un un!-feil
+feil geschwënn geschwënn-feil
+feil no uewen top top-feil
+gotteshaus relioun veréierung
+atheist atom atomzeechen
+hindu om relioun
+david davidstär jiddesch judd relioun stär
+buddhist dharma dharma-rad rad relioun
+relioun tao taoist yang yin yin-yang
+chrëschtlech kräiz latäinescht relioun
+chrëschtlech kräiz orthodoxt relioun
+islam moslem relioun stär an hallefmound
+fridden friddenszeechen
+käerzestänner menorah relioun
+gléck sechszackege stär mat punkt an der mëtt
+
+stärzeechen widder (stärzeechen)
+ochs stärzeechen stéier
+stärzeechen zwilling
+kriibs (stärzeechen) stärzeechen
+léif stärzeechen
+jongfra stärzeechen
+geriicht justiz stärzeechen wo (stärzeechen)
+skorpioun (stärzeechen) stärzeechen
+bouschéisser schütze stärzeechen
+gees stärzeechen steebock
+stärzeechen träger waasser waassermann
+fësch (stärzeechen) stärzeechen
+schlaang schlaangenträger (ophiuchus) stärzeechen träger
+feil gekräizt zoufallslecture-knäppchen
+an zärerichtung feil widderhuelen widderhuelknäppchen
+an zärerichtung eemol feil widderhuelknäppche fir ee lidd
+dräieck feil ofspillen ofspillknäppchen riets
+duebel feil schnell schnellvirlafknäppchen virlaf
+dräieck feil knäppche „nächst lidd“ nächst kapitel lidd
+dräieck feil ofspill- oder pausknäppchen ofspillen pausen riets
+dräieck feil lénks récklaf récklafknäppchen
+duebel feil récklaf schnellrécklafknäppchen
+dräieck feil knäppchen „lescht lidd“ viregt kapitel lidd
+feil knäppchen „no uewen“ rout
+duebel feil knäppchen „séier no uewen“
+feil knäppchen „no ënnen“ no ënnen rout
+duebel feil knäppchen „séier no ënnen“ ënnen
+duebel paus pausknäppchen stréch vertikal
+quadrat stop stoppknäppchen
+krees ophuelen opnamknäppchen
+auswerfen auswerfknäppchen
+film kamera kino
+dimmen dimmerknäppchen hellegkeet niddereg
+hell hellegkeet ophellknäppchen
+balken empfang empfangbalken funk handy mobil signal telefon
+
+funk handy mobil modus telefon vibratioun vibratiounsmodus
+handy aus funk mobil telefon
+fra weiblecht zeechen
+mann männlecht zeechen
+
+fettgedrécktent multiplikatiounszeechen multiplikatioun multiplizéieren ofbriechen x
+fettgedrécktent pluszeechen mathematik plus
+fettgedrécktent minuszeechen mathematik minus
+divisioun fettgedrécktent divisiounszeechen mathematik
+
+
+ausruff duebelt ausruffzeechen interpunktioun zeechen
+ausruff ausrufffragezeechen fragezeechen fro interpunktioun zeechen
+fragezeechen fro interpunktioun zeechen
+fro interpunktioun kontur wäisst fragezeechen zeechen
+ausruff interpunktioun kontur wäisst ausruffzeechen zeechen
+ausruff ausruffzeechen interpunktioun zeechen
+gewellt gewellte stréch interpunktioun
+bank geld suen währung wiesselcours
+déckt dollarzeechen dollar geld suen währung
+asklepios medezin medezinescht symbol personal
+recycling-zeechen recyléieren
+lilie
+anker dräizack handwierksgeschir ofzeechen schëff
+numm nummschëld schëld
+blat giel gréng japanesch ufänger ufängerzeechen (japan) wopen
+groussen décke krees o
+fettgedréckte wäisse kreepchen krop
+këscht kreepchen krop urn mat
+fettgedréckte kreepchen krop
+kräizzeechen multiplikatioun multiplizéieren ofbriechen x zeechen
+quadrat x-knäppchen zeechen
+kréngel schleef
+duebel schleef kréngel
+deelen deelzeechen zeechen
+aachtzackege stärchen asterisk
+aachtzackege stär
+fonken
+copyright
+agedroen
+markenzeechen tm trademark zeechen
+
+
+
+0 keycap null
+1 eent keycap
+2 keycap zwee
+3 dräi keycap
+4 keycap véier
+5 fënnef keycap
+6 keycap sechs
+7 keycap siwen
+8 aacht keycap
+9 keycap néng
+
+abcd buschtawen eingab grouss groussbuschtawen (latäin) latäin
+abcd buschtawen eingab kleng klengbuschtawen (latäin) latäin
+1234 eingab zuelen zueleneingab
+〒♪&% eingab symbolereingab
+abc alphabet buschtawen buschtaweneingab (latäin) eingab latäin
+a a-knäppchen (bluttgrupp) bluttgrupp
+ab ab-knäppchen (bluttgrupp) bluttgrupp
+b b-knäppchen (bluttgrupp) bluttgrupp
+cl cl-knäppchen
+cool cool-knäppchen
+fräi fräi-knäppchen
+i informatioun
+id id-knäppchen identitéit
+agekreesten m krees
+nei nei-knäppchen
+ng ng-knäppchen
+bluttgrupp o o-knäppchen (bluttgrupp)
+ok ok-knäppchen
+p-knäppchen parking
+hëllef sos sos-knäppchen
+no uewen up!-knäppchen zeechen
+versus vs vs-knäppchen
+’hei’ japanesch japanesche knäppchen katakana ココ
+’serviceännerung’ japanesch japanesche knäppchen katakana サ
+’mountleche betrag’ ideograf japanesch japanesche knäppchen 月
+’net gratis’ ideograf japanesch japanesche knäppchen 有
+’reservéiert’ ideograf japanesch japanesche knäppchen 指
+’schnäppchen’ ideograf japanesch japanesche knäppchen 得
+’rabatt’ ideograf japanesch japanesche knäppchen 割
+’gratis’ ideograf japanesch japanesche knäppchen 無
+’verbueden’ ideograf japanesch japanesche knäppchen 禁
+’acceptabel’ ideograf japanesch japanesche knäppchen 可
+’applikatioun’ ideograf japanesch japanesche knäppchen 申
+’ofkommes’ ideograf japanesch japanesche knäppchen 合
+’fräi’ ideograf japanesch japanesche knäppchen 空
+’gléckwënsch’ ideograf japanesch japanesche knäppchen 祝
+’geheimnis’ ideograf japanesch japanesche knäppchen 秘
+’op fir geschäfter’ ideograf japanesch japanesche knäppchen 営
+’net fräi’ ideograf japanesch japanesche knäppchen 満
+geometresch krees roude rout
+
+
+
+blo bloe krees geometresch
+
+
+geometresch krees schwaarze
+geometresch krees wäisse
+
+
+
+
+
+
+
+geometresch quadrat schwaarze grousse
+geometresch quadrat wäisse grousse
+geometresch mëttelgrousse schwaarze quadrat
+geometresch mëttelgrousse wäisse quadrat
+geometresch quadrat schwaarze mëttelklenge
+geometresch quadrat wäisse mëttelklenge
+geometresch klenge schwaarze quadrat
+geometresch klenge wäisse quadrat
+geometresch grouss orange raut
+blo geometresch grouss raut
+geometresch kleng orange raut
+blo geometresch kleng raut
+geometresch rouden dräieck mat der spëtzt no uewen rout
+geometresch no ënnen rouden dräieck mat der spëtzt rout
+comic geometresch raut mat engem punkt an der mëtt rout
+geometresch knäppchen optiounen optiounsknäppchen
+geometresch knäppchen kontur quadrat wäisse véiereckege
+geometresch knäppchen quadrat schwaarze véiereckege
+course karéiert karéierte fändel
+dräieckege fändel post
+feier gekräizt fändelen japanesch kräiz
+schwaarze fändel wénkend
+wäisse fändel wénkend
+reebou reeboufändel
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

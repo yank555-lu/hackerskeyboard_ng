@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Key icon, drawn at the size and place of the old 51x68 hdpi PNG so it stays sharp on
+     every screen. Path: Material Design Icons "keyboard-tab" (Apache License 2.0). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="34dp"
+    android:height="45.333dp"
+    android:viewportWidth="34"
+    android:viewportHeight="45.333">
+    <group
+        android:translateX="-0.825"
+        android:translateY="4.429"
+        android:scaleX="1.492"
+        android:scaleY="1.492">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M20,18H22V6H20M11.59,7.41L15.17,11H1V13H15.17L11.59,16.58L13,18L19,12L13,6L11.59,7.41Z" />
+    </group>
+</vector>
