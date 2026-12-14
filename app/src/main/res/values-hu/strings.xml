@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Előnézet időtartama</string>
     <string name="title_long_press_duration">Hosszú nyomás időtartama</string>
     <string name="title_render_mode">Rajzolási mód</string>
-    <string name="render_mode_unavailable">(ezen az eszközön nem módosítható)</string>
     <string-array name="render_mode_entries">
-        <item>Közvetlen rajzolás (memóriát takarít meg)</item>
-        <item>Szoftveres puffer (alapértelmezett)</item>
-        <item>Hardveres gyorsítás (kísérleti)</item>
+        <item>Hardveres (GPU, leggyorsabb)</item>
+        <item>Szoftveres (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Kézmozdulatok és billentyűműveletek</string>
     <string name="pref_screen_actions_title_summary">Műveletek csúsztatáshoz és fizikai gombokhoz</string>

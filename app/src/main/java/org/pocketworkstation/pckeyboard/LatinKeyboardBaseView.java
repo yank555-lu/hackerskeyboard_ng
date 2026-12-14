@@ -53,8 +53,6 @@ import android.view.ViewGroup.LayoutParams;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -274,14 +272,36 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     private final Rect mClipRegion = new Rect(0, 0, 0, 0);
     private int mViewWidth;
     private int mSideInsetLeft = 0;
-    // This map caches key label text height in pixel as value and key label text size as map key.
-    private final HashMap<Integer, Integer> mTextHeightCache = new HashMap<Integer, Integer>();
+    // Key label text height in pixels, per font and text size (the label, small label and
+    // hint fonts differ, so the size alone isn't enough).
+    private final HashMap<Long, Integer> mTextHeightCache = new HashMap<Long, Integer>();
+    // Label sizes depend only on the key sizes, so they are worked out once per keyboard
+    // (see computeLabelSizes) instead of on every redraw.
+    private boolean mLabelSizesValid = false;
+    // Colour filters for recoloured symbols; the theme colours don't change, so made once.
+    private PorterDuffColorFilter mIconColorFilter;
+    private PorterDuffColorFilter mShadowColorFilter;
+    // Shadows of recoloured icons, drawn once per icon and size and then reused.
+    private final HashMap<Drawable, IconShadow> mIconShadows = new HashMap<Drawable, IconShadow>();
+
+    private static final class IconShadow {
+        final Bitmap bitmap;
+        final int width, height, offsetX, offsetY;
+
+        IconShadow(Bitmap bitmap, int width, int height, int offsetX, int offsetY) {
+            this.bitmap = bitmap;
+            this.width = width;
+            this.height = height;
+            this.offsetX = offsetX;
+            this.offsetY = offsetY;
+        }
+    }
     // Distance from horizontal center of the key, proportional to key label text height.
     private final float KEY_LABEL_VERTICAL_ADJUSTMENT_FACTOR = 0.55f;
     private final float KEY_LABEL_ALTHINT_HORIZONTAL_ADJUSTMENT_FACTOR = 0.70f;
     private final String KEY_LABEL_HEIGHT_REFERENCE_CHAR = "H";
-    /* package */ static Method sSetRenderMode;
-    private static int sPrevRenderMode = -1;
+    // The drawing method last applied to this view (see setRenderMode).
+    private int mRenderMode = -1;
 
     private static final float[] INVERTING_MATRIX = {
             -1.f, 0, 0, 0, 255, // Red
@@ -445,38 +465,19 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         }
     }
 
-    static {
-        initCompatibility();
-    }
-    
-    static void initCompatibility() {
-        try {
-            sSetRenderMode = View.class.getMethod("setLayerType", int.class, Paint.class);
-            Log.i(TAG, "setRenderMode is supported");
-        } catch (SecurityException e) {
-            Log.w(TAG, "unexpected SecurityException", e);
-        } catch (NoSuchMethodException e) {
-            // ignore, not supported by API level pre-Honeycomb
-            Log.i(TAG, "ignoring render mode, not supported");
+    /**
+     * Applies the "Drawing method" setting to this view: 1 = software (drawn by the CPU
+     * into a bitmap), anything else = hardware (drawn by the GPU). Each view remembers its
+     * own mode, so new views (theme change, long-press popups) get it too.
+     */
+    private void setRenderMode(int mode) {
+        int layerType = mode == LAYER_TYPE_SOFTWARE ? LAYER_TYPE_SOFTWARE : LAYER_TYPE_NONE;
+        if (layerType != mRenderMode) {
+            setLayerType(layerType, null);
+            mRenderMode = layerType;
         }
     }
-    
-    private void setRenderModeIfPossible(int mode) {
-        if (sSetRenderMode != null && mode != sPrevRenderMode) {
-            try {
-                sSetRenderMode.invoke(this, mode, null);
-                sPrevRenderMode = mode;
-                Log.i(TAG, "render mode set to " + LatinIME.sKeyboardSettings.renderMode);
-            } catch (IllegalArgumentException e) {
-                e.printStackTrace();
-            } catch (IllegalAccessException e) {
-                e.printStackTrace();
-            } catch (InvocationTargetException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-    
+
     public LatinKeyboardBaseView(Context context, AttributeSet attrs) {
         this(context, attrs, R.attr.keyboardViewStyle);
     }
@@ -486,7 +487,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
 
         if (!isInEditMode())
             Log.i(TAG, "Creating new LatinKeyboardBaseView " + this);
-        setRenderModeIfPossible(LatinIME.sKeyboardSettings.renderMode);
+        setRenderMode(LatinIME.sKeyboardSettings.renderMode);
 
         TypedArray a = context.obtainStyledAttributes(
                 attrs, R.styleable.LatinKeyboardBaseView, defStyle, R.style.LatinKeyboardBaseView);
@@ -677,7 +678,9 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         mMiniKeyboardCacheMain.clear();
         mMiniKeyboardCacheShift.clear();
         mMiniKeyboardCacheCaps.clear();
-        setRenderModeIfPossible(LatinIME.sKeyboardSettings.renderMode);
+        mLabelSizesValid = false;
+        mIconShadows.clear();
+        setRenderMode(LatinIME.sKeyboardSettings.renderMode);
         mIgnoreMove = true;
     }
     
@@ -897,6 +900,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         mViewWidth = w;
         // Release the buffer, if any and it will be reallocated on the next draw
         mBuffer = null;
+        mLabelSizesValid = false;
     }
 
     @Override
@@ -918,16 +922,55 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     }
 
     private int getLabelHeight(Paint paint, int labelSize) {
-        Integer labelHeightValue = mTextHeightCache.get(labelSize);
+        Typeface typeface = paint.getTypeface();
+        long cacheKey = ((long) System.identityHashCode(typeface) << 32) | (labelSize & 0xFFFFFFFFL);
+        Integer labelHeightValue = mTextHeightCache.get(cacheKey);
         if (labelHeightValue != null) {
             return labelHeightValue;
         } else {
             Rect textBounds = new Rect();
             paint.getTextBounds(KEY_LABEL_HEIGHT_REFERENCE_CHAR, 0, 1, textBounds);
             int labelHeight = textBounds.height();
-            mTextHeightCache.put(labelSize, labelHeight);
+            mTextHeightCache.put(cacheKey, labelHeight);
             return labelHeight;
         }
+    }
+
+    /** Label text sizes: 60% of the median key's smaller side (labels like "Done": 3/4 of that). */
+    private void computeLabelSizes(Key[] keys) {
+        final int keyCount = keys.length;
+        if (keyCount == 0) return;
+        int[] widths = new int[keyCount];
+        int[] heights = new int[keyCount];
+        for (int i = 0; i < keyCount; i++) {
+            widths[i] = keys[i].width;
+            heights[i] = keys[i].height;
+        }
+        java.util.Arrays.sort(widths);
+        java.util.Arrays.sort(heights);
+        int medianKeyWidth = widths[keyCount / 2];
+        int medianKeyHeight = heights[keyCount / 2];
+        mKeyTextSize = Math.min(medianKeyHeight * 6 / 10, medianKeyWidth * 6 / 10);
+        mLabelTextSize = mKeyTextSize * 3 / 4;
+        mLabelSizesValid = true;
+    }
+
+    private Paint mShadowPaint;
+
+    /** The blurred shadow of an icon, made the first time it's drawn at this size. */
+    private IconShadow iconShadow(Drawable icon, int width, int height) {
+        IconShadow shadow = mIconShadows.get(icon);
+        if (shadow != null && shadow.width == width && shadow.height == height) return shadow;
+        Paint blurPaint = new Paint();
+        blurPaint.setMaskFilter(new BlurMaskFilter(mShadowRadius, BlurMaskFilter.Blur.OUTER));
+        Bitmap tmpIcon = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        icon.draw(new Canvas(tmpIcon));
+        int[] offsets = new int[2];
+        Bitmap shadowBitmap = tmpIcon.extractAlpha(blurPaint, offsets);
+        tmpIcon.recycle();
+        shadow = new IconShadow(shadowBitmap, width, height, offsets[0], offsets[1]);
+        mIconShadows.put(icon, shadow);
+        return shadow;
     }
 
     private void onBufferDraw(Canvas canvas) {
@@ -944,6 +987,8 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
 //            }
             invalidateAllKeys();
             mKeyboardChanged = false;
+            mLabelSizesValid = false;
+            mIconShadows.clear();
         }
         //final Canvas canvas = mCanvas;
         //canvas.clipRect(mDirtyRect, Op.REPLACE);
@@ -968,11 +1013,12 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         if (mInvertSymbols) {
             iconColorFilter = mInvertingColorFilter;
         } else if (mRecolorSymbols) {
-            // TODO: cache these?
-            iconColorFilter = new PorterDuffColorFilter(
-                    mKeyTextColor, PorterDuff.Mode.SRC_ATOP);
-            shadowColorFilter = new PorterDuffColorFilter(
-                    mShadowColor, PorterDuff.Mode.SRC_ATOP);
+            if (mIconColorFilter == null) {
+                mIconColorFilter = new PorterDuffColorFilter(mKeyTextColor, PorterDuff.Mode.SRC_ATOP);
+                mShadowColorFilter = new PorterDuffColorFilter(mShadowColor, PorterDuff.Mode.SRC_ATOP);
+            }
+            iconColorFilter = mIconColorFilter;
+            shadowColorFilter = mShadowColorFilter;
         }
 
         boolean drawSingleKey = false;
@@ -989,21 +1035,8 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         //canvas.drawColor(0x00000000, PorterDuff.Mode.CLEAR);
         final int keyCount = keys.length;
 
-        // Scale the key labels based on the median key size.
-        List<Integer> keyWidths = new ArrayList<Integer>();
-        List<Integer> keyHeights = new ArrayList<Integer>();
-        for (int i = 0; i < keyCount; i++) {
-            final Key key = keys[i];
-            keyWidths.add(key.width);
-            keyHeights.add(key.height);
-        }
-        Collections.sort(keyWidths);
-        Collections.sort(keyHeights);
-        int medianKeyWidth = keyWidths.get(keyCount / 2);
-        int medianKeyHeight = keyHeights.get(keyCount / 2);
-        // Use 60% of the smaller of width or height. This is kind of arbitrary.
-        mKeyTextSize = Math.min(medianKeyHeight * 6 / 10, medianKeyWidth * 6 / 10);
-        mLabelTextSize = mKeyTextSize * 3 / 4;
+        // Scale the key labels based on the median key size (worked out once per keyboard).
+        if (!mLabelSizesValid) computeLabelSizes(keys);
 
         int keysDrawn = 0;
         for (int i = 0; i < keyCount; i++) {
@@ -1161,17 +1194,10 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
 
                     // Try EmbossMaskFilter, and/or offset? Configurable?
                     if (shadowColorFilter != null && mShadowRadius > 0) {
-                        BlurMaskFilter shadowBlur = new BlurMaskFilter(mShadowRadius, BlurMaskFilter.Blur.OUTER);
-                        Paint blurPaint = new Paint();
-                        blurPaint.setMaskFilter(shadowBlur);
-                        Bitmap tmpIcon = Bitmap.createBitmap(key.width, key.height, Bitmap.Config.ARGB_8888);
-                        Canvas tmpCanvas = new Canvas(tmpIcon);
-                        icon.draw(tmpCanvas);
-                        int[] offsets = new int[2];
-                        Bitmap shadowBitmap = tmpIcon.extractAlpha(blurPaint, offsets);
-                        Paint shadowPaint = new Paint();
-                        shadowPaint.setColorFilter(shadowColorFilter);
-                        canvas.drawBitmap(shadowBitmap, offsets[0], offsets[1], shadowPaint);
+                        IconShadow shadow = iconShadow(icon, key.width, key.height);
+                        if (mShadowPaint == null) mShadowPaint = new Paint();
+                        mShadowPaint.setColorFilter(shadowColorFilter);
+                        canvas.drawBitmap(shadow.bitmap, shadow.offsetX, shadow.offsetY, mShadowPaint);
                     }
                     icon.setColorFilter(iconColorFilter);
                     icon.draw(canvas);

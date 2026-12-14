@@ -296,11 +296,9 @@
     <string name="title_popup_duration">Durée de l\'aperçu</string>
     <string name="title_long_press_duration">Durée de l\'appui long</string>
     <string name="title_render_mode">Méthode de dessin</string>
-    <string name="render_mode_unavailable">(non modifiable sur cet appareil)</string>
     <string-array name="render_mode_entries">
-        <item>Dessin direct (économise la mémoire)</item>
-        <item>Tampon logiciel (par défaut)</item>
-        <item>Accélération matérielle (expérimental)</item>
+        <item>Matériel (GPU, le plus rapide)</item>
+        <item>Logiciel (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Gestes et actions des touches</string>
     <string name="pref_screen_actions_title_summary">Actions des gestes de balayage et des touches matérielles</string>

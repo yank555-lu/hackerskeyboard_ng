@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Trajanje predogleda</string>
     <string name="title_long_press_duration">Trajanje dolgega pritiska</string>
     <string name="title_render_mode">Način izrisa</string>
-    <string name="render_mode_unavailable">(na tej napravi ni mogoče spremeniti)</string>
     <string-array name="render_mode_entries">
-        <item>Neposredni izris (varčuje s pomnilnikom)</item>
-        <item>Programski medpomnilnik (privzeto)</item>
-        <item>Strojno pospeševanje (preizkusno)</item>
+        <item>Strojna oprema (GPU, najhitreje)</item>
+        <item>Programska oprema (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Kretnje in dejanja tipk</string>
     <string name="pref_screen_actions_title_summary">Dejanja za kretnje vlečenja in fizične tipke</string>

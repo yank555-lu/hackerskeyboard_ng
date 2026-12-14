@@ -268,11 +268,9 @@
     <string name="title_popup_duration">Dauer vun der Virschau</string>
     <string name="title_long_press_duration">Dauer fir laang drécken</string>
     <string name="title_render_mode">Zeechenmethod</string>
-    <string name="render_mode_unavailable">(op dësem Apparat net z\'änneren)</string>
     <string-array name="render_mode_entries">
-        <item>Direkt zeechnen (spuert Späicher)</item>
-        <item>Software-Puffer (Standard)</item>
-        <item>Hardwarebeschleunegt (experimentell)</item>
+        <item>Hardware (GPU, am séiersten)</item>
+        <item>Software (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Gesten an Tastenaktiounen</string>
     <string name="pref_screen_actions_title_summary">Aktiounen fir Wëschgesten an Hardwaretasten</string>

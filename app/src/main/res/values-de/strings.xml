@@ -296,11 +296,9 @@
     <string name="title_popup_duration">Anzeigedauer der Vorschau</string>
     <string name="title_long_press_duration">Dauer für langes Drücken</string>
     <string name="title_render_mode">Zeichenmethode</string>
-    <string name="render_mode_unavailable">(auf diesem Gerät nicht änderbar)</string>
     <string-array name="render_mode_entries">
-        <item>Direkt zeichnen (spart Speicher)</item>
-        <item>Software-Puffer (Standard)</item>
-        <item>Hardwarebeschleunigt (experimentell)</item>
+        <item>Hardware (GPU, am schnellsten)</item>
+        <item>Software (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Gesten und Tastenaktionen</string>
     <string name="pref_screen_actions_title_summary">Aktionen für Wischgesten und Hardwaretasten</string>

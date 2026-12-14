@@ -244,11 +244,9 @@
     <string name="title_popup_duration">プレビューの表示時間</string>
     <string name="title_long_press_duration">長押しの時間</string>
     <string name="title_render_mode">描画方法</string>
-    <string name="render_mode_unavailable">（この端末では変更できません）</string>
     <string-array name="render_mode_entries">
-        <item>直接描画（メモリ節約）</item>
-        <item>ソフトウェアバッファ（既定）</item>
-        <item>ハードウェアアクセラレーション（試験運用）</item>
+        <item>ハードウェア (GPU、最速)</item>
+        <item>ソフトウェア (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">ジェスチャーとキー操作</string>
     <string name="pref_screen_actions_title_summary">スワイプ操作とハードウェアキーの動作</string>

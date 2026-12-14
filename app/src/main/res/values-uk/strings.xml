@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Тривалість перегляду</string>
     <string name="title_long_press_duration">Тривалість довгого натискання</string>
     <string name="title_render_mode">Спосіб малювання</string>
-    <string name="render_mode_unavailable">(не можна змінити на цьому пристрої)</string>
     <string-array name="render_mode_entries">
-        <item>Пряме малювання (економить пам\'ять)</item>
-        <item>Програмний буфер (типово)</item>
-        <item>Апаратне прискорення (експериментально)</item>
+        <item>Апаратне (GPU, найшвидше)</item>
+        <item>Програмне (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Жести й дії клавіш</string>
     <string name="pref_screen_actions_title_summary">Дії для жестів проведення та апаратних клавіш</string>
