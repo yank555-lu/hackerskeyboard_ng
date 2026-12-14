@@ -30,6 +30,29 @@
         <item>Deutsch</item>
         <item>Lëtzebuergesch</item>
         <item>Italiano</item>
+        <item>Català</item>
+        <item>Čeština</item>
+        <item>Dansk</item>
+        <item>Español</item>
+        <item>Hrvatski</item>
+        <item>Magyar</item>
+        <item>Nederlands</item>
+        <item>Norsk bokmål</item>
+        <item>Polski</item>
+        <item>Português</item>
+        <item>Română</item>
+        <item>Slovenčina</item>
+        <item>Slovenščina</item>
+        <item>Suomi</item>
+        <item>Svenska</item>
+        <item>Türkçe</item>
+        <item>Ελληνικά</item>
+        <item>Русский</item>
+        <item>Українська</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>简体中文</item>
+        <item>繁體中文</item>
     </string-array>
     <string-array name="app_language_values" translatable="false">
         <item></item>
@@ -38,5 +61,28 @@
         <item>de</item>
         <item>lb</item>
         <item>it</item>
+        <item>ca</item>
+        <item>cs</item>
+        <item>da</item>
+        <item>es</item>
+        <item>hr</item>
+        <item>hu</item>
+        <item>nl</item>
+        <item>nb</item>
+        <item>pl</item>
+        <item>pt</item>
+        <item>ro</item>
+        <item>sk</item>
+        <item>sl</item>
+        <item>fi</item>
+        <item>sv</item>
+        <item>tr</item>
+        <item>el</item>
+        <item>ru</item>
+        <item>uk</item>
+        <item>ja</item>
+        <item>ko</item>
+        <item>zh-CN</item>
+        <item>zh-TW</item>
     </string-array>
 </resources>
