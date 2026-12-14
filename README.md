@@ -8,6 +8,7 @@ A personal, modernized fork of [Hacker's Keyboard](https://github.com/klausw/hac
 - Modern build: Gradle wrapper, Android Gradle Plugin 9, AndroidX, NDK with 16 KB page support.
 - New settings screens (AndroidX Preference) with light and dark theme and an orange accent.
 - Extra layouts and tweaks: Luxembourgish (lb) and Swiss French (fr-CH) layouts, lb function keyboard, popup speed and duration settings, slow swiping, AutoCaps fixes.
+- Settings and main page translated into 28 languages, with an App language setting to override the system language.
 - Includes all upstream changes up to v1.41.1, Material Black theme and the Esperanto alternate characters.
 
 Versions are named `vX.Y.Z NG (Yank555.lu)`.
