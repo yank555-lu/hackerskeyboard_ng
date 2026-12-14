@@ -1,5 +1,7 @@
 # Hacker's Keyboard NG
 
+<img src="app/src/main/res/drawable-nodpi/about_avatar.png" alt="Yank555.lu avatar" width="96" align="right">
+
 A personal, modernized fork of [Hacker's Keyboard](https://github.com/klausw/hackerskeyboard) by Klaus Weidner, maintained by Jean-Pierre Rasquin (yank555.lu@gmail.com). Upstream has been inactive since 2019; NG keeps the keyboard working on current Android versions.
 
 Claude, Anthropic's AI, does the heavy lifting on NG: code, translations and builds. Jean-Pierre brings the ideas, tests everything and makes the decisions.
