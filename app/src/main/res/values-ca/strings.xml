@@ -348,9 +348,7 @@
     <string name="layout_trans_neon">Transparent (experimental)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Quant a Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Aquesta és una versió personal i modernitzada de Hacker\'s Keyboard de Klaus Weidner, mantinguda per Jean-Pierre Rasquin (yank555.lu@gmail.com). L\'original no s\'actualitza des del 2019; NG manté el teclat funcionant a les versions actuals d\'Android i afegeix funcions noves: un panell d\'emoji amb cerca, un mode e-ink, el tema «Negre senzill», còpia de seguretat i restauració de la configuració, i traduccions.</string>
-    <string name="about_more_title">Més informació</string>
-    <string name="about_more_text">Consulta la pàgina del projecte per a més informació, inclosa la guia, el registre d\'incidències i el grup de debat.</string>
+    <string name="about_ng_text">Aquesta és una versió personal i modernitzada de Hacker\'s Keyboard de Klaus Weidner, mantinguda per Jean-Pierre Rasquin (yank555.lu@gmail.com). L\'original no s\'actualitza des del 2019; NG manté el teclat funcionant a les versions actuals d\'Android i afegeix funcions noves: una configuració completament renovada, un panell d\'emoji amb cerca, un mode e-ink, el tema «Negre senzill», còpia de seguretat i restauració de la configuració, i traduccions.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configuració inicial</string>
     <string name="setup_status_ready">Activat i en ús</string>
@@ -373,4 +371,5 @@
     <string name="summary_emoji">To de pell i tecla de configuració</string>
     <string name="title_advanced">Avançat</string>
     <string name="about_claude">Claude, la IA d\'Anthropic, fa la feina feixuga de NG: codi, traduccions i compilacions. Jean-Pierre aporta les idees, ho prova tot i pren les decisions.</string>
+    <string name="title_original_project">Pàgina del projecte original</string>
 </resources>

@@ -348,9 +348,7 @@
     <string name="layout_trans_neon">Průhledný (experimentální)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Toto je osobní, modernizovaná verze Hacker\'s Keyboard od Klause Weidnera, kterou udržuje Jean-Pierre Rasquin (yank555.lu@gmail.com). Originál se od roku 2019 neaktualizuje; NG udržuje klávesnici funkční na současných verzích Androidu a přidává nové funkce: panel emoji s vyhledáváním, režim e-ink, motiv „Prostý černý“, zálohu a obnovení nastavení a překlady.</string>
-    <string name="about_more_title">Další informace</string>
-    <string name="about_more_text">Další informace, včetně návodu, sledování chyb a diskusní skupiny, najdete na stránce projektu.</string>
+    <string name="about_ng_text">Toto je osobní, modernizovaná verze Hacker\'s Keyboard od Klause Weidnera, kterou udržuje Jean-Pierre Rasquin (yank555.lu@gmail.com). Originál se od roku 2019 neaktualizuje; NG udržuje klávesnici funkční na současných verzích Androidu a přidává nové funkce: zcela přepracované nastavení, panel emoji s vyhledáváním, režim e-ink, motiv „Prostý černý“, zálohu a obnovení nastavení a překlady.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Nastavení klávesnice</string>
     <string name="setup_status_ready">Zapnutá a používaná</string>
@@ -373,4 +371,5 @@
     <string name="summary_emoji">Odstín pleti a klávesa nastavení</string>
     <string name="title_advanced">Pokročilé</string>
     <string name="about_claude">Claude, AI od Anthropicu, dělá na NG většinu práce: kód, překlady a sestavení. Jean-Pierre přináší nápady, vše testuje a rozhoduje.</string>
+    <string name="title_original_project">Stránka původního projektu</string>
 </resources>

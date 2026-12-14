@@ -322,9 +322,7 @@
     <string name="layout_trans_neon">Transparent (experimentell)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Iwwer Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre Rasquin (yank555.lu@gmail.com) ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: e Feld fir Emoji mat Sich, en E-Ink-Modus, den Design „Slicht schwaarz“, Sécheren an Zrécksetzen vun den Astellungen, an Iwwersetzungen an 28 Sproochen.</string>
-    <string name="about_more_title">Méi Informatiounen</string>
-    <string name="about_more_text">Méi Informatiounen, mat der Uleedung, dem Issue-Tracker an der Diskussiounsgrupp, stinn op der Projektsäit.</string>
+    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre Rasquin (yank555.lu@gmail.com) ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: komplett iwwerschafften Astellungen, e Feld fir Emoji mat Sich, en E-Ink-Modus, den Design „Slicht schwaarz“, Sécheren an Zrécksetzen vun den Astellungen, an Iwwersetzungen an 28 Sproochen.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Ariichten</string>
     <string name="setup_status_ready">Ageschalt an a Gebrauch</string>
@@ -347,4 +345,5 @@
     <string name="summary_emoji">Hautfaarf an Astellungstast</string>
     <string name="title_advanced">Erweidert</string>
     <string name="about_claude">De Claude, d\'KI vun Anthropic, mécht de gréissten Deel vun der Aarbecht un NG: Code, Iwwersetzungen a Builds. De Jean-Pierre bréngt d\'Iddien, test alles an hëlt d\'Decisiounen.</string>
+    <string name="title_original_project">Säit vum ursprénglechen Projet</string>
 </resources>

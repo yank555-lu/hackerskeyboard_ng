@@ -348,9 +348,7 @@
     <string name="layout_trans_neon">Przezroczysty (eksperymentalny)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">To osobista, unowocześniona wersja Hacker\'s Keyboard Klausa Weidnera, rozwijana przez Jean-Pierre\'a Rasquina (Yank555.lu). Oryginał nie jest aktualizowany od 2019 roku; NG utrzymuje klawiaturę w działaniu na obecnych wersjach Androida i dodaje nowe funkcje: panel emoji z wyszukiwaniem, tryb e-ink, motyw „Zwykły czarny”, kopię zapasową i przywracanie ustawień oraz tłumaczenia.</string>
-    <string name="about_more_title">Więcej informacji</string>
-    <string name="about_more_text">Więcej informacji, w tym instrukcję, zgłaszanie błędów i grupę dyskusyjną, znajdziesz na stronie projektu.</string>
+    <string name="about_ng_text">To osobista, unowocześniona wersja Hacker\'s Keyboard Klausa Weidnera, rozwijana przez Jean-Pierre\'a Rasquina (Yank555.lu). Oryginał nie jest aktualizowany od 2019 roku; NG utrzymuje klawiaturę w działaniu na obecnych wersjach Androida i dodaje nowe funkcje: całkowicie przebudowane ustawienia, panel emoji z wyszukiwaniem, tryb e-ink, motyw „Zwykły czarny”, kopię zapasową i przywracanie ustawień oraz tłumaczenia.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Konfiguracja</string>
     <string name="setup_status_ready">Włączona i używana</string>
@@ -373,4 +371,5 @@
     <string name="summary_emoji">Odcień skóry i klawisz ustawień</string>
     <string name="title_advanced">Zaawansowane</string>
     <string name="about_claude">Claude, AI firmy Anthropic, wykonuje większość pracy nad NG: kod, tłumaczenia i kompilacje. Jean-Pierre wnosi pomysły, wszystko testuje i podejmuje decyzje.</string>
+    <string name="title_original_project">Strona oryginalnego projektu</string>
 </resources>

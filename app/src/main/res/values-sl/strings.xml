@@ -348,9 +348,7 @@
     <string name="layout_trans_neon">Prozorna (preizkusno)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O aplikaciji Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">To je osebna, posodobljena različica aplikacije Hacker\'s Keyboard Klausa Weidnerja, ki jo vzdržuje Jean-Pierre Rasquin (yank555.lu@gmail.com). Izvirnik se ne posodablja od leta 2019; NG ohranja tipkovnico delujočo v trenutnih različicah Androida in dodaja nove funkcije: ploščo z emojiji z iskanjem, način e-ink, temo »Preprosta črna«, varnostno kopiranje in obnovitev nastavitev ter prevode.</string>
-    <string name="about_more_title">Več informacij</string>
-    <string name="about_more_text">Oglejte si stran projekta za več informacij, vključno z vodnikom, sledilnikom težav in skupino za razpravo.</string>
+    <string name="about_ng_text">To je osebna, posodobljena različica aplikacije Hacker\'s Keyboard Klausa Weidnerja, ki jo vzdržuje Jean-Pierre Rasquin (yank555.lu@gmail.com). Izvirnik se ne posodablja od leta 2019; NG ohranja tipkovnico delujočo v trenutnih različicah Androida in dodaja nove funkcije: popolnoma prenovljene nastavitve, ploščo z emojiji z iskanjem, način e-ink, temo »Preprosta črna«, varnostno kopiranje in obnovitev nastavitev ter prevode.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Nastavitev</string>
     <string name="setup_status_ready">Vklopljena in v uporabi</string>
@@ -373,4 +371,5 @@
     <string name="summary_emoji">Barva kože in tipka za nastavitve</string>
     <string name="title_advanced">Napredno</string>
     <string name="about_claude">Claude, umetna inteligenca podjetja Anthropic, opravi glavnino dela pri NG: kodo, prevode in gradnje. Jean-Pierre prispeva zamisli, vse preizkusi in sprejema odločitve.</string>
+    <string name="title_original_project">Stran izvirnega projekta</string>
 </resources>
