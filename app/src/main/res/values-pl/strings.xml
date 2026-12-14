@@ -348,7 +348,7 @@
     <string name="layout_trans_neon">Przezroczysty (eksperymentalny)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">To osobista, unowocześniona wersja Hacker\'s Keyboard Klausa Weidnera, rozwijana przez Jean-Pierre\'a Rasquina (Yank555.lu). Oryginał nie jest aktualizowany od 2019 roku; NG utrzymuje klawiaturę w działaniu na obecnych wersjach Androida i dodaje nowe funkcje: całkowicie przebudowane ustawienia, panel emoji z wyszukiwaniem, tryb e-ink, motyw „Zwykły czarny”, kopię zapasową i przywracanie ustawień oraz tłumaczenia.</string>
+    <string name="about_ng_text">To osobista, unowocześniona wersja Hacker\'s Keyboard Klausa Weidnera, rozwijana przez Jean-Pierre\'a Rasquina (Yank555.lu). Oryginał nie jest aktualizowany od 2019 roku; NG utrzymuje klawiaturę w działaniu na obecnych wersjach Androida i dodaje nowe funkcje: całkowicie przebudowane ustawienia, panel emoji z wyszukiwaniem, tryb e-ink z szybkim odświeżaniem na Onyx Boox, motyw „Zwykły czarny”, kopię zapasową i przywracanie ustawień oraz tłumaczenia.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Konfiguracja</string>
     <string name="setup_status_ready">Włączona i używana</string>
@@ -377,4 +377,13 @@
     <string name="label_height">Wysokość</string>
     <string name="label_portrait">Pionowo</string>
     <string name="label_landscape">Poziomo</string>
+    <!-- Onyx Boox fast refresh (Appearance) -->
+    <string name="title_onyx_refresh">Odświeżanie e-ink (Onyx Boox)</string>
+    <string-array name="onyx_refresh_entries">
+        <item>Normalne (ustawienie systemu)</item>
+        <item>Szybkie</item>
+        <item>Najszybsze (więcej powidoków)</item>
+    </string-array>
+    <string name="title_onyx_clean">Usuwaj powidoki przy otwieraniu klawiatury</string>
+    <string name="summary_onyx_clean">Krótki czarny błysk przy każdym pojawieniu się klawiatury</string>
 </resources>

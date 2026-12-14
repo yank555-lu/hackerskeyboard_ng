@@ -322,7 +322,7 @@
     <string name="layout_trans_neon">Transparent (experimentell)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Iwwer Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre Rasquin (yank555.lu@gmail.com) ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: komplett iwwerschafften Astellungen, e Feld fir Emoji mat Sich, en E-Ink-Modus, den Design „Slicht schwaarz“, Sécheren an Zrécksetzen vun den Astellungen, an Iwwersetzungen an 28 Sproochen.</string>
+    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre Rasquin (yank555.lu@gmail.com) ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: komplett iwwerschafften Astellungen, e Feld fir Emoji mat Sich, en E-Ink-Modus mat schneller Bildopfrëschung op Onyx Boox, den Design „Slicht schwaarz“, Sécheren an Zrécksetzen vun den Astellungen, an Iwwersetzungen an 28 Sproochen.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Ariichten</string>
     <string name="setup_status_ready">Ageschalt an a Gebrauch</string>
@@ -351,4 +351,13 @@
     <string name="label_height">Héicht</string>
     <string name="label_portrait">Héichformat</string>
     <string name="label_landscape">Breetformat</string>
+    <!-- Onyx Boox fast refresh (Appearance) -->
+    <string name="title_onyx_refresh">E-Ink-Bildopfrëschung (Onyx Boox)</string>
+    <string-array name="onyx_refresh_entries">
+        <item>Normal (Systemastellung)</item>
+        <item>Séier</item>
+        <item>Am séiersten (méi Geeschterbiller)</item>
+    </string-array>
+    <string name="title_onyx_clean">Geeschterbiller läschen, wann d\'Tastatur opgeet</string>
+    <string name="summary_onyx_clean">E kuerze schwaarze Blëtz, all Kéier wann d\'Tastatur erschéngt</string>
 </resources>

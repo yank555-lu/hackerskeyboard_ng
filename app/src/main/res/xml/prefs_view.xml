@@ -14,6 +14,22 @@
         android:title="@string/title_eink_mode"
         android:summary="@string/summary_eink_mode" />
 
+    <!-- Onyx Boox only (hidden elsewhere, see OnyxRefresh). -->
+    <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
+        android:key="pref_onyx_refresh"
+        android:title="@string/title_onyx_refresh"
+        android:entries="@array/onyx_refresh_entries"
+        android:entryValues="@array/onyx_refresh_values"
+        android:defaultValue="fast"
+        android:persistent="true" />
+
+    <SwitchPreferenceCompat
+        android:key="pref_onyx_clean_on_show"
+        android:title="@string/title_onyx_clean"
+        android:summary="@string/summary_onyx_clean"
+        android:defaultValue="false"
+        android:persistent="true" />
+
     <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
         android:dependency="pref_eink_mode"
         android:defaultValue="0"

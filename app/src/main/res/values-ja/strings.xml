@@ -348,7 +348,7 @@
     <string name="layout_trans_neon">透明（試験的）</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Hacker\'s Keyboard NG について</string>
-    <string name="about_ng_text">これは Klaus Weidner による Hacker\'s Keyboard の個人的な最新化版で、Jean-Pierre Rasquin (yank555.lu@gmail.com) がメンテナンスしています。オリジナルは 2019 年以降更新されていません。NG は現在の Android でキーボードが動くように保ち、新機能を追加しています: 全面的に作り直した設定、検索付き絵文字パネル、E-ink モード、「シンプルブラック」 テーマ、設定のバックアップと復元、そして翻訳です。</string>
+    <string name="about_ng_text">これは Klaus Weidner による Hacker\'s Keyboard の個人的な最新化版で、Jean-Pierre Rasquin (yank555.lu@gmail.com) がメンテナンスしています。オリジナルは 2019 年以降更新されていません。NG は現在の Android でキーボードが動くように保ち、新機能を追加しています: 全面的に作り直した設定、検索付き絵文字パネル、Onyx Boox での高速リフレッシュ付き E-ink モード、「シンプルブラック」 テーマ、設定のバックアップと復元、そして翻訳です。</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">セットアップ</string>
     <string name="setup_status_ready">有効で使用中</string>
@@ -377,4 +377,13 @@
     <string name="label_height">高さ</string>
     <string name="label_portrait">縦向き</string>
     <string name="label_landscape">横向き</string>
+    <!-- Onyx Boox fast refresh (Appearance) -->
+    <string name="title_onyx_refresh">E-ink のリフレッシュ (Onyx Boox)</string>
+    <string-array name="onyx_refresh_entries">
+        <item>標準（システム設定）</item>
+        <item>高速</item>
+        <item>最速（残像が増えます）</item>
+    </string-array>
+    <string name="title_onyx_clean">キーボードを開くときに残像を消去</string>
+    <string name="summary_onyx_clean">キーボードが表示されるたびに短く黒く点滅します</string>
 </resources>

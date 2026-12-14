@@ -536,7 +536,7 @@
     <string name="layout_trans_neon">Прозрачная (эксперимент)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">О Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Это личная, обновлённая версия Hacker\'s Keyboard Клауса Вайднера, которую поддерживает Jean-Pierre Rasquin (yank555.lu@gmail.com). Оригинал не обновляется с 2019 года; NG сохраняет работоспособность клавиатуры на современных версиях Android и добавляет новые функции: полностью переработанные настройки, панель эмодзи с поиском, режим e-ink, тему «Простая чёрная», резервное копирование и восстановление настроек, а также переводы.</string>
+    <string name="about_ng_text">Это личная, обновлённая версия Hacker\'s Keyboard Клауса Вайднера, которую поддерживает Jean-Pierre Rasquin (yank555.lu@gmail.com). Оригинал не обновляется с 2019 года; NG сохраняет работоспособность клавиатуры на современных версиях Android и добавляет новые функции: полностью переработанные настройки, панель эмодзи с поиском, режим e-ink с быстрым обновлением на Onyx Boox, тему «Простая чёрная», резервное копирование и восстановление настроек, а также переводы.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Настройка</string>
     <string name="setup_status_ready">Включена и используется</string>
@@ -565,4 +565,13 @@
     <string name="label_height">Высота</string>
     <string name="label_portrait">Вертикально</string>
     <string name="label_landscape">Горизонтально</string>
+    <!-- Onyx Boox fast refresh (Appearance) -->
+    <string name="title_onyx_refresh">Обновление e-ink (Onyx Boox)</string>
+    <string-array name="onyx_refresh_entries">
+        <item>Обычное (настройка системы)</item>
+        <item>Быстрое</item>
+        <item>Самое быстрое (больше остаточных изображений)</item>
+    </string-array>
+    <string name="title_onyx_clean">Убирать остаточные изображения при открытии клавиатуры</string>
+    <string name="summary_onyx_clean">Короткая чёрная вспышка при каждом появлении клавиатуры</string>
 </resources>

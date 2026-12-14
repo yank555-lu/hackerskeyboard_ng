@@ -348,7 +348,7 @@
     <string name="layout_trans_neon">Průhledný (experimentální)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Toto je osobní, modernizovaná verze Hacker\'s Keyboard od Klause Weidnera, kterou udržuje Jean-Pierre Rasquin (yank555.lu@gmail.com). Originál se od roku 2019 neaktualizuje; NG udržuje klávesnici funkční na současných verzích Androidu a přidává nové funkce: zcela přepracované nastavení, panel emoji s vyhledáváním, režim e-ink, motiv „Prostý černý“, zálohu a obnovení nastavení a překlady.</string>
+    <string name="about_ng_text">Toto je osobní, modernizovaná verze Hacker\'s Keyboard od Klause Weidnera, kterou udržuje Jean-Pierre Rasquin (yank555.lu@gmail.com). Originál se od roku 2019 neaktualizuje; NG udržuje klávesnici funkční na současných verzích Androidu a přidává nové funkce: zcela přepracované nastavení, panel emoji s vyhledáváním, režim e-ink s rychlým obnovováním na Onyx Boox, motiv „Prostý černý“, zálohu a obnovení nastavení a překlady.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Nastavení klávesnice</string>
     <string name="setup_status_ready">Zapnutá a používaná</string>
@@ -377,4 +377,13 @@
     <string name="label_height">Výška</string>
     <string name="label_portrait">Na výšku</string>
     <string name="label_landscape">Na šířku</string>
+    <!-- Onyx Boox fast refresh (Appearance) -->
+    <string name="title_onyx_refresh">Obnovování e-ink (Onyx Boox)</string>
+    <string-array name="onyx_refresh_entries">
+        <item>Normální (nastavení systému)</item>
+        <item>Rychlé</item>
+        <item>Nejrychlejší (více duchů)</item>
+    </string-array>
+    <string name="title_onyx_clean">Mazat duchy při otevření klávesnice</string>
+    <string name="summary_onyx_clean">Krátké černé bliknutí při každém zobrazení klávesnice</string>
 </resources>

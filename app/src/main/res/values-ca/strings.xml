@@ -348,7 +348,7 @@
     <string name="layout_trans_neon">Transparent (experimental)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Quant a Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Aquesta és una versió personal i modernitzada de Hacker\'s Keyboard de Klaus Weidner, mantinguda per Jean-Pierre Rasquin (yank555.lu@gmail.com). L\'original no s\'actualitza des del 2019; NG manté el teclat funcionant a les versions actuals d\'Android i afegeix funcions noves: una configuració completament renovada, un panell d\'emoji amb cerca, un mode e-ink, el tema «Negre senzill», còpia de seguretat i restauració de la configuració, i traduccions.</string>
+    <string name="about_ng_text">Aquesta és una versió personal i modernitzada de Hacker\'s Keyboard de Klaus Weidner, mantinguda per Jean-Pierre Rasquin (yank555.lu@gmail.com). L\'original no s\'actualitza des del 2019; NG manté el teclat funcionant a les versions actuals d\'Android i afegeix funcions noves: una configuració completament renovada, un panell d\'emoji amb cerca, un mode e-ink amb refresc ràpid a Onyx Boox, el tema «Negre senzill», còpia de seguretat i restauració de la configuració, i traduccions.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configuració inicial</string>
     <string name="setup_status_ready">Activat i en ús</string>
@@ -377,4 +377,13 @@
     <string name="label_height">Alçada</string>
     <string name="label_portrait">Vertical</string>
     <string name="label_landscape">Horitzontal</string>
+    <!-- Onyx Boox fast refresh (Appearance) -->
+    <string name="title_onyx_refresh">Refresc e-ink (Onyx Boox)</string>
+    <string-array name="onyx_refresh_entries">
+        <item>Normal (configuració del sistema)</item>
+        <item>Ràpid</item>
+        <item>Molt ràpid (més imatges fantasma)</item>
+    </string-array>
+    <string name="title_onyx_clean">Esborra les imatges fantasma en obrir el teclat</string>
+    <string name="summary_onyx_clean">Un breu flaix negre cada cop que apareix el teclat</string>
 </resources>

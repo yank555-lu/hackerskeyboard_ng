@@ -334,6 +334,12 @@ public final class SettingsScreens {
             GlobalKeyboardSettings.ensureEinkDefault(
                     PreferenceManager.getDefaultSharedPreferences(requireContext()));
             super.onCreatePreferences(savedInstanceState, rootKey);
+            // The Onyx refresh settings only mean something on Onyx Boox devices.
+            boolean onyx = OnyxRefresh.available();
+            Preference refresh = findPreference(OnyxRefresh.PREF_MODE);
+            if (refresh != null) refresh.setVisible(onyx);
+            Preference clean = findPreference(OnyxRefresh.PREF_CLEAN);
+            if (clean != null) clean.setVisible(onyx);
         }
 
         @Override
