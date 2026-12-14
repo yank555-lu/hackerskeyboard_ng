@@ -11,6 +11,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // Onyx Boox SDK (e-ink refresh modes); only the com.onyx libraries come from here.
+        maven {
+            url 'https://repo.boox.com/repository/maven-public/'
+            content { includeGroupByRegex 'com\\.onyx.*' }
+        }
     }
 }
 

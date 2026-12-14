@@ -350,7 +350,7 @@
     <string name="layout_trans_neon">Gennemsigtigt (eksperimentelt)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Om Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dette er en personlig, moderniseret version af Hacker\'s Keyboard af Klaus Weidner, vedligeholdt af Jean-Pierre Rasquin (yank555.lu@gmail.com). Originalen er ikke blevet opdateret siden 2019; NG holder tastaturet kørende på nuværende Android-versioner og tilføjer nye funktioner: fuldstændig omarbejdede indstillinger, et emojipanel med søgning, en e-ink-tilstand, temaet »Enkelt sort«, sikkerhedskopi og gendannelse af indstillinger samt oversættelser.</string>
+    <string name="about_ng_text">Dette er en personlig, moderniseret version af Hacker\'s Keyboard af Klaus Weidner, vedligeholdt af Jean-Pierre Rasquin (yank555.lu@gmail.com). Originalen er ikke blevet opdateret siden 2019; NG holder tastaturet kørende på nuværende Android-versioner og tilføjer nye funktioner: fuldstændig omarbejdede indstillinger, et emojipanel med søgning, en e-ink-tilstand med hurtig opdatering på Onyx Boox, temaet »Enkelt sort«, sikkerhedskopi og gendannelse af indstillinger samt oversættelser.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Opsætning</string>
     <string name="setup_status_ready">Aktiveret og i brug</string>
@@ -379,4 +379,13 @@
     <string name="label_height">Højde</string>
     <string name="label_portrait">Stående</string>
     <string name="label_landscape">Liggende</string>
+    <!-- Onyx Boox fast refresh (Appearance) -->
+    <string name="title_onyx_refresh">E-ink-opdatering (Onyx Boox)</string>
+    <string-array name="onyx_refresh_entries">
+        <item>Normal (systemindstilling)</item>
+        <item>Hurtig</item>
+        <item>Hurtigst (flere spøgelsesbilleder)</item>
+    </string-array>
+    <string name="title_onyx_clean">Fjern spøgelsesbilleder, når tastaturet åbnes</string>
+    <string name="summary_onyx_clean">Et kort sort blink hver gang tastaturet vises</string>
 </resources>

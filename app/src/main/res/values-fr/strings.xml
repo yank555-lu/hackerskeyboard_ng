@@ -350,7 +350,7 @@
     <string name="layout_trans_neon">Transparent (expérimental)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">À propos de Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Ceci est une version personnelle et modernisée de Hacker\'s Keyboard de Klaus Weidner, maintenue par Jean-Pierre Rasquin (yank555.lu@gmail.com). L\'original n\'est plus mis à jour depuis 2019 ; NG fait fonctionner le clavier sur les versions actuelles d\'Android et ajoute de nouvelles fonctions : des paramètres entièrement repensés, un panneau d\'emoji avec recherche, un mode e-ink, le thème « Noir simple », la sauvegarde et la restauration des paramètres, et des traductions en 28 langues.</string>
+    <string name="about_ng_text">Ceci est une version personnelle et modernisée de Hacker\'s Keyboard de Klaus Weidner, maintenue par Jean-Pierre Rasquin (yank555.lu@gmail.com). L\'original n\'est plus mis à jour depuis 2019 ; NG fait fonctionner le clavier sur les versions actuelles d\'Android et ajoute de nouvelles fonctions : des paramètres entièrement repensés, un panneau d\'emoji avec recherche, un mode e-ink avec rafraîchissement rapide sur Onyx Boox, le thème « Noir simple », la sauvegarde et la restauration des paramètres, et des traductions en 28 langues.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configuration</string>
     <string name="setup_status_ready">Activé et utilisé</string>
@@ -379,4 +379,13 @@
     <string name="label_height">Hauteur</string>
     <string name="label_portrait">Portrait</string>
     <string name="label_landscape">Paysage</string>
+    <!-- Onyx Boox fast refresh (Appearance) -->
+    <string name="title_onyx_refresh">Rafraîchissement e-ink (Onyx Boox)</string>
+    <string-array name="onyx_refresh_entries">
+        <item>Normal (réglage système)</item>
+        <item>Rapide</item>
+        <item>Très rapide (plus de rémanence)</item>
+    </string-array>
+    <string name="title_onyx_clean">Effacer la rémanence à l\'ouverture du clavier</string>
+    <string name="summary_onyx_clean">Un bref flash noir à chaque apparition du clavier</string>
 </resources>

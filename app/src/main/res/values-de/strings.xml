@@ -350,7 +350,7 @@
     <string name="layout_trans_neon">Transparent (experimentell)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Über Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dies ist eine persönliche, modernisierte Version von Hacker\'s Keyboard von Klaus Weidner, gepflegt von Jean-Pierre Rasquin (yank555.lu@gmail.com). Das Original wird seit 2019 nicht mehr weiterentwickelt; NG hält die Tastatur auf aktuellen Android-Versionen lauffähig und bringt neue Funktionen: komplett überarbeitete Einstellungen, ein Emoji-Feld mit Suche, einen E-Ink-Modus, das Design „Schlicht Schwarz“, Sichern und Wiederherstellen der Einstellungen sowie Übersetzungen in 28 Sprachen.</string>
+    <string name="about_ng_text">Dies ist eine persönliche, modernisierte Version von Hacker\'s Keyboard von Klaus Weidner, gepflegt von Jean-Pierre Rasquin (yank555.lu@gmail.com). Das Original wird seit 2019 nicht mehr weiterentwickelt; NG hält die Tastatur auf aktuellen Android-Versionen lauffähig und bringt neue Funktionen: komplett überarbeitete Einstellungen, ein Emoji-Feld mit Suche, einen E-Ink-Modus mit schneller Bildwiederholung auf Onyx Boox, das Design „Schlicht Schwarz“, Sichern und Wiederherstellen der Einstellungen sowie Übersetzungen in 28 Sprachen.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Einrichtung</string>
     <string name="setup_status_ready">Eingeschaltet und in Gebrauch</string>
@@ -379,4 +379,13 @@
     <string name="label_height">Höhe</string>
     <string name="label_portrait">Hochformat</string>
     <string name="label_landscape">Querformat</string>
+    <!-- Onyx Boox fast refresh (Appearance) -->
+    <string name="title_onyx_refresh">E-Ink-Bildwiederholung (Onyx Boox)</string>
+    <string-array name="onyx_refresh_entries">
+        <item>Normal (Systemeinstellung)</item>
+        <item>Schnell</item>
+        <item>Am schnellsten (mehr Geisterbilder)</item>
+    </string-array>
+    <string name="title_onyx_clean">Geisterbilder beim Öffnen der Tastatur löschen</string>
+    <string name="summary_onyx_clean">Ein kurzes schwarzes Aufblitzen, wenn die Tastatur erscheint</string>
 </resources>

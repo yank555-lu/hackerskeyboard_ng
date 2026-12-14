@@ -85,4 +85,10 @@
         <item>zh-CN</item>
         <item>zh-TW</item>
     </string-array>
+    <!-- Onyx Boox refresh mode (OnyxRefresh): system default, DU, A2/animation. -->
+    <string-array name="onyx_refresh_values" translatable="false">
+        <item>normal</item>
+        <item>fast</item>
+        <item>fastest</item>
+    </string-array>
 </resources>

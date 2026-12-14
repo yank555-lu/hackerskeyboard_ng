@@ -740,6 +740,22 @@ public class LatinIME extends InputMethodService implements
         super.setInputView(view);
         // Called when the keyboard view is recreated (e.g. after a theme change).
         addNavigationBarSpace(view);
+        applyOnyxRefresh(view, false);
+    }
+
+    /**
+     * Onyx Boox: gives the whole keyboard window (keys, suggestions, emoji panel) the
+     * refresh mode chosen in Settings, and optionally clears ghosting once. Runs after the
+     * view is attached, so the window's root view is known. Does nothing on other devices.
+     */
+    private void applyOnyxRefresh(View view, boolean cleanUp) {
+        if (view == null || !OnyxRefresh.available()) return;
+        view.post(() -> {
+            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+            View root = view.getRootView();
+            OnyxRefresh.apply(root, prefs);
+            if (cleanUp) OnyxRefresh.cleanUp(root, prefs);
+        });
     }
 
     /**
@@ -854,6 +870,7 @@ public class LatinIME extends InputMethodService implements
         if (inputView == null) {
             return;
         }
+        applyOnyxRefresh(inputView, true);
 
         if (mRefreshKeyboardRequired) {
             mRefreshKeyboardRequired = false;

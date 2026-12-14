@@ -348,7 +348,7 @@
     <string name="layout_trans_neon">Läpinäkyvä (kokeellinen)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Tietoja Hacker\'s Keyboard NG:stä</string>
-    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre Rasquin (yank555.lu@gmail.com). Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: kokonaan uudistetut asetukset, emojipaneelin hakuineen, e-ink-tilan, ”Pelkkä musta” -teeman, asetusten varmuuskopioinnin ja palautuksen sekä käännöksiä.</string>
+    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre Rasquin (yank555.lu@gmail.com). Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: kokonaan uudistetut asetukset, emojipaneelin hakuineen, e-ink-tilan nopealla päivityksellä Onyx Booxilla, ”Pelkkä musta” -teeman, asetusten varmuuskopioinnin ja palautuksen sekä käännöksiä.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Käyttöönotto</string>
     <string name="setup_status_ready">Käytössä ja valittuna</string>
@@ -377,4 +377,13 @@
     <string name="label_height">Korkeus</string>
     <string name="label_portrait">Pysty</string>
     <string name="label_landscape">Vaaka</string>
+    <!-- Onyx Boox fast refresh (Appearance) -->
+    <string name="title_onyx_refresh">E-ink-päivitys (Onyx Boox)</string>
+    <string-array name="onyx_refresh_entries">
+        <item>Normaali (järjestelmän asetus)</item>
+        <item>Nopea</item>
+        <item>Nopein (enemmän haamukuvia)</item>
+    </string-array>
+    <string name="title_onyx_clean">Poista haamukuvat, kun näppäimistö avautuu</string>
+    <string name="summary_onyx_clean">Lyhyt musta välähdys aina, kun näppäimistö tulee näkyviin</string>
 </resources>

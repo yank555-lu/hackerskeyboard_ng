@@ -348,7 +348,7 @@
     <string name="layout_trans_neon">透明（實驗性）</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">關於 Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">這是 Klaus Weidner 的 Hacker\'s Keyboard 的個人現代化版本，由 Jean-Pierre Rasquin (yank555.lu@gmail.com) 維護。原版自 2019 年起已不再更新；NG 讓鍵盤能在目前的 Android 版本上繼續運作，並加入新功能：全面重新設計的設定、可搜尋的表情符號面板、電子紙模式、「純黑」 主題、設定備份與還原，以及多語言翻譯。</string>
+    <string name="about_ng_text">這是 Klaus Weidner 的 Hacker\'s Keyboard 的個人現代化版本，由 Jean-Pierre Rasquin (yank555.lu@gmail.com) 維護。原版自 2019 年起已不再更新；NG 讓鍵盤能在目前的 Android 版本上繼續運作，並加入新功能：全面重新設計的設定、可搜尋的表情符號面板、支援 Onyx Boox 快速更新的電子紙模式、「純黑」 主題、設定備份與還原，以及多語言翻譯。</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">設定精靈</string>
     <string name="setup_status_ready">已啟用並正在使用</string>
@@ -377,4 +377,13 @@
     <string name="label_height">高度</string>
     <string name="label_portrait">直向</string>
     <string name="label_landscape">橫向</string>
+    <!-- Onyx Boox fast refresh (Appearance) -->
+    <string name="title_onyx_refresh">電子紙更新（Onyx Boox）</string>
+    <string-array name="onyx_refresh_entries">
+        <item>正常（系統設定）</item>
+        <item>快速</item>
+        <item>最快（殘影較多）</item>
+    </string-array>
+    <string name="title_onyx_clean">開啟鍵盤時清除殘影</string>
+    <string name="summary_onyx_clean">每次鍵盤出現時短暫黑閃一次</string>
 </resources>
