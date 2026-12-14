@@ -347,7 +347,7 @@
     <string name="label_layouts">Layouts</string>
     <string name="label_height">Héicht</string>
     <string name="label_portrait">Héichformat</string>
-    <string name="label_landscape">Breetformat</string>
+    <string name="label_landscape">Queerformat</string>
     <!-- Onyx Boox fast refresh (Appearance) -->
     <string name="title_onyx_refresh">E-Ink-Bildopfrëschung (Onyx Boox)</string>
     <string-array name="onyx_refresh_entries">
