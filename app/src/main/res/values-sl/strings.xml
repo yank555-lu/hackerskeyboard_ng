@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Prozorna (preizkusno)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O aplikaciji Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">To je osebna, posodobljena različica aplikacije Hacker\'s Keyboard Klausa Weidnerja, ki jo vzdržuje Jean-Pierre Rasquin (yank555.lu@gmail.com). Izvirnik se ne posodablja od leta 2019; NG ohranja tipkovnico delujočo v trenutnih različicah Androida in dodaja nove funkcije: popolnoma prenovljene nastavitve, hitrejše strojno pospešeno izrisovanje, predloge imen iz stikov, ploščo z emojiji z iskanjem, način e-ink s hitrim osveževanjem na Onyx Boox, temo »Preprosta črna«, varnostno kopiranje in obnovitev nastavitev ter prevode.</string>
+    <string name="about_ng_text">To je osebna, posodobljena različica aplikacije Hacker\'s Keyboard Klausa Weidnerja, ki jo vzdržuje Jean-Pierre. Izvirnik se ne posodablja od leta 2019; NG ohranja tipkovnico delujočo v trenutnih različicah Androida in dodaja nove funkcije: popolnoma prenovljene nastavitve, hitrejše strojno pospešeno izrisovanje, predloge imen iz stikov, ploščo z emojiji z iskanjem, način e-ink s hitrim osveževanjem na Onyx Boox, temo »Preprosta črna«, varnostno kopiranje in obnovitev nastavitev ter prevode.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Nastavitev</string>
     <string name="setup_status_ready">Vklopljena in v uporabi</string>
