@@ -374,4 +374,9 @@
     <string name="title_advanced">Erweitert</string>
     <string name="about_claude">Claude, die KI von Anthropic, erledigt die Hauptarbeit an NG: Code, Übersetzungen und Builds. Jean-Pierre liefert die Ideen, testet alles und trifft die Entscheidungen.</string>
     <string name="title_original_project">Seite des Originalprojekts</string>
+    <!-- Labels in the top-level settings summaries -->
+    <string name="label_layouts">Layouts</string>
+    <string name="label_height">Höhe</string>
+    <string name="label_portrait">Hochformat</string>
+    <string name="label_landscape">Querformat</string>
 </resources>

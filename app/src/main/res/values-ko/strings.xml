@@ -372,4 +372,9 @@
     <string name="title_advanced">고급</string>
     <string name="about_claude">NG의 힘든 작업(코드, 번역, 빌드)은 Anthropic의 AI인 Claude가 맡고 있습니다. 아이디어와 모든 테스트, 결정은 Jean-Pierre가 합니다.</string>
     <string name="title_original_project">원래 프로젝트 페이지</string>
+    <!-- Labels in the top-level settings summaries -->
+    <string name="label_layouts">레이아웃</string>
+    <string name="label_height">높이</string>
+    <string name="label_portrait">세로</string>
+    <string name="label_landscape">가로</string>
 </resources>

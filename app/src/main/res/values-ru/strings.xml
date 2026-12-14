@@ -560,4 +560,9 @@
     <string name="title_advanced">Дополнительно</string>
     <string name="about_claude">Claude, ИИ от Anthropic, выполняет основную работу над NG: код, переводы и сборки. Жан-Пьер предлагает идеи, всё тестирует и принимает решения.</string>
     <string name="title_original_project">Страница исходного проекта</string>
+    <!-- Labels in the top-level settings summaries -->
+    <string name="label_layouts">Раскладки</string>
+    <string name="label_height">Высота</string>
+    <string name="label_portrait">Вертикально</string>
+    <string name="label_landscape">Горизонтально</string>
 </resources>

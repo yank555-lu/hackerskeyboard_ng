@@ -372,4 +372,9 @@
     <string name="title_advanced">Speciális</string>
     <string name="about_claude">Claude, az Anthropic MI-je végzi az NG munkájának nagyját: kód, fordítások és buildek. Jean-Pierre adja az ötleteket, mindent tesztel és ő dönt.</string>
     <string name="title_original_project">Az eredeti projekt oldala</string>
+    <!-- Labels in the top-level settings summaries -->
+    <string name="label_layouts">Kiosztások</string>
+    <string name="label_height">Magasság</string>
+    <string name="label_portrait">Álló</string>
+    <string name="label_landscape">Fekvő</string>
 </resources>

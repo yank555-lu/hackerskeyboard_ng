@@ -724,4 +724,9 @@
     <string name="about_claude">Claude, Anthropic\'s AI, does the heavy lifting on NG: code, translations and builds. Jean-Pierre brings the ideas, tests everything and makes the decisions.</string>
     <string name="original_project_url" translatable="false">github.com/klausw/hackerskeyboard</string>
     <string name="title_original_project">Original project page</string>
+    <!-- Labels in the top-level settings summaries -->
+    <string name="label_layouts">Layouts</string>
+    <string name="label_height">Height</string>
+    <string name="label_portrait">Portrait</string>
+    <string name="label_landscape">Landscape</string>
 </resources>

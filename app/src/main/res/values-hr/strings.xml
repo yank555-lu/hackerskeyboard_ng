@@ -372,4 +372,9 @@
     <string name="title_advanced">Napredno</string>
     <string name="about_claude">Claude, umjetna inteligencija tvrtke Anthropic, obavlja glavninu posla na NG-u: kôd, prijevode i izradu. Jean-Pierre donosi ideje, sve testira i donosi odluke.</string>
     <string name="title_original_project">Stranica izvornog projekta</string>
+    <!-- Labels in the top-level settings summaries -->
+    <string name="label_layouts">Rasporedi</string>
+    <string name="label_height">Visina</string>
+    <string name="label_portrait">Okomito</string>
+    <string name="label_landscape">Vodoravno</string>
 </resources>

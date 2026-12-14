@@ -25,6 +25,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.text.AutoText;
+import android.text.format.DateFormat;
 import android.view.View;
 import android.view.ViewTreeObserver;
 import android.view.inputmethod.InputMethodInfo;
@@ -37,6 +38,10 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceManager;
+
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 /**
  * The settings screens: the top level ({@link Root}) and one screen per group. Each
@@ -57,10 +62,161 @@ public final class SettingsScreens {
         @Override
         public void onResume() {
             super.onResume();
-            Preference setup = findPreference("screen_setup");
-            if (setup != null) setup.setSummary(Setup.statusText(requireContext()));
-            Preference about = findPreference("screen_about");
-            if (about != null) about.setSummary(SettingsBackup.appVersion(requireContext()));
+            updateSummaries();
+        }
+
+        @Override
+        public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
+            super.onSharedPreferenceChanged(prefs, key);
+            updateSummaries();
+        }
+
+        /** Each entry's summary shows the current state of its main settings. */
+        private void updateSummaries() {
+            Context c = requireContext();
+            SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
+            setSummary("screen_setup", Setup.statusText(c));
+            setSummary("screen_languages", join(
+                    label(R.string.label_layouts, inputLanguages(prefs)),
+                    label(R.string.title_app_language, entry(prefs, AppLanguage.PREF, "",
+                            R.array.app_language_entries, R.array.app_language_values))));
+            GlobalKeyboardSettings.ensureEinkDefault(prefs);
+            String look = prefs.getBoolean("pref_eink_mode", false)
+                    ? getString(R.string.title_eink_mode)
+                    : entry(prefs, "pref_keyboard_layout", "0",
+                            R.array.keyboard_layout_modes, R.array.keyboard_layout_modes_values);
+            setSummary("screen_appearance", join(look, label(R.string.label_height,
+                    percent(prefs, "settings_height_portrait", R.string.default_height_portrait)
+                    + " / "
+                    + percent(prefs, "settings_height_landscape", R.string.default_height_landscape))));
+            setSummary("screen_layout", join(
+                    label(R.string.label_portrait, entry(prefs, "pref_keyboard_mode_portrait",
+                            getString(R.string.default_keyboard_mode_portrait),
+                            R.array.keyboard_mode_entries, R.array.keyboard_mode_values)),
+                    label(R.string.label_landscape, entry(prefs, "pref_keyboard_mode_landscape",
+                            getString(R.string.default_keyboard_mode_landscape),
+                            R.array.keyboard_mode_entries, R.array.keyboard_mode_values))));
+            setSummary("screen_typing", join(
+                    check(R.string.auto_cap, prefs.getBoolean("auto_cap",
+                            getResources().getBoolean(R.bool.default_auto_cap))),
+                    check(R.string.show_suggestions, prefs.getBoolean("show_suggestions",
+                            getResources().getBoolean(R.bool.default_suggestions)))));
+            setSummary("screen_feedback", join(
+                    check(R.string.vibrate_on_keypress, prefs.getBoolean("vibrate_on", false)),
+                    check(R.string.sound_on_keypress, prefs.getBoolean("sound_on", false)),
+                    check(R.string.popup_on_keypress, prefs.getBoolean("popup_on",
+                            getResources().getBoolean(R.bool.default_popup_preview)))));
+            String swipes = join(
+                    swipe(prefs, "\u2191", "pref_swipe_up", R.string.default_swipe_up),
+                    swipe(prefs, "\u2193", "pref_swipe_down", R.string.default_swipe_down),
+                    swipe(prefs, "\u2190", "pref_swipe_left", R.string.default_swipe_left),
+                    swipe(prefs, "\u2192", "pref_swipe_right", R.string.default_swipe_right));
+            setSummary("screen_gestures", swipes.isEmpty()
+                    ? getString(R.string.pref_screen_actions_title_summary) : swipes);
+            setSummary("screen_emoji", join(
+                    label(R.string.title_settings_key_action, entry(prefs,
+                            "pref_settings_key_action", "settings",
+                            R.array.settings_key_action_entries, R.array.settings_key_action_values)),
+                    label(R.string.title_emoji_skin_tone, entry(prefs, "pref_emoji_skin_tone", "0",
+                            R.array.emoji_skin_tone_entries, R.array.emoji_skin_tone_values))));
+            setSummary("screen_backup", backupSummary(c, prefs));
+            setSummary("screen_about", SettingsBackup.appVersion(c));
+        }
+
+        private void setSummary(String key, CharSequence summary) {
+            Preference pref = findPreference(key);
+            if (pref != null) pref.setSummary(summary);
+        }
+
+        /** The chosen input layouts by name, or the system language if none are chosen. */
+        private static String inputLanguages(SharedPreferences prefs) {
+            String selected = prefs.getString(LatinIME.PREF_SELECTED_LANGUAGES, "");
+            StringBuilder names = new StringBuilder();
+            if (selected.isEmpty()) {
+                Locale l = Locale.getDefault();
+                return LanguageSwitcher.toTitleCase(l.getDisplayName(l));
+            }
+            for (String lang : selected.split(",")) {
+                if (lang.length() < 2) continue;
+                Locale l = LocaleUtils.make(lang.substring(0, 2),
+                        lang.length() > 4 ? lang.substring(3, 5) : "");
+                if (names.length() > 0) names.append(", ");
+                names.append(LanguageSwitcher.toTitleCase(l.getDisplayName(l)));
+            }
+            return names.toString();
+        }
+
+        /** The visible name of a list setting's current value. */
+        private String entry(SharedPreferences prefs, String key, String def,
+                int entriesId, int valuesId) {
+            String value = prefs.getString(key, def);
+            String[] entries = getResources().getStringArray(entriesId);
+            String[] values = getResources().getStringArray(valuesId);
+            for (int i = 0; i < values.length && i < entries.length; i++) {
+                if (values[i].equals(value)) return entries[i];
+            }
+            return "";
+        }
+
+        /** A height setting such as "35%" (stored as text, e.g. "35.0" or "35%"). */
+        private String percent(SharedPreferences prefs, String key, int defId) {
+            String value = prefs.getString(key, getString(defId)).replace("%", "").trim();
+            try {
+                return Math.round(Float.parseFloat(value)) + "%";
+            } catch (NumberFormatException e) {
+                return value;
+            }
+        }
+
+        /** One swipe as "arrow action", or null when nothing is assigned. */
+        private String swipe(SharedPreferences prefs, String arrow, String key, int defId) {
+            String value = prefs.getString(key, getString(defId));
+            if ("none".equals(value)) return null;
+            String name = entry(prefs, key, getString(defId),
+                    R.array.swipe_action_entries, R.array.swipe_action_values);
+            return name.isEmpty() ? null : arrow + " " + name;
+        }
+
+        private String backupSummary(Context c, SharedPreferences prefs) {
+            if (SettingsBackup.getFolder(c) == null) return getString(R.string.backup_folder_none);
+            String last = null;
+            long time = prefs.getLong(SettingsBackup.PREF_LAST, 0);
+            if (time != 0) {
+                Date date = new Date(time);
+                last = getString(R.string.backup_last, DateFormat.getDateFormat(c).format(date)
+                        + " " + DateFormat.getTimeFormat(c).format(date));
+            }
+            String nightly = null;
+            if (prefs.getBoolean(SettingsBackup.PREF_DAILY, true)) {
+                int minutes = prefs.getInt(SettingsBackup.PREF_TIME, SettingsBackup.DEFAULT_TIME);
+                Calendar at = Calendar.getInstance();
+                at.set(Calendar.HOUR_OF_DAY, minutes / 60);
+                at.set(Calendar.MINUTE, minutes % 60);
+                nightly = getString(R.string.title_backup_daily) + " "
+                        + DateFormat.getTimeFormat(c).format(at.getTime());
+            }
+            String text = join(last, nightly);
+            return text.isEmpty() ? getString(R.string.summary_backup_settings) : text;
+        }
+
+        private String label(int labelId, String value) {
+            return getString(labelId) + ": " + value;
+        }
+
+        /** "Title \u2713" when on, "Title \u2717" when off. */
+        private String check(int titleId, boolean on) {
+            return getString(titleId) + (on ? " \u2713" : " \u2717");
+        }
+
+        /** The non-empty parts, separated by " \u00b7 ". */
+        private static String join(String... parts) {
+            StringBuilder out = new StringBuilder();
+            for (String part : parts) {
+                if (part == null || part.isEmpty()) continue;
+                if (out.length() > 0) out.append(" \u00b7 ");
+                out.append(part);
+            }
+            return out.toString();
         }
     }
 
