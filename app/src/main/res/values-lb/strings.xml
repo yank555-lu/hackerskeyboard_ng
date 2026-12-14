@@ -74,7 +74,7 @@
     <string name="english_ime_input_options">Agabeoptiounen</string>
     <string name="title_keyboard_view_settings">Usiicht vun der Tastatur</string>
     <string name="title_keyboard_height_portrait">Héicht vun der Tastatur, Héichformat</string>
-    <string name="title_keyboard_height_landscape">Héicht vun der Tastatur, Queerformat</string>
+    <string name="title_keyboard_height_landscape">Héicht vun der Tastatur, Queechformat</string>
     <string name="title_key_layout_options">Optiounen fir de Layout vun den Tasten</string>
     <string name="title_key_behavior_settings">Verhalen vun den Tasten</string>
     <string name="title_long_press_alternate_keys">Aner Tasten (laang drécken)</string>
@@ -90,7 +90,7 @@
     <string name="popup_on_keypress">Tast vergréisseren beim Drécken</string>
     <string name="hit_correction">Tippfeeler verbesseren</string>
     <string name="hit_correction_summary">Agabefeeler verbesseren</string>
-    <string name="hit_correction_land">Agabefeeler am Queerformat</string>
+    <string name="hit_correction_land">Agabefeeler am Queechformat</string>
     <string name="hit_correction_land_summary">Agabefeeler verbesseren</string>
     <string name="auto_correction">Wuertvirschléi</string>
     <string name="auto_correction_summary">Dat lescht Wuert automatesch verbesseren</string>
@@ -99,7 +99,7 @@
     <string name="prediction_summary">Wierder beim Tippen automatesch ergänzen</string>
     <string name="auto_complete_dialog_title">Automatesch ergänzen</string>
     <string name="prediction_landscape">Textfeld méi grouss maachen</string>
-    <string name="prediction_landscape_summary">Wuertvirschléi am Queerformat verstoppen</string>
+    <string name="prediction_landscape_summary">Wuertvirschléi am Queechformat verstoppen</string>
     <string name="auto_cap">Automatesch grouss schreiwen</string>
     <string name="auto_cap_summary">Den Ufank vun engem Saz grouss schreiwen</string>
     <string name="auto_punctuate">Automatesch Satzzeechen</string>
@@ -182,7 +182,7 @@
     <string name="subtype_mode_keyboard">Tastatur</string>
     <string name="subtype_mode_voice">Stëmm</string>
     <string name="title_keyboard_mode_portrait">Tastaturmodus, Héichformat</string>
-    <string name="title_keyboard_mode_landscape">Tastaturmodus, Queerformat</string>
+    <string name="title_keyboard_mode_landscape">Tastaturmodus, Queechformat</string>
     <string-array name="keyboard_mode_entries">
         <item>Gingerbread-Layout mat 4 Reien</item>
         <item>Kompakte Layout mat 5 Reien (nëmmen US-QWERTY!)</item>
@@ -213,10 +213,10 @@
         <item>Meta lénks</item>
         <item>Meta riets</item>
     </string-array>
-    <string name="title_suggestions_in_landscape">Virschléi am Queerformat</string>
+    <string name="title_suggestions_in_landscape">Virschléi am Queechformat</string>
     <string name="summary_suggestions_in_landscape_true">Wéi am Héichformat</string>
-    <string name="summary_suggestions_in_landscape_false">Virschléi am Queerformat verstoppen</string>
-    <string name="title_fullscreen_override">Vollbildeditor am Queerformat</string>
+    <string name="summary_suggestions_in_landscape_false">Virschléi am Queechformat verstoppen</string>
+    <string name="title_fullscreen_override">Vollbildeditor am Queechformat</string>
     <string name="summary_fullscreen_override_true">Aus, normal Usiicht</string>
     <string name="summary_fullscreen_override_false">Un op klengen Apparater</string>
     <string name="title_force_keyboard_on">Bildschiermtastatur weisen</string>
@@ -347,7 +347,7 @@
     <string name="label_layouts">Layouts</string>
     <string name="label_height">Héicht</string>
     <string name="label_portrait">Héichformat</string>
-    <string name="label_landscape">Queerformat</string>
+    <string name="label_landscape">Queechformat</string>
     <!-- Onyx Boox fast refresh (Appearance) -->
     <string name="title_onyx_refresh">E-Ink-Bildopfrëschung (Onyx Boox)</string>
     <string-array name="onyx_refresh_entries">
