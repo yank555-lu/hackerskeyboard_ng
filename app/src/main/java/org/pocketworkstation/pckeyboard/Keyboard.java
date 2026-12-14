@@ -491,7 +491,6 @@ public class Keyboard {
                     repeatable = true;
                 }
             }
-            //Log.i(TAG, "added key definition: " + this);
             a.recycle();
         }
 
@@ -509,7 +508,6 @@ public class Keyboard {
             if (isDistinctUppercase && isShiftCaps) {
                 return capsLabel.charAt(0);
             }
-            //Log.i(TAG, "getPrimaryCode(), shifted=" + shifted);
             if (isShifted && shiftLabel != null) {
                 if (shiftLabel.charAt(0) == DEAD_KEY_PLACEHOLDER && shiftLabel.length() >= 2) {
                     return shiftLabel.charAt(1);
@@ -634,7 +632,6 @@ public class Keyboard {
             if ((LatinIME.sKeyboardSettings.popupKeyboardFlags & POPUP_DISABLE) != 0) return null;
 
             String popup = getPopupKeyboardContent(keyboard.isShiftCaps(), keyboard.isShifted(isSimpleUppercase), true);
-            //Log.i(TAG, "getPopupKeyboard: popup='" + popup + "' for " + this);
             if (popup.length() > 0) {
                 int resId = popupResId;
                 if (resId == 0) resId = R.xml.kbd_popup_template;
@@ -644,8 +641,14 @@ public class Keyboard {
             }
         }
 
+        private int hintMode = -1;
+        private int altHintMode = -1;
+
         public String getHintLabel(boolean wantAscii, boolean wantAll) {
-            if (hint == null) {
+            // Cached, but worked out again if the hint setting changed since.
+            int mode = (wantAscii ? 1 : 0) | (wantAll ? 2 : 0);
+            if (hint == null || hintMode != mode) {
+                hintMode = mode;
                 hint = "";
                 if (shiftLabel != null && !isSimpleUppercase) {
                     char c = shiftLabel.charAt(0);
@@ -658,7 +661,9 @@ public class Keyboard {
         }
 
         public String getAltHintLabel(boolean wantAscii, boolean wantAll) {
-            if (altHint == null) {
+            int mode = (wantAscii ? 1 : 0) | (wantAll ? 2 : 0);
+            if (altHint == null || altHintMode != mode) {
+                altHintMode = mode;
                 altHint = "";
                 String popup = getPopupKeyboardContent(false, false, false);
                 if (popup.length() > 0) {
@@ -845,7 +850,6 @@ public class Keyboard {
         mDefaultVerticalGap = 0;
         mDefaultHeight = defaultHeight; // may be zero, to be adjusted below
         mKeyboardHeight = Math.round(mDisplayHeight * kbHeightPercent / 100); 
-        //Log.i("PCKeyboard", "mDefaultHeight=" + mDefaultHeight + "(arg=" + defaultHeight + ")" + " kbHeight=" + mKeyboardHeight + " displayHeight="+mDisplayHeight+")");
         mKeys = new ArrayList<Key>();
         mModifierKeys = new ArrayList<Key>();
         mKeyboardMode = modeId;
@@ -944,9 +948,7 @@ public class Keyboard {
         // Fix up the last key
         if (prevKey != null) prevKey.edgeFlags |= Keyboard.EDGE_RIGHT;
 
-//        Log.i(TAG, "setEdgeFlags() done:");
 //        for (Key key : mKeys) {
-//            Log.i(TAG, "key=" + key);
 //        }
     }
 
@@ -991,7 +993,6 @@ public class Keyboard {
 
                 newPopup.append(c);
             }
-            //Log.i("PCKeyboard", "popup for " + key.label + " '" + key.popupCharacters + "' => '"+ newPopup + "' length " + newPopup.length());
 
             key.popupCharacters = newPopup.toString();
         }
@@ -1054,7 +1055,6 @@ public class Keyboard {
     }
 
     public boolean setShiftState(int shiftState, boolean updateKey) {
-        //Log.i(TAG, "setShiftState " + mShiftState + " -> " + shiftState);
         if (updateKey && mShiftKey != null) {
             mShiftKey.on = (shiftState != SHIFT_OFF);
         }
@@ -1070,7 +1070,6 @@ public class Keyboard {
     }
     
     public Key setCtrlIndicator(boolean active) {
-        //Log.i(TAG, "setCtrlIndicator " + active + " ctrlKey=" + mCtrlKey);
         if (mCtrlKey != null) mCtrlKey.on = active;
         return mCtrlKey;
     }
@@ -1353,7 +1352,6 @@ public class Keyboard {
         mLayoutColumns = a.getInteger(R.styleable.Keyboard_layoutColumns, DEFAULT_LAYOUT_COLUMNS);
         if (mDefaultHeight == 0 && mKeyboardHeight > 0 && mLayoutRows > 0) {
             mDefaultHeight = mKeyboardHeight / mLayoutRows;
-            //Log.i(TAG, "got mLayoutRows=" + mLayoutRows + ", mDefaultHeight=" + mDefaultHeight);
         }
         mProximityThreshold = (int) (mDefaultWidth * SEARCH_DISTANCE);
         mProximityThreshold = mProximityThreshold * mProximityThreshold; // Square it for comparison
@@ -1367,7 +1365,6 @@ public class Keyboard {
             return a.getDimensionPixelOffset(index, Math.round(defValue));
         } else if (value.type == TypedValue.TYPE_FRACTION) {
             // Round it to avoid values like 47.9999 from getting truncated
-            //return Math.round(a.getFraction(index, base, base, defValue));
             return a.getFraction(index, base, base, defValue);
         }
         return defValue;

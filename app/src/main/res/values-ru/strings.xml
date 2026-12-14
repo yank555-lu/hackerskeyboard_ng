@@ -425,11 +425,9 @@
     <string name="title_long_press_duration">Долгое нажатие</string>
 
     <string name="title_render_mode">Метод отрисовки</string>
-    <string name="render_mode_unavailable">(не меняется на этом устройстве)</string>
     <string-array name="render_mode_entries">
-        <item>Direct draw (экономит память)</item>
-        <item>Программная буферизация (по умолчанию)</item>
-        <item>Аппаратное ускорение (экспериментально)</item>
+        <item>Аппаратная (GPU, быстрее всего)</item>
+        <item>Программная (CPU)</item>
     </string-array>
 
     <string name="pref_screen_actions_title">Жесты и кнопки</string>
@@ -465,7 +463,6 @@
     </string-array>
 
     <string name="voice_not_enabled_warning">Голосовой ввод не поддерживается в этой версии</string>
-    <string name="recorrect_warning">Для сведения: рекоррекция не работает правильно на устройствах пре-Gingerbread из-за отсутствия поддержки операционной системы.</string>
     <string name="no_market_warning">Не удалось запустить Play Store</string>
     <!-- Title for Latin keyboard debug settings activity / dialog -->
     <string name="main_setup_configure_imes">Включить клавиатуру</string>
@@ -536,7 +533,7 @@
     <string name="layout_trans_neon">Прозрачная (эксперимент)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">О Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Это личная, обновлённая версия Hacker\'s Keyboard Клауса Вайднера, которую поддерживает Jean-Pierre Rasquin (yank555.lu@gmail.com). Оригинал не обновляется с 2019 года; NG сохраняет работоспособность клавиатуры на современных версиях Android и добавляет новые функции: полностью переработанные настройки, панель эмодзи с поиском, режим e-ink с быстрым обновлением на Onyx Boox, тему «Простая чёрная», резервное копирование и восстановление настроек, а также переводы.</string>
+    <string name="about_ng_text">Это личная, обновлённая версия Hacker\'s Keyboard Клауса Вайднера, которую поддерживает Jean-Pierre Rasquin (yank555.lu@gmail.com). Оригинал не обновляется с 2019 года; NG сохраняет работоспособность клавиатуры на современных версиях Android и добавляет новые функции: полностью переработанные настройки, более быструю отрисовку с аппаратным ускорением, подсказки имён из контактов, панель эмодзи с поиском, режим e-ink с быстрым обновлением на Onyx Boox, тему «Простая чёрная», резервное копирование и восстановление настроек, а также переводы.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Настройка</string>
     <string name="setup_status_ready">Включена и используется</string>
@@ -574,4 +571,6 @@
     </string-array>
     <string name="title_onyx_clean">Убирать остаточные изображения при открытии клавиатуры</string>
     <string name="summary_onyx_clean">Короткая чёрная вспышка при каждом появлении клавиатуры</string>
+    <string name="contacts_suggestions">Предлагать имена из контактов</string>
+    <string name="contacts_suggestions_summary">Также предлагает имена ваших контактов (запрашивает доступ к контактам)</string>
 </resources>

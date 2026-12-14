@@ -74,6 +74,9 @@ final class EmojiData {
 
     private final List<List<Emoji>> mCategories = new ArrayList<>();
     private final Map<String, Emoji> mByBase = new HashMap<>();
+    // Every line of emoji.txt in order (null where the font can't draw the emoji): line N
+    // of a keyword file belongs to the Nth emoji.
+    private final List<Emoji> mByLine = new ArrayList<>();
     // Search keywords per language: emoji -> normalized keywords (lower case, no accents).
     private final Map<String, Map<Emoji, String[]>> mKeywords = new HashMap<>();
 
@@ -97,7 +100,10 @@ final class EmojiData {
                 String[] f = line.split("\t");
                 int category = Integer.parseInt(f[0]);
                 String base = f[1];
-                if (category < 0 || category >= CATEGORY_COUNT || !paint.hasGlyph(base)) continue;
+                if (category < 0 || category >= CATEGORY_COUNT || !paint.hasGlyph(base)) {
+                    mByLine.add(null);
+                    continue;
+                }
                 String[] tones = null;
                 if (f.length >= 7) {
                     tones = new String[] { f[2], f[3], f[4], f[5], f[6] };
@@ -109,12 +115,36 @@ final class EmojiData {
                     }
                 }
                 Emoji e = new Emoji(base, tones);
+                mByLine.add(e);
                 mCategories.get(category).add(e);
                 mByBase.put(base, e);
             }
         } catch (IOException | RuntimeException e) {
             Log.e(TAG, "Could not read the emoji list", e);
         }
+    }
+
+    /**
+     * Loads the emoji list and the search keywords (English and the given language) on a
+     * background thread, so the first emoji panel or search doesn't freeze the keyboard.
+     * Checking every emoji against the device font takes a while on slow devices.
+     */
+    static void preload(Context context, final String language) {
+        final Context app = context.getApplicationContext();
+        Thread t = new Thread(() -> {
+            try {
+                EmojiData data = get(app);
+                data.keywords(app, "en");
+                if (language != null) {
+                    String lang = cldrLanguage(language);
+                    if (!lang.equals("en")) data.keywords(app, lang);
+                }
+            } catch (RuntimeException e) {
+                Log.w(TAG, "Could not preload the emoji", e);
+            }
+        }, "EmojiPreload");
+        t.setPriority(Thread.MIN_PRIORITY);
+        t.start();
     }
 
     private static BufferedReader open(Context context, String asset) throws IOException {
@@ -158,10 +188,12 @@ final class EmojiData {
 
     // ---- Search ----
 
+    private static final java.util.regex.Pattern MARKS = java.util.regex.Pattern.compile("\\p{M}+");
+
     /** Lower case without accents, so "laachen" finds "Laachen" and "coeur" finds "cœur". */
     static String normalize(String s) {
         String n = Normalizer.normalize(s.toLowerCase(Locale.ROOT), Normalizer.Form.NFD);
-        n = n.replaceAll("\\p{M}+", "");
+        n = MARKS.matcher(n).replaceAll("");
         return n.replace("œ", "oe").replace("æ", "ae").replace("ß", "ss");
     }
 
@@ -179,16 +211,15 @@ final class EmojiData {
         Map<Emoji, String[]> map = mKeywords.get(language);
         if (map != null) return map;
         map = new HashMap<>();
+        // Line N holds the search words of the Nth emoji in emoji.txt, lower case and
+        // separated by spaces (see tools/emoji/generate.py). Accents are still removed here.
         try (BufferedReader in = open(context, "emoji/kw-" + language + ".txt")) {
             String line;
-            while ((line = in.readLine()) != null) {
-                int tab = line.indexOf('\t');
-                if (tab < 0) continue;
-                Emoji e = mByBase.get(line.substring(0, tab));
-                if (e == null) continue;
-                // Each keyword can be several words ("grinning face"); search matches each word.
-                String[] words = normalize(line.substring(tab + 1)).split("[|\\s]+");
-                map.put(e, words);
+            int index = 0;
+            while ((line = in.readLine()) != null && index < mByLine.size()) {
+                Emoji e = mByLine.get(index++);
+                if (e == null || line.isEmpty()) continue;
+                map.put(e, normalize(line).split(" "));
             }
         } catch (IOException e) {
             Log.i(TAG, "No emoji keywords for " + language);

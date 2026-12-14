@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Esikatselun kesto</string>
     <string name="title_long_press_duration">Pitkän painalluksen kesto</string>
     <string name="title_render_mode">Piirtotapa</string>
-    <string name="render_mode_unavailable">(ei muutettavissa tällä laitteella)</string>
     <string-array name="render_mode_entries">
-        <item>Suora piirto (säästää muistia)</item>
-        <item>Ohjelmistopuskuri (oletus)</item>
-        <item>Laitteistokiihdytys (kokeellinen)</item>
+        <item>Laitteisto (GPU, nopein)</item>
+        <item>Ohjelmisto (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Eleet ja näppäintoiminnot</string>
     <string name="pref_screen_actions_title_summary">Pyyhkäisyeleiden ja fyysisten näppäinten toiminnot</string>
@@ -281,7 +279,6 @@
         <item>Näppäimen itsensä kanssa: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">Puhesyöte ei ole käytettävissä tässä versiossa.</string>
-    <string name="recorrect_warning">Huom: uudelleenkorjaus ei toimi oikein ennen Gingerbreadia, koska järjestelmä ei tue sitä.</string>
     <string name="no_market_warning">Play Kauppaa ei voi avata.</string>
     <string name="main_setup_configure_imes">Ota näppäimistö käyttöön</string>
     <string name="main_setup_set_ime">Valitse syöttötapa</string>
@@ -348,7 +345,7 @@
     <string name="layout_trans_neon">Läpinäkyvä (kokeellinen)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Tietoja Hacker\'s Keyboard NG:stä</string>
-    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre Rasquin (yank555.lu@gmail.com). Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: kokonaan uudistetut asetukset, emojipaneelin hakuineen, e-ink-tilan nopealla päivityksellä Onyx Booxilla, ”Pelkkä musta” -teeman, asetusten varmuuskopioinnin ja palautuksen sekä käännöksiä.</string>
+    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre Rasquin (yank555.lu@gmail.com). Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: kokonaan uudistetut asetukset, nopeamman laitteistokiihdytetyn piirron, nimiehdotukset yhteystiedoista, emojipaneelin hakuineen, e-ink-tilan nopealla päivityksellä Onyx Booxilla, ”Pelkkä musta” -teeman, asetusten varmuuskopioinnin ja palautuksen sekä käännöksiä.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Käyttöönotto</string>
     <string name="setup_status_ready">Käytössä ja valittuna</string>
@@ -386,4 +383,6 @@
     </string-array>
     <string name="title_onyx_clean">Poista haamukuvat, kun näppäimistö avautuu</string>
     <string name="summary_onyx_clean">Lyhyt musta välähdys aina, kun näppäimistö tulee näkyviin</string>
+    <string name="contacts_suggestions">Ehdota nimiä yhteystiedoista</string>
+    <string name="contacts_suggestions_summary">Ehdottaa myös yhteystietojesi nimiä (pyytää pääsyä yhteystietoihin)</string>
 </resources>

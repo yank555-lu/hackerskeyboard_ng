@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Διάρκεια προεπισκόπησης</string>
     <string name="title_long_press_duration">Διάρκεια παρατεταμένου πατήματος</string>
     <string name="title_render_mode">Μέθοδος σχεδίασης</string>
-    <string name="render_mode_unavailable">(δεν αλλάζει σε αυτή τη συσκευή)</string>
     <string-array name="render_mode_entries">
-        <item>Άμεση σχεδίαση (εξοικονόμηση μνήμης)</item>
-        <item>Buffer λογισμικού (προεπιλογή)</item>
-        <item>Επιτάχυνση υλικού (πειραματικό)</item>
+        <item>Υλικό (GPU, ταχύτερο)</item>
+        <item>Λογισμικό (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Χειρονομίες και ενέργειες πλήκτρων</string>
     <string name="pref_screen_actions_title_summary">Ενέργειες για χειρονομίες σάρωσης και φυσικά πλήκτρα</string>
@@ -281,7 +279,6 @@
         <item>Με το ίδιο το πλήκτρο: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">Η φωνητική εισαγωγή δεν είναι διαθέσιμη σε αυτή την έκδοση.</string>
-    <string name="recorrect_warning">Σημείωση: η επαναδιόρθωση δεν λειτουργεί σωστά πριν από το Gingerbread, γιατί το σύστημα δεν την υποστηρίζει.</string>
     <string name="no_market_warning">Δεν είναι δυνατό το άνοιγμα του Play Store.</string>
     <string name="main_setup_configure_imes">Ενεργοποίηση πληκτρολογίου</string>
     <string name="main_setup_set_ime">Επιλογή μεθόδου εισαγωγής</string>
@@ -348,7 +345,7 @@
     <string name="layout_trans_neon">Διαφανές (πειραματικό)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Σχετικά με το Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Αυτή είναι μια προσωπική, εκσυγχρονισμένη έκδοση του Hacker\'s Keyboard του Klaus Weidner, που συντηρεί ο Jean-Pierre Rasquin (yank555.lu@gmail.com). Το πρωτότυπο δεν ενημερώνεται από το 2019· το NG κρατά το πληκτρολόγιο λειτουργικό στις τρέχουσες εκδόσεις Android και προσθέτει νέες λειτουργίες: πλήρως ανανεωμένες ρυθμίσεις, πίνακα emoji με αναζήτηση, λειτουργία e-ink με γρήγορη ανανέωση σε Onyx Boox, το θέμα «Απλό μαύρο», αντίγραφο ασφαλείας και επαναφορά ρυθμίσεων, καθώς και μεταφράσεις.</string>
+    <string name="about_ng_text">Αυτή είναι μια προσωπική, εκσυγχρονισμένη έκδοση του Hacker\'s Keyboard του Klaus Weidner, που συντηρεί ο Jean-Pierre Rasquin (yank555.lu@gmail.com). Το πρωτότυπο δεν ενημερώνεται από το 2019· το NG κρατά το πληκτρολόγιο λειτουργικό στις τρέχουσες εκδόσεις Android και προσθέτει νέες λειτουργίες: πλήρως ανανεωμένες ρυθμίσεις, ταχύτερη σχεδίαση με επιτάχυνση υλικού, προτάσεις ονομάτων από τις επαφές, πίνακα emoji με αναζήτηση, λειτουργία e-ink με γρήγορη ανανέωση σε Onyx Boox, το θέμα «Απλό μαύρο», αντίγραφο ασφαλείας και επαναφορά ρυθμίσεων, καθώς και μεταφράσεις.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Ρύθμιση</string>
     <string name="setup_status_ready">Ενεργό και σε χρήση</string>
@@ -386,4 +383,6 @@
     </string-array>
     <string name="title_onyx_clean">Καθαρισμός ειδώλων όταν ανοίγει το πληκτρολόγιο</string>
     <string name="summary_onyx_clean">Μια σύντομη μαύρη λάμψη κάθε φορά που εμφανίζεται το πληκτρολόγιο</string>
+    <string name="contacts_suggestions">Πρόταση ονομάτων από τις επαφές</string>
+    <string name="contacts_suggestions_summary">Προτείνει και τα ονόματα των επαφών σας (ζητά πρόσβαση στις επαφές)</string>
 </resources>

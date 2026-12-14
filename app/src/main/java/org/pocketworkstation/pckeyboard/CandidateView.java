@@ -111,9 +111,8 @@ public class CandidateView extends View {
         mPreviewPopup.setContentView(mPreviewText);
         mPreviewPopup.setBackgroundDrawable(null);
         mPreviewPopup.setAnimationStyle(R.style.KeyPreviewAnimation);
-        // Enable clipping for Android P, keep disabled for older versions.
-        boolean clippingEnabled = (Build.VERSION.SDK_INT >= 28 /* Build.VERSION_CODES.P */);
-        mPreviewPopup.setClippingEnabled(clippingEnabled);
+        // Popups stay inside the keyboard area (drawing outside it doesn't work since Android 9).
+        mPreviewPopup.setClippingEnabled(true);
         mColorNormal = res.getColor(R.color.candidate_normal, null);
         mColorRecommended = res.getColor(R.color.candidate_recommended, null);
         mColorOther = res.getColor(R.color.candidate_other, null);
@@ -447,8 +446,6 @@ public class CandidateView extends View {
                     if (!mShowingCompletions) {
                         // This "acceptedSuggestion" will not be counted as a word because
                         // it will be counted in pickSuggestion instead.
-                        //TextEntryState.acceptedSuggestion(mSuggestions.get(0), mSelectedString);
-                        //TextEntryState.manualTyped(mSelectedString);
                     }
                     mService.pickSuggestionManually(mSelectedIndex, mSelectedString);
                     mSelectedString = null;
@@ -464,8 +461,6 @@ public class CandidateView extends View {
                         clear();
                     } else {
                         if (!mShowingCompletions) {
-                            //TextEntryState.acceptedSuggestion(mSuggestions.get(0), mSelectedString);
-                            //TextEntryState.manualTyped(mSelectedString);
                         }
                         mService.pickSuggestionManually(mSelectedIndex, mSelectedString);
                     }
@@ -503,7 +498,6 @@ public class CandidateView extends View {
                 final int popupWidth = wordWidth
                         + mPreviewText.getPaddingLeft() + mPreviewText.getPaddingRight();
                 final int popupHeight = mPreviewText.getMeasuredHeight();
-                //mPreviewText.setVisibility(INVISIBLE);
                 mPopupPreviewX = mWordX[wordIndex] - mPreviewText.getPaddingLeft() - getScrollX()
                         + (mWordWidth[wordIndex] - wordWidth) / 2;
                 mPopupPreviewY = - popupHeight;

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Key icon, drawn at the size and place of the old 54x51 hdpi PNG so it stays sharp on
+     every screen. Path: Material Design Icons "arrow-up-bold" (Apache License 2.0). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="34dp"
+    android:viewportWidth="36"
+    android:viewportHeight="34">
+    <group
+        android:translateX="4.697"
+        android:translateY="3.939"
+        android:scaleX="1.136"
+        android:scaleY="1.136">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M15,20H9V12H4.16L12,4.16L19.84,12H15V20Z" />
+    </group>
+</vector>

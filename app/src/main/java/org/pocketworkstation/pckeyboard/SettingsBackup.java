@@ -111,7 +111,6 @@ final class SettingsBackup {
 
     private static final ExecutorService sExecutor = Executors.newSingleThreadExecutor();
     private static final Handler sHandler = new Handler(Looper.getMainLooper());
-    private static Runnable sPendingAuto;
     private static boolean sRestoring;
 
     private SettingsBackup() {}
@@ -216,7 +215,7 @@ final class SettingsBackup {
     static void backupInBackground(Context context, final Callback callback) {
         // This backup already holds every change made so far, so a pending
         // auto-backup would only write the same settings again.
-        cancelAutoBackup();
+        cancelAutoBackup(context);
         runInBackground(context, Kind.MANUAL, callback);
     }
 
@@ -422,7 +421,7 @@ final class SettingsBackup {
             edit.commit();
         } finally {
             sRestoring = false;
-            cancelAutoBackup();
+            cancelAutoBackup(context);
         }
         // The nightly backup may be switched on/off or at another time now.
         BackupWorker.schedule(context, true);
@@ -445,19 +444,13 @@ final class SettingsBackup {
         if (!prefs.getBoolean(PREF_AUTO, true) || prefs.getString(PREF_FOLDER, null) == null) {
             return;
         }
-        cancelAutoBackup();
-        sPendingAuto = () -> {
-            sPendingAuto = null;
-            if (getFolder(app) != null) runInBackground(app, Kind.AUTO, null);
-        };
-        sHandler.postDelayed(sPendingAuto, AUTO_DELAY_MS);
+        // Planned through WorkManager, so it happens even if Android stops the keyboard
+        // within the minute. Each change moves it a minute further.
+        AutoBackupWorker.schedule(app, AUTO_DELAY_MS);
     }
 
-    private static void cancelAutoBackup() {
-        if (sPendingAuto != null) {
-            sHandler.removeCallbacks(sPendingAuto);
-            sPendingAuto = null;
-        }
+    private static void cancelAutoBackup(Context context) {
+        AutoBackupWorker.cancel(context);
     }
 
     private static SharedPreferences prefs(Context context) {

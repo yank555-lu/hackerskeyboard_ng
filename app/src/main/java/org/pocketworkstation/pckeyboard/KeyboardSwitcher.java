@@ -468,7 +468,6 @@ public class KeyboardSwitcher implements
     }
     
     public void toggleShift() {
-        //Log.i(TAG, "toggleShift isAlphabetMode=" + isAlphabetMode() + " mSettings.fullMode=" + mSettings.fullMode);
         if (isAlphabetMode())
             return;
         if (mFullMode > 0) {
@@ -621,22 +620,8 @@ public class KeyboardSwitcher implements
                 newLayout = Integer.valueOf(DEFAULT_LAYOUT_ID);
             }
 
-            LatinIMEUtil.GCUtils.getInstance().reset();
-            boolean tryGC = true;
-            for (int i = 0; i < LatinIMEUtil.GCUtils.GC_TRY_LOOP_MAX && tryGC; ++i) {
-                try {
-                    mInputView = (LatinKeyboardView) mInputMethodService
-                            .getLayoutInflater().inflate(themeLayout(newLayout),
-                                    null);
-                    tryGC = false;
-                } catch (OutOfMemoryError e) {
-                    tryGC = LatinIMEUtil.GCUtils.getInstance().tryGCOrWait(
-                            mLayoutId + "," + newLayout, e);
-                } catch (InflateException e) {
-                    tryGC = LatinIMEUtil.GCUtils.getInstance().tryGCOrWait(
-                            mLayoutId + "," + newLayout, e);
-                }
-            }
+            mInputView = (LatinKeyboardView) mInputMethodService
+                    .getLayoutInflater().inflate(themeLayout(newLayout), null);
             mInputView.setExtensionLayoutResId(themeLayout(newLayout));
             mInputView.setOnKeyboardActionListener(mInputMethodService);
             mInputView.setPadding(0, 0, 0, 0);

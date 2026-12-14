@@ -1,6 +1,6 @@
 # Hacker's Keyboard NG
 
-<img src="app/src/main/res/drawable-nodpi/about_avatar.png" alt="Yank555.lu avatar" width="96" align="right">
+<img src="app/src/main/res/drawable-nodpi/about_avatar.webp" alt="Yank555.lu avatar" width="96" align="right">
 
 A personal, modernized fork of [Hacker's Keyboard](https://github.com/klausw/hackerskeyboard) by Klaus Weidner, maintained by Jean-Pierre Rasquin (yank555.lu@gmail.com). Upstream has been inactive since 2019; NG keeps the keyboard working on current Android versions.
 
@@ -12,11 +12,14 @@ Claude, Anthropic's AI, does the heavy lifting on NG: code, translations and bui
 - Modern build: Gradle wrapper, Android Gradle Plugin 9, AndroidX, NDK with 16 KB page support.
 - The app is the settings: no separate main page. A short top level with icons (Setup, Languages, Appearance, Layout, Typing, Sound & vibration, Gestures & keys, Emoji, Backup & restore, About) opens one screen per group, and each entry's summary shows its current state (layouts and app language, theme and height, swipe actions, last backup, ...). Setup switches the keyboard on, makes it the current one and has a field to try it; the app opens there until the keyboard is in use. About shows the maintainer's avatar, the version and the NG story. Built with AndroidX Preference, light and dark theme, orange accent.
 - Extra layouts and tweaks: Luxembourgish (lb) and Swiss French (fr-CH) layouts, lb function keyboard, popup speed and duration settings, slow swiping, AutoCaps fixes.
-- Emoji panel with search (Unicode emoji 17.0 with keywords), recently used emoji and one global skin tone. The settings key or the smiley key opens it.
+- Emoji panel with search (Unicode emoji 17.0 with keywords), recently used emoji and one global skin tone. The settings key or the smiley key opens it. The emoji and search words load in the background when the keyboard first shows, so the panel opens without a pause.
 - E-ink mode for e-paper devices (switches on by itself on Onyx Boox): black and white keys, no key preview, no animations, only changed keys redrawn. On Onyx Boox the keyboard also uses a fast refresh waveform through the Onyx SDK (Fast or Fastest, set in Appearance), with an optional ghosting cleanup each time it opens.
 - Plain Black theme: the e-ink look in black and dark grey, with normal animations. Theme names are translated.
 - Keyboard stretched evenly to the full screen width, with equal side margins.
-- Settings backup and restore to a folder of your choice: nightly, manual and after-change backups, each with its own keep count.
+- Hardware-accelerated drawing (GPU) by default, with less work per key press; Appearance > Drawing method can switch back to software drawing.
+- Smaller download: release builds are shrunk with R8, key icons are sharp vector drawings, only ARM processors are built for, and the emoji search words are stored compactly.
+- Optional name suggestions from your contacts (Typing > Suggest names from contacts; asks for the contacts permission only when switched on).
+- Settings backup and restore to a folder of your choice: nightly, manual and after-change backups, each with its own keep count. After-change backups are planned through WorkManager, so they happen even if Android stops the keyboard.
 - Settings and main page translated into 28 languages, with an App language setting to override the system language.
 - Includes all upstream changes up to v1.41.1, Material Black theme and the Esperanto alternate characters.
 

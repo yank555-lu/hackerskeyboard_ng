@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Key icon, drawn at the size and place of the old 51x68 hdpi PNG so it stays sharp on
+     every screen. Path: a plain space bracket like the old icon (Apache License 2.0). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="34dp"
+    android:height="45.333dp"
+    android:viewportWidth="34"
+    android:viewportHeight="45.333">
+    <group
+        android:translateX="1.333"
+        android:translateY="16.867"
+        android:scaleX="1.044"
+        android:scaleY="1.044">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M0,15H2V19H28V15H30V21H0Z" />
+    </group>
+</vector>

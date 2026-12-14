@@ -269,7 +269,7 @@ public class InputLanguageSelection extends PrefActivityBase {
             SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(requireContext());
             Editor editor = sp.edit();
             editor.putString(LatinIME.PREF_SELECTED_LANGUAGES, checkedLanguages);
-            SharedPreferencesCompat.apply(editor);
+            editor.apply();
         }
     }
 

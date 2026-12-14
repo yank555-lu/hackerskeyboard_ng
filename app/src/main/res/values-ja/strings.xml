@@ -244,11 +244,9 @@
     <string name="title_popup_duration">プレビューの表示時間</string>
     <string name="title_long_press_duration">長押しの時間</string>
     <string name="title_render_mode">描画方法</string>
-    <string name="render_mode_unavailable">（この端末では変更できません）</string>
     <string-array name="render_mode_entries">
-        <item>直接描画（メモリ節約）</item>
-        <item>ソフトウェアバッファ（既定）</item>
-        <item>ハードウェアアクセラレーション（試験運用）</item>
+        <item>ハードウェア (GPU、最速)</item>
+        <item>ソフトウェア (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">ジェスチャーとキー操作</string>
     <string name="pref_screen_actions_title_summary">スワイプ操作とハードウェアキーの動作</string>
@@ -281,7 +279,6 @@
         <item>キー自体も: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">このバージョンでは音声入力を利用できません。</string>
-    <string name="recorrect_warning">注: Gingerbread より前ではシステムが対応していないため、再修正は正しく動作しません。</string>
     <string name="no_market_warning">Play ストアを開けません。</string>
     <string name="main_setup_configure_imes">キーボードを有効にする</string>
     <string name="main_setup_set_ime">入力方法を選択</string>
@@ -348,7 +345,7 @@
     <string name="layout_trans_neon">透明（試験的）</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Hacker\'s Keyboard NG について</string>
-    <string name="about_ng_text">これは Klaus Weidner による Hacker\'s Keyboard の個人的な最新化版で、Jean-Pierre Rasquin (yank555.lu@gmail.com) がメンテナンスしています。オリジナルは 2019 年以降更新されていません。NG は現在の Android でキーボードが動くように保ち、新機能を追加しています: 全面的に作り直した設定、検索付き絵文字パネル、Onyx Boox での高速リフレッシュ付き E-ink モード、「シンプルブラック」 テーマ、設定のバックアップと復元、そして翻訳です。</string>
+    <string name="about_ng_text">これは Klaus Weidner による Hacker\'s Keyboard の個人的な最新化版で、Jean-Pierre Rasquin (yank555.lu@gmail.com) がメンテナンスしています。オリジナルは 2019 年以降更新されていません。NG は現在の Android でキーボードが動くように保ち、新機能を追加しています: 全面的に作り直した設定、ハードウェアアクセラレーションによる高速描画、連絡先からの名前候補、検索付き絵文字パネル、Onyx Boox での高速リフレッシュ付き E-ink モード、「シンプルブラック」 テーマ、設定のバックアップと復元、そして翻訳です。</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">セットアップ</string>
     <string name="setup_status_ready">有効で使用中</string>
@@ -386,4 +383,6 @@
     </string-array>
     <string name="title_onyx_clean">キーボードを開くときに残像を消去</string>
     <string name="summary_onyx_clean">キーボードが表示されるたびに短く黒く点滅します</string>
+    <string name="contacts_suggestions">連絡先の名前を候補に表示</string>
+    <string name="contacts_suggestions_summary">連絡先の名前も候補に表示します（連絡先へのアクセスを求めます）</string>
 </resources>

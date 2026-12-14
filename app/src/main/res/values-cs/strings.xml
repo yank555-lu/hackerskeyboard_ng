@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Délka náhledu</string>
     <string name="title_long_press_duration">Délka dlouhého stisknutí</string>
     <string name="title_render_mode">Způsob vykreslování</string>
-    <string name="render_mode_unavailable">(na tomto zařízení nelze změnit)</string>
     <string-array name="render_mode_entries">
-        <item>Přímé kreslení (šetří paměť)</item>
-        <item>Softwarová vyrovnávací paměť (výchozí)</item>
-        <item>Hardwarová akcelerace (experimentální)</item>
+        <item>Hardware (GPU, nejrychlejší)</item>
+        <item>Software (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Gesta a akce kláves</string>
     <string name="pref_screen_actions_title_summary">Akce pro gesta přejetí a hardwarové klávesy</string>
@@ -281,7 +279,6 @@
         <item>Se samotnou klávesou: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">Hlasové zadávání není v této verzi k dispozici.</string>
-    <string name="recorrect_warning">Pozor: opětovná oprava nefunguje správně před verzí Gingerbread, protože ji systém nepodporuje.</string>
     <string name="no_market_warning">Obchod Play nelze otevřít.</string>
     <string name="main_setup_configure_imes">Zapnout klávesnici</string>
     <string name="main_setup_set_ime">Vybrat metodu zadávání</string>
@@ -348,7 +345,7 @@
     <string name="layout_trans_neon">Průhledný (experimentální)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Toto je osobní, modernizovaná verze Hacker\'s Keyboard od Klause Weidnera, kterou udržuje Jean-Pierre Rasquin (yank555.lu@gmail.com). Originál se od roku 2019 neaktualizuje; NG udržuje klávesnici funkční na současných verzích Androidu a přidává nové funkce: zcela přepracované nastavení, panel emoji s vyhledáváním, režim e-ink s rychlým obnovováním na Onyx Boox, motiv „Prostý černý“, zálohu a obnovení nastavení a překlady.</string>
+    <string name="about_ng_text">Toto je osobní, modernizovaná verze Hacker\'s Keyboard od Klause Weidnera, kterou udržuje Jean-Pierre Rasquin (yank555.lu@gmail.com). Originál se od roku 2019 neaktualizuje; NG udržuje klávesnici funkční na současných verzích Androidu a přidává nové funkce: zcela přepracované nastavení, rychlejší hardwarově akcelerované vykreslování, návrhy jmen z kontaktů, panel emoji s vyhledáváním, režim e-ink s rychlým obnovováním na Onyx Boox, motiv „Prostý černý“, zálohu a obnovení nastavení a překlady.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Nastavení klávesnice</string>
     <string name="setup_status_ready">Zapnutá a používaná</string>
@@ -386,4 +383,6 @@
     </string-array>
     <string name="title_onyx_clean">Mazat duchy při otevření klávesnice</string>
     <string name="summary_onyx_clean">Krátké černé bliknutí při každém zobrazení klávesnice</string>
+    <string name="contacts_suggestions">Navrhovat jména z kontaktů</string>
+    <string name="contacts_suggestions_summary">Navrhuje také jména vašich kontaktů (požádá o přístup ke kontaktům)</string>
 </resources>

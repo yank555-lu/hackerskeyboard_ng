@@ -268,11 +268,9 @@
     <string name="title_popup_duration">Dauer vun der Virschau</string>
     <string name="title_long_press_duration">Dauer fir laang drécken</string>
     <string name="title_render_mode">Zeechenmethod</string>
-    <string name="render_mode_unavailable">(op dësem Apparat net z\'änneren)</string>
     <string-array name="render_mode_entries">
-        <item>Direkt zeechnen (spuert Späicher)</item>
-        <item>Software-Puffer (Standard)</item>
-        <item>Hardwarebeschleunegt (experimentell)</item>
+        <item>Hardware (GPU, am séiersten)</item>
+        <item>Software (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Gesten an Tastenaktiounen</string>
     <string name="pref_screen_actions_title_summary">Aktiounen fir Wëschgesten an Hardwaretasten</string>
@@ -305,7 +303,6 @@
         <item>Mat der Tast selwer: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">D\'Sproochagab gëtt et net an dëser Versioun.</string>
-    <string name="recorrect_warning">Info: D\'Nokorrektur funktionéiert virun Gingerbread net richteg, well de System se net ënnerstëtzt.</string>
     <string name="no_market_warning">De Play Store geet net op.</string>
     <string name="main_setup_configure_imes">Tastatur aschalten</string>
     <string name="main_setup_set_ime">Agabemethod wielen</string>
@@ -322,7 +319,7 @@
     <string name="layout_trans_neon">Transparent (experimentell)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Iwwer Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre Rasquin (yank555.lu@gmail.com) ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: komplett iwwerschafften Astellungen, e Feld fir Emoji mat Sich, en E-Ink-Modus mat schneller Bildopfrëschung op Onyx Boox, den Design „Slicht schwaarz“, Sécheren an Zrécksetzen vun den Astellungen, an Iwwersetzungen an 28 Sproochen.</string>
+    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre Rasquin (yank555.lu@gmail.com) ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: komplett iwwerschafften Astellungen, méi séier, hardwarebeschleunegt Zeechnen, Virschléi vun Nimm aus de Kontakter, e Feld fir Emoji mat Sich, en E-Ink-Modus mat schneller Bildopfrëschung op Onyx Boox, den Design „Slicht schwaarz“, Sécheren an Zrécksetzen vun den Astellungen, an Iwwersetzungen an 28 Sproochen.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Ariichten</string>
     <string name="setup_status_ready">Ageschalt an a Gebrauch</string>
@@ -360,4 +357,6 @@
     </string-array>
     <string name="title_onyx_clean">Geeschterbiller läschen, wann d\'Tastatur opgeet</string>
     <string name="summary_onyx_clean">E kuerze schwaarze Blëtz, all Kéier wann d\'Tastatur erschéngt</string>
+    <string name="contacts_suggestions">Nimm aus de Kontakter virschloen</string>
+    <string name="contacts_suggestions_summary">Schléit och d\'Nimm vun Äre Kontakter vir (freet no Zougrëff op d\'Kontakter)</string>
 </resources>

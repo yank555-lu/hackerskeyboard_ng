@@ -88,8 +88,9 @@ public class ContactsDictionary extends ExpandableDictionary {
             if (cursor != null) {
                 addWords(cursor);
             }
-        } catch(IllegalStateException e) {
-            Log.e(TAG, "Contacts DB is having problems");
+        } catch (IllegalStateException | SecurityException e) {
+            // SecurityException: the contacts permission was taken back.
+            Log.e(TAG, "Could not read the contacts", e);
         }
         mLastLoadedContacts = SystemClock.uptimeMillis();
     }

@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Czas podglądu</string>
     <string name="title_long_press_duration">Czas długiego naciśnięcia</string>
     <string name="title_render_mode">Metoda rysowania</string>
-    <string name="render_mode_unavailable">(nie można zmienić na tym urządzeniu)</string>
     <string-array name="render_mode_entries">
-        <item>Rysowanie bezpośrednie (oszczędza pamięć)</item>
-        <item>Bufor programowy (domyślnie)</item>
-        <item>Akceleracja sprzętowa (eksperymentalna)</item>
+        <item>Sprzętowa (GPU, najszybsza)</item>
+        <item>Programowa (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Gesty i działania klawiszy</string>
     <string name="pref_screen_actions_title_summary">Działania dla gestów przesunięcia i klawiszy sprzętowych</string>
@@ -281,7 +279,6 @@
         <item>Z samym klawiszem: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">Wprowadzanie głosowe nie jest dostępne w tej wersji.</string>
-    <string name="recorrect_warning">Uwaga: ponowna korekta nie działa poprawnie przed Gingerbread, bo system jej nie obsługuje.</string>
     <string name="no_market_warning">Nie można otworzyć Sklepu Play.</string>
     <string name="main_setup_configure_imes">Włącz klawiaturę</string>
     <string name="main_setup_set_ime">Wybierz metodę wprowadzania</string>
@@ -348,7 +345,7 @@
     <string name="layout_trans_neon">Przezroczysty (eksperymentalny)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">To osobista, unowocześniona wersja Hacker\'s Keyboard Klausa Weidnera, rozwijana przez Jean-Pierre\'a Rasquina (Yank555.lu). Oryginał nie jest aktualizowany od 2019 roku; NG utrzymuje klawiaturę w działaniu na obecnych wersjach Androida i dodaje nowe funkcje: całkowicie przebudowane ustawienia, panel emoji z wyszukiwaniem, tryb e-ink z szybkim odświeżaniem na Onyx Boox, motyw „Zwykły czarny”, kopię zapasową i przywracanie ustawień oraz tłumaczenia.</string>
+    <string name="about_ng_text">To osobista, unowocześniona wersja Hacker\'s Keyboard Klausa Weidnera, rozwijana przez Jean-Pierre\'a Rasquina (Yank555.lu). Oryginał nie jest aktualizowany od 2019 roku; NG utrzymuje klawiaturę w działaniu na obecnych wersjach Androida i dodaje nowe funkcje: całkowicie przebudowane ustawienia, szybsze rysowanie z akceleracją sprzętową, podpowiedzi nazw z kontaktów, panel emoji z wyszukiwaniem, tryb e-ink z szybkim odświeżaniem na Onyx Boox, motyw „Zwykły czarny”, kopię zapasową i przywracanie ustawień oraz tłumaczenia.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Konfiguracja</string>
     <string name="setup_status_ready">Włączona i używana</string>
@@ -386,4 +383,6 @@
     </string-array>
     <string name="title_onyx_clean">Usuwaj powidoki przy otwieraniu klawiatury</string>
     <string name="summary_onyx_clean">Krótki czarny błysk przy każdym pojawieniu się klawiatury</string>
+    <string name="contacts_suggestions">Podpowiadaj nazwy kontaktów</string>
+    <string name="contacts_suggestions_summary">Podpowiada też nazwy Twoich kontaktów (prosi o dostęp do kontaktów)</string>
 </resources>

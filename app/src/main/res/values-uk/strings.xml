@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Тривалість перегляду</string>
     <string name="title_long_press_duration">Тривалість довгого натискання</string>
     <string name="title_render_mode">Спосіб малювання</string>
-    <string name="render_mode_unavailable">(не можна змінити на цьому пристрої)</string>
     <string-array name="render_mode_entries">
-        <item>Пряме малювання (економить пам\'ять)</item>
-        <item>Програмний буфер (типово)</item>
-        <item>Апаратне прискорення (експериментально)</item>
+        <item>Апаратне (GPU, найшвидше)</item>
+        <item>Програмне (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Жести й дії клавіш</string>
     <string name="pref_screen_actions_title_summary">Дії для жестів проведення та апаратних клавіш</string>
@@ -281,7 +279,6 @@
         <item>З самою клавішею: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">Голосове введення недоступне в цій версії.</string>
-    <string name="recorrect_warning">Примітка: повторне виправлення не працює належно до Gingerbread, бо система його не підтримує.</string>
     <string name="no_market_warning">Не вдається відкрити Play Маркет.</string>
     <string name="main_setup_configure_imes">Увімкнути клавіатуру</string>
     <string name="main_setup_set_ime">Вибрати метод введення</string>
@@ -348,7 +345,7 @@
     <string name="layout_trans_neon">Прозора (експериментальна)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Про Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Це особиста, оновлена версія Hacker\'s Keyboard Клауса Вайднера, яку підтримує Jean-Pierre Rasquin (yank555.lu@gmail.com). Оригінал не оновлюється з 2019 року; NG підтримує роботу клавіатури на сучасних версіях Android і додає нові функції: повністю перероблені налаштування, панель емодзі з пошуком, режим e-ink зі швидким оновленням на Onyx Boox, тему «Проста чорна», резервне копіювання й відновлення налаштувань, а також переклади.</string>
+    <string name="about_ng_text">Це особиста, оновлена версія Hacker\'s Keyboard Клауса Вайднера, яку підтримує Jean-Pierre Rasquin (yank555.lu@gmail.com). Оригінал не оновлюється з 2019 року; NG підтримує роботу клавіатури на сучасних версіях Android і додає нові функції: повністю перероблені налаштування, швидше малювання з апаратним прискоренням, підказки імен із контактів, панель емодзі з пошуком, режим e-ink зі швидким оновленням на Onyx Boox, тему «Проста чорна», резервне копіювання й відновлення налаштувань, а також переклади.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Налаштування</string>
     <string name="setup_status_ready">Увімкнена й використовується</string>
@@ -386,4 +383,6 @@
     </string-array>
     <string name="title_onyx_clean">Прибирати залишкові зображення під час відкриття клавіатури</string>
     <string name="summary_onyx_clean">Короткий чорний спалах щоразу, коли з’являється клавіатура</string>
+    <string name="contacts_suggestions">Пропонувати імена з контактів</string>
+    <string name="contacts_suggestions_summary">Також пропонує імена ваших контактів (запитує доступ до контактів)</string>
 </resources>

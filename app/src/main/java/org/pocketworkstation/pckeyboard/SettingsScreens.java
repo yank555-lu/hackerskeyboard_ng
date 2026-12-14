@@ -342,15 +342,6 @@ public final class SettingsScreens {
             if (clean != null) clean.setVisible(onyx);
         }
 
-        @Override
-        public void onResume() {
-            super.onResume();
-            ListPreference renderMode = findPreference(LatinIME.PREF_RENDER_MODE);
-            if (renderMode != null && LatinKeyboardBaseView.sSetRenderMode == null) {
-                renderMode.setEnabled(false);
-                renderMode.setSummary(R.string.render_mode_unavailable);
-            }
-        }
     }
 
     /** Layout (res/xml/prefs_layout.xml): rows, extra keys, when the keyboard shows. */
@@ -437,9 +428,40 @@ public final class SettingsScreens {
 
     /** Typing (res/xml/prefs_typing.xml): capitals, long-press keys, suggestions. */
     public static class Typing extends PrefFragmentBase {
+        // Asks for the contacts permission when "Suggest names from contacts" is switched on;
+        // the setting only turns on if it's granted.
+        private final androidx.activity.result.ActivityResultLauncher<String> mContactsPermission =
+                registerForActivityResult(
+                        new androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
+                        granted -> {
+                            androidx.preference.TwoStatePreference pref =
+                                    findPreference(LatinIME.PREF_CONTACTS_SUGGESTIONS);
+                            if (pref != null) pref.setChecked(granted);
+                        });
+
         @Override
         protected int getPreferencesXml() {
             return R.xml.prefs_typing;
+        }
+
+        @Override
+        public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+            super.onCreatePreferences(savedInstanceState, rootKey);
+            Preference contacts = findPreference(LatinIME.PREF_CONTACTS_SUGGESTIONS);
+            if (contacts != null) {
+                contacts.setOnPreferenceChangeListener((pref, newValue) -> {
+                    if (Boolean.TRUE.equals(newValue) && !hasContactsPermission()) {
+                        mContactsPermission.launch(Manifest.permission.READ_CONTACTS);
+                        return false; // turned on by the permission answer above
+                    }
+                    return true;
+                });
+            }
+        }
+
+        private boolean hasContactsPermission() {
+            return ContextCompat.checkSelfPermission(requireContext(),
+                    Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED;
         }
 
         @Override
@@ -450,6 +472,12 @@ public final class SettingsScreens {
             if (quickFixes != null && AutoText.getSize(getListView()) < 1) {
                 PreferenceGroup prediction = findPreference("prediction_settings");
                 if (prediction != null) prediction.removePreference(quickFixes);
+            }
+            // The contacts permission can be taken back in Android's settings.
+            androidx.preference.TwoStatePreference contacts =
+                    findPreference(LatinIME.PREF_CONTACTS_SUGGESTIONS);
+            if (contacts != null && contacts.isChecked() && !hasContactsPermission()) {
+                contacts.setChecked(false);
             }
         }
     }

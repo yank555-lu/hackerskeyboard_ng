@@ -109,7 +109,9 @@ def main():
             else:
                 f.write("%d\t%s\n" % (g, e))
 
-    # kw-<lang>.txt: emoji <TAB> name|keyword|keyword...
+    # kw-<lang>.txt: line N holds the search words of the Nth emoji in emoji.txt (empty
+    # line if it has none): lower case, separated by single spaces, each word once.
+    # Compact on purpose: the emoji itself isn't repeated and duplicate words are left out.
     for lang in LANGUAGES:
         print("keywords:", lang, file=sys.stderr)
         words = parse_annotations(lang)
@@ -119,11 +121,20 @@ def main():
         with open(os.path.join(OUT, "kw-%s.txt" % name), "w", encoding="utf-8") as f:
             for _, e, _ in bases:
                 w = words.get(key(e)) or words.get(e)
+                f.write(compact_words(w or []) + "\n")
                 if w:
-                    f.write("%s\t%s\n" % (e, "|".join(w)))
                     count += 1
         print("  %d emoji with keywords" % count, file=sys.stderr)
 
+
+def compact_words(keywords):
+    """["grinning face", "Face"] -> "grinning face" (lower case, each word once)."""
+    result = []
+    for k in keywords:
+        for word in k.lower().split():
+            if word not in result:
+                result.append(word)
+    return " ".join(result)
 
 if __name__ == "__main__":
     main()
