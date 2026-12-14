@@ -372,4 +372,9 @@
     <string name="title_advanced">Avançado</string>
     <string name="about_claude">O Claude, a IA da Anthropic, faz o trabalho pesado do NG: código, traduções e compilações. O Jean-Pierre traz as ideias, testa tudo e toma as decisões.</string>
     <string name="title_original_project">Página do projeto original</string>
+    <!-- Labels in the top-level settings summaries -->
+    <string name="label_layouts">Disposições</string>
+    <string name="label_height">Altura</string>
+    <string name="label_portrait">Vertical</string>
+    <string name="label_landscape">Horizontal</string>
 </resources>

@@ -372,4 +372,9 @@
     <string name="title_advanced">Pokročilé</string>
     <string name="about_claude">Claude, AI od Anthropicu, robí na NG väčšinu práce: kód, preklady a zostavenia. Jean-Pierre prináša nápady, všetko testuje a rozhoduje.</string>
     <string name="title_original_project">Stránka pôvodného projektu</string>
+    <!-- Labels in the top-level settings summaries -->
+    <string name="label_layouts">Rozloženia</string>
+    <string name="label_height">Výška</string>
+    <string name="label_portrait">Na výšku</string>
+    <string name="label_landscape">Na šírku</string>
 </resources>

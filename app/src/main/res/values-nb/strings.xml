@@ -372,4 +372,9 @@
     <string name="title_advanced">Avansert</string>
     <string name="about_claude">Claude, Anthropics KI, gjør grovarbeidet i NG: kode, oversettelser og bygg. Jean-Pierre står for ideene, tester alt og tar avgjørelsene.</string>
     <string name="title_original_project">Det opprinnelige prosjektets side</string>
+    <!-- Labels in the top-level settings summaries -->
+    <string name="label_layouts">Oppsett</string>
+    <string name="label_height">Høyde</string>
+    <string name="label_portrait">Stående</string>
+    <string name="label_landscape">Liggende</string>
 </resources>

@@ -374,4 +374,9 @@
     <string name="title_advanced">Avanceret</string>
     <string name="about_claude">Claude, Anthropics AI, klarer det tunge arbejde i NG: kode, oversættelser og builds. Jean-Pierre kommer med idéerne, tester alt og træffer beslutningerne.</string>
     <string name="title_original_project">Det oprindelige projekts side</string>
+    <!-- Labels in the top-level settings summaries -->
+    <string name="label_layouts">Layouts</string>
+    <string name="label_height">Højde</string>
+    <string name="label_portrait">Stående</string>
+    <string name="label_landscape">Liggende</string>
 </resources>
