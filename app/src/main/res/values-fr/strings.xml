@@ -350,9 +350,7 @@
     <string name="layout_trans_neon">Transparent (expérimental)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">À propos de Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Ceci est une version personnelle et modernisée de Hacker\'s Keyboard de Klaus Weidner, maintenue par Jean-Pierre Rasquin (yank555.lu@gmail.com). L\'original n\'est plus mis à jour depuis 2019 ; NG fait fonctionner le clavier sur les versions actuelles d\'Android et ajoute de nouvelles fonctions : un panneau d\'emoji avec recherche, un mode e-ink, le thème « Noir simple », la sauvegarde et la restauration des paramètres, et des traductions en 28 langues.</string>
-    <string name="about_more_title">Plus d\'informations</string>
-    <string name="about_more_text">Consultez la page du projet pour plus d\'informations, dont le guide d\'utilisation, le suivi des problèmes et le groupe de discussion.</string>
+    <string name="about_ng_text">Ceci est une version personnelle et modernisée de Hacker\'s Keyboard de Klaus Weidner, maintenue par Jean-Pierre Rasquin (yank555.lu@gmail.com). L\'original n\'est plus mis à jour depuis 2019 ; NG fait fonctionner le clavier sur les versions actuelles d\'Android et ajoute de nouvelles fonctions : des paramètres entièrement repensés, un panneau d\'emoji avec recherche, un mode e-ink, le thème « Noir simple », la sauvegarde et la restauration des paramètres, et des traductions en 28 langues.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configuration</string>
     <string name="setup_status_ready">Activé et utilisé</string>
@@ -375,4 +373,5 @@
     <string name="summary_emoji">Teint et touche des paramètres</string>
     <string name="title_advanced">Avancé</string>
     <string name="about_claude">Claude, l\'IA d\'Anthropic, fait le gros du travail sur NG : code, traductions et compilations. Jean-Pierre apporte les idées, teste tout et prend les décisions.</string>
+    <string name="title_original_project">Page du projet d\'origine</string>
 </resources>

@@ -536,9 +536,7 @@
     <string name="layout_trans_neon">Прозрачная (эксперимент)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">О Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Это личная, обновлённая версия Hacker\'s Keyboard Клауса Вайднера, которую поддерживает Jean-Pierre Rasquin (yank555.lu@gmail.com). Оригинал не обновляется с 2019 года; NG сохраняет работоспособность клавиатуры на современных версиях Android и добавляет новые функции: панель эмодзи с поиском, режим e-ink, тему «Простая чёрная», резервное копирование и восстановление настроек, а также переводы.</string>
-    <string name="about_more_title">Дополнительная информация</string>
-    <string name="about_more_text">Подробнее, включая руководство, трекер ошибок и группу обсуждения, — на странице проекта.</string>
+    <string name="about_ng_text">Это личная, обновлённая версия Hacker\'s Keyboard Клауса Вайднера, которую поддерживает Jean-Pierre Rasquin (yank555.lu@gmail.com). Оригинал не обновляется с 2019 года; NG сохраняет работоспособность клавиатуры на современных версиях Android и добавляет новые функции: полностью переработанные настройки, панель эмодзи с поиском, режим e-ink, тему «Простая чёрная», резервное копирование и восстановление настроек, а также переводы.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Настройка</string>
     <string name="setup_status_ready">Включена и используется</string>
@@ -561,4 +559,5 @@
     <string name="summary_emoji">Оттенок кожи и клавиша настроек</string>
     <string name="title_advanced">Дополнительно</string>
     <string name="about_claude">Claude, ИИ от Anthropic, выполняет основную работу над NG: код, переводы и сборки. Жан-Пьер предлагает идеи, всё тестирует и принимает решения.</string>
+    <string name="title_original_project">Страница исходного проекта</string>
 </resources>

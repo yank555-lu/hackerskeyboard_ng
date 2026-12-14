@@ -26,14 +26,14 @@
         android:selectable="false"
         android:summary="@string/about_claude" />
 
-    <org.pocketworkstation.pckeyboard.TextPreference
-        android:key="about_more"
-        android:title="@string/about_more_title"
-        android:summary="@string/about_more_text">
+    <Preference
+        android:key="original_project"
+        android:title="@string/title_original_project"
+        android:summary="@string/original_project_url">
         <intent
             android:action="android.intent.action.VIEW"
             android:data="https://github.com/klausw/hackerskeyboard" />
-    </org.pocketworkstation.pckeyboard.TextPreference>
+    </Preference>
 
     <PreferenceCategory
         android:key="debugging"

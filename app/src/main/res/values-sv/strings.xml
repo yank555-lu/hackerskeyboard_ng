@@ -348,9 +348,7 @@
     <string name="layout_trans_neon">Transparent (experimentellt)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Om Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Det här är en personlig, moderniserad version av Hacker\'s Keyboard av Klaus Weidner, som underhålls av Jean-Pierre Rasquin (yank555.lu@gmail.com). Originalet har inte uppdaterats sedan 2019; NG håller tangentbordet fungerande på aktuella Android-versioner och lägger till nya funktioner: en emojipanel med sökning, ett e-ink-läge, temat ”Enkelt svart”, säkerhetskopiering och återställning av inställningar samt översättningar.</string>
-    <string name="about_more_title">Mer information</string>
-    <string name="about_more_text">Se projektsidan för mer information, bland annat användarguide, ärendehantering och diskussionsgrupp.</string>
+    <string name="about_ng_text">Det här är en personlig, moderniserad version av Hacker\'s Keyboard av Klaus Weidner, som underhålls av Jean-Pierre Rasquin (yank555.lu@gmail.com). Originalet har inte uppdaterats sedan 2019; NG håller tangentbordet fungerande på aktuella Android-versioner och lägger till nya funktioner: helt omarbetade inställningar, en emojipanel med sökning, ett e-ink-läge, temat ”Enkelt svart”, säkerhetskopiering och återställning av inställningar samt översättningar.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Konfiguration</string>
     <string name="setup_status_ready">Aktiverat och används</string>
@@ -373,4 +371,5 @@
     <string name="summary_emoji">Hudton och inställningstangent</string>
     <string name="title_advanced">Avancerat</string>
     <string name="about_claude">Claude, Anthropics AI, gör grovjobbet i NG: kod, översättningar och byggen. Jean-Pierre står för idéerna, testar allt och fattar besluten.</string>
+    <string name="title_original_project">Originalprojektets sida</string>
 </resources>

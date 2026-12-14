@@ -697,9 +697,7 @@
     <string name="backup_no_picker">No folder picker available on this device</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">About Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">This is a personal, modernized version of Hacker\'s Keyboard by Klaus Weidner, maintained by Jean-Pierre Rasquin (yank555.lu@gmail.com). The original has not been updated since 2019; NG keeps the keyboard working on current Android versions and adds new features: an emoji panel with search, an e-ink mode, the Plain Black theme, settings backup and restore, and translations into 28 languages.</string>
-    <string name="about_more_title">Additional information</string>
-    <string name="about_more_text">Please refer to the project web page for more information, including the user\'s guide, issue tracker, and discussion group.</string>
+    <string name="about_ng_text">This is a personal, modernized version of Hacker\'s Keyboard by Klaus Weidner, maintained by Jean-Pierre Rasquin (yank555.lu@gmail.com). The original has not been updated since 2019; NG keeps the keyboard working on current Android versions and adds new features: completely reworked settings, an emoji panel with search, an e-ink mode, the Plain Black theme, settings backup and restore, and translations into 28 languages.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Setup</string>
     <string name="setup_status_ready">Switched on and in use</string>
@@ -721,6 +719,9 @@
     <string name="summary_typing">Capitals, long-press keys and suggestions</string>
     <string name="summary_emoji">Skin tone and the settings key</string>
     <string name="title_advanced">Advanced</string>
-    <string name="about_maintainer" translatable="false">Jean-Pierre Rasquin (yank555.lu@gmail.com)</string>
+    <string name="about_maintainer" translatable="false">Jean-Pierre Rasquin</string>
+    <string name="about_maintainer_email" translatable="false">yank555.lu@gmail.com</string>
     <string name="about_claude">Claude, Anthropic\'s AI, does the heavy lifting on NG: code, translations and builds. Jean-Pierre brings the ideas, tests everything and makes the decisions.</string>
+    <string name="original_project_url" translatable="false">github.com/klausw/hackerskeyboard</string>
+    <string name="title_original_project">Original project page</string>
 </resources>

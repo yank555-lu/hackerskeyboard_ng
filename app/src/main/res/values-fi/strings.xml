@@ -348,9 +348,7 @@
     <string name="layout_trans_neon">Läpinäkyvä (kokeellinen)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Tietoja Hacker\'s Keyboard NG:stä</string>
-    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre Rasquin (yank555.lu@gmail.com). Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: emojipaneelin hakuineen, e-ink-tilan, ”Pelkkä musta” -teeman, asetusten varmuuskopioinnin ja palautuksen sekä käännöksiä.</string>
-    <string name="about_more_title">Lisätietoja</string>
-    <string name="about_more_text">Lisätietoja, kuten käyttöopas, vikaseuranta ja keskusteluryhmä, löytyy projektin sivulta.</string>
+    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre Rasquin (yank555.lu@gmail.com). Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: kokonaan uudistetut asetukset, emojipaneelin hakuineen, e-ink-tilan, ”Pelkkä musta” -teeman, asetusten varmuuskopioinnin ja palautuksen sekä käännöksiä.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Käyttöönotto</string>
     <string name="setup_status_ready">Käytössä ja valittuna</string>
@@ -373,4 +371,5 @@
     <string name="summary_emoji">Ihonsävy ja asetusnäppäin</string>
     <string name="title_advanced">Lisäasetukset</string>
     <string name="about_claude">Claude, Anthropicin tekoäly, tekee NG:n raskaan työn: koodin, käännökset ja koontiversiot. Jean-Pierre tuo ideat, testaa kaiken ja tekee päätökset.</string>
+    <string name="title_original_project">Alkuperäisen projektin sivu</string>
 </resources>

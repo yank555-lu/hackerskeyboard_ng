@@ -348,9 +348,7 @@
     <string name="layout_trans_neon">透明（實驗性）</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">關於 Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">這是 Klaus Weidner 的 Hacker\'s Keyboard 的個人現代化版本，由 Jean-Pierre Rasquin (yank555.lu@gmail.com) 維護。原版自 2019 年起已不再更新；NG 讓鍵盤能在目前的 Android 版本上繼續運作，並加入新功能：可搜尋的表情符號面板、電子紙模式、「純黑」 主題、設定備份與還原，以及多語言翻譯。</string>
-    <string name="about_more_title">更多資訊</string>
-    <string name="about_more_text">如需更多資訊，包括使用指南、問題追蹤和討論群組，請前往專案頁面。</string>
+    <string name="about_ng_text">這是 Klaus Weidner 的 Hacker\'s Keyboard 的個人現代化版本，由 Jean-Pierre Rasquin (yank555.lu@gmail.com) 維護。原版自 2019 年起已不再更新；NG 讓鍵盤能在目前的 Android 版本上繼續運作，並加入新功能：全面重新設計的設定、可搜尋的表情符號面板、電子紙模式、「純黑」 主題、設定備份與還原，以及多語言翻譯。</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">設定精靈</string>
     <string name="setup_status_ready">已啟用並正在使用</string>
@@ -373,4 +371,5 @@
     <string name="summary_emoji">膚色和設定鍵</string>
     <string name="title_advanced">進階</string>
     <string name="about_claude">NG 的主要工作（程式碼、翻譯和建置）由 Anthropic 的 AI Claude 完成。Jean-Pierre 提供想法、測試一切並做出決定。</string>
+    <string name="title_original_project">原始專案頁面</string>
 </resources>
