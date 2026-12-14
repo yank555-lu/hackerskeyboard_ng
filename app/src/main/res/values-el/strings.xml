@@ -285,44 +285,6 @@
     <string name="no_market_warning">Δεν είναι δυνατό το άνοιγμα του Play Store.</string>
     <string name="main_setup_configure_imes">Ενεργοποίηση πληκτρολογίου</string>
     <string name="main_setup_set_ime">Επιλογή μεθόδου εισαγωγής</string>
-    <string name="main_setup_get_dicts">Περισσότερα</string>
-    <string name="main_setup_input_lang">Γλώσσες εισαγωγής</string>
-    <string name="main_setup_settings">Ρυθμίσεις</string>
-    <string name="main_setup_test">Δοκιμή</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Ενεργοποίηση του Hacker's Keyboard</h2>
-
-        <p>Το <i>Hacker's Keyboard</i> προσθέτει μια νέα μέθοδο εισαγωγής στο Android. Είναι <b>απενεργοποιημένο από προεπιλογή</b> και για λόγους ασφαλείας το Android δεν επιτρέπει σε εφαρμογές να αλλάζουν τις ρυθμίσεις εισαγωγής. Ακολουθήστε τα παρακάτω βήματα για να το ενεργοποιήσετε.<p>
-
-        <h3>Προσθήκη του πληκτρολογίου στη λίστα μεθόδων εισαγωγής:</h3>
-        <blockquote>
-          <p>&#8226; Ανοίξτε τις ρυθμίσεις εισαγωγής του συστήματος με το κουμπί <b>Ενεργοποίηση πληκτρολογίου</b> παραπάνω.</p>
-          <p>&#8226; Βρείτε το <i>Hacker's Keyboard</i> στη λίστα και ενεργοποιήστε το.</p>
-          <p>&#8226; Αποδεχτείτε την προειδοποίηση του συστήματος. Εμφανίζεται πάντα όταν ενεργοποιείται πληκτρολόγιο τρίτου.</p>
-          <p>&#8226; Πατήστε <i>Πίσω</i> για να επιστρέψετε σε αυτή τη σελίδα.</p>
-        </blockquote>
-
-        <h3>Επιλογή της ενεργής μεθόδου εισαγωγής:</h3>
-        <blockquote>
-          <p>&#8226; Πατήστε το κουμπί <b>Επιλογή μεθόδου εισαγωγής</b> παραπάνω.</p>
-          <p>&#8226; Επιλέξτε το <i>Hacker's Keyboard</i> από τη λίστα.</p>
-        </blockquote>
-
-        <h3>Προαιρετικά: επιλογή γλωσσών εισαγωγής:</h3>
-        <blockquote>
-          <p>&#8226; Πατήστε <b>Γλώσσες εισαγωγής</b> παραπάνω για να επιλέξετε διατάξεις πληκτρολογίου. Είναι <b>απαραίτητο</b> αν θέλετε γλώσσα ή διάταξη διαφορετική από τη γλώσσα του συστήματος.</p>
-          <p>&#8226; Πατήστε <i>Πίσω</i> για να επιστρέψετε σε αυτή τη σελίδα.</p>
-          <p>&#8226; Κατά την πληκτρολόγηση, σύρετε οριζόντια το πλήκτρο διαστήματος για εναλλαγή μεταξύ των επιλεγμένων διατάξεων.</p>
-        </blockquote>
-
-        <h2>Σχετικά με το Hacker's Keyboard NG</h2>
-        <p>Αυτή είναι μια προσωπική, εκσυγχρονισμένη έκδοση του <i>Hacker's Keyboard</i> του Klaus Weidner, που συντηρεί ο Jean-Pierre Rasquin (yank555.lu@gmail.com). Το πρωτότυπο δεν ενημερώνεται από το 2019· το NG κρατά το πληκτρολόγιο λειτουργικό στις τρέχουσες εκδόσεις Android και προσθέτει νέες λειτουργίες: πίνακα emoji με αναζήτηση, λειτουργία e-ink, το θέμα «Απλό μαύρο», αντίγραφο ασφαλείας και επαναφορά ρυθμίσεων, καθώς και μεταφράσεις.</p>
-
-        <h2>Περισσότερες πληροφορίες</h2>
-        <p>Δείτε τη <a href='https://github.com/klausw/hackerskeyboard'>σελίδα του έργου</a> για περισσότερες πληροφορίες, όπως οδηγό, παρακολούθηση σφαλμάτων και ομάδα συζήτησης.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Δοκιμή</string>
     <string name="notification_action_settings">Ρυθμίσεις</string>
     <string name="title_app_language">Γλώσσα εφαρμογής</string>
@@ -384,4 +346,30 @@
     <string name="layout_plain_black">Απλό μαύρο</string>
     <string name="layout_stone_bold">Πέτρα (έντονα)</string>
     <string name="layout_trans_neon">Διαφανές (πειραματικό)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">Σχετικά με το Hacker\'s Keyboard NG</string>
+    <string name="about_ng_text">Αυτή είναι μια προσωπική, εκσυγχρονισμένη έκδοση του Hacker\'s Keyboard του Klaus Weidner, που συντηρεί ο Jean-Pierre Rasquin (yank555.lu@gmail.com). Το πρωτότυπο δεν ενημερώνεται από το 2019· το NG κρατά το πληκτρολόγιο λειτουργικό στις τρέχουσες εκδόσεις Android και προσθέτει νέες λειτουργίες: πίνακα emoji με αναζήτηση, λειτουργία e-ink, το θέμα «Απλό μαύρο», αντίγραφο ασφαλείας και επαναφορά ρυθμίσεων, καθώς και μεταφράσεις.</string>
+    <string name="about_more_title">Περισσότερες πληροφορίες</string>
+    <string name="about_more_text">Δείτε τη σελίδα του έργου για περισσότερες πληροφορίες, όπως οδηγό, παρακολούθηση σφαλμάτων και ομάδα συζήτησης.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Ρύθμιση</string>
+    <string name="setup_status_ready">Ενεργό και σε χρήση</string>
+    <string name="setup_status_not_enabled">Δεν έχει ενεργοποιηθεί ακόμη: πατήστε για ρύθμιση</string>
+    <string name="setup_status_not_active">Ενεργό, αλλά όχι σε χρήση: πατήστε για ρύθμιση</string>
+    <string name="setup_intro">Το Hacker\'s Keyboard μένει ανενεργό μέχρι να το ενεργοποιήσετε, και το Android δεν επιτρέπει στις εφαρμογές να το κάνουν μόνες τους. Πατήστε με τη σειρά τις δύο επιλογές παρακάτω και δοκιμάστε το πληκτρολόγιο στο πεδίο κειμένου.</string>
+    <string name="setup_enabled">Ενεργό</string>
+    <string name="setup_enable_todo">Πατήστε, ενεργοποιήστε το Hacker\'s Keyboard και επιβεβαιώστε την προειδοποίηση του Android (εμφανίζεται πάντα για πληκτρολόγια άλλων εφαρμογών)</string>
+    <string name="setup_active">Το Hacker\'s Keyboard είναι το πληκτρολόγιο σε χρήση</string>
+    <string name="setup_choose_todo">Πατήστε και επιλέξτε Hacker\'s Keyboard</string>
+    <string name="setup_test_hint">Πληκτρολογήστε εδώ για να δοκιμάσετε το πληκτρολόγιο</string>
+    <string name="title_languages">Γλώσσες</string>
+    <string name="summary_languages">Γλώσσες εισαγωγής και γλώσσα εφαρμογής</string>
+    <string name="title_appearance">Εμφάνιση</string>
+    <string name="summary_appearance">Θέμα, λειτουργία e-ink, ύψος και μεγέθη</string>
+    <string name="title_layout">Διάταξη</string>
+    <string name="summary_layout">Σειρές, επιπλέον πλήκτρα και πότε εμφανίζεται το πληκτρολόγιο</string>
+    <string name="title_typing">Πληκτρολόγηση</string>
+    <string name="summary_typing">Κεφαλαία, παρατεταμένο πάτημα και προτάσεις</string>
+    <string name="summary_emoji">Τόνος δέρματος και πλήκτρο ρυθμίσεων</string>
+    <string name="title_advanced">Για προχωρημένους</string>
 </resources>

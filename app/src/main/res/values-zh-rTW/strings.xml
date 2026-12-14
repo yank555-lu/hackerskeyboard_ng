@@ -285,44 +285,6 @@
     <string name="no_market_warning">無法開啟 Play 商店。</string>
     <string name="main_setup_configure_imes">啟用鍵盤</string>
     <string name="main_setup_set_ime">選擇輸入法</string>
-    <string name="main_setup_get_dicts">更多</string>
-    <string name="main_setup_input_lang">輸入語言</string>
-    <string name="main_setup_settings">設定</string>
-    <string name="main_setup_test">測試</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>啟用 Hacker's Keyboard</h2>
-
-        <p><i>Hacker's Keyboard</i> 為 Android 新增一種輸入法。它<b>預設為停用</b>，而且基於安全考量，Android 不允許應用程式變更輸入設定。請依照下列步驟啟用。<p>
-
-        <h3>將鍵盤新增到輸入法清單：</h3>
-        <blockquote>
-          <p>&#8226; 使用上方的<b>啟用鍵盤</b>按鈕開啟系統輸入設定。</p>
-          <p>&#8226; 在清單中找到 <i>Hacker's Keyboard</i> 並開啟。</p>
-          <p>&#8226; 確認系統警告。啟用第三方鍵盤時一律會顯示此警告。</p>
-          <p>&#8226; 按<i>返回</i>鍵回到此頁面。</p>
-        </blockquote>
-
-        <h3>選擇目前的輸入法：</h3>
-        <blockquote>
-          <p>&#8226; 按上方的<b>選擇輸入法</b>按鈕。</p>
-          <p>&#8226; 從清單中選擇 <i>Hacker's Keyboard</i>。</p>
-        </blockquote>
-
-        <h3>選用：選擇輸入語言：</h3>
-        <blockquote>
-          <p>&#8226; 按上方的<b>輸入語言</b>選擇要使用的鍵盤配置。如果要使用系統語言以外的語言或配置，這個步驟是<b>必要的</b>。</p>
-          <p>&#8226; 按<i>返回</i>鍵回到此頁面。</p>
-          <p>&#8226; 輸入時，在空白鍵上橫向滑動即可在所選配置之間切換。</p>
-        </blockquote>
-
-        <h2>關於 Hacker's Keyboard NG</h2>
-        <p>這是 Klaus Weidner 的 <i>Hacker's Keyboard</i> 的個人現代化版本，由 Jean-Pierre Rasquin (yank555.lu@gmail.com) 維護。原版自 2019 年起已不再更新；NG 讓鍵盤能在目前的 Android 版本上繼續運作，並加入新功能：可搜尋的表情符號面板、電子紙模式、「純黑」 主題、設定備份與還原，以及多語言翻譯。</p>
-
-        <h2>更多資訊</h2>
-        <p>如需更多資訊，包括使用指南、問題追蹤和討論群組，請前往<a href='https://github.com/klausw/hackerskeyboard'>專案頁面</a>。</p>
-      "]]>
-    </Data></string>
     <string name="text_test">測試</string>
     <string name="notification_action_settings">設定</string>
     <string name="title_app_language">應用程式語言</string>
@@ -384,4 +346,30 @@
     <string name="layout_plain_black">純黑</string>
     <string name="layout_stone_bold">石頭（粗體）</string>
     <string name="layout_trans_neon">透明（實驗性）</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">關於 Hacker\'s Keyboard NG</string>
+    <string name="about_ng_text">這是 Klaus Weidner 的 Hacker\'s Keyboard 的個人現代化版本，由 Jean-Pierre Rasquin (yank555.lu@gmail.com) 維護。原版自 2019 年起已不再更新；NG 讓鍵盤能在目前的 Android 版本上繼續運作，並加入新功能：可搜尋的表情符號面板、電子紙模式、「純黑」 主題、設定備份與還原，以及多語言翻譯。</string>
+    <string name="about_more_title">更多資訊</string>
+    <string name="about_more_text">如需更多資訊，包括使用指南、問題追蹤和討論群組，請前往專案頁面。</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">設定精靈</string>
+    <string name="setup_status_ready">已啟用並正在使用</string>
+    <string name="setup_status_not_enabled">尚未啟用：輕觸以設定</string>
+    <string name="setup_status_not_active">已啟用但未使用：輕觸以設定</string>
+    <string name="setup_intro">Hacker\'s Keyboard 在你啟用之前會保持關閉，而 Android 不允許應用程式自行啟用。請依序輕觸下方兩個項目，然後在文字欄位中試用鍵盤。</string>
+    <string name="setup_enabled">已啟用</string>
+    <string name="setup_enable_todo">輕觸，啟用 Hacker\'s Keyboard 並確認 Android 的警告（來自其他應用程式的鍵盤一律會顯示）</string>
+    <string name="setup_active">Hacker\'s Keyboard 是目前使用的鍵盤</string>
+    <string name="setup_choose_todo">輕觸並選擇 Hacker\'s Keyboard</string>
+    <string name="setup_test_hint">在此輸入以試用鍵盤</string>
+    <string name="title_languages">語言</string>
+    <string name="summary_languages">輸入語言和應用程式語言</string>
+    <string name="title_appearance">外觀</string>
+    <string name="summary_appearance">主題、電子紙模式、高度和大小</string>
+    <string name="title_layout">版面配置</string>
+    <string name="summary_layout">列數、額外按鍵以及鍵盤何時顯示</string>
+    <string name="title_typing">輸入</string>
+    <string name="summary_typing">大寫、長按和建議</string>
+    <string name="summary_emoji">膚色和設定鍵</string>
+    <string name="title_advanced">進階</string>
 </resources>

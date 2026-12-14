@@ -74,4 +74,60 @@
             android:persistent="true"
             android:title="@string/title_vol_down" />
     </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="modifier_keys"
+        android:title="@string/title_key_behavior_settings">
+
+        <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
+                android:key="pref_ctrl_a_override"
+                android:title="@string/title_ctrl_a_override"
+                android:persistent="true"
+                android:entries="@array/ctrl_a_override_entries"
+                android:entryValues="@array/ctrl_a_override_values"
+                android:defaultValue="@string/default_ctrl_a_override"
+                />
+
+        <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
+                android:key="pref_chording_ctrl_key"
+                android:title="@string/title_chording_ctrl_key"
+                android:persistent="true"
+                android:entries="@array/chording_ctrl_key_entries"
+                android:entryValues="@array/chording_ctrl_key_values"
+                android:defaultValue="@string/default_chording_ctrl_key"
+                />
+
+        <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
+                android:key="pref_chording_alt_key"
+                android:title="@string/title_chording_alt_key"
+                android:persistent="true"
+                android:entries="@array/chording_alt_key_entries"
+                android:entryValues="@array/chording_alt_key_values"
+                android:defaultValue="@string/default_chording_alt_key"
+                />
+
+        <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
+                android:key="pref_chording_meta_key"
+                android:title="@string/title_chording_meta_key"
+                android:persistent="true"
+                android:entries="@array/chording_meta_key_entries"
+                android:entryValues="@array/chording_meta_key_values"
+                android:defaultValue="@string/default_chording_meta_key"
+                />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="application_settings"
+        android:title="@string/title_application_category">
+
+        <CheckBoxPreference
+            android:key="connectbot_tab_hack"
+            android:title="@string/title_connectbot_tab_hack"
+            android:persistent="true"
+            android:defaultValue="true"
+            android:summaryOn="@string/summary_connectbot_tab_hack_true"
+            android:summaryOff="@string/summary_connectbot_tab_hack_false"
+            />
+    </PreferenceCategory>
+
 </PreferenceScreen>

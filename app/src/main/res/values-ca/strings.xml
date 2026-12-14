@@ -285,44 +285,6 @@
     <string name="no_market_warning">No es pot obrir Play Store.</string>
     <string name="main_setup_configure_imes">Activar el teclat</string>
     <string name="main_setup_set_ime">Triar el mètode d\'entrada</string>
-    <string name="main_setup_get_dicts">Més</string>
-    <string name="main_setup_input_lang">Idiomes d\'entrada</string>
-    <string name="main_setup_settings">Configuració</string>
-    <string name="main_setup_test">Provar</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Activar Hacker's Keyboard</h2>
-
-        <p><i>Hacker's Keyboard</i> afegeix un nou mètode d'entrada a Android. Està <b>desactivat per defecte</b> i, per seguretat, Android no permet que les aplicacions canviïn la configuració d'entrada. Segueix aquests passos per activar-lo.<p>
-
-        <h3>Afegir el teclat a la llista de mètodes d'entrada:</h3>
-        <blockquote>
-          <p>&#8226; Obre la configuració d'entrada del sistema amb el botó <b>Activar el teclat</b> de dalt.</p>
-          <p>&#8226; Cerca <i>Hacker's Keyboard</i> a la llista i activa'l.</p>
-          <p>&#8226; Accepta l'avís del sistema. Sempre apareix en activar un teclat de tercers.</p>
-          <p>&#8226; Prem <i>Enrere</i> per tornar a aquesta pàgina.</p>
-        </blockquote>
-
-        <h3>Triar el mètode d'entrada actiu:</h3>
-        <blockquote>
-          <p>&#8226; Prem el botó <b>Triar el mètode d'entrada</b> de dalt.</p>
-          <p>&#8226; Selecciona <i>Hacker's Keyboard</i> a la llista.</p>
-        </blockquote>
-
-        <h3>Opcional: triar els idiomes d'entrada:</h3>
-        <blockquote>
-          <p>&#8226; Prem <b>Idiomes d'entrada</b> a dalt per triar les distribucions de teclat. És <b>necessari</b> si vols fer servir un idioma o una distribució diferent de l'idioma del sistema.</p>
-          <p>&#8226; Prem <i>Enrere</i> per tornar a aquesta pàgina.</p>
-          <p>&#8226; Mentre escrius, llisca la barra espaiadora en horitzontal per canviar entre les distribucions triades.</p>
-        </blockquote>
-
-        <h2>Quant a Hacker's Keyboard NG</h2>
-        <p>Aquesta és una versió personal i modernitzada de <i>Hacker's Keyboard</i> de Klaus Weidner, mantinguda per Jean-Pierre Rasquin (yank555.lu@gmail.com). L'original no s'actualitza des del 2019; NG manté el teclat funcionant a les versions actuals d'Android i afegeix funcions noves: un panell d'emoji amb cerca, un mode e-ink, el tema «Negre senzill», còpia de seguretat i restauració de la configuració, i traduccions.</p>
-
-        <h2>Més informació</h2>
-        <p>Consulta la <a href='https://github.com/klausw/hackerskeyboard'>pàgina del projecte</a> per a més informació, inclosa la guia, el registre d'incidències i el grup de debat.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Provar</string>
     <string name="notification_action_settings">Configuració</string>
     <string name="title_app_language">Idioma de l\'aplicació</string>
@@ -384,4 +346,30 @@
     <string name="layout_plain_black">Negre senzill</string>
     <string name="layout_stone_bold">Pedra (negreta)</string>
     <string name="layout_trans_neon">Transparent (experimental)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">Quant a Hacker\'s Keyboard NG</string>
+    <string name="about_ng_text">Aquesta és una versió personal i modernitzada de Hacker\'s Keyboard de Klaus Weidner, mantinguda per Jean-Pierre Rasquin (yank555.lu@gmail.com). L\'original no s\'actualitza des del 2019; NG manté el teclat funcionant a les versions actuals d\'Android i afegeix funcions noves: un panell d\'emoji amb cerca, un mode e-ink, el tema «Negre senzill», còpia de seguretat i restauració de la configuració, i traduccions.</string>
+    <string name="about_more_title">Més informació</string>
+    <string name="about_more_text">Consulta la pàgina del projecte per a més informació, inclosa la guia, el registre d\'incidències i el grup de debat.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Configuració inicial</string>
+    <string name="setup_status_ready">Activat i en ús</string>
+    <string name="setup_status_not_enabled">Encara no activat: toca per configurar</string>
+    <string name="setup_status_not_active">Activat, però no en ús: toca per configurar</string>
+    <string name="setup_intro">Hacker\'s Keyboard està desactivat fins que l\'activis, i Android no permet que les aplicacions ho facin soles. Toca les dues entrades de sota per ordre i prova el teclat al camp de text.</string>
+    <string name="setup_enabled">Activat</string>
+    <string name="setup_enable_todo">Toca, activa Hacker\'s Keyboard i accepta l\'avís d\'Android (sempre apareix amb teclats d\'altres aplicacions)</string>
+    <string name="setup_active">Hacker\'s Keyboard és el teclat en ús</string>
+    <string name="setup_choose_todo">Toca i tria Hacker\'s Keyboard</string>
+    <string name="setup_test_hint">Escriu aquí per provar el teclat</string>
+    <string name="title_languages">Idiomes</string>
+    <string name="summary_languages">Idiomes d\'entrada i idioma de l\'aplicació</string>
+    <string name="title_appearance">Aparença</string>
+    <string name="summary_appearance">Tema, mode e-ink, alçada i mides</string>
+    <string name="title_layout">Distribució</string>
+    <string name="summary_layout">Files, tecles extra i quan es mostra el teclat</string>
+    <string name="title_typing">Escriptura</string>
+    <string name="summary_typing">Majúscules, pulsació llarga i suggeriments</string>
+    <string name="summary_emoji">To de pell i tecla de configuració</string>
+    <string name="title_advanced">Avançat</string>
 </resources>

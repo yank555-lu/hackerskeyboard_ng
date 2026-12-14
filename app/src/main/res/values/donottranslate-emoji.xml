@@ -13,7 +13,7 @@
         <item>4</item>
         <item>5</item>
     </string-array>
-    <!-- Settings backup: how many backup files to keep (PrefScreenBackup). -->
+    <!-- Settings backup: how many backup files to keep (SettingsBackupFragment). -->
     <string-array name="backup_keep_values" translatable="false">
         <item>1</item>
         <item>3</item>

@@ -287,44 +287,6 @@
     <string name="no_market_warning">Play Butik kan ikke åbnes.</string>
     <string name="main_setup_configure_imes">Aktivér tastatur</string>
     <string name="main_setup_set_ime">Vælg inputmetode</string>
-    <string name="main_setup_get_dicts">Mere</string>
-    <string name="main_setup_input_lang">Inputsprog</string>
-    <string name="main_setup_settings">Indstillinger</string>
-    <string name="main_setup_test">Test</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Aktivér Hacker's Keyboard</h2>
-
-        <p><i>Hacker's Keyboard</i> tilføjer en ny inputmetode til Android. Den er <b>slået fra som standard</b>, og af sikkerhedshensyn tillader Android ikke apps at ændre inputindstillingerne. Følg trinene nedenfor for at aktivere den.<p>
-
-        <h3>Tilføj tastaturet til listen over inputmetoder:</h3>
-        <blockquote>
-          <p>&#8226; Åbn systemets inputindstillinger med knappen <b>Aktivér tastatur</b> ovenfor.</p>
-          <p>&#8226; Find <i>Hacker's Keyboard</i> på listen, og slå det til.</p>
-          <p>&#8226; Bekræft systemets advarsel. Den vises altid, når et tastatur fra tredjepart aktiveres.</p>
-          <p>&#8226; Tryk på <i>Tilbage</i> for at vende tilbage til denne side.</p>
-        </blockquote>
-
-        <h3>Vælg den aktive inputmetode:</h3>
-        <blockquote>
-          <p>&#8226; Tryk på knappen <b>Vælg inputmetode</b> ovenfor.</p>
-          <p>&#8226; Vælg <i>Hacker's Keyboard</i> på listen.</p>
-        </blockquote>
-
-        <h3>Valgfrit: vælg inputsprog:</h3>
-        <blockquote>
-          <p>&#8226; Tryk på <b>Inputsprog</b> ovenfor for at vælge tastaturlayouts. Det er <b>nødvendigt</b>, hvis du vil bruge et andet sprog eller layout end systemsproget.</p>
-          <p>&#8226; Tryk på <i>Tilbage</i> for at vende tilbage til denne side.</p>
-          <p>&#8226; Når du skriver, kan du stryge vandret over mellemrumstasten for at skifte mellem de valgte layouts.</p>
-        </blockquote>
-
-        <h2>Om Hacker's Keyboard NG</h2>
-        <p>Dette er en personlig, moderniseret version af <i>Hacker's Keyboard</i> af Klaus Weidner, vedligeholdt af Jean-Pierre Rasquin (yank555.lu@gmail.com). Originalen er ikke blevet opdateret siden 2019; NG holder tastaturet kørende på nuværende Android-versioner og tilføjer nye funktioner: et emojipanel med søgning, en e-ink-tilstand, temaet »Enkelt sort«, sikkerhedskopi og gendannelse af indstillinger samt oversættelser.</p>
-
-        <h2>Flere oplysninger</h2>
-        <p>Se <a href='https://github.com/klausw/hackerskeyboard'>projektsiden</a> for flere oplysninger, bl.a. brugervejledning, fejlsporing og diskussionsgruppe.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Test</string>
     <string name="notification_action_settings">Indstillinger</string>
     <string name="title_app_language">Appens sprog</string>
@@ -386,4 +348,30 @@
     <string name="layout_plain_black">Enkelt sort</string>
     <string name="layout_stone_bold">Sten (fed)</string>
     <string name="layout_trans_neon">Gennemsigtigt (eksperimentelt)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">Om Hacker\'s Keyboard NG</string>
+    <string name="about_ng_text">Dette er en personlig, moderniseret version af Hacker\'s Keyboard af Klaus Weidner, vedligeholdt af Jean-Pierre Rasquin (yank555.lu@gmail.com). Originalen er ikke blevet opdateret siden 2019; NG holder tastaturet kørende på nuværende Android-versioner og tilføjer nye funktioner: et emojipanel med søgning, en e-ink-tilstand, temaet »Enkelt sort«, sikkerhedskopi og gendannelse af indstillinger samt oversættelser.</string>
+    <string name="about_more_title">Flere oplysninger</string>
+    <string name="about_more_text">Se projektsiden for flere oplysninger, bl.a. brugervejledning, fejlsporing og diskussionsgruppe.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Opsætning</string>
+    <string name="setup_status_ready">Aktiveret og i brug</string>
+    <string name="setup_status_not_enabled">Ikke aktiveret endnu: tryk for at konfigurere</string>
+    <string name="setup_status_not_active">Aktiveret, men ikke i brug: tryk for at konfigurere</string>
+    <string name="setup_intro">Hacker\'s Keyboard er slået fra, indtil du slår det til, og Android lader ikke apps gøre det selv. Tryk på de to punkter nedenfor i rækkefølge, og prøv derefter tastaturet i tekstfeltet.</string>
+    <string name="setup_enabled">Aktiveret</string>
+    <string name="setup_enable_todo">Tryk, slå Hacker\'s Keyboard til, og bekræft Androids advarsel (den vises altid for tastaturer fra andre apps)</string>
+    <string name="setup_active">Hacker\'s Keyboard er tastaturet i brug</string>
+    <string name="setup_choose_todo">Tryk og vælg Hacker\'s Keyboard</string>
+    <string name="setup_test_hint">Skriv her for at prøve tastaturet</string>
+    <string name="title_languages">Sprog</string>
+    <string name="summary_languages">Inputsprog og appens sprog</string>
+    <string name="title_appearance">Udseende</string>
+    <string name="summary_appearance">Tema, e-ink-tilstand, højde og størrelser</string>
+    <string name="title_layout">Layout</string>
+    <string name="summary_layout">Rækker, ekstra taster og hvornår tastaturet vises</string>
+    <string name="title_typing">Skrivning</string>
+    <string name="summary_typing">Store bogstaver, langt tryk og forslag</string>
+    <string name="summary_emoji">Hudfarve og indstillingstast</string>
+    <string name="title_advanced">Avanceret</string>
 </resources>

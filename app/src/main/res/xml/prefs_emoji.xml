@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings screen "Emoji" (SettingsScreens.Emoji). -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:hk="http://schemas.android.com/apk/res-auto"
+    android:key="prefs_emoji"
+    android:title="@string/title_emoji_settings">
+
+    <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
+        android:defaultValue="settings"
+        android:entries="@array/settings_key_action_entries"
+        android:entryValues="@array/settings_key_action_values"
+        android:key="pref_settings_key_action"
+        android:persistent="true"
+        android:title="@string/title_settings_key_action" />
+
+    <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
+        android:defaultValue="0"
+        android:entries="@array/emoji_skin_tone_entries"
+        android:entryValues="@array/emoji_skin_tone_values"
+        android:key="pref_emoji_skin_tone"
+        android:persistent="true"
+        android:title="@string/title_emoji_skin_tone" />
+</PreferenceScreen>

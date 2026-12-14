@@ -285,44 +285,6 @@
     <string name="no_market_warning">Play ストアを開けません。</string>
     <string name="main_setup_configure_imes">キーボードを有効にする</string>
     <string name="main_setup_set_ime">入力方法を選択</string>
-    <string name="main_setup_get_dicts">その他</string>
-    <string name="main_setup_input_lang">入力言語</string>
-    <string name="main_setup_settings">設定</string>
-    <string name="main_setup_test">テスト</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Hacker's Keyboard を有効にする</h2>
-
-        <p><i>Hacker's Keyboard</i> は Android に新しい入力方法を追加します。<b>初期状態では無効</b>で、セキュリティ上の理由から Android はアプリが入力設定を変更することを許可していません。次の手順で有効にしてください。<p>
-
-        <h3>キーボードを入力方法の一覧に追加:</h3>
-        <blockquote>
-          <p>&#8226; 上の<b>キーボードを有効にする</b>ボタンでシステムの入力設定を開きます。</p>
-          <p>&#8226; 一覧で <i>Hacker's Keyboard</i> を見つけてオンにします。</p>
-          <p>&#8226; システムの警告を確認します。他社製キーボードを有効にするときは必ず表示されます。</p>
-          <p>&#8226; <i>戻る</i>を押してこのページに戻ります。</p>
-        </blockquote>
-
-        <h3>使用する入力方法を選択:</h3>
-        <blockquote>
-          <p>&#8226; 上の<b>入力方法を選択</b>ボタンを押します。</p>
-          <p>&#8226; 一覧から <i>Hacker's Keyboard</i> を選びます。</p>
-        </blockquote>
-
-        <h3>任意: 入力言語を選択:</h3>
-        <blockquote>
-          <p>&#8226; 上の<b>入力言語</b>を押して、使うキー配列を選びます。システムの言語以外の言語や配列を使う場合は<b>必須</b>です。</p>
-          <p>&#8226; <i>戻る</i>を押してこのページに戻ります。</p>
-          <p>&#8226; 入力中にスペースキーを横にスライドすると、選んだ配列を切り替えられます。</p>
-        </blockquote>
-
-        <h2>Hacker's Keyboard NG について</h2>
-        <p>これは Klaus Weidner による <i>Hacker's Keyboard</i> の個人的な最新化版で、Jean-Pierre Rasquin (yank555.lu@gmail.com) がメンテナンスしています。オリジナルは 2019 年以降更新されていません。NG は現在の Android でキーボードが動くように保ち、新機能を追加しています: 検索付き絵文字パネル、E-ink モード、「シンプルブラック」 テーマ、設定のバックアップと復元、そして翻訳です。</p>
-
-        <h2>詳細情報</h2>
-        <p>ガイド、課題管理、ディスカッショングループなどの詳細は<a href='https://github.com/klausw/hackerskeyboard'>プロジェクトのページ</a>をご覧ください。</p>
-      "]]>
-    </Data></string>
     <string name="text_test">テスト</string>
     <string name="notification_action_settings">設定</string>
     <string name="title_app_language">アプリの言語</string>
@@ -384,4 +346,30 @@
     <string name="layout_plain_black">シンプルブラック</string>
     <string name="layout_stone_bold">ストーン（太字）</string>
     <string name="layout_trans_neon">透明（試験的）</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">Hacker\'s Keyboard NG について</string>
+    <string name="about_ng_text">これは Klaus Weidner による Hacker\'s Keyboard の個人的な最新化版で、Jean-Pierre Rasquin (yank555.lu@gmail.com) がメンテナンスしています。オリジナルは 2019 年以降更新されていません。NG は現在の Android でキーボードが動くように保ち、新機能を追加しています: 検索付き絵文字パネル、E-ink モード、「シンプルブラック」 テーマ、設定のバックアップと復元、そして翻訳です。</string>
+    <string name="about_more_title">詳細情報</string>
+    <string name="about_more_text">ガイド、課題管理、ディスカッショングループなどの詳細はプロジェクトのページをご覧ください。</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">セットアップ</string>
+    <string name="setup_status_ready">有効で使用中</string>
+    <string name="setup_status_not_enabled">まだ有効ではありません: タップして設定</string>
+    <string name="setup_status_not_active">有効ですが使用されていません: タップして設定</string>
+    <string name="setup_intro">Hacker\'s Keyboard は有効にするまでオフのままで、Android はアプリが自分で有効にすることを許可していません。下の 2 つの項目を順にタップし、テキスト欄でキーボードを試してください。</string>
+    <string name="setup_enabled">有効</string>
+    <string name="setup_enable_todo">タップして Hacker\'s Keyboard をオンにし、Android の警告を確認してください（他のアプリのキーボードでは常に表示されます）</string>
+    <string name="setup_active">Hacker\'s Keyboard が使用中のキーボードです</string>
+    <string name="setup_choose_todo">タップして Hacker\'s Keyboard を選択</string>
+    <string name="setup_test_hint">ここに入力してキーボードを試す</string>
+    <string name="title_languages">言語</string>
+    <string name="summary_languages">入力言語とアプリの言語</string>
+    <string name="title_appearance">外観</string>
+    <string name="summary_appearance">テーマ、E-ink モード、高さとサイズ</string>
+    <string name="title_layout">レイアウト</string>
+    <string name="summary_layout">行数、追加キー、キーボードを表示するタイミング</string>
+    <string name="title_typing">入力</string>
+    <string name="summary_typing">大文字、長押し、候補</string>
+    <string name="summary_emoji">肌の色と設定キー</string>
+    <string name="title_advanced">詳細設定</string>
 </resources>

@@ -309,44 +309,6 @@
     <string name="no_market_warning">De Play Store geet net op.</string>
     <string name="main_setup_configure_imes">Tastatur aschalten</string>
     <string name="main_setup_set_ime">Agabemethod wielen</string>
-    <string name="main_setup_get_dicts">Méi</string>
-    <string name="main_setup_input_lang">Agabesproochen</string>
-    <string name="main_setup_settings">Astellungen</string>
-    <string name="main_setup_test">Testen</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Hacker's Keyboard aschalten</h2>
-
-        <p><i>Hacker's Keyboard</i> ass eng nei Agabemethod fir Android. Se ass <b>am Ufank ausgeschalt</b>, an aus Sécherheetsgrënn däerfen Appen d'Agabeastellungen net änneren. Sou schalts de se an:<p>
-
-        <h3>D'Tastatur an d'Lëscht vun den Agabemethoden derbäisetzen:</h3>
-        <blockquote>
-          <p>&#8226; Mam Knäppchen <b>Tastatur aschalten</b> uewen d'Agabeastellungen vum System opmaachen.</p>
-          <p>&#8226; <i>Hacker's Keyboard</i> an der Lëscht sichen an aschalten.</p>
-          <p>&#8226; D'Warnung vum System bestätegen. Déi kënnt ëmmer, wann eng Tastatur vun engem aneren Ubidder ageschalt gëtt.</p>
-          <p>&#8226; Op <i>Zréck</i> drécken, fir op dës Säit zréckzekommen.</p>
-        </blockquote>
-
-        <h3>Déi aktiv Agabemethod wielen:</h3>
-        <blockquote>
-          <p>&#8226; Uewen op <b>Agabemethod wielen</b> drécken.</p>
-          <p>&#8226; <i>Hacker's Keyboard</i> an der Lëscht wielen.</p>
-        </blockquote>
-
-        <h3>Optional: Agabesproochen wielen:</h3>
-        <blockquote>
-          <p>&#8226; Uewen op <b>Agabesproochen</b> drécken, fir d'Tastaturopdeelungen ze wielen. Dat <b>muss</b> een maachen, fir eng aner Sprooch oder Opdeelung wéi déi vum System ze notzen.</p>
-          <p>&#8226; Op <i>Zréck</i> drécken, fir op dës Säit zréckzekommen.</p>
-          <p>&#8226; Beim Tippen iwwer d'Leertast wëschen, fir tëscht den gewielten Opdeelungen ze wiesselen.
-        </blockquote>
-
-        <h2>Iwwer Hacker's Keyboard NG</h2>
-        <p>Dëst ass eng perséinlech, moderniséiert Versioun vum <i>Hacker's Keyboard</i> vum Klaus Weidner, déi vum Jean-Pierre Rasquin (yank555.lu@gmail.com) ënnerhalen gëtt. D'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: e Feld fir Emoji mat Sich, en E-Ink-Modus, den Design „Slicht schwaarz“, Sécheren an Zrécksetzen vun den Astellungen, an Iwwersetzungen an 28 Sproochen.</p>
-
-        <h2>Méi Informatiounen</h2>
-        <p>Méi Informatiounen, mat der Uleedung, dem Issue-Tracker an der Diskussiounsgrupp, stinn op der <a href='https://github.com/klausw/hackerskeyboard'>Projektsäit</a>.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Testen</string>
     <string name="notification_action_settings">Astellungen</string>
     <!-- Theme names -->
@@ -358,4 +320,30 @@
     <string name="layout_plain_black">Slicht schwaarz</string>
     <string name="layout_stone_bold">Steen (fett)</string>
     <string name="layout_trans_neon">Transparent (experimentell)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">Iwwer Hacker\'s Keyboard NG</string>
+    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre Rasquin (yank555.lu@gmail.com) ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: e Feld fir Emoji mat Sich, en E-Ink-Modus, den Design „Slicht schwaarz“, Sécheren an Zrécksetzen vun den Astellungen, an Iwwersetzungen an 28 Sproochen.</string>
+    <string name="about_more_title">Méi Informatiounen</string>
+    <string name="about_more_text">Méi Informatiounen, mat der Uleedung, dem Issue-Tracker an der Diskussiounsgrupp, stinn op der Projektsäit.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Ariichten</string>
+    <string name="setup_status_ready">Ageschalt an a Gebrauch</string>
+    <string name="setup_status_not_enabled">Nach net ageschalt: tippen fir anzerichten</string>
+    <string name="setup_status_not_active">Ageschalt, mä net a Gebrauch: tippen fir anzerichten</string>
+    <string name="setup_intro">Hacker\'s Keyboard bleift aus, bis Dir et ageschalt, an Android léisst Appen dat net selwer maachen. Tippt no der Rei op déi zwee Punkten hei ënnendrënner a probéiert d\'Tastatur dann am Textfeld aus.</string>
+    <string name="setup_enabled">Ageschalt</string>
+    <string name="setup_enable_todo">Tippen, Hacker\'s Keyboard aschalten an d\'Warnung vun Android bestätegen (se kënnt ëmmer bei Tastaturen aus aneren Appen)</string>
+    <string name="setup_active">Hacker\'s Keyboard ass déi aktuell Tastatur</string>
+    <string name="setup_choose_todo">Tippen an Hacker\'s Keyboard auswielen</string>
+    <string name="setup_test_hint">Hei tippen, fir d\'Tastatur auszeprobéieren</string>
+    <string name="title_languages">Sproochen</string>
+    <string name="summary_languages">Sproochen vun der Agab an der App</string>
+    <string name="title_appearance">Ausgesinn</string>
+    <string name="summary_appearance">Design, E-Ink-Modus, Héicht a Gréissten</string>
+    <string name="title_layout">Layout</string>
+    <string name="summary_layout">Reien, Extra-Tasten a wéini d\'Tastatur erschéngt</string>
+    <string name="title_typing">Tippen</string>
+    <string name="summary_typing">Grouss Buschtawen, laang drécken a Virschléi</string>
+    <string name="summary_emoji">Hautfaarf an Astellungstast</string>
+    <string name="title_advanced">Erweidert</string>
 </resources>

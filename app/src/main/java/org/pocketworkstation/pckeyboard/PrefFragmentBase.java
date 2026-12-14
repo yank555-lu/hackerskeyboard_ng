@@ -27,8 +27,8 @@ import androidx.preference.PreferenceGroup;
 
 /**
  * Base for the settings fragments (AndroidX Preference). Loads the screen's XML,
- * tells Android's backup service when a setting changes, and opens the slider
- * dialog used by {@link SeekBarPreference}.
+ * shows its title, tells Android's backup service when a setting changes, and opens
+ * the slider dialog used by {@link SeekBarPreference}.
  */
 public abstract class PrefFragmentBase extends PreferenceFragmentCompat
         implements SharedPreferences.OnSharedPreferenceChangeListener {
@@ -41,7 +41,7 @@ public abstract class PrefFragmentBase extends PreferenceFragmentCompat
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(getPreferencesXml(), rootKey);
-        // The settings have no icons, so don't leave an empty icon column on the left.
+        // Only the top level has icons; elsewhere don't leave an empty icon column on the left.
         hideIconSpace(getPreferenceScreen());
     }
 
@@ -59,6 +59,10 @@ public abstract class PrefFragmentBase extends PreferenceFragmentCompat
     @Override
     public void onResume() {
         super.onResume();
+        // The title bar names the screen that is showing.
+        if (getPreferenceScreen() != null && getPreferenceScreen().getTitle() != null) {
+            requireActivity().setTitle(getPreferenceScreen().getTitle());
+        }
         getPreferenceManager().getSharedPreferences()
                 .registerOnSharedPreferenceChangeListener(this);
     }

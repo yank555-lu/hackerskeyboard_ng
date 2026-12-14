@@ -470,48 +470,10 @@
     <!-- Title for Latin keyboard debug settings activity / dialog -->
     <string name="main_setup_configure_imes">Включить клавиатуру</string>
     <string name="main_setup_set_ime">Установить метод ввода</string>
-    <string name="main_setup_get_dicts">Дополнительно</string>
-    <string name="main_setup_input_lang">Языки ввода</string>
-    <string name="main_setup_settings">Настройки</string>
     <string name="text_test">Тест</string>
 
     <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
     <string name="title_popup_duration">Длительность показа подсказки</string>
-    <string name="main_setup_test">Тест</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Включение Hacker's Keyboard</h2>
-
-        <p><i>Hacker's Keyboard</i> добавляет в Android новый метод ввода. Он <b>отключён по умолчанию</b>, а из соображений безопасности Android не позволяет приложениям менять настройки ввода. Чтобы включить его, выполните следующие шаги.<p>
-
-        <h3>Добавьте клавиатуру в список методов ввода:</h3>
-        <blockquote>
-          <p>&#8226; Откройте системные настройки ввода кнопкой <b>Включить клавиатуру</b> выше.</p>
-          <p>&#8226; Найдите <i>Hacker's Keyboard</i> в списке и включите её.</p>
-          <p>&#8226; Подтвердите предупреждение системы. Оно всегда появляется при включении сторонней клавиатуры.</p>
-          <p>&#8226; Нажмите <i>Назад</i>, чтобы вернуться на эту страницу.</p>
-        </blockquote>
-
-        <h3>Выберите активный метод ввода:</h3>
-        <blockquote>
-          <p>&#8226; Нажмите кнопку <b>Установить метод ввода</b> выше.</p>
-          <p>&#8226; Выберите <i>Hacker's Keyboard</i> в списке.</p>
-        </blockquote>
-
-        <h3>Необязательно: выберите языки ввода:</h3>
-        <blockquote>
-          <p>&#8226; Нажмите <b>Языки ввода</b> выше, чтобы выбрать раскладки. Это <b>нужно</b>, если вы хотите использовать язык или раскладку, отличные от языка системы.</p>
-          <p>&#8226; Нажмите <i>Назад</i>, чтобы вернуться на эту страницу.</p>
-          <p>&#8226; Во время набора проведите по пробелу по горизонтали, чтобы переключаться между выбранными раскладками.</p>
-        </blockquote>
-
-        <h2>О Hacker's Keyboard NG</h2>
-        <p>Это личная, обновлённая версия <i>Hacker's Keyboard</i> Клауса Вайднера, которую поддерживает Jean-Pierre Rasquin (yank555.lu@gmail.com). Оригинал не обновляется с 2019 года; NG сохраняет работоспособность клавиатуры на современных версиях Android и добавляет новые функции: панель эмодзи с поиском, режим e-ink, тему «Простая чёрная», резервное копирование и восстановление настроек, а также переводы.</p>
-
-        <h2>Дополнительная информация</h2>
-        <p>Подробнее, включая руководство, трекер ошибок и группу обсуждения, — на <a href='https://github.com/klausw/hackerskeyboard'>странице проекта</a>.</p>
-      "]]>
-    </Data></string>
     <string name="notification_action_settings">Настройки</string>
     <string name="title_app_language">Язык приложения</string>
     <string name="app_language_system">Язык системы</string>
@@ -572,4 +534,30 @@
     <string name="layout_plain_black">Простая чёрная</string>
     <string name="layout_stone_bold">Камень (жирный)</string>
     <string name="layout_trans_neon">Прозрачная (эксперимент)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">О Hacker\'s Keyboard NG</string>
+    <string name="about_ng_text">Это личная, обновлённая версия Hacker\'s Keyboard Клауса Вайднера, которую поддерживает Jean-Pierre Rasquin (yank555.lu@gmail.com). Оригинал не обновляется с 2019 года; NG сохраняет работоспособность клавиатуры на современных версиях Android и добавляет новые функции: панель эмодзи с поиском, режим e-ink, тему «Простая чёрная», резервное копирование и восстановление настроек, а также переводы.</string>
+    <string name="about_more_title">Дополнительная информация</string>
+    <string name="about_more_text">Подробнее, включая руководство, трекер ошибок и группу обсуждения, — на странице проекта.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Настройка</string>
+    <string name="setup_status_ready">Включена и используется</string>
+    <string name="setup_status_not_enabled">Ещё не включена: нажмите, чтобы настроить</string>
+    <string name="setup_status_not_active">Включена, но не используется: нажмите, чтобы настроить</string>
+    <string name="setup_intro">Hacker\'s Keyboard выключена, пока вы её не включите, а Android не позволяет приложениям делать это самим. Нажмите по очереди на два пункта ниже, затем попробуйте клавиатуру в текстовом поле.</string>
+    <string name="setup_enabled">Включена</string>
+    <string name="setup_enable_todo">Нажмите, включите Hacker\'s Keyboard и подтвердите предупреждение Android (оно всегда появляется для клавиатур из других приложений)</string>
+    <string name="setup_active">Hacker\'s Keyboard — текущая клавиатура</string>
+    <string name="setup_choose_todo">Нажмите и выберите Hacker\'s Keyboard</string>
+    <string name="setup_test_hint">Введите текст здесь, чтобы попробовать клавиатуру</string>
+    <string name="title_languages">Языки</string>
+    <string name="summary_languages">Языки ввода и язык приложения</string>
+    <string name="title_appearance">Внешний вид</string>
+    <string name="summary_appearance">Тема, режим e-ink, высота и размеры</string>
+    <string name="title_layout">Раскладка</string>
+    <string name="summary_layout">Ряды, дополнительные клавиши и когда показывать клавиатуру</string>
+    <string name="title_typing">Ввод</string>
+    <string name="summary_typing">Заглавные, долгое нажатие и подсказки</string>
+    <string name="summary_emoji">Оттенок кожи и клавиша настроек</string>
+    <string name="title_advanced">Дополнительно</string>
 </resources>

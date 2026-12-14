@@ -19,161 +19,78 @@ package org.pocketworkstation.pckeyboard;
 import java.util.HashMap;
 import java.util.Map;
 
-import android.Manifest;
-import android.content.SharedPreferences;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.res.Resources;
-import android.os.Build;
 import android.os.Bundle;
-import android.text.AutoText;
 import android.text.InputType;
-import android.util.Log;
 
-import androidx.core.content.ContextCompat;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBar;
 import androidx.fragment.app.Fragment;
-import androidx.preference.CheckBoxPreference;
-import androidx.preference.ListPreference;
+import androidx.fragment.app.FragmentManager;
 import androidx.preference.Preference;
-import androidx.preference.PreferenceGroup;
+import androidx.preference.PreferenceFragmentCompat;
 
-/** The keyboard's main settings screen (res/xml/prefs.xml). */
-public class LatinIMESettings extends PrefActivityBase {
+/**
+ * The app itself: the keyboard's settings. Shows the top level (res/xml/prefs.xml) and
+ * opens each group screen ({@link SettingsScreens}) on top of it, with a back arrow.
+ * Opens on the Setup screen while the keyboard isn't switched on or in use yet.
+ */
+public class LatinIMESettings extends PrefActivityBase
+        implements PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
 
-    private static final String QUICK_FIXES_KEY = "quick_fixes";
-    private static final String PREDICTION_SETTINGS_KEY = "prediction_settings";
-    private static final String VOICE_SETTINGS_KEY = "voice_mode";
     /* package */ static final String PREF_SETTINGS_KEY = "settings_key";
-    static final String INPUT_CONNECTION_INFO = "input_connection_info";
-
-    private static final String TAG = "LatinIMESettings";
-
-    private static final int REQUEST_NOTIFICATION_PERMISSION = 1;
 
     @Override
     protected Fragment createFragment() {
-        return new SettingsFragment();
+        return new SettingsScreens.Root();
     }
 
-    public static class SettingsFragment extends PrefFragmentBase {
-        private CheckBoxPreference mQuickFixes;
-        private ListPreference mVoicePreference;
-        private ListPreference mSettingsKeyPreference;
-        private ListPreference mKeyboardModePortraitPreference;
-        private ListPreference mKeyboardModeLandscapePreference;
-        private Preference mInputConnectionInfo;
-        private Preference mLabelVersion;
-
-        @Override
-        protected int getPreferencesXml() {
-            return R.xml.prefs;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        FragmentManager fm = getSupportFragmentManager();
+        fm.addOnBackStackChangedListener(this::updateBackArrow);
+        if (savedInstanceState == null && !SettingsScreens.Setup.isReady(this)) {
+            openScreen(new SettingsScreens.Setup());
         }
+        updateBackArrow();
+    }
 
-        @Override
-        public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
-            super.onCreatePreferences(savedInstanceState, rootKey);
-            mQuickFixes = findPreference(QUICK_FIXES_KEY);
-            mVoicePreference = findPreference(VOICE_SETTINGS_KEY);
-            mSettingsKeyPreference = findPreference(PREF_SETTINGS_KEY);
-            mInputConnectionInfo = findPreference(INPUT_CONNECTION_INFO);
-            mLabelVersion = findPreference("label_version");
+    /** A top-level entry was tapped: show its screen on top. */
+    @Override
+    public boolean onPreferenceStartFragment(@NonNull PreferenceFragmentCompat caller,
+            @NonNull Preference pref) {
+        if (pref.getFragment() == null) return false;
+        Fragment screen = getSupportFragmentManager().getFragmentFactory()
+                .instantiate(getClassLoader(), pref.getFragment());
+        screen.setArguments(pref.getExtras());
+        openScreen(screen);
+        return true;
+    }
 
-            // TODO(klausw): remove these when no longer needed
-            mKeyboardModePortraitPreference = findPreference("pref_keyboard_mode_portrait");
-            mKeyboardModeLandscapePreference = findPreference("pref_keyboard_mode_landscape");
+    private void openScreen(Fragment screen) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(android.R.id.content, screen)
+                .addToBackStack(null)
+                .commit();
+    }
 
-            if (savedInstanceState == null) requestNotificationPermissionIfNeeded();
+    /** Back arrow in the title bar on every screen but the top level. */
+    private void updateBackArrow() {
+        ActionBar bar = getSupportActionBar();
+        if (bar != null) {
+            bar.setDisplayHomeAsUpEnabled(
+                    getSupportFragmentManager().getBackStackEntryCount() > 0);
         }
+    }
 
-        /**
-         * Android 13+ asks the user before an app may show notifications. If the keyboard
-         * notification is switched on but not allowed yet, ask for it.
-         */
-        private void requestNotificationPermissionIfNeeded() {
-            if (Build.VERSION.SDK_INT < 33) return;
-            SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
-            if (!prefs.getBoolean(LatinIME.PREF_KEYBOARD_NOTIFICATION, false)) return;
-            if (ContextCompat.checkSelfPermission(requireContext(),
-                    Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
-                return;
-            }
-            requireActivity().requestPermissions(
-                    new String[] { Manifest.permission.POST_NOTIFICATIONS },
-                    REQUEST_NOTIFICATION_PERMISSION);
+    @Override
+    public boolean onSupportNavigateUp() {
+        if (getSupportFragmentManager().getBackStackEntryCount() > 0) {
+            getSupportFragmentManager().popBackStack();
+        } else {
+            finish();
         }
-
-        @Override
-        public void onResume() {
-            super.onResume();
-            int autoTextSize = AutoText.getSize(getListView());
-            if (autoTextSize < 1 && mQuickFixes != null) {
-                PreferenceGroup prediction = findPreference(PREDICTION_SETTINGS_KEY);
-                if (prediction != null) prediction.removePreference(mQuickFixes);
-            }
-
-            Log.i(TAG, "compactModeEnabled=" + LatinIME.sKeyboardSettings.compactModeEnabled);
-            if (!LatinIME.sKeyboardSettings.compactModeEnabled) {
-                CharSequence[] oldEntries = mKeyboardModePortraitPreference.getEntries();
-                CharSequence[] oldValues = mKeyboardModePortraitPreference.getEntryValues();
-
-                if (oldEntries.length > 2) {
-                    CharSequence[] newEntries = new CharSequence[] { oldEntries[0], oldEntries[2] };
-                    CharSequence[] newValues = new CharSequence[] { oldValues[0], oldValues[2] };
-                    mKeyboardModePortraitPreference.setEntries(newEntries);
-                    mKeyboardModePortraitPreference.setEntryValues(newValues);
-                    mKeyboardModeLandscapePreference.setEntries(newEntries);
-                    mKeyboardModeLandscapePreference.setEntryValues(newValues);
-                }
-            }
-
-            updateSummaries();
-            updateVoiceModeSummary();
-
-            // Just the version name (e.g. "v2.0.0 NG (Yank555.lu)"). The old check that
-            // added "official"/"custom" depending on the signing key is gone.
-            String version = "";
-            try {
-                PackageInfo info = requireContext().getPackageManager().getPackageInfo(
-                        requireContext().getPackageName(), 0);
-                version = info.versionName;
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.e(TAG, "Could not find version info.");
-            }
-
-            mLabelVersion.setSummary(version);
-        }
-
-        @Override
-        public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
-            super.onSharedPreferenceChanged(prefs, key);
-            if (LatinIME.PREF_KEYBOARD_NOTIFICATION.equals(key)) {
-                requestNotificationPermissionIfNeeded();
-            }
-            updateVoiceModeSummary();
-            updateSummaries();
-        }
-
-        private void updateSummaries() {
-            Resources res = getResources();
-            int index = mSettingsKeyPreference.findIndexOfValue(mSettingsKeyPreference.getValue());
-            if (index >= 0) {
-                mSettingsKeyPreference.setSummary(res.getStringArray(R.array.settings_key_modes)[index]);
-            }
-
-            mInputConnectionInfo.setSummary(String.format("%s type=%s",
-                    LatinIME.sKeyboardSettings.editorPackageName,
-                    inputTypeDesc(LatinIME.sKeyboardSettings.editorInputType)
-                    ));
-        }
-
-        private void updateVoiceModeSummary() {
-            if (mVoicePreference == null) return;
-            int index = mVoicePreference.findIndexOfValue(mVoicePreference.getValue());
-            if (index >= 0) {
-                mVoicePreference.setSummary(
-                        getResources().getStringArray(R.array.voice_input_modes_summary)[index]);
-            }
-        }
+        return true;
     }
 
     static Map<Integer, String> INPUT_CLASSES = new HashMap<Integer, String>();
@@ -216,7 +133,8 @@ public class LatinIMESettings extends PrefActivityBase {
         }
     }
 
-    private static String inputTypeDesc(int type) {
+    /** Readable form of an editor's input type, for the "Input connection details" setting. */
+    static String inputTypeDesc(int type) {
         int cls = type & 0x0000000f; // MASK_CLASS
         int flags = type & 0x00fff000; // MASK_FLAGS
         int var = type &  0x00000ff0; // MASK_VARIATION
