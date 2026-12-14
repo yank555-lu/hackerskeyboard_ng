@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings screen "Languages" (SettingsScreens.Languages). -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:hk="http://schemas.android.com/apk/res-auto"
+    android:key="prefs_languages"
+    android:title="@string/title_languages">
+
+    <PreferenceScreen
+            android:title="@string/language_selection_title"
+            android:summary="@string/language_selection_summary">
+        <intent
+                android:action="org.pocketworkstation.pckeyboard.INPUT_LANGUAGE_SELECTION"
+                android:targetPackage="org.pocketworkstation.pckeyboard"
+                android:targetClass="org.pocketworkstation.pckeyboard.InputLanguageSelection"/>
+    </PreferenceScreen>
+
+    <!-- Language of the settings screens (AppLanguage). -->
+    <ListPreference
+            android:key="app_language"
+            android:title="@string/title_app_language"
+            android:entries="@array/app_language_entries"
+            android:entryValues="@array/app_language_values"
+            android:defaultValue=""
+            android:persistent="true"
+            hk:useSimpleSummaryProvider="true" />
+</PreferenceScreen>

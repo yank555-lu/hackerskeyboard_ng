@@ -337,44 +337,6 @@
     <string name="no_market_warning">Play Store kann nicht geöffnet werden.</string>
     <string name="main_setup_configure_imes">Tastatur aktivieren</string>
     <string name="main_setup_set_ime">Eingabemethode wählen</string>
-    <string name="main_setup_get_dicts">Mehr</string>
-    <string name="main_setup_input_lang">Eingabesprachen</string>
-    <string name="main_setup_settings">Einstellungen</string>
-    <string name="main_setup_test">Testen</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Hacker's Keyboard aktivieren</h2>
-
-        <p><i>Hacker's Keyboard</i> ist eine neue Eingabemethode für Android. Sie ist <b>standardmäßig deaktiviert</b>, und aus Sicherheitsgründen dürfen Apps die Eingabeeinstellungen nicht ändern. So aktivieren Sie sie:<p>
-
-        <h3>Tastatur zur Liste der Eingabemethoden hinzufügen:</h3>
-        <blockquote>
-          <p>&#8226; Öffnen Sie die Eingabeeinstellungen des Systems mit der Schaltfläche <b>Tastatur aktivieren</b> oben.</p>
-          <p>&#8226; Suchen Sie <i>Hacker's Keyboard</i> in der Liste und schalten Sie sie ein.</p>
-          <p>&#8226; Bestätigen Sie die Warnung des Systems. Sie erscheint immer, wenn eine Tastatur eines Drittanbieters aktiviert wird.</p>
-          <p>&#8226; Tippen Sie auf <i>Zurück</i>, um zu dieser Seite zurückzukehren.</p>
-        </blockquote>
-
-        <h3>Aktive Eingabemethode wählen:</h3>
-        <blockquote>
-          <p>&#8226; Tippen Sie oben auf <b>Eingabemethode wählen</b>.</p>
-          <p>&#8226; Wählen Sie <i>Hacker's Keyboard</i> aus der Liste.</p>
-        </blockquote>
-
-        <h3>Optional: Eingabesprachen wählen:</h3>
-        <blockquote>
-          <p>&#8226; Tippen Sie oben auf <b>Eingabesprachen</b>, um die gewünschten Tastaturlayouts zu wählen. Das ist <b>nötig</b>, wenn Sie eine andere Sprache oder ein anderes Layout als die Systemsprache nutzen möchten.</p>
-          <p>&#8226; Tippen Sie auf <i>Zurück</i>, um zu dieser Seite zurückzukehren.</p>
-          <p>&#8226; Wischen Sie beim Tippen waagrecht über die Leertaste, um zwischen den gewählten Layouts zu wechseln.
-        </blockquote>
-
-        <h2>Über Hacker's Keyboard NG</h2>
-        <p>Dies ist eine persönliche, modernisierte Version von <i>Hacker's Keyboard</i> von Klaus Weidner, gepflegt von Jean-Pierre Rasquin (yank555.lu@gmail.com). Das Original wird seit 2019 nicht mehr weiterentwickelt; NG hält die Tastatur auf aktuellen Android-Versionen lauffähig und bringt neue Funktionen: ein Emoji-Feld mit Suche, einen E-Ink-Modus, das Design „Schlicht Schwarz“, Sichern und Wiederherstellen der Einstellungen sowie Übersetzungen in 28 Sprachen.</p>
-
-        <h2>Weitere Informationen</h2>
-        <p>Mehr Informationen, darunter die Anleitung, der Issue-Tracker und die Diskussionsgruppe, finden Sie auf der <a href='https://github.com/klausw/hackerskeyboard'>Projektseite</a>.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Testen</string>
     <string name="notification_action_settings">Einstellungen</string>
     <!-- Theme names -->
@@ -386,4 +348,30 @@
     <string name="layout_plain_black">Schlicht Schwarz</string>
     <string name="layout_stone_bold">Stein (fett)</string>
     <string name="layout_trans_neon">Transparent (experimentell)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">Über Hacker\'s Keyboard NG</string>
+    <string name="about_ng_text">Dies ist eine persönliche, modernisierte Version von Hacker\'s Keyboard von Klaus Weidner, gepflegt von Jean-Pierre Rasquin (yank555.lu@gmail.com). Das Original wird seit 2019 nicht mehr weiterentwickelt; NG hält die Tastatur auf aktuellen Android-Versionen lauffähig und bringt neue Funktionen: ein Emoji-Feld mit Suche, einen E-Ink-Modus, das Design „Schlicht Schwarz“, Sichern und Wiederherstellen der Einstellungen sowie Übersetzungen in 28 Sprachen.</string>
+    <string name="about_more_title">Weitere Informationen</string>
+    <string name="about_more_text">Mehr Informationen, darunter die Anleitung, der Issue-Tracker und die Diskussionsgruppe, finden Sie auf der Projektseite.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Einrichtung</string>
+    <string name="setup_status_ready">Eingeschaltet und in Gebrauch</string>
+    <string name="setup_status_not_enabled">Noch nicht eingeschaltet: zum Einrichten tippen</string>
+    <string name="setup_status_not_active">Eingeschaltet, aber nicht in Gebrauch: zum Einrichten tippen</string>
+    <string name="setup_intro">Hacker\'s Keyboard bleibt aus, bis Sie es einschalten, und Android lässt Apps das nicht selbst tun. Tippen Sie nacheinander auf die beiden Einträge unten und probieren Sie die Tastatur dann im Textfeld aus.</string>
+    <string name="setup_enabled">Eingeschaltet</string>
+    <string name="setup_enable_todo">Tippen, Hacker\'s Keyboard einschalten und die Warnung von Android bestätigen (sie erscheint immer bei Tastaturen aus anderen Apps)</string>
+    <string name="setup_active">Hacker\'s Keyboard ist die aktuelle Tastatur</string>
+    <string name="setup_choose_todo">Tippen und Hacker\'s Keyboard auswählen</string>
+    <string name="setup_test_hint">Hier tippen, um die Tastatur auszuprobieren</string>
+    <string name="title_languages">Sprachen</string>
+    <string name="summary_languages">Eingabesprachen und App-Sprache</string>
+    <string name="title_appearance">Darstellung</string>
+    <string name="summary_appearance">Design, E-Ink-Modus, Höhe und Größen</string>
+    <string name="title_layout">Layout</string>
+    <string name="summary_layout">Reihen, Zusatztasten und wann die Tastatur erscheint</string>
+    <string name="title_typing">Tippen</string>
+    <string name="summary_typing">Großschreibung, langes Drücken und Vorschläge</string>
+    <string name="summary_emoji">Hautfarbe und Einstellungstaste</string>
+    <string name="title_advanced">Erweitert</string>
 </resources>

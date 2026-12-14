@@ -636,44 +636,6 @@
     <string name="prefs_debug_mode" translatable="false">Debug Mode</string>
     <string name="main_setup_configure_imes">Enable keyboard</string>
     <string name="main_setup_set_ime">Set input method</string>
-    <string name="main_setup_get_dicts">More</string>
-    <string name="main_setup_input_lang">Input languages</string>
-    <string name="main_setup_settings">Settings</string>
-    <string name="main_setup_test">Test</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Enabling Hacker's Keyboard</h2>
-        
-        <p><i>Hacker's Keyboard</i> provides a new Android input method. It is <b>disabled by default</b>, and for security reasons Android doesn't allow programs to change input method settings. Please follow the following steps to activate it.<p>
-        
-        <h3>Add the keyboard to the system's input method list:</h3>
-        <blockquote>
-          <p>&#8226; Open the system input settings configuration by pressing the <b>Enable Keyboard</b> button above.</p>
-          <p>&#8226; Find <i>Hacker's Keyboard</i> in the input method list, tap the checkmark to switch it on.</p>
-          <p>&#8226; Acknowledge the warning shown by the system. The system always shows this message when enabling a third-party input method.</p>
-          <p>&#8226; Press the <i>Back</i> button to return to this page.</p>
-        </blockquote>
-        
-        <h3>Choose the currently active input method:</h3>
-        <blockquote>
-          <p>&#8226; Press the <b>Set input method</b> button above.</p>
-          <p>&#8226; Select <i>Hacker's Keyboard</i> from the list.</p>
-        </blockquote>
-
-        <h3>Optional: Select input languages:</h3>
-        <blockquote>
-          <p>&#8226; Press the <b>Input languages</b> button above to select which keyboard layouts you want to use. You <b>must</b> configure this if you want to use a language or layout other than the one corresponding to your system's default language.</p>
-          <p>&#8226; Press the <i>Back</i> button to return to this page.</p>
-          <p>&#8226; When typing, slide the space bar horizontally to switch between selected layouts.
-        </blockquote>
-
-        <h2>About Hacker's Keyboard NG</h2>
-        <p>This is a personal, modernized version of <i>Hacker's Keyboard</i> by Klaus Weidner, maintained by Jean-Pierre Rasquin (yank555.lu@gmail.com). The original has not been updated since 2019; NG keeps the keyboard working on current Android versions and adds new features: an emoji panel with search, an e-ink mode, the Plain Black theme, settings backup and restore, and translations into 28 languages.</p>
-
-        <h2>Additional information</h2>
-        <p>Please refer to the <a href='https://github.com/klausw/hackerskeyboard'>project web page</a> for more information, including the user's guide, issue tracker, and discussion group.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Test</string>
     <string name="seek_pref_0">0%</string>
     <string name="seek_pref_val">x%</string>
@@ -733,4 +695,30 @@
     <string name="backup_restore_failed">Restore failed</string>
     <string name="backup_none_found">No backups in this folder</string>
     <string name="backup_no_picker">No folder picker available on this device</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">About Hacker\'s Keyboard NG</string>
+    <string name="about_ng_text">This is a personal, modernized version of Hacker\'s Keyboard by Klaus Weidner, maintained by Jean-Pierre Rasquin (yank555.lu@gmail.com). The original has not been updated since 2019; NG keeps the keyboard working on current Android versions and adds new features: an emoji panel with search, an e-ink mode, the Plain Black theme, settings backup and restore, and translations into 28 languages.</string>
+    <string name="about_more_title">Additional information</string>
+    <string name="about_more_text">Please refer to the project web page for more information, including the user\'s guide, issue tracker, and discussion group.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Setup</string>
+    <string name="setup_status_ready">Switched on and in use</string>
+    <string name="setup_status_not_enabled">Not switched on yet: tap to set up</string>
+    <string name="setup_status_not_active">Switched on, but not in use: tap to set up</string>
+    <string name="setup_intro">Hacker\'s Keyboard stays off until you switch it on, and Android doesn\'t let apps do that by themselves. Tap the two entries below in order, then try the keyboard in the text field.</string>
+    <string name="setup_enabled">Switched on</string>
+    <string name="setup_enable_todo">Tap, switch on Hacker\'s Keyboard and confirm Android\'s warning (it always appears for keyboards from other apps)</string>
+    <string name="setup_active">Hacker\'s Keyboard is the keyboard in use</string>
+    <string name="setup_choose_todo">Tap and pick Hacker\'s Keyboard</string>
+    <string name="setup_test_hint">Type here to try the keyboard</string>
+    <string name="title_languages">Languages</string>
+    <string name="summary_languages">Input languages and app language</string>
+    <string name="title_appearance">Appearance</string>
+    <string name="summary_appearance">Theme, e-ink mode, height and sizes</string>
+    <string name="title_layout">Layout</string>
+    <string name="summary_layout">Rows, extra keys and when the keyboard shows</string>
+    <string name="title_typing">Typing</string>
+    <string name="summary_typing">Capitals, long-press keys and suggestions</string>
+    <string name="summary_emoji">Skin tone and the settings key</string>
+    <string name="title_advanced">Advanced</string>
 </resources>

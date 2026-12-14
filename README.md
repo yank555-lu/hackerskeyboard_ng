@@ -6,7 +6,7 @@ A personal, modernized fork of [Hacker's Keyboard](https://github.com/klausw/hac
 
 - Runs on Android 9 (API 28) and newer, built for Android 17 (targetSdk 37), including edge-to-edge and the gesture or 3-button navigation bar.
 - Modern build: Gradle wrapper, Android Gradle Plugin 9, AndroidX, NDK with 16 KB page support.
-- New settings screens (AndroidX Preference) with light and dark theme and an orange accent.
+- The app is the settings: no separate main page. A short top level with icons (Setup, Languages, Appearance, Layout, Typing, Sound & vibration, Gestures & keys, Emoji, Backup & restore, About) opens one screen per group. Setup switches the keyboard on, makes it the current one and has a field to try it; the app opens there until the keyboard is in use. Built with AndroidX Preference, light and dark theme, orange accent.
 - Extra layouts and tweaks: Luxembourgish (lb) and Swiss French (fr-CH) layouts, lb function keyboard, popup speed and duration settings, slow swiping, AutoCaps fixes.
 - Emoji panel with search (Unicode emoji 17.0 with keywords), recently used emoji and one global skin tone. The settings key or the smiley key opens it.
 - E-ink mode for e-paper devices (switches on by itself on Onyx Boox): black and white keys, no key preview, no animations, only changed keys redrawn.
@@ -22,7 +22,7 @@ Versions are named `vX.Y.Z NG (Yank555.lu)`.
 
 Download the APK from the latest release in the releases repository and install it on the device. New versions install over old ones because every build is signed with the same key.
 
-After the first install, enable the keyboard in Android under Settings > System > Keyboard > On-screen keyboard, then pick it as the current keyboard.
+After the first install, open the app: it starts on the Setup screen, which switches the keyboard on in Android and makes it the current keyboard.
 
 ## Building
 

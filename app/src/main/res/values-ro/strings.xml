@@ -285,44 +285,6 @@
     <string name="no_market_warning">Magazinul Play nu poate fi deschis.</string>
     <string name="main_setup_configure_imes">Activează tastatura</string>
     <string name="main_setup_set_ime">Alege metoda de introducere</string>
-    <string name="main_setup_get_dicts">Mai multe</string>
-    <string name="main_setup_input_lang">Limbi de introducere</string>
-    <string name="main_setup_settings">Setări</string>
-    <string name="main_setup_test">Test</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Activarea Hacker's Keyboard</h2>
-
-        <p><i>Hacker's Keyboard</i> adaugă o nouă metodă de introducere în Android. Este <b>dezactivată implicit</b>, iar din motive de securitate Android nu permite aplicațiilor să modifice setările de introducere. Urmați pașii de mai jos pentru a o activa.<p>
-
-        <h3>Adăugați tastatura în lista metodelor de introducere:</h3>
-        <blockquote>
-          <p>&#8226; Deschideți setările de introducere ale sistemului cu butonul <b>Activează tastatura</b> de mai sus.</p>
-          <p>&#8226; Găsiți <i>Hacker's Keyboard</i> în listă și activați-o.</p>
-          <p>&#8226; Confirmați avertismentul sistemului. Apare mereu la activarea unei tastaturi terțe.</p>
-          <p>&#8226; Apăsați <i>Înapoi</i> pentru a reveni la această pagină.</p>
-        </blockquote>
-
-        <h3>Alegeți metoda de introducere activă:</h3>
-        <blockquote>
-          <p>&#8226; Apăsați butonul <b>Alege metoda de introducere</b> de mai sus.</p>
-          <p>&#8226; Selectați <i>Hacker's Keyboard</i> din listă.</p>
-        </blockquote>
-
-        <h3>Opțional: alegeți limbile de introducere:</h3>
-        <blockquote>
-          <p>&#8226; Apăsați <b>Limbi de introducere</b> mai sus pentru a alege aranjările tastaturii. Este <b>necesar</b> dacă doriți altă limbă sau aranjare decât limba sistemului.</p>
-          <p>&#8226; Apăsați <i>Înapoi</i> pentru a reveni la această pagină.</p>
-          <p>&#8226; În timp ce scrieți, glisați orizontal pe bara de spațiu pentru a comuta între aranjările alese.</p>
-        </blockquote>
-
-        <h2>Despre Hacker's Keyboard NG</h2>
-        <p>Aceasta este o versiune personală și modernizată a <i>Hacker's Keyboard</i> de Klaus Weidner, întreținută de Jean-Pierre Rasquin (yank555.lu@gmail.com). Originalul nu mai este actualizat din 2019; NG menține tastatura funcțională pe versiunile actuale de Android și adaugă funcții noi: un panou de emoji cu căutare, un mod e-ink, tema „Negru simplu”, backup și restabilirea setărilor, precum și traduceri.</p>
-
-        <h2>Mai multe informații</h2>
-        <p>Consultați <a href='https://github.com/klausw/hackerskeyboard'>pagina proiectului</a> pentru mai multe informații, inclusiv ghidul, sistemul de raportare a problemelor și grupul de discuții.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Test</string>
     <string name="notification_action_settings">Setări</string>
     <string name="title_app_language">Limba aplicației</string>
@@ -384,4 +346,30 @@
     <string name="layout_plain_black">Negru simplu</string>
     <string name="layout_stone_bold">Piatră (aldin)</string>
     <string name="layout_trans_neon">Transparent (experimental)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">Despre Hacker\'s Keyboard NG</string>
+    <string name="about_ng_text">Aceasta este o versiune personală și modernizată a Hacker\'s Keyboard de Klaus Weidner, întreținută de Jean-Pierre Rasquin (yank555.lu@gmail.com). Originalul nu mai este actualizat din 2019; NG menține tastatura funcțională pe versiunile actuale de Android și adaugă funcții noi: un panou de emoji cu căutare, un mod e-ink, tema „Negru simplu”, backup și restabilirea setărilor, precum și traduceri.</string>
+    <string name="about_more_title">Mai multe informații</string>
+    <string name="about_more_text">Consultați pagina proiectului pentru mai multe informații, inclusiv ghidul, sistemul de raportare a problemelor și grupul de discuții.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Configurare</string>
+    <string name="setup_status_ready">Activată și în uz</string>
+    <string name="setup_status_not_enabled">Încă neactivată: atingeți pentru configurare</string>
+    <string name="setup_status_not_active">Activată, dar nu în uz: atingeți pentru configurare</string>
+    <string name="setup_intro">Hacker\'s Keyboard rămâne dezactivată până o activați, iar Android nu permite aplicațiilor să facă asta singure. Atingeți pe rând cele două intrări de mai jos, apoi încercați tastatura în câmpul de text.</string>
+    <string name="setup_enabled">Activată</string>
+    <string name="setup_enable_todo">Atingeți, activați Hacker\'s Keyboard și confirmați avertismentul Android (apare mereu pentru tastaturi din alte aplicații)</string>
+    <string name="setup_active">Hacker\'s Keyboard este tastatura în uz</string>
+    <string name="setup_choose_todo">Atingeți și alegeți Hacker\'s Keyboard</string>
+    <string name="setup_test_hint">Scrieți aici pentru a încerca tastatura</string>
+    <string name="title_languages">Limbi</string>
+    <string name="summary_languages">Limbi de introducere și limba aplicației</string>
+    <string name="title_appearance">Aspect</string>
+    <string name="summary_appearance">Temă, mod e-ink, înălțime și dimensiuni</string>
+    <string name="title_layout">Aranjament</string>
+    <string name="summary_layout">Rânduri, taste suplimentare și când apare tastatura</string>
+    <string name="title_typing">Scriere</string>
+    <string name="summary_typing">Majuscule, apăsare lungă și sugestii</string>
+    <string name="summary_emoji">Nuanța pielii și tasta setări</string>
+    <string name="title_advanced">Avansat</string>
 </resources>

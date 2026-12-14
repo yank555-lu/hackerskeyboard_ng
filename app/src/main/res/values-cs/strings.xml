@@ -285,44 +285,6 @@
     <string name="no_market_warning">Obchod Play nelze otevřít.</string>
     <string name="main_setup_configure_imes">Zapnout klávesnici</string>
     <string name="main_setup_set_ime">Vybrat metodu zadávání</string>
-    <string name="main_setup_get_dicts">Více</string>
-    <string name="main_setup_input_lang">Jazyky zadávání</string>
-    <string name="main_setup_settings">Nastavení</string>
-    <string name="main_setup_test">Test</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Zapnutí Hacker's Keyboard</h2>
-
-        <p><i>Hacker's Keyboard</i> přidává do Androidu novou metodu zadávání. Ve <b>výchozím stavu je vypnutá</b> a z bezpečnostních důvodů Android nedovolí aplikacím měnit nastavení zadávání. Zapnete ji takto.<p>
-
-        <h3>Přidejte klávesnici do seznamu metod zadávání:</h3>
-        <blockquote>
-          <p>&#8226; Otevřete systémová nastavení zadávání tlačítkem <b>Zapnout klávesnici</b> výše.</p>
-          <p>&#8226; Najděte v seznamu <i>Hacker's Keyboard</i> a zapněte ji.</p>
-          <p>&#8226; Potvrďte varování systému. Zobrazí se vždy při zapnutí klávesnice třetí strany.</p>
-          <p>&#8226; Stisknutím <i>Zpět</i> se vrátíte na tuto stránku.</p>
-        </blockquote>
-
-        <h3>Vyberte aktivní metodu zadávání:</h3>
-        <blockquote>
-          <p>&#8226; Stiskněte tlačítko <b>Vybrat metodu zadávání</b> výše.</p>
-          <p>&#8226; Vyberte ze seznamu <i>Hacker's Keyboard</i>.</p>
-        </blockquote>
-
-        <h3>Volitelně: vyberte jazyky zadávání:</h3>
-        <blockquote>
-          <p>&#8226; Stisknutím <b>Jazyky zadávání</b> výše vyberte rozložení klávesnice. Je to <b>nutné</b>, pokud chcete používat jiný jazyk nebo rozložení než jazyk systému.</p>
-          <p>&#8226; Stisknutím <i>Zpět</i> se vrátíte na tuto stránku.</p>
-          <p>&#8226; Při psaní přejeďte vodorovně po mezerníku a přepnete mezi vybranými rozloženími.</p>
-        </blockquote>
-
-        <h2>O Hacker's Keyboard NG</h2>
-        <p>Toto je osobní, modernizovaná verze <i>Hacker's Keyboard</i> od Klause Weidnera, kterou udržuje Jean-Pierre Rasquin (yank555.lu@gmail.com). Originál se od roku 2019 neaktualizuje; NG udržuje klávesnici funkční na současných verzích Androidu a přidává nové funkce: panel emoji s vyhledáváním, režim e-ink, motiv „Prostý černý“, zálohu a obnovení nastavení a překlady.</p>
-
-        <h2>Další informace</h2>
-        <p>Další informace, včetně návodu, sledování chyb a diskusní skupiny, najdete na <a href='https://github.com/klausw/hackerskeyboard'>stránce projektu</a>.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Test</string>
     <string name="notification_action_settings">Nastavení</string>
     <string name="title_app_language">Jazyk aplikace</string>
@@ -384,4 +346,30 @@
     <string name="layout_plain_black">Prostý černý</string>
     <string name="layout_stone_bold">Kámen (tučně)</string>
     <string name="layout_trans_neon">Průhledný (experimentální)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">O Hacker\'s Keyboard NG</string>
+    <string name="about_ng_text">Toto je osobní, modernizovaná verze Hacker\'s Keyboard od Klause Weidnera, kterou udržuje Jean-Pierre Rasquin (yank555.lu@gmail.com). Originál se od roku 2019 neaktualizuje; NG udržuje klávesnici funkční na současných verzích Androidu a přidává nové funkce: panel emoji s vyhledáváním, režim e-ink, motiv „Prostý černý“, zálohu a obnovení nastavení a překlady.</string>
+    <string name="about_more_title">Další informace</string>
+    <string name="about_more_text">Další informace, včetně návodu, sledování chyb a diskusní skupiny, najdete na stránce projektu.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Nastavení klávesnice</string>
+    <string name="setup_status_ready">Zapnutá a používaná</string>
+    <string name="setup_status_not_enabled">Zatím nezapnutá: klepnutím nastavíte</string>
+    <string name="setup_status_not_active">Zapnutá, ale nepoužívaná: klepnutím nastavíte</string>
+    <string name="setup_intro">Hacker\'s Keyboard zůstane vypnutá, dokud ji nezapnete, a Android aplikacím nedovolí udělat to samy. Klepněte postupně na dvě položky níže a pak klávesnici vyzkoušejte v textovém poli.</string>
+    <string name="setup_enabled">Zapnutá</string>
+    <string name="setup_enable_todo">Klepněte, zapněte Hacker\'s Keyboard a potvrďte varování Androidu (zobrazí se vždy u klávesnic z jiných aplikací)</string>
+    <string name="setup_active">Hacker\'s Keyboard je používaná klávesnice</string>
+    <string name="setup_choose_todo">Klepněte a vyberte Hacker\'s Keyboard</string>
+    <string name="setup_test_hint">Pište sem a vyzkoušejte klávesnici</string>
+    <string name="title_languages">Jazyky</string>
+    <string name="summary_languages">Jazyky zadávání a jazyk aplikace</string>
+    <string name="title_appearance">Vzhled</string>
+    <string name="summary_appearance">Motiv, režim e-ink, výška a velikosti</string>
+    <string name="title_layout">Rozložení</string>
+    <string name="summary_layout">Řady, klávesy navíc a kdy se klávesnice zobrazí</string>
+    <string name="title_typing">Psaní</string>
+    <string name="summary_typing">Velká písmena, dlouhé stisknutí a návrhy</string>
+    <string name="summary_emoji">Odstín pleti a klávesa nastavení</string>
+    <string name="title_advanced">Pokročilé</string>
 </resources>

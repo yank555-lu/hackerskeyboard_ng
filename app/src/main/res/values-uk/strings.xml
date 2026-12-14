@@ -285,44 +285,6 @@
     <string name="no_market_warning">Не вдається відкрити Play Маркет.</string>
     <string name="main_setup_configure_imes">Увімкнути клавіатуру</string>
     <string name="main_setup_set_ime">Вибрати метод введення</string>
-    <string name="main_setup_get_dicts">Більше</string>
-    <string name="main_setup_input_lang">Мови введення</string>
-    <string name="main_setup_settings">Налаштування</string>
-    <string name="main_setup_test">Тест</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Увімкнення Hacker's Keyboard</h2>
-
-        <p><i>Hacker's Keyboard</i> додає до Android новий метод введення. Він <b>типово вимкнений</b>, а з міркувань безпеки Android не дозволяє застосункам змінювати налаштування введення. Щоб увімкнути його, виконайте ці кроки.<p>
-
-        <h3>Додайте клавіатуру до списку методів введення:</h3>
-        <blockquote>
-          <p>&#8226; Відкрийте системні налаштування введення кнопкою <b>Увімкнути клавіатуру</b> вище.</p>
-          <p>&#8226; Знайдіть <i>Hacker's Keyboard</i> у списку та увімкніть її.</p>
-          <p>&#8226; Підтвердьте попередження системи. Воно з'являється завжди, коли вмикають сторонню клавіатуру.</p>
-          <p>&#8226; Натисніть <i>Назад</i>, щоб повернутися на цю сторінку.</p>
-        </blockquote>
-
-        <h3>Виберіть активний метод введення:</h3>
-        <blockquote>
-          <p>&#8226; Натисніть кнопку <b>Вибрати метод введення</b> вище.</p>
-          <p>&#8226; Виберіть <i>Hacker's Keyboard</i> у списку.</p>
-        </blockquote>
-
-        <h3>Необов'язково: виберіть мови введення:</h3>
-        <blockquote>
-          <p>&#8226; Натисніть <b>Мови введення</b> вище, щоб вибрати розкладки. Це <b>потрібно</b>, якщо ви хочете використовувати мову чи розкладку, відмінну від мови системи.</p>
-          <p>&#8226; Натисніть <i>Назад</i>, щоб повернутися на цю сторінку.</p>
-          <p>&#8226; Під час набору проведіть по пробілу горизонтально, щоб перемикатися між вибраними розкладками.</p>
-        </blockquote>
-
-        <h2>Про Hacker's Keyboard NG</h2>
-        <p>Це особиста, оновлена версія <i>Hacker's Keyboard</i> Клауса Вайднера, яку підтримує Jean-Pierre Rasquin (yank555.lu@gmail.com). Оригінал не оновлюється з 2019 року; NG підтримує роботу клавіатури на сучасних версіях Android і додає нові функції: панель емодзі з пошуком, режим e-ink, тему «Проста чорна», резервне копіювання й відновлення налаштувань, а також переклади.</p>
-
-        <h2>Додаткова інформація</h2>
-        <p>Докладніше, зокрема посібник, трекер помилок і групу обговорення, — на <a href='https://github.com/klausw/hackerskeyboard'>сторінці проєкту</a>.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Тест</string>
     <string name="notification_action_settings">Налаштування</string>
     <string name="title_app_language">Мова застосунку</string>
@@ -384,4 +346,30 @@
     <string name="layout_plain_black">Проста чорна</string>
     <string name="layout_stone_bold">Камінь (жирний)</string>
     <string name="layout_trans_neon">Прозора (експериментальна)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">Про Hacker\'s Keyboard NG</string>
+    <string name="about_ng_text">Це особиста, оновлена версія Hacker\'s Keyboard Клауса Вайднера, яку підтримує Jean-Pierre Rasquin (yank555.lu@gmail.com). Оригінал не оновлюється з 2019 року; NG підтримує роботу клавіатури на сучасних версіях Android і додає нові функції: панель емодзі з пошуком, режим e-ink, тему «Проста чорна», резервне копіювання й відновлення налаштувань, а також переклади.</string>
+    <string name="about_more_title">Додаткова інформація</string>
+    <string name="about_more_text">Докладніше, зокрема посібник, трекер помилок і групу обговорення, — на сторінці проєкту.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Налаштування</string>
+    <string name="setup_status_ready">Увімкнена й використовується</string>
+    <string name="setup_status_not_enabled">Ще не ввімкнена: торкніться, щоб налаштувати</string>
+    <string name="setup_status_not_active">Увімкнена, але не використовується: торкніться, щоб налаштувати</string>
+    <string name="setup_intro">Hacker\'s Keyboard вимкнена, доки ви її не ввімкнете, а Android не дозволяє застосункам робити це самим. Торкніться по черзі двох пунктів нижче, а потім спробуйте клавіатуру в текстовому полі.</string>
+    <string name="setup_enabled">Увімкнена</string>
+    <string name="setup_enable_todo">Торкніться, увімкніть Hacker\'s Keyboard і підтвердьте попередження Android (воно завжди з’являється для клавіатур з інших застосунків)</string>
+    <string name="setup_active">Hacker\'s Keyboard — поточна клавіатура</string>
+    <string name="setup_choose_todo">Торкніться й виберіть Hacker\'s Keyboard</string>
+    <string name="setup_test_hint">Введіть текст тут, щоб спробувати клавіатуру</string>
+    <string name="title_languages">Мови</string>
+    <string name="summary_languages">Мови введення й мова застосунку</string>
+    <string name="title_appearance">Вигляд</string>
+    <string name="summary_appearance">Тема, режим e-ink, висота й розміри</string>
+    <string name="title_layout">Розкладка</string>
+    <string name="summary_layout">Ряди, додаткові клавіші й коли показувати клавіатуру</string>
+    <string name="title_typing">Введення</string>
+    <string name="summary_typing">Великі літери, довге натискання й підказки</string>
+    <string name="summary_emoji">Відтінок шкіри й клавіша налаштувань</string>
+    <string name="title_advanced">Додатково</string>
 </resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Setup screen: a text field to try the keyboard (SettingsScreens.Setup). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="16dp">
+
+    <EditText
+        android:id="@+id/setup_test_field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:hint="@string/setup_test_hint"
+        android:importantForAutofill="no"
+        android:inputType="textMultiLine|textCapSentences" />
+</FrameLayout>

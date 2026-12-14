@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings screen "Typing" (SettingsScreens.Typing). -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:hk="http://schemas.android.com/apk/res-auto"
+    android:key="prefs_typing"
+    android:title="@string/title_typing">
+
+    <CheckBoxPreference
+            android:key="auto_cap"
+            android:title="@string/auto_cap"
+            android:persistent="true"
+            android:defaultValue="@bool/default_auto_cap"
+            />
+
+    <CheckBoxPreference
+            android:key="pref_caps_lock"
+            android:title="@string/title_caps_lock"
+            android:persistent="true"
+            android:defaultValue="@bool/default_caps_lock"
+            android:summaryOn="@string/summary_caps_lock_true"
+            android:summaryOff="@string/summary_caps_lock_false"
+            />
+
+    <CheckBoxPreference
+            android:key="pref_shift_lock_modifiers"
+            android:title="@string/title_shift_lock_modifiers"
+            android:persistent="true"
+            android:defaultValue="@bool/default_shift_lock_modifiers"
+            android:summaryOn="@string/summary_shift_lock_modifiers_true"
+            android:summaryOff="@string/summary_shift_lock_modifiers_false"
+            />
+
+    <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
+            android:key="pref_slide_keys_int"
+            android:title="@string/title_slide_keys"
+            android:persistent="true"
+            android:entries="@array/slide_keys_entries"
+            android:entryValues="@array/slide_keys_values"
+            android:defaultValue="0"
+            />
+
+    <PreferenceCategory
+        android:key="altchar_settings"
+        android:title="@string/title_long_press_alternate_keys">
+
+        <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
+                android:key="pref_popup_content"
+                android:title="@string/title_popup_content"
+                android:persistent="true"
+                android:entryValues="@array/popup_content_values"
+                android:entries="@array/popup_content_entries"
+                android:defaultValue="@string/default_popup_content"
+                />
+
+        <org.pocketworkstation.pckeyboard.SeekBarPreferenceString
+                android:defaultValue="@string/default_long_press_duration"
+                hk:minValue="100"
+                hk:maxValue="2000"
+                hk:logScale="true"
+                hk:displayFormat="%.0f ms"
+                android:key="pref_long_press_duration"
+                android:title="@string/title_long_press_duration"
+                android:persistent="true"
+                />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="prediction_settings"
+        android:title="@string/prediction_category">
+
+        <CheckBoxPreference
+            android:key="quick_fixes"
+            android:title="@string/quick_fixes"
+            android:summary="@string/quick_fixes_summary"
+            android:persistent="true"
+            android:defaultValue="@bool/default_quick_fixes"
+            />
+
+        <CheckBoxPreference
+            android:key="show_suggestions"
+            android:title="@string/show_suggestions"
+            android:summary="@string/show_suggestions_summary"
+            android:persistent="true"
+            android:defaultValue="@bool/default_suggestions"
+            />
+
+        <CheckBoxPreference
+            android:key="auto_complete"
+            android:title="@string/auto_complete"
+            android:summary="@string/auto_complete_summary"
+            android:persistent="true"
+            android:defaultValue="@bool/enable_autocorrect"
+            android:dependency="show_suggestions"
+            />
+
+        <org.pocketworkstation.pckeyboard.AutoSummaryEditTextPreference
+            android:key="pref_suggested_punctuation"
+            android:title="@string/title_suggested_punctuation"
+            android:defaultValue="@string/suggested_punctuations"
+            />
+
+        <CheckBoxPreference
+                android:key="recorrection_enabled"
+                android:title="@string/prefs_enable_recorrection"
+                android:summary="@string/prefs_enable_recorrection_summary"
+                android:persistent="true"
+                android:defaultValue="@bool/default_recorrection_enabled"
+                />
+    </PreferenceCategory>
+</PreferenceScreen>

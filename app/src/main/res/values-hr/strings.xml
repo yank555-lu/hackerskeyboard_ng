@@ -285,44 +285,6 @@
     <string name="no_market_warning">Nije moguće otvoriti Trgovinu Play.</string>
     <string name="main_setup_configure_imes">Uključi tipkovnicu</string>
     <string name="main_setup_set_ime">Odaberi način unosa</string>
-    <string name="main_setup_get_dicts">Više</string>
-    <string name="main_setup_input_lang">Jezici unosa</string>
-    <string name="main_setup_settings">Postavke</string>
-    <string name="main_setup_test">Isprobaj</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Uključite Hacker's Keyboard</h2>
-
-        <p><i>Hacker's Keyboard</i> dodaje novi način unosa u Android. <b>Prema zadanim postavkama je isključen</b>, a iz sigurnosnih razloga Android ne dopušta aplikacijama da mijenjaju postavke unosa. Slijedite ove korake da biste ga uključili.<p>
-
-        <h3>Dodajte tipkovnicu na popis načina unosa:</h3>
-        <blockquote>
-          <p>&#8226; Otvorite postavke unosa sustava gumbom <b>Uključi tipkovnicu</b> iznad.</p>
-          <p>&#8226; Pronađite <i>Hacker's Keyboard</i> na popisu i uključite ga.</p>
-          <p>&#8226; Prihvatite upozorenje sustava. Ono se uvijek prikazuje kad uključite tipkovnicu treće strane.</p>
-          <p>&#8226; Pritisnite <i>Natrag</i> za povratak na ovu stranicu.</p>
-        </blockquote>
-
-        <h3>Odaberite aktivni način unosa:</h3>
-        <blockquote>
-          <p>&#8226; Pritisnite gumb <b>Odaberi način unosa</b> iznad.</p>
-          <p>&#8226; Odaberite <i>Hacker's Keyboard</i> s popisa.</p>
-        </blockquote>
-
-        <h3>Neobavezno: odaberite jezike unosa:</h3>
-        <blockquote>
-          <p>&#8226; Pritisnite <b>Jezici unosa</b> iznad za odabir rasporeda tipkovnice. To je <b>potrebno</b> ako želite koristiti jezik ili raspored koji se razlikuje od jezika sustava.</p>
-          <p>&#8226; Pritisnite <i>Natrag</i> za povratak na ovu stranicu.</p>
-          <p>&#8226; Tijekom pisanja povucite razmaknicu vodoravno za prebacivanje između odabranih rasporeda.</p>
-        </blockquote>
-
-        <h2>O aplikaciji Hacker's Keyboard NG</h2>
-        <p>Ovo je osobna, modernizirana verzija aplikacije <i>Hacker's Keyboard</i> Klausa Weidnera koju održava Jean-Pierre Rasquin (yank555.lu@gmail.com). Izvornik se ne ažurira od 2019.; NG održava tipkovnicu funkcionalnom na trenutnim verzijama Androida i dodaje nove značajke: ploču s emojijima s pretraživanjem, e-ink način, temu „Obična crna“, sigurnosnu kopiju i vraćanje postavki te prijevode.</p>
-
-        <h2>Više informacija</h2>
-        <p>Pogledajte <a href='https://github.com/klausw/hackerskeyboard'>stranicu projekta</a> za više informacija, uključujući vodič, praćenje problema i grupu za raspravu.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Isprobaj</string>
     <string name="notification_action_settings">Postavke</string>
     <string name="title_app_language">Jezik aplikacije</string>
@@ -384,4 +346,30 @@
     <string name="layout_plain_black">Obična crna</string>
     <string name="layout_stone_bold">Kamen (podebljano)</string>
     <string name="layout_trans_neon">Prozirna (eksperimentalno)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">O aplikaciji Hacker\'s Keyboard NG</string>
+    <string name="about_ng_text">Ovo je osobna, modernizirana verzija aplikacije Hacker\'s Keyboard Klausa Weidnera koju održava Jean-Pierre Rasquin (yank555.lu@gmail.com). Izvornik se ne ažurira od 2019.; NG održava tipkovnicu funkcionalnom na trenutnim verzijama Androida i dodaje nove značajke: ploču s emojijima s pretraživanjem, e-ink način, temu „Obična crna“, sigurnosnu kopiju i vraćanje postavki te prijevode.</string>
+    <string name="about_more_title">Više informacija</string>
+    <string name="about_more_text">Pogledajte stranicu projekta za više informacija, uključujući vodič, praćenje problema i grupu za raspravu.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Postavljanje</string>
+    <string name="setup_status_ready">Uključena i u upotrebi</string>
+    <string name="setup_status_not_enabled">Još nije uključena: dodirnite za postavljanje</string>
+    <string name="setup_status_not_active">Uključena, ali nije u upotrebi: dodirnite za postavljanje</string>
+    <string name="setup_intro">Hacker\'s Keyboard ostaje isključena dok je ne uključite, a Android ne dopušta aplikacijama da to učine same. Dodirnite redom dvije stavke ispod, a zatim isprobajte tipkovnicu u tekstnom polju.</string>
+    <string name="setup_enabled">Uključena</string>
+    <string name="setup_enable_todo">Dodirnite, uključite Hacker\'s Keyboard i potvrdite upozorenje Androida (uvijek se prikazuje za tipkovnice iz drugih aplikacija)</string>
+    <string name="setup_active">Hacker\'s Keyboard je tipkovnica u upotrebi</string>
+    <string name="setup_choose_todo">Dodirnite i odaberite Hacker\'s Keyboard</string>
+    <string name="setup_test_hint">Pišite ovdje da biste isprobali tipkovnicu</string>
+    <string name="title_languages">Jezici</string>
+    <string name="summary_languages">Jezici unosa i jezik aplikacije</string>
+    <string name="title_appearance">Izgled</string>
+    <string name="summary_appearance">Tema, e-ink način, visina i veličine</string>
+    <string name="title_layout">Raspored</string>
+    <string name="summary_layout">Redovi, dodatne tipke i kada se tipkovnica prikazuje</string>
+    <string name="title_typing">Pisanje</string>
+    <string name="summary_typing">Velika slova, dugi pritisak i prijedlozi</string>
+    <string name="summary_emoji">Boja kože i tipka postavki</string>
+    <string name="title_advanced">Napredno</string>
 </resources>

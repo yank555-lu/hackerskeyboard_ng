@@ -285,44 +285,6 @@
     <string name="no_market_warning">A Play Áruház nem nyitható meg.</string>
     <string name="main_setup_configure_imes">Billentyűzet bekapcsolása</string>
     <string name="main_setup_set_ime">Beviteli mód kiválasztása</string>
-    <string name="main_setup_get_dicts">Továbbiak</string>
-    <string name="main_setup_input_lang">Beviteli nyelvek</string>
-    <string name="main_setup_settings">Beállítások</string>
-    <string name="main_setup_test">Próba</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>A Hacker's Keyboard bekapcsolása</h2>
-
-        <p>A <i>Hacker's Keyboard</i> új beviteli módot ad az Androidhoz. <b>Alapértelmezés szerint ki van kapcsolva</b>, és biztonsági okokból az Android nem engedi, hogy alkalmazások módosítsák a beviteli beállításokat. Az alábbi lépésekkel kapcsolhatja be.<p>
-
-        <h3>A billentyűzet hozzáadása a beviteli módok listájához:</h3>
-        <blockquote>
-          <p>&#8226; Nyissa meg a rendszer beviteli beállításait a fenti <b>Billentyűzet bekapcsolása</b> gombbal.</p>
-          <p>&#8226; Keresse meg a listában a <i>Hacker's Keyboard</i> elemet, és kapcsolja be.</p>
-          <p>&#8226; Fogadja el a rendszer figyelmeztetését. Ez mindig megjelenik külső billentyűzet bekapcsolásakor.</p>
-          <p>&#8226; A <i>Vissza</i> gombbal térhet vissza erre az oldalra.</p>
-        </blockquote>
-
-        <h3>Az aktív beviteli mód kiválasztása:</h3>
-        <blockquote>
-          <p>&#8226; Nyomja meg a fenti <b>Beviteli mód kiválasztása</b> gombot.</p>
-          <p>&#8226; Válassza a listából a <i>Hacker's Keyboard</i> elemet.</p>
-        </blockquote>
-
-        <h3>Nem kötelező: beviteli nyelvek kiválasztása:</h3>
-        <blockquote>
-          <p>&#8226; A fenti <b>Beviteli nyelvek</b> gombbal választhatja ki a kiosztásokat. Ez <b>szükséges</b>, ha a rendszer nyelvétől eltérő nyelvet vagy kiosztást szeretne használni.</p>
-          <p>&#8226; A <i>Vissza</i> gombbal térhet vissza erre az oldalra.</p>
-          <p>&#8226; Gépelés közben a szóköz vízszintes csúsztatásával válthat a kiválasztott kiosztások között.</p>
-        </blockquote>
-
-        <h2>A Hacker's Keyboard NG-ről</h2>
-        <p>Ez Klaus Weidner <i>Hacker's Keyboard</i> billentyűzetének személyes, modernizált változata, amelyet Jean-Pierre Rasquin (yank555.lu@gmail.com) tart karban. Az eredetit 2019 óta nem frissítik; az NG működőképesen tartja a billentyűzetet a mai Android-verziókon, és új funkciókat ad hozzá: emojipanelt kereséssel, e-ink módot, az „Egyszerű fekete” témát, a beállítások mentését és visszaállítását, valamint fordításokat.</p>
-
-        <h2>További információ</h2>
-        <p>További információkért, például útmutatóért, hibakövetőért és vitacsoportért lásd a <a href='https://github.com/klausw/hackerskeyboard'>projekt oldalát</a>.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Próba</string>
     <string name="notification_action_settings">Beállítások</string>
     <string name="title_app_language">Alkalmazás nyelve</string>
@@ -384,4 +346,30 @@
     <string name="layout_plain_black">Egyszerű fekete</string>
     <string name="layout_stone_bold">Kő (félkövér)</string>
     <string name="layout_trans_neon">Átlátszó (kísérleti)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">A Hacker\'s Keyboard NG-ről</string>
+    <string name="about_ng_text">Ez Klaus Weidner Hacker\'s Keyboard billentyűzetének személyes, modernizált változata, amelyet Jean-Pierre Rasquin (yank555.lu@gmail.com) tart karban. Az eredetit 2019 óta nem frissítik; az NG működőképesen tartja a billentyűzetet a mai Android-verziókon, és új funkciókat ad hozzá: emojipanelt kereséssel, e-ink módot, az „Egyszerű fekete” témát, a beállítások mentését és visszaállítását, valamint fordításokat.</string>
+    <string name="about_more_title">További információ</string>
+    <string name="about_more_text">További információkért, például útmutatóért, hibakövetőért és vitacsoportért lásd a projekt oldalát.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Beállítás</string>
+    <string name="setup_status_ready">Bekapcsolva és használatban</string>
+    <string name="setup_status_not_enabled">Még nincs bekapcsolva: koppintson a beállításhoz</string>
+    <string name="setup_status_not_active">Bekapcsolva, de nincs használatban: koppintson a beállításhoz</string>
+    <string name="setup_intro">A Hacker\'s Keyboard kikapcsolva marad, amíg be nem kapcsolja, és az Android nem engedi, hogy az alkalmazások ezt maguk tegyék meg. Koppintson sorban az alábbi két elemre, majd próbálja ki a billentyűzetet a szövegmezőben.</string>
+    <string name="setup_enabled">Bekapcsolva</string>
+    <string name="setup_enable_todo">Koppintson, kapcsolja be a Hacker\'s Keyboardot, és hagyja jóvá az Android figyelmeztetését (más alkalmazások billentyűzeteinél mindig megjelenik)</string>
+    <string name="setup_active">A Hacker\'s Keyboard a használt billentyűzet</string>
+    <string name="setup_choose_todo">Koppintson, és válassza a Hacker\'s Keyboardot</string>
+    <string name="setup_test_hint">Írjon ide a billentyűzet kipróbálásához</string>
+    <string name="title_languages">Nyelvek</string>
+    <string name="summary_languages">Beviteli nyelvek és az alkalmazás nyelve</string>
+    <string name="title_appearance">Megjelenés</string>
+    <string name="summary_appearance">Téma, e-ink mód, magasság és méretek</string>
+    <string name="title_layout">Elrendezés</string>
+    <string name="summary_layout">Sorok, extra billentyűk és mikor jelenjen meg a billentyűzet</string>
+    <string name="title_typing">Gépelés</string>
+    <string name="summary_typing">Nagybetűk, hosszú nyomás és javaslatok</string>
+    <string name="summary_emoji">Bőrszín és beállításbillentyű</string>
+    <string name="title_advanced">Speciális</string>
 </resources>

@@ -285,44 +285,6 @@
     <string name="no_market_warning">No se puede abrir Play Store.</string>
     <string name="main_setup_configure_imes">Activar teclado</string>
     <string name="main_setup_set_ime">Elegir método de entrada</string>
-    <string name="main_setup_get_dicts">Más</string>
-    <string name="main_setup_input_lang">Idiomas de entrada</string>
-    <string name="main_setup_settings">Ajustes</string>
-    <string name="main_setup_test">Probar</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Activar Hacker's Keyboard</h2>
-
-        <p><i>Hacker's Keyboard</i> añade un nuevo método de entrada a Android. Está <b>desactivado por defecto</b> y, por seguridad, Android no permite que las apps cambien los ajustes de entrada. Sigue estos pasos para activarlo.<p>
-
-        <h3>Añadir el teclado a la lista de métodos de entrada:</h3>
-        <blockquote>
-          <p>&#8226; Abre los ajustes de entrada del sistema con el botón <b>Activar teclado</b> de arriba.</p>
-          <p>&#8226; Busca <i>Hacker's Keyboard</i> en la lista y actívalo.</p>
-          <p>&#8226; Acepta el aviso del sistema. Siempre aparece al activar un teclado de terceros.</p>
-          <p>&#8226; Pulsa <i>Atrás</i> para volver a esta página.</p>
-        </blockquote>
-
-        <h3>Elegir el método de entrada activo:</h3>
-        <blockquote>
-          <p>&#8226; Pulsa el botón <b>Elegir método de entrada</b> de arriba.</p>
-          <p>&#8226; Selecciona <i>Hacker's Keyboard</i> en la lista.</p>
-        </blockquote>
-
-        <h3>Opcional: elegir los idiomas de entrada:</h3>
-        <blockquote>
-          <p>&#8226; Pulsa <b>Idiomas de entrada</b> arriba para elegir las distribuciones de teclado. Es <b>necesario</b> si quieres usar un idioma o distribución distinto del idioma del sistema.</p>
-          <p>&#8226; Pulsa <i>Atrás</i> para volver a esta página.</p>
-          <p>&#8226; Al escribir, desliza la barra espaciadora en horizontal para cambiar entre las distribuciones elegidas.</p>
-        </blockquote>
-
-        <h2>Acerca de Hacker's Keyboard NG</h2>
-        <p>Esta es una versión personal y modernizada de <i>Hacker's Keyboard</i> de Klaus Weidner, mantenida por Jean-Pierre Rasquin (yank555.lu@gmail.com). El original no se actualiza desde 2019; NG mantiene el teclado funcionando en las versiones actuales de Android y añade funciones nuevas: un panel de emoji con búsqueda, un modo e-ink, el tema «Negro sencillo», copia de seguridad y restauración de los ajustes, y traducciones.</p>
-
-        <h2>Más información</h2>
-        <p>Consulta la <a href='https://github.com/klausw/hackerskeyboard'>página del proyecto</a> para más información, incluida la guía, el registro de incidencias y el grupo de debate.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Probar</string>
     <string name="notification_action_settings">Ajustes</string>
     <string name="title_app_language">Idioma de la app</string>
@@ -384,4 +346,30 @@
     <string name="layout_plain_black">Negro sencillo</string>
     <string name="layout_stone_bold">Piedra (negrita)</string>
     <string name="layout_trans_neon">Transparente (experimental)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">Acerca de Hacker\'s Keyboard NG</string>
+    <string name="about_ng_text">Esta es una versión personal y modernizada de Hacker\'s Keyboard de Klaus Weidner, mantenida por Jean-Pierre Rasquin (yank555.lu@gmail.com). El original no se actualiza desde 2019; NG mantiene el teclado funcionando en las versiones actuales de Android y añade funciones nuevas: un panel de emoji con búsqueda, un modo e-ink, el tema «Negro sencillo», copia de seguridad y restauración de los ajustes, y traducciones.</string>
+    <string name="about_more_title">Más información</string>
+    <string name="about_more_text">Consulta la página del proyecto para más información, incluida la guía, el registro de incidencias y el grupo de debate.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Configuración inicial</string>
+    <string name="setup_status_ready">Activado y en uso</string>
+    <string name="setup_status_not_enabled">Aún no activado: toca para configurar</string>
+    <string name="setup_status_not_active">Activado, pero no en uso: toca para configurar</string>
+    <string name="setup_intro">Hacker\'s Keyboard está desactivado hasta que lo actives, y Android no permite que las apps lo hagan solas. Toca las dos entradas de abajo en orden y prueba el teclado en el campo de texto.</string>
+    <string name="setup_enabled">Activado</string>
+    <string name="setup_enable_todo">Toca, activa Hacker\'s Keyboard y acepta el aviso de Android (siempre aparece con teclados de otras apps)</string>
+    <string name="setup_active">Hacker\'s Keyboard es el teclado en uso</string>
+    <string name="setup_choose_todo">Toca y elige Hacker\'s Keyboard</string>
+    <string name="setup_test_hint">Escribe aquí para probar el teclado</string>
+    <string name="title_languages">Idiomas</string>
+    <string name="summary_languages">Idiomas de entrada e idioma de la app</string>
+    <string name="title_appearance">Apariencia</string>
+    <string name="summary_appearance">Tema, modo e-ink, altura y tamaños</string>
+    <string name="title_layout">Distribución</string>
+    <string name="summary_layout">Filas, teclas extra y cuándo se muestra el teclado</string>
+    <string name="title_typing">Escritura</string>
+    <string name="summary_typing">Mayúsculas, pulsación larga y sugerencias</string>
+    <string name="summary_emoji">Tono de piel y tecla de ajustes</string>
+    <string name="title_advanced">Avanzado</string>
 </resources>

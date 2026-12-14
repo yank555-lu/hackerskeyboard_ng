@@ -285,44 +285,6 @@
     <string name="no_market_warning">Det går inte att öppna Play Butik.</string>
     <string name="main_setup_configure_imes">Aktivera tangentbord</string>
     <string name="main_setup_set_ime">Välj inmatningsmetod</string>
-    <string name="main_setup_get_dicts">Mer</string>
-    <string name="main_setup_input_lang">Inmatningsspråk</string>
-    <string name="main_setup_settings">Inställningar</string>
-    <string name="main_setup_test">Testa</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Aktivera Hacker's Keyboard</h2>
-
-        <p><i>Hacker's Keyboard</i> lägger till en ny inmatningsmetod i Android. Den är <b>avstängd som standard</b>, och av säkerhetsskäl låter Android inte appar ändra inmatningsinställningarna. Följ stegen nedan för att aktivera den.<p>
-
-        <h3>Lägg till tangentbordet i listan över inmatningsmetoder:</h3>
-        <blockquote>
-          <p>&#8226; Öppna systemets inmatningsinställningar med knappen <b>Aktivera tangentbord</b> ovan.</p>
-          <p>&#8226; Leta upp <i>Hacker's Keyboard</i> i listan och slå på det.</p>
-          <p>&#8226; Bekräfta systemets varning. Den visas alltid när ett tangentbord från tredje part aktiveras.</p>
-          <p>&#8226; Tryck på <i>Tillbaka</i> för att återgå till den här sidan.</p>
-        </blockquote>
-
-        <h3>Välj aktiv inmatningsmetod:</h3>
-        <blockquote>
-          <p>&#8226; Tryck på knappen <b>Välj inmatningsmetod</b> ovan.</p>
-          <p>&#8226; Välj <i>Hacker's Keyboard</i> i listan.</p>
-        </blockquote>
-
-        <h3>Valfritt: välj inmatningsspråk:</h3>
-        <blockquote>
-          <p>&#8226; Tryck på <b>Inmatningsspråk</b> ovan för att välja tangentbordslayouter. Det <b>krävs</b> om du vill använda ett annat språk eller en annan layout än systemspråket.</p>
-          <p>&#8226; Tryck på <i>Tillbaka</i> för att återgå till den här sidan.</p>
-          <p>&#8226; När du skriver sveper du vågrätt över mellanslagstangenten för att byta mellan valda layouter.</p>
-        </blockquote>
-
-        <h2>Om Hacker's Keyboard NG</h2>
-        <p>Det här är en personlig, moderniserad version av <i>Hacker's Keyboard</i> av Klaus Weidner, som underhålls av Jean-Pierre Rasquin (yank555.lu@gmail.com). Originalet har inte uppdaterats sedan 2019; NG håller tangentbordet fungerande på aktuella Android-versioner och lägger till nya funktioner: en emojipanel med sökning, ett e-ink-läge, temat ”Enkelt svart”, säkerhetskopiering och återställning av inställningar samt översättningar.</p>
-
-        <h2>Mer information</h2>
-        <p>Se <a href='https://github.com/klausw/hackerskeyboard'>projektsidan</a> för mer information, bland annat användarguide, ärendehantering och diskussionsgrupp.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Testa</string>
     <string name="notification_action_settings">Inställningar</string>
     <string name="title_app_language">Appens språk</string>
@@ -384,4 +346,30 @@
     <string name="layout_plain_black">Enkelt svart</string>
     <string name="layout_stone_bold">Sten (fet)</string>
     <string name="layout_trans_neon">Transparent (experimentellt)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">Om Hacker\'s Keyboard NG</string>
+    <string name="about_ng_text">Det här är en personlig, moderniserad version av Hacker\'s Keyboard av Klaus Weidner, som underhålls av Jean-Pierre Rasquin (yank555.lu@gmail.com). Originalet har inte uppdaterats sedan 2019; NG håller tangentbordet fungerande på aktuella Android-versioner och lägger till nya funktioner: en emojipanel med sökning, ett e-ink-läge, temat ”Enkelt svart”, säkerhetskopiering och återställning av inställningar samt översättningar.</string>
+    <string name="about_more_title">Mer information</string>
+    <string name="about_more_text">Se projektsidan för mer information, bland annat användarguide, ärendehantering och diskussionsgrupp.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Konfiguration</string>
+    <string name="setup_status_ready">Aktiverat och används</string>
+    <string name="setup_status_not_enabled">Inte aktiverat än: tryck för att konfigurera</string>
+    <string name="setup_status_not_active">Aktiverat, men används inte: tryck för att konfigurera</string>
+    <string name="setup_intro">Hacker\'s Keyboard är avstängt tills du aktiverar det, och Android låter inte appar göra det själva. Tryck på de två posterna nedan i tur och ordning och prova sedan tangentbordet i textfältet.</string>
+    <string name="setup_enabled">Aktiverat</string>
+    <string name="setup_enable_todo">Tryck, aktivera Hacker\'s Keyboard och bekräfta Androids varning (den visas alltid för tangentbord från andra appar)</string>
+    <string name="setup_active">Hacker\'s Keyboard är tangentbordet som används</string>
+    <string name="setup_choose_todo">Tryck och välj Hacker\'s Keyboard</string>
+    <string name="setup_test_hint">Skriv här för att prova tangentbordet</string>
+    <string name="title_languages">Språk</string>
+    <string name="summary_languages">Inmatningsspråk och appens språk</string>
+    <string name="title_appearance">Utseende</string>
+    <string name="summary_appearance">Tema, e-ink-läge, höjd och storlekar</string>
+    <string name="title_layout">Layout</string>
+    <string name="summary_layout">Rader, extra tangenter och när tangentbordet visas</string>
+    <string name="title_typing">Skrivning</string>
+    <string name="summary_typing">Versaler, långtryck och förslag</string>
+    <string name="summary_emoji">Hudton och inställningstangent</string>
+    <string name="title_advanced">Avancerat</string>
 </resources>

@@ -285,44 +285,6 @@
     <string name="no_market_warning">Play Kauppaa ei voi avata.</string>
     <string name="main_setup_configure_imes">Ota näppäimistö käyttöön</string>
     <string name="main_setup_set_ime">Valitse syöttötapa</string>
-    <string name="main_setup_get_dicts">Lisää</string>
-    <string name="main_setup_input_lang">Syöttökielet</string>
-    <string name="main_setup_settings">Asetukset</string>
-    <string name="main_setup_test">Testaa</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Hacker's Keyboardin käyttöönotto</h2>
-
-        <p><i>Hacker's Keyboard</i> lisää Androidiin uuden syöttötavan. Se on <b>oletuksena pois käytöstä</b>, eikä Android turvallisuussyistä salli sovellusten muuttaa syöttöasetuksia. Ota se käyttöön seuraavasti.<p>
-
-        <h3>Lisää näppäimistö syöttötapojen luetteloon:</h3>
-        <blockquote>
-          <p>&#8226; Avaa järjestelmän syöttöasetukset yllä olevalla <b>Ota näppäimistö käyttöön</b> -painikkeella.</p>
-          <p>&#8226; Etsi <i>Hacker's Keyboard</i> luettelosta ja ota se käyttöön.</p>
-          <p>&#8226; Hyväksy järjestelmän varoitus. Se näytetään aina, kun kolmannen osapuolen näppäimistö otetaan käyttöön.</p>
-          <p>&#8226; Palaa tälle sivulle <i>Takaisin</i>-painikkeella.</p>
-        </blockquote>
-
-        <h3>Valitse käytössä oleva syöttötapa:</h3>
-        <blockquote>
-          <p>&#8226; Paina yllä olevaa <b>Valitse syöttötapa</b> -painiketta.</p>
-          <p>&#8226; Valitse luettelosta <i>Hacker's Keyboard</i>.</p>
-        </blockquote>
-
-        <h3>Valinnainen: valitse syöttökielet:</h3>
-        <blockquote>
-          <p>&#8226; Valitse näppäimistöasettelut yllä olevalla <b>Syöttökielet</b>-painikkeella. Tämä on <b>pakollista</b>, jos haluat käyttää muuta kieltä tai asettelua kuin järjestelmän kieltä.</p>
-          <p>&#8226; Palaa tälle sivulle <i>Takaisin</i>-painikkeella.</p>
-          <p>&#8226; Kirjoittaessasi voit vaihtaa valittujen asettelujen välillä pyyhkäisemällä välilyöntinäppäintä vaakasuunnassa.</p>
-        </blockquote>
-
-        <h2>Tietoja Hacker's Keyboard NG:stä</h2>
-        <p>Tämä on Klaus Weidnerin <i>Hacker's Keyboardin</i> henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre Rasquin (yank555.lu@gmail.com). Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: emojipaneelin hakuineen, e-ink-tilan, ”Pelkkä musta” -teeman, asetusten varmuuskopioinnin ja palautuksen sekä käännöksiä.</p>
-
-        <h2>Lisätietoja</h2>
-        <p>Lisätietoja, kuten käyttöopas, vikaseuranta ja keskusteluryhmä, löytyy <a href='https://github.com/klausw/hackerskeyboard'>projektin sivulta</a>.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Testaa</string>
     <string name="notification_action_settings">Asetukset</string>
     <string name="title_app_language">Sovelluksen kieli</string>
@@ -384,4 +346,30 @@
     <string name="layout_plain_black">Pelkkä musta</string>
     <string name="layout_stone_bold">Kivi (lihavoitu)</string>
     <string name="layout_trans_neon">Läpinäkyvä (kokeellinen)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">Tietoja Hacker\'s Keyboard NG:stä</string>
+    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre Rasquin (yank555.lu@gmail.com). Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: emojipaneelin hakuineen, e-ink-tilan, ”Pelkkä musta” -teeman, asetusten varmuuskopioinnin ja palautuksen sekä käännöksiä.</string>
+    <string name="about_more_title">Lisätietoja</string>
+    <string name="about_more_text">Lisätietoja, kuten käyttöopas, vikaseuranta ja keskusteluryhmä, löytyy projektin sivulta.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Käyttöönotto</string>
+    <string name="setup_status_ready">Käytössä ja valittuna</string>
+    <string name="setup_status_not_enabled">Ei vielä käytössä: määritä napauttamalla</string>
+    <string name="setup_status_not_active">Käytössä, mutta ei valittuna: määritä napauttamalla</string>
+    <string name="setup_intro">Hacker\'s Keyboard pysyy pois päältä, kunnes otat sen käyttöön, eikä Android anna sovellusten tehdä sitä itse. Napauta alla olevia kahta kohtaa järjestyksessä ja kokeile sitten näppäimistöä tekstikentässä.</string>
+    <string name="setup_enabled">Käytössä</string>
+    <string name="setup_enable_todo">Napauta, ota Hacker\'s Keyboard käyttöön ja vahvista Androidin varoitus (se näkyy aina muiden sovellusten näppäimistöille)</string>
+    <string name="setup_active">Hacker\'s Keyboard on valittu näppäimistö</string>
+    <string name="setup_choose_todo">Napauta ja valitse Hacker\'s Keyboard</string>
+    <string name="setup_test_hint">Kokeile näppäimistöä kirjoittamalla tähän</string>
+    <string name="title_languages">Kielet</string>
+    <string name="summary_languages">Syöttökielet ja sovelluksen kieli</string>
+    <string name="title_appearance">Ulkoasu</string>
+    <string name="summary_appearance">Teema, e-ink-tila, korkeus ja koot</string>
+    <string name="title_layout">Asettelu</string>
+    <string name="summary_layout">Rivit, lisänäppäimet ja milloin näppäimistö näkyy</string>
+    <string name="title_typing">Kirjoittaminen</string>
+    <string name="summary_typing">Isot kirjaimet, pitkä painallus ja ehdotukset</string>
+    <string name="summary_emoji">Ihonsävy ja asetusnäppäin</string>
+    <string name="title_advanced">Lisäasetukset</string>
 </resources>

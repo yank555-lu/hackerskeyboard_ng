@@ -285,44 +285,6 @@
     <string name="no_market_warning">Play Store açılamıyor.</string>
     <string name="main_setup_configure_imes">Klavyeyi etkinleştir</string>
     <string name="main_setup_set_ime">Giriş yöntemini seç</string>
-    <string name="main_setup_get_dicts">Daha fazla</string>
-    <string name="main_setup_input_lang">Giriş dilleri</string>
-    <string name="main_setup_settings">Ayarlar</string>
-    <string name="main_setup_test">Dene</string>
-    <string name="main_body"><Data>
-      <![CDATA["
-        <h2>Hacker's Keyboard'u etkinleştirme</h2>
-
-        <p><i>Hacker's Keyboard</i>, Android'e yeni bir giriş yöntemi ekler. <b>Varsayılan olarak kapalıdır</b> ve güvenlik nedeniyle Android, uygulamaların giriş ayarlarını değiştirmesine izin vermez. Etkinleştirmek için aşağıdaki adımları izleyin.<p>
-
-        <h3>Klavyeyi giriş yöntemleri listesine ekleyin:</h3>
-        <blockquote>
-          <p>&#8226; Yukarıdaki <b>Klavyeyi etkinleştir</b> düğmesiyle sistemin giriş ayarlarını açın.</p>
-          <p>&#8226; Listede <i>Hacker's Keyboard</i>'u bulun ve açın.</p>
-          <p>&#8226; Sistemin uyarısını onaylayın. Üçüncü taraf bir klavye etkinleştirilirken bu uyarı her zaman görünür.</p>
-          <p>&#8226; Bu sayfaya dönmek için <i>Geri</i>'ye basın.</p>
-        </blockquote>
-
-        <h3>Etkin giriş yöntemini seçin:</h3>
-        <blockquote>
-          <p>&#8226; Yukarıdaki <b>Giriş yöntemini seç</b> düğmesine basın.</p>
-          <p>&#8226; Listeden <i>Hacker's Keyboard</i>'u seçin.</p>
-        </blockquote>
-
-        <h3>İsteğe bağlı: giriş dillerini seçin:</h3>
-        <blockquote>
-          <p>&#8226; Klavye düzenlerini seçmek için yukarıdaki <b>Giriş dilleri</b>'ne basın. Sistem dilinden farklı bir dil veya düzen kullanmak istiyorsanız bu <b>gereklidir</b>.</p>
-          <p>&#8226; Bu sayfaya dönmek için <i>Geri</i>'ye basın.</p>
-          <p>&#8226; Yazarken seçili düzenler arasında geçiş yapmak için boşluk çubuğunu yatay olarak kaydırın.</p>
-        </blockquote>
-
-        <h2>Hacker's Keyboard NG hakkında</h2>
-        <p>Bu, Klaus Weidner'in <i>Hacker's Keyboard</i>'unun Jean-Pierre Rasquin (yank555.lu@gmail.com) tarafından sürdürülen kişisel, modernleştirilmiş bir sürümüdür. Orijinali 2019'dan beri güncellenmiyor; NG klavyeyi güncel Android sürümlerinde çalışır durumda tutar ve yeni özellikler ekler: aramalı emoji paneli, e-ink modu, “Sade siyah” teması, ayarların yedeklenmesi ve geri yüklenmesi ile çeviriler.</p>
-
-        <h2>Ek bilgiler</h2>
-        <p>Kılavuz, hata takibi ve tartışma grubu dahil daha fazla bilgi için <a href='https://github.com/klausw/hackerskeyboard'>proje sayfasına</a> bakın.</p>
-      "]]>
-    </Data></string>
     <string name="text_test">Dene</string>
     <string name="notification_action_settings">Ayarlar</string>
     <string name="title_app_language">Uygulama dili</string>
@@ -384,4 +346,30 @@
     <string name="layout_plain_black">Sade siyah</string>
     <string name="layout_stone_bold">Taş (kalın)</string>
     <string name="layout_trans_neon">Saydam (deneysel)</string>
+    <!-- About screen (from the former main page) -->
+    <string name="about_ng_title">Hacker\'s Keyboard NG hakkında</string>
+    <string name="about_ng_text">Bu, Klaus Weidner\'in Hacker\'s Keyboard\'unun Jean-Pierre Rasquin (yank555.lu@gmail.com) tarafından sürdürülen kişisel, modernleştirilmiş bir sürümüdür. Orijinali 2019\'dan beri güncellenmiyor; NG klavyeyi güncel Android sürümlerinde çalışır durumda tutar ve yeni özellikler ekler: aramalı emoji paneli, e-ink modu, “Sade siyah” teması, ayarların yedeklenmesi ve geri yüklenmesi ile çeviriler.</string>
+    <string name="about_more_title">Ek bilgiler</string>
+    <string name="about_more_text">Kılavuz, hata takibi ve tartışma grubu dahil daha fazla bilgi için proje sayfasına bakın.</string>
+    <!-- Settings top level and Setup screen (3.0.0) -->
+    <string name="title_setup">Kurulum</string>
+    <string name="setup_status_ready">Açık ve kullanımda</string>
+    <string name="setup_status_not_enabled">Henüz açık değil: kurmak için dokunun</string>
+    <string name="setup_status_not_active">Açık ama kullanımda değil: kurmak için dokunun</string>
+    <string name="setup_intro">Hacker\'s Keyboard siz açana kadar kapalı kalır ve Android uygulamaların bunu kendilerinin yapmasına izin vermez. Aşağıdaki iki öğeye sırayla dokunun, ardından klavyeyi metin alanında deneyin.</string>
+    <string name="setup_enabled">Açık</string>
+    <string name="setup_enable_todo">Dokunun, Hacker\'s Keyboard\'u açın ve Android uyarısını onaylayın (diğer uygulamalardan gelen klavyeler için her zaman görünür)</string>
+    <string name="setup_active">Hacker\'s Keyboard kullanılan klavye</string>
+    <string name="setup_choose_todo">Dokunun ve Hacker\'s Keyboard\'u seçin</string>
+    <string name="setup_test_hint">Klavyeyi denemek için buraya yazın</string>
+    <string name="title_languages">Diller</string>
+    <string name="summary_languages">Giriş dilleri ve uygulama dili</string>
+    <string name="title_appearance">Görünüm</string>
+    <string name="summary_appearance">Tema, e-ink modu, yükseklik ve boyutlar</string>
+    <string name="title_layout">Düzen</string>
+    <string name="summary_layout">Satırlar, ek tuşlar ve klavyenin ne zaman görüneceği</string>
+    <string name="title_typing">Yazma</string>
+    <string name="summary_typing">Büyük harfler, uzun basma ve öneriler</string>
+    <string name="summary_emoji">Ten rengi ve ayarlar tuşu</string>
+    <string name="title_advanced">Gelişmiş</string>
 </resources>
