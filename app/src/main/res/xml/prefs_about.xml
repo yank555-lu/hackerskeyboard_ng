@@ -5,6 +5,12 @@
     android:key="prefs_about"
     android:title="@string/about_ng_title">
 
+    <!-- Avatar and name of the maintainer (layout/pref_about_header.xml). -->
+    <Preference
+        android:key="about_header"
+        android:selectable="false"
+        android:layout="@layout/pref_about_header" />
+
     <Preference
         android:key="label_version"
         android:title="@string/title_version"
@@ -14,6 +20,11 @@
         android:key="about_ng"
         android:selectable="false"
         android:summary="@string/about_ng_text" />
+
+    <org.pocketworkstation.pckeyboard.TextPreference
+        android:key="about_claude"
+        android:selectable="false"
+        android:summary="@string/about_claude" />
 
     <org.pocketworkstation.pckeyboard.TextPreference
         android:key="about_more"

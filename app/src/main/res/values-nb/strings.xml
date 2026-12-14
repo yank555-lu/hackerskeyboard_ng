@@ -372,4 +372,5 @@
     <string name="summary_typing">Store bokstaver, langt trykk og forslag</string>
     <string name="summary_emoji">Hudfarge og innstillingstast</string>
     <string name="title_advanced">Avansert</string>
+    <string name="about_claude">Claude, Anthropics KI, gjør grovarbeidet i NG: kode, oversettelser og bygg. Jean-Pierre står for ideene, tester alt og tar avgjørelsene.</string>
 </resources>

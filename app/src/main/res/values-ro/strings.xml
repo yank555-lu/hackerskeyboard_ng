@@ -372,4 +372,5 @@
     <string name="summary_typing">Majuscule, apăsare lungă și sugestii</string>
     <string name="summary_emoji">Nuanța pielii și tasta setări</string>
     <string name="title_advanced">Avansat</string>
+    <string name="about_claude">Claude, IA de la Anthropic, face partea grea a muncii la NG: cod, traduceri și build-uri. Jean-Pierre vine cu ideile, testează totul și ia deciziile.</string>
 </resources>

@@ -372,4 +372,5 @@
     <string name="summary_typing">Isot kirjaimet, pitkä painallus ja ehdotukset</string>
     <string name="summary_emoji">Ihonsävy ja asetusnäppäin</string>
     <string name="title_advanced">Lisäasetukset</string>
+    <string name="about_claude">Claude, Anthropicin tekoäly, tekee NG:n raskaan työn: koodin, käännökset ja koontiversiot. Jean-Pierre tuo ideat, testaa kaiken ja tekee päätökset.</string>
 </resources>

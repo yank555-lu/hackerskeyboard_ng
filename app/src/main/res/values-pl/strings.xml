@@ -372,4 +372,5 @@
     <string name="summary_typing">Wielkie litery, długie naciśnięcie i podpowiedzi</string>
     <string name="summary_emoji">Odcień skóry i klawisz ustawień</string>
     <string name="title_advanced">Zaawansowane</string>
+    <string name="about_claude">Claude, AI firmy Anthropic, wykonuje większość pracy nad NG: kod, tłumaczenia i kompilacje. Jean-Pierre wnosi pomysły, wszystko testuje i podejmuje decyzje.</string>
 </resources>

@@ -372,4 +372,5 @@
     <string name="summary_typing">Nagybetűk, hosszú nyomás és javaslatok</string>
     <string name="summary_emoji">Bőrszín és beállításbillentyű</string>
     <string name="title_advanced">Speciális</string>
+    <string name="about_claude">Claude, az Anthropic MI-je végzi az NG munkájának nagyját: kód, fordítások és buildek. Jean-Pierre adja az ötleteket, mindent tesztel és ő dönt.</string>
 </resources>

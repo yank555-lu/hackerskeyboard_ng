@@ -372,4 +372,5 @@
     <string name="summary_typing">Versaler, långtryck och förslag</string>
     <string name="summary_emoji">Hudton och inställningstangent</string>
     <string name="title_advanced">Avancerat</string>
+    <string name="about_claude">Claude, Anthropics AI, gör grovjobbet i NG: kod, översättningar och byggen. Jean-Pierre står för idéerna, testar allt och fattar besluten.</string>
 </resources>

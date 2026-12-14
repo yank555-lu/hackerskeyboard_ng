@@ -374,4 +374,5 @@
     <string name="summary_typing">Store bogstaver, langt tryk og forslag</string>
     <string name="summary_emoji">Hudfarve og indstillingstast</string>
     <string name="title_advanced">Avanceret</string>
+    <string name="about_claude">Claude, Anthropics AI, klarer det tunge arbejde i NG: kode, oversættelser og builds. Jean-Pierre kommer med idéerne, tester alt og træffer beslutningerne.</string>
 </resources>
