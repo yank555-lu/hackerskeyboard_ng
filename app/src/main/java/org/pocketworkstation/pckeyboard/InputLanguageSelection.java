@@ -38,6 +38,21 @@ import androidx.preference.PreferenceManager;
 
 public class InputLanguageSelection extends PrefActivityBase {
     private static final String TAG = "PCKeyboardILS";
+
+    @Override
+    protected void onCreate(android.os.Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // Back arrow in the title bar, like on the other settings screens.
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
+    }
     private static final String[] BLACKLIST_LANGUAGES = {
         "ko", "ja", "zh"
     };
