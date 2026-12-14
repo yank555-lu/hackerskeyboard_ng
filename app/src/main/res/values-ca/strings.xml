@@ -372,4 +372,5 @@
     <string name="summary_typing">Majúscules, pulsació llarga i suggeriments</string>
     <string name="summary_emoji">To de pell i tecla de configuració</string>
     <string name="title_advanced">Avançat</string>
+    <string name="about_claude">Claude, la IA d\'Anthropic, fa la feina feixuga de NG: codi, traduccions i compilacions. Jean-Pierre aporta les idees, ho prova tot i pren les decisions.</string>
 </resources>

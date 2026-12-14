@@ -721,4 +721,6 @@
     <string name="summary_typing">Capitals, long-press keys and suggestions</string>
     <string name="summary_emoji">Skin tone and the settings key</string>
     <string name="title_advanced">Advanced</string>
+    <string name="about_maintainer" translatable="false">Jean-Pierre Rasquin (yank555.lu@gmail.com)</string>
+    <string name="about_claude">Claude, Anthropic\'s AI, does the heavy lifting on NG: code, translations and builds. Jean-Pierre brings the ideas, tests everything and makes the decisions.</string>
 </resources>

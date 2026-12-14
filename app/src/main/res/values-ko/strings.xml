@@ -372,4 +372,5 @@
     <string name="summary_typing">대문자, 길게 누르기, 추천</string>
     <string name="summary_emoji">피부색 및 설정 키</string>
     <string name="title_advanced">고급</string>
+    <string name="about_claude">NG의 힘든 작업(코드, 번역, 빌드)은 Anthropic의 AI인 Claude가 맡고 있습니다. 아이디어와 모든 테스트, 결정은 Jean-Pierre가 합니다.</string>
 </resources>

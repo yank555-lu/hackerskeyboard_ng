@@ -560,4 +560,5 @@
     <string name="summary_typing">Заглавные, долгое нажатие и подсказки</string>
     <string name="summary_emoji">Оттенок кожи и клавиша настроек</string>
     <string name="title_advanced">Дополнительно</string>
+    <string name="about_claude">Claude, ИИ от Anthropic, выполняет основную работу над NG: код, переводы и сборки. Жан-Пьер предлагает идеи, всё тестирует и принимает решения.</string>
 </resources>

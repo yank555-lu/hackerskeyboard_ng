@@ -2,11 +2,13 @@
 
 A personal, modernized fork of [Hacker's Keyboard](https://github.com/klausw/hackerskeyboard) by Klaus Weidner, maintained by Jean-Pierre Rasquin (yank555.lu@gmail.com). Upstream has been inactive since 2019; NG keeps the keyboard working on current Android versions.
 
+Claude, Anthropic's AI, does the heavy lifting on NG: code, translations and builds. Jean-Pierre brings the ideas, tests everything and makes the decisions.
+
 ## What's different from upstream
 
 - Runs on Android 9 (API 28) and newer, built for Android 17 (targetSdk 37), including edge-to-edge and the gesture or 3-button navigation bar.
 - Modern build: Gradle wrapper, Android Gradle Plugin 9, AndroidX, NDK with 16 KB page support.
-- The app is the settings: no separate main page. A short top level with icons (Setup, Languages, Appearance, Layout, Typing, Sound & vibration, Gestures & keys, Emoji, Backup & restore, About) opens one screen per group. Setup switches the keyboard on, makes it the current one and has a field to try it; the app opens there until the keyboard is in use. Built with AndroidX Preference, light and dark theme, orange accent.
+- The app is the settings: no separate main page. A short top level with icons (Setup, Languages, Appearance, Layout, Typing, Sound & vibration, Gestures & keys, Emoji, Backup & restore, About) opens one screen per group. Setup switches the keyboard on, makes it the current one and has a field to try it; the app opens there until the keyboard is in use. About shows the maintainer's avatar, the version and the NG story. Built with AndroidX Preference, light and dark theme, orange accent.
 - Extra layouts and tweaks: Luxembourgish (lb) and Swiss French (fr-CH) layouts, lb function keyboard, popup speed and duration settings, slow swiping, AutoCaps fixes.
 - Emoji panel with search (Unicode emoji 17.0 with keywords), recently used emoji and one global skin tone. The settings key or the smiley key opens it.
 - E-ink mode for e-paper devices (switches on by itself on Onyx Boox): black and white keys, no key preview, no animations, only changed keys redrawn.
