@@ -1,6 +1,6 @@
 # Hacker's Keyboard NG
 
-A personal, modernized fork of [Hacker's Keyboard](https://github.com/klausw/hackerskeyboard) by Klaus Weidner, maintained by Jean-Pierre Rasquin (Yank555.lu). Upstream has been inactive since 2019; NG keeps the keyboard working on current Android versions.
+A personal, modernized fork of [Hacker's Keyboard](https://github.com/klausw/hackerskeyboard) by Klaus Weidner, maintained by Jean-Pierre Rasquin (yank555.lu@gmail.com). Upstream has been inactive since 2019; NG keeps the keyboard working on current Android versions.
 
 ## What's different from upstream
 
@@ -8,6 +8,11 @@ A personal, modernized fork of [Hacker's Keyboard](https://github.com/klausw/hac
 - Modern build: Gradle wrapper, Android Gradle Plugin 9, AndroidX, NDK with 16 KB page support.
 - New settings screens (AndroidX Preference) with light and dark theme and an orange accent.
 - Extra layouts and tweaks: Luxembourgish (lb) and Swiss French (fr-CH) layouts, lb function keyboard, popup speed and duration settings, slow swiping, AutoCaps fixes.
+- Emoji panel with search (Unicode emoji 17.0 with keywords), recently used emoji and one global skin tone. The settings key or the smiley key opens it.
+- E-ink mode for e-paper devices (switches on by itself on Onyx Boox): black and white keys, no key preview, no animations, only changed keys redrawn.
+- Plain Black theme: the e-ink look in black and dark grey, with normal animations. Theme names are translated.
+- Keyboard stretched evenly to the full screen width, with equal side margins.
+- Settings backup and restore to a folder of your choice: nightly, manual and after-change backups, each with its own keep count.
 - Settings and main page translated into 28 languages, with an App language setting to override the system language.
 - Includes all upstream changes up to v1.41.1, Material Black theme and the Esperanto alternate characters.
 
