@@ -292,6 +292,7 @@ public class LatinIME extends InputMethodService implements
     private NotificationReceiver mNotificationReceiver;
 
     private VoiceRecognitionTrigger mVoiceRecognitionTrigger;
+    private static boolean sEmojiPreloaded;
 
     public abstract static class WordAlternatives {
         protected CharSequence mChosenWord;
@@ -373,8 +374,10 @@ public class LatinIME extends InputMethodService implements
                 .getDefaultSharedPreferences(this);
         mLanguageSwitcher = new LanguageSwitcher(this);
         mLanguageSwitcher.loadLocales(prefs);
-        // Make sure the nightly settings backup is planned (e.g. after an update).
-        BackupWorker.schedule(this, false);
+        // Make sure the nightly settings backup is planned (e.g. after an update). In the
+        // background: setting up WorkManager would delay the keyboard's first appearance.
+        final Context appContext = getApplicationContext();
+        LatinIMEUtil.runInBackground(() -> BackupWorker.schedule(appContext, false));
         mKeyboardSwitcher = KeyboardSwitcher.getInstance();
         mKeyboardSwitcher.setLanguageSwitcher(mLanguageSwitcher);
         Locale systemLocale = LocaleUtils.getLocale(conf);
@@ -871,6 +874,12 @@ public class LatinIME extends InputMethodService implements
             return;
         }
         applyOnyxRefresh(inputView, true);
+        // Load the emoji list and search words in the background the first time the
+        // keyboard shows, so the emoji panel opens without a pause.
+        if (!sEmojiPreloaded) {
+            sEmojiPreloaded = true;
+            EmojiData.preload(this, inputLanguage());
+        }
 
         if (mRefreshKeyboardRequired) {
             mRefreshKeyboardRequired = false;
@@ -3215,6 +3224,8 @@ public class LatinIME extends InputMethodService implements
             String key) {
         // Auto-backup of the settings (if set up), a minute after the last change.
         SettingsBackup.onSettingChanged(this, key);
+        // The recent emoji list is saved on every emoji picked; nothing else uses it.
+        if (EmojiData.PREF_RECENTS.equals(key)) return;
         Log.i("PCKeyboard", "onSharedPreferenceChanged()");
         boolean needReload = false;
         Resources res = getResources();

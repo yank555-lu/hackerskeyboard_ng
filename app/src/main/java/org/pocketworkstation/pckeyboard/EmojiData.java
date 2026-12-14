@@ -117,6 +117,29 @@ final class EmojiData {
         }
     }
 
+    /**
+     * Loads the emoji list and the search keywords (English and the given language) on a
+     * background thread, so the first emoji panel or search doesn't freeze the keyboard.
+     * Checking every emoji against the device font takes a while on slow devices.
+     */
+    static void preload(Context context, final String language) {
+        final Context app = context.getApplicationContext();
+        Thread t = new Thread(() -> {
+            try {
+                EmojiData data = get(app);
+                data.keywords(app, "en");
+                if (language != null) {
+                    String lang = cldrLanguage(language);
+                    if (!lang.equals("en")) data.keywords(app, lang);
+                }
+            } catch (RuntimeException e) {
+                Log.w(TAG, "Could not preload the emoji", e);
+            }
+        }, "EmojiPreload");
+        t.setPriority(Thread.MIN_PRIORITY);
+        t.start();
+    }
+
     private static BufferedReader open(Context context, String asset) throws IOException {
         return new BufferedReader(new InputStreamReader(
                 context.getAssets().open(asset), StandardCharsets.UTF_8));
@@ -158,10 +181,12 @@ final class EmojiData {
 
     // ---- Search ----
 
+    private static final java.util.regex.Pattern MARKS = java.util.regex.Pattern.compile("\\p{M}+");
+
     /** Lower case without accents, so "laachen" finds "Laachen" and "coeur" finds "cœur". */
     static String normalize(String s) {
         String n = Normalizer.normalize(s.toLowerCase(Locale.ROOT), Normalizer.Form.NFD);
-        n = n.replaceAll("\\p{M}+", "");
+        n = MARKS.matcher(n).replaceAll("");
         return n.replace("œ", "oe").replace("æ", "ae").replace("ß", "ss");
     }
 
