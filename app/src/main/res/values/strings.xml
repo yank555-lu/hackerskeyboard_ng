@@ -554,17 +554,14 @@
     <string name="title_long_press_duration">Long-press duration</string>
 
     <string name="title_render_mode">Drawing method</string>
-    <string name="render_mode_unavailable">(not changeable on this device)</string>
     <string-array name="render_mode_entries">
-        <item>Direct draw (saves memory)</item>
-        <item>Software buffered (default)</item>
-        <item>Hardware accelerated (experimental)</item>
+        <item>Hardware (GPU, fastest)</item>
+        <item>Software (CPU)</item>
     </string-array>
     <!-- Keep these values in sync with android.view.View LAYER_TYPE_* definitions -->
     <string-array name="render_mode_values">
         <item>0</item>
         <item>1</item>
-        <item>2</item>
     </string-array>
         
     <string name="pref_screen_actions_title">Gesture and key actions</string>

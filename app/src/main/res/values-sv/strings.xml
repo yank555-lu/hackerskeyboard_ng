@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Förhandsvisningens längd</string>
     <string name="title_long_press_duration">Längd för långt tryck</string>
     <string name="title_render_mode">Ritmetod</string>
-    <string name="render_mode_unavailable">(kan inte ändras på den här enheten)</string>
     <string-array name="render_mode_entries">
-        <item>Direkt ritning (sparar minne)</item>
-        <item>Programvarubuffert (standard)</item>
-        <item>Hårdvaruacceleration (experimentellt)</item>
+        <item>Hårdvara (GPU, snabbast)</item>
+        <item>Programvara (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Gester och tangentåtgärder</string>
     <string name="pref_screen_actions_title_summary">Åtgärder för svepgester och fysiska tangenter</string>

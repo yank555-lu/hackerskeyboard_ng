@@ -16,6 +16,7 @@ Claude, Anthropic's AI, does the heavy lifting on NG: code, translations and bui
 - E-ink mode for e-paper devices (switches on by itself on Onyx Boox): black and white keys, no key preview, no animations, only changed keys redrawn. On Onyx Boox the keyboard also uses a fast refresh waveform through the Onyx SDK (Fast or Fastest, set in Appearance), with an optional ghosting cleanup each time it opens.
 - Plain Black theme: the e-ink look in black and dark grey, with normal animations. Theme names are translated.
 - Keyboard stretched evenly to the full screen width, with equal side margins.
+- Hardware-accelerated drawing (GPU) by default, with less work per key press; Appearance > Drawing method can switch back to software drawing.
 - Settings backup and restore to a folder of your choice: nightly, manual and after-change backups, each with its own keep count.
 - Settings and main page translated into 28 languages, with an App language setting to override the system language.
 - Includes all upstream changes up to v1.41.1, Material Black theme and the Esperanto alternate characters.

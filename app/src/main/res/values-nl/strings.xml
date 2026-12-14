@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Duur van het voorbeeld</string>
     <string name="title_long_press_duration">Duur van lang indrukken</string>
     <string name="title_render_mode">Tekenmethode</string>
-    <string name="render_mode_unavailable">(niet te wijzigen op dit apparaat)</string>
     <string-array name="render_mode_entries">
-        <item>Direct tekenen (bespaart geheugen)</item>
-        <item>Softwarebuffer (standaard)</item>
-        <item>Hardwareversnelling (experimenteel)</item>
+        <item>Hardware (GPU, snelst)</item>
+        <item>Software (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Gebaren en toetsacties</string>
     <string name="pref_screen_actions_title_summary">Acties voor veeggebaren en hardwaretoetsen</string>

@@ -244,11 +244,9 @@
     <string name="title_popup_duration">预览时长</string>
     <string name="title_long_press_duration">长按时长</string>
     <string name="title_render_mode">绘制方式</string>
-    <string name="render_mode_unavailable">（此设备上无法更改）</string>
     <string-array name="render_mode_entries">
-        <item>直接绘制（节省内存）</item>
-        <item>软件缓冲（默认）</item>
-        <item>硬件加速（实验性）</item>
+        <item>硬件 (GPU，最快)</item>
+        <item>软件 (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">手势和按键操作</string>
     <string name="pref_screen_actions_title_summary">滑动手势和实体按键的操作</string>

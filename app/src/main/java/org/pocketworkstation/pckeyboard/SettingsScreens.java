@@ -342,15 +342,6 @@ public final class SettingsScreens {
             if (clean != null) clean.setVisible(onyx);
         }
 
-        @Override
-        public void onResume() {
-            super.onResume();
-            ListPreference renderMode = findPreference(LatinIME.PREF_RENDER_MODE);
-            if (renderMode != null && LatinKeyboardBaseView.sSetRenderMode == null) {
-                renderMode.setEnabled(false);
-                renderMode.setSummary(R.string.render_mode_unavailable);
-            }
-        }
     }
 
     /** Layout (res/xml/prefs_layout.xml): rows, extra keys, when the keyboard shows. */

@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Durada de la previsualització</string>
     <string name="title_long_press_duration">Durada de la pulsació llarga</string>
     <string name="title_render_mode">Mètode de dibuix</string>
-    <string name="render_mode_unavailable">(no es pot canviar en aquest dispositiu)</string>
     <string-array name="render_mode_entries">
-        <item>Dibuix directe (estalvia memòria)</item>
-        <item>Memòria intermèdia per programari (predeterminat)</item>
-        <item>Acceleració per maquinari (experimental)</item>
+        <item>Maquinari (GPU, el més ràpid)</item>
+        <item>Programari (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Gestos i accions de tecles</string>
     <string name="pref_screen_actions_title_summary">Accions per als gestos de lliscament i les tecles físiques</string>

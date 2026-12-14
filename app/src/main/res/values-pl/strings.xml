@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Czas podglądu</string>
     <string name="title_long_press_duration">Czas długiego naciśnięcia</string>
     <string name="title_render_mode">Metoda rysowania</string>
-    <string name="render_mode_unavailable">(nie można zmienić na tym urządzeniu)</string>
     <string-array name="render_mode_entries">
-        <item>Rysowanie bezpośrednie (oszczędza pamięć)</item>
-        <item>Bufor programowy (domyślnie)</item>
-        <item>Akceleracja sprzętowa (eksperymentalna)</item>
+        <item>Sprzętowa (GPU, najszybsza)</item>
+        <item>Programowa (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Gesty i działania klawiszy</string>
     <string name="pref_screen_actions_title_summary">Działania dla gestów przesunięcia i klawiszy sprzętowych</string>

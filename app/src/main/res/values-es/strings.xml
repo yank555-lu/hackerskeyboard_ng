@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Duración de la vista previa</string>
     <string name="title_long_press_duration">Duración de la pulsación larga</string>
     <string name="title_render_mode">Método de dibujo</string>
-    <string name="render_mode_unavailable">(no se puede cambiar en este dispositivo)</string>
     <string-array name="render_mode_entries">
-        <item>Dibujo directo (ahorra memoria)</item>
-        <item>Búfer por software (predeterminado)</item>
-        <item>Aceleración por hardware (experimental)</item>
+        <item>Hardware (GPU, el más rápido)</item>
+        <item>Software (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Gestos y acciones de teclas</string>
     <string name="pref_screen_actions_title_summary">Acciones para gestos de deslizamiento y teclas físicas</string>

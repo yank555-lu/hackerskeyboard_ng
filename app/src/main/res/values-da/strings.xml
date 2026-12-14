@@ -246,11 +246,9 @@
     <string name="title_popup_duration">Forhåndsvisningens varighed</string>
     <string name="title_long_press_duration">Varighed af langt tryk</string>
     <string name="title_render_mode">Tegnemetode</string>
-    <string name="render_mode_unavailable">(kan ikke ændres på denne enhed)</string>
     <string-array name="render_mode_entries">
-        <item>Direkte tegning (sparer hukommelse)</item>
-        <item>Softwarebuffer (standard)</item>
-        <item>Hardwareacceleration (eksperimentelt)</item>
+        <item>Hardware (GPU, hurtigst)</item>
+        <item>Software (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Bevægelser og tasthandlinger</string>
     <string name="pref_screen_actions_title_summary">Handlinger for strygebevægelser og fysiske taster</string>

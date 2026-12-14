@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Durata dell\'anteprima</string>
     <string name="title_long_press_duration">Durata della pressione prolungata</string>
     <string name="title_render_mode">Metodo di disegno</string>
-    <string name="render_mode_unavailable">(non modificabile su questo dispositivo)</string>
     <string-array name="render_mode_entries">
-        <item>Disegno diretto (risparmia memoria)</item>
-        <item>Buffer software (predefinito)</item>
-        <item>Accelerazione hardware (sperimentale)</item>
+        <item>Hardware (GPU, più veloce)</item>
+        <item>Software (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Gesti e azioni dei tasti</string>
     <string name="pref_screen_actions_title_summary">Azioni per i gesti di scorrimento e i tasti fisici</string>

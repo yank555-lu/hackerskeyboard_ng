@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Esikatselun kesto</string>
     <string name="title_long_press_duration">Pitkän painalluksen kesto</string>
     <string name="title_render_mode">Piirtotapa</string>
-    <string name="render_mode_unavailable">(ei muutettavissa tällä laitteella)</string>
     <string-array name="render_mode_entries">
-        <item>Suora piirto (säästää muistia)</item>
-        <item>Ohjelmistopuskuri (oletus)</item>
-        <item>Laitteistokiihdytys (kokeellinen)</item>
+        <item>Laitteisto (GPU, nopein)</item>
+        <item>Ohjelmisto (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Eleet ja näppäintoiminnot</string>
     <string name="pref_screen_actions_title_summary">Pyyhkäisyeleiden ja fyysisten näppäinten toiminnot</string>

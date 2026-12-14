@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Önizleme süresi</string>
     <string name="title_long_press_duration">Uzun basma süresi</string>
     <string name="title_render_mode">Çizim yöntemi</string>
-    <string name="render_mode_unavailable">(bu cihazda değiştirilemez)</string>
     <string-array name="render_mode_entries">
-        <item>Doğrudan çizim (bellek tasarrufu)</item>
-        <item>Yazılım arabelleği (varsayılan)</item>
-        <item>Donanım hızlandırma (deneysel)</item>
+        <item>Donanım (GPU, en hızlı)</item>
+        <item>Yazılım (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Hareketler ve tuş eylemleri</string>
     <string name="pref_screen_actions_title_summary">Kaydırma hareketleri ve donanım tuşları için eylemler</string>

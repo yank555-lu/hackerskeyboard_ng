@@ -425,11 +425,9 @@
     <string name="title_long_press_duration">Долгое нажатие</string>
 
     <string name="title_render_mode">Метод отрисовки</string>
-    <string name="render_mode_unavailable">(не меняется на этом устройстве)</string>
     <string-array name="render_mode_entries">
-        <item>Direct draw (экономит память)</item>
-        <item>Программная буферизация (по умолчанию)</item>
-        <item>Аппаратное ускорение (экспериментально)</item>
+        <item>Аппаратная (GPU, быстрее всего)</item>
+        <item>Программная (CPU)</item>
     </string-array>
 
     <string name="pref_screen_actions_title">Жесты и кнопки</string>

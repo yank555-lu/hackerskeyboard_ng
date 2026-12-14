@@ -409,6 +409,11 @@ public class LatinIME extends InputMethodService implements
         mVolUpAction = prefs.getString(PREF_VOL_UP, res.getString(R.string.default_vol_up));
         mVolDownAction = prefs.getString(PREF_VOL_DOWN, res.getString(R.string.default_vol_down));
         GlobalKeyboardSettings.ensureEinkDefault(prefs);
+        // "Drawing method" used to have a third choice (2 = hardware layer); it is now
+        // simply "Hardware" (0).
+        if ("2".equals(prefs.getString(PREF_RENDER_MODE, null))) {
+            prefs.edit().putString(PREF_RENDER_MODE, "0").apply();
+        }
         sKeyboardSettings.initPrefs(prefs, res);
 
         mVoiceRecognitionTrigger = new VoiceRecognitionTrigger(this);

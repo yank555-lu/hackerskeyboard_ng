@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Διάρκεια προεπισκόπησης</string>
     <string name="title_long_press_duration">Διάρκεια παρατεταμένου πατήματος</string>
     <string name="title_render_mode">Μέθοδος σχεδίασης</string>
-    <string name="render_mode_unavailable">(δεν αλλάζει σε αυτή τη συσκευή)</string>
     <string-array name="render_mode_entries">
-        <item>Άμεση σχεδίαση (εξοικονόμηση μνήμης)</item>
-        <item>Buffer λογισμικού (προεπιλογή)</item>
-        <item>Επιτάχυνση υλικού (πειραματικό)</item>
+        <item>Υλικό (GPU, ταχύτερο)</item>
+        <item>Λογισμικό (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Χειρονομίες και ενέργειες πλήκτρων</string>
     <string name="pref_screen_actions_title_summary">Ενέργειες για χειρονομίες σάρωσης και φυσικά πλήκτρα</string>

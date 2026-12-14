@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Trajanje pregleda</string>
     <string name="title_long_press_duration">Trajanje dugog pritiska</string>
     <string name="title_render_mode">Način iscrtavanja</string>
-    <string name="render_mode_unavailable">(nije moguće promijeniti na ovom uređaju)</string>
     <string-array name="render_mode_entries">
-        <item>Izravno iscrtavanje (štedi memoriju)</item>
-        <item>Softverski međuspremnik (zadano)</item>
-        <item>Hardversko ubrzanje (eksperimentalno)</item>
+        <item>Hardver (GPU, najbrže)</item>
+        <item>Softver (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Geste i radnje tipki</string>
     <string name="pref_screen_actions_title_summary">Radnje za geste povlačenja i fizičke tipke</string>

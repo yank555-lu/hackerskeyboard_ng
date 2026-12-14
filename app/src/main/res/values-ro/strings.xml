@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Durata previzualizării</string>
     <string name="title_long_press_duration">Durata apăsării lungi</string>
     <string name="title_render_mode">Metoda de desenare</string>
-    <string name="render_mode_unavailable">(nu poate fi schimbat pe acest dispozitiv)</string>
     <string-array name="render_mode_entries">
-        <item>Desenare directă (economisește memorie)</item>
-        <item>Buffer software (implicit)</item>
-        <item>Accelerare hardware (experimental)</item>
+        <item>Hardware (GPU, cel mai rapid)</item>
+        <item>Software (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Gesturi și acțiuni ale tastelor</string>
     <string name="pref_screen_actions_title_summary">Acțiuni pentru gesturi de glisare și taste fizice</string>

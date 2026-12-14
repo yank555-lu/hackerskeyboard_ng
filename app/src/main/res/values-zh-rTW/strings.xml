@@ -244,11 +244,9 @@
     <string name="title_popup_duration">預覽時間長度</string>
     <string name="title_long_press_duration">長按時間長度</string>
     <string name="title_render_mode">繪製方式</string>
-    <string name="render_mode_unavailable">（此裝置無法變更）</string>
     <string-array name="render_mode_entries">
-        <item>直接繪製（節省記憶體）</item>
-        <item>軟體緩衝（預設）</item>
-        <item>硬體加速（實驗性）</item>
+        <item>硬體 (GPU，最快)</item>
+        <item>軟體 (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">手勢和按鍵動作</string>
     <string name="pref_screen_actions_title_summary">滑動手勢和實體按鍵的動作</string>

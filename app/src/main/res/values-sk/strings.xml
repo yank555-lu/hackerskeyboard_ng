@@ -244,11 +244,9 @@
     <string name="title_popup_duration">Dĺžka náhľadu</string>
     <string name="title_long_press_duration">Dĺžka dlhého stlačenia</string>
     <string name="title_render_mode">Spôsob vykresľovania</string>
-    <string name="render_mode_unavailable">(na tomto zariadení sa nedá zmeniť)</string>
     <string-array name="render_mode_entries">
-        <item>Priame kreslenie (šetrí pamäť)</item>
-        <item>Softvérová vyrovnávacia pamäť (predvolené)</item>
-        <item>Hardvérová akcelerácia (experimentálne)</item>
+        <item>Hardvér (GPU, najrýchlejšie)</item>
+        <item>Softvér (CPU)</item>
     </string-array>
     <string name="pref_screen_actions_title">Gestá a akcie klávesov</string>
     <string name="pref_screen_actions_title_summary">Akcie pre gestá potiahnutia a hardvérové klávesy</string>
