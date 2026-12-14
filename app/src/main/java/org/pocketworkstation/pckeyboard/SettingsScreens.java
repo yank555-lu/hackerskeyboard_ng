@@ -447,6 +447,15 @@ public final class SettingsScreens {
         @Override
         public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
             super.onCreatePreferences(savedInstanceState, rootKey);
+            // "Quick fixes" needs Android's AutoText list, which most current devices
+            // don't have. Hide it here, before the page is drawn, so it doesn't
+            // show up for a moment and then vanish.
+            Preference quickFixes = findPreference("quick_fixes");
+            if (quickFixes != null
+                    && AutoText.getSize(new android.view.View(requireContext())) < 1) {
+                PreferenceGroup prediction = findPreference("prediction_settings");
+                if (prediction != null) prediction.removePreference(quickFixes);
+            }
             Preference contacts = findPreference(LatinIME.PREF_CONTACTS_SUGGESTIONS);
             if (contacts != null) {
                 contacts.setOnPreferenceChangeListener((pref, newValue) -> {
@@ -467,12 +476,6 @@ public final class SettingsScreens {
         @Override
         public void onResume() {
             super.onResume();
-            // "Quick fixes" needs Android's AutoText, which some devices don't have.
-            Preference quickFixes = findPreference("quick_fixes");
-            if (quickFixes != null && AutoText.getSize(getListView()) < 1) {
-                PreferenceGroup prediction = findPreference("prediction_settings");
-                if (prediction != null) prediction.removePreference(quickFixes);
-            }
             // The contacts permission can be taken back in Android's settings.
             androidx.preference.TwoStatePreference contacts =
                     findPreference(LatinIME.PREF_CONTACTS_SUGGESTIONS);
