@@ -369,7 +369,7 @@
         </blockquote>
 
         <h2>À propos de Hacker's Keyboard NG</h2>
-        <p>Ceci est une version personnelle et modernisée de <i>Hacker's Keyboard</i> de Klaus Weidner, maintenue par Jean-Pierre Rasquin (Yank555.lu). L'original n'est plus mis à jour depuis 2019 ; NG fait fonctionner le clavier sur les versions actuelles d'Android et ajoute de nouvelles fonctions : un panneau d'emoji avec recherche, un mode e-ink, le thème Plain Black, la sauvegarde et la restauration des paramètres, et des traductions en luxembourgeois, français, allemand et italien.</p>
+        <p>Ceci est une version personnelle et modernisée de <i>Hacker's Keyboard</i> de Klaus Weidner, maintenue par Jean-Pierre Rasquin (Yank555.lu). L'original n'est plus mis à jour depuis 2019 ; NG fait fonctionner le clavier sur les versions actuelles d'Android et ajoute de nouvelles fonctions : un panneau d'emoji avec recherche, un mode e-ink, le thème « Noir simple », la sauvegarde et la restauration des paramètres, et des traductions en luxembourgeois, français, allemand et italien.</p>
 
         <h2>Plus d'informations</h2>
         <p>Consultez la <a href='https://github.com/klausw/hackerskeyboard'>page du projet</a> pour plus d'informations, dont le guide d'utilisation, le suivi des problèmes et le groupe de discussion.</p>
@@ -377,4 +377,13 @@
     </Data></string>
     <string name="text_test">Tester</string>
     <string name="notification_action_settings">Paramètres</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich (étiquettes claires)</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich (étiquettes sombres)</string>
+    <string name="layout_material_light">Material clair</string>
+    <string name="layout_material_dark">Material sombre</string>
+    <string name="layout_material_black">Material noir</string>
+    <string name="layout_plain_black">Noir simple</string>
+    <string name="layout_stone_bold">Pierre (gras)</string>
+    <string name="layout_trans_neon">Transparent (expérimental)</string>
 </resources>

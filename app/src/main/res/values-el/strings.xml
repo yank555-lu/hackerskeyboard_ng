@@ -317,7 +317,7 @@
         </blockquote>
 
         <h2>Σχετικά με το Hacker's Keyboard NG</h2>
-        <p>Αυτή είναι μια προσωπική, εκσυγχρονισμένη έκδοση του <i>Hacker's Keyboard</i> του Klaus Weidner, που συντηρεί ο Jean-Pierre Rasquin (Yank555.lu). Το πρωτότυπο δεν ενημερώνεται από το 2019· το NG κρατά το πληκτρολόγιο λειτουργικό στις τρέχουσες εκδόσεις Android και προσθέτει νέες λειτουργίες: πίνακα emoji με αναζήτηση, λειτουργία e-ink, το θέμα Plain Black, αντίγραφο ασφαλείας και επαναφορά ρυθμίσεων, καθώς και μεταφράσεις.</p>
+        <p>Αυτή είναι μια προσωπική, εκσυγχρονισμένη έκδοση του <i>Hacker's Keyboard</i> του Klaus Weidner, που συντηρεί ο Jean-Pierre Rasquin (Yank555.lu). Το πρωτότυπο δεν ενημερώνεται από το 2019· το NG κρατά το πληκτρολόγιο λειτουργικό στις τρέχουσες εκδόσεις Android και προσθέτει νέες λειτουργίες: πίνακα emoji με αναζήτηση, λειτουργία e-ink, το θέμα «Απλό μαύρο», αντίγραφο ασφαλείας και επαναφορά ρυθμίσεων, καθώς και μεταφράσεις.</p>
 
         <h2>Περισσότερες πληροφορίες</h2>
         <p>Δείτε τη <a href='https://github.com/klausw/hackerskeyboard'>σελίδα του έργου</a> για περισσότερες πληροφορίες, όπως οδηγό, παρακολούθηση σφαλμάτων και ομάδα συζήτησης.</p>
@@ -375,4 +375,13 @@
     <string name="backup_restore_failed">Η επαναφορά απέτυχε</string>
     <string name="backup_none_found">Κανένα αντίγραφο σε αυτόν τον φάκελο</string>
     <string name="backup_no_picker">Δεν υπάρχει επιλογέας φακέλων σε αυτή τη συσκευή</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich (ανοιχτές ετικέτες)</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich (σκούρες ετικέτες)</string>
+    <string name="layout_material_light">Material ανοιχτό</string>
+    <string name="layout_material_dark">Material σκούρο</string>
+    <string name="layout_material_black">Material μαύρο</string>
+    <string name="layout_plain_black">Απλό μαύρο</string>
+    <string name="layout_stone_bold">Πέτρα (έντονα)</string>
+    <string name="layout_trans_neon">Διαφανές (πειραματικό)</string>
 </resources>

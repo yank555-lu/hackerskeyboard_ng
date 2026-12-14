@@ -341,7 +341,7 @@
         </blockquote>
 
         <h2>Iwwer Hacker's Keyboard NG</h2>
-        <p>Dëst ass eng perséinlech, moderniséiert Versioun vum <i>Hacker's Keyboard</i> vum Klaus Weidner, déi vum Jean-Pierre Rasquin (Yank555.lu) ënnerhalen gëtt. D'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: e Feld fir Emoji mat Sich, en E-Ink-Modus, den Design Plain Black, Sécheren an Zrécksetzen vun den Astellungen, an Iwwersetzungen op Lëtzebuergesch, Franséisch, Däitsch an Italieenesch.</p>
+        <p>Dëst ass eng perséinlech, moderniséiert Versioun vum <i>Hacker's Keyboard</i> vum Klaus Weidner, déi vum Jean-Pierre Rasquin (Yank555.lu) ënnerhalen gëtt. D'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: e Feld fir Emoji mat Sich, en E-Ink-Modus, den Design „Slicht schwaarz“, Sécheren an Zrécksetzen vun den Astellungen, an Iwwersetzungen op Lëtzebuergesch, Franséisch, Däitsch an Italieenesch.</p>
 
         <h2>Méi Informatiounen</h2>
         <p>Méi Informatiounen, mat der Uleedung, dem Issue-Tracker an der Diskussiounsgrupp, stinn op der <a href='https://github.com/klausw/hackerskeyboard'>Projektsäit</a>.</p>
@@ -349,4 +349,13 @@
     </Data></string>
     <string name="text_test">Testen</string>
     <string name="notification_action_settings">Astellungen</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich (hell Beschrëftung)</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich (donkel Beschrëftung)</string>
+    <string name="layout_material_light">Material hell</string>
+    <string name="layout_material_dark">Material donkel</string>
+    <string name="layout_material_black">Material schwaarz</string>
+    <string name="layout_plain_black">Slicht schwaarz</string>
+    <string name="layout_stone_bold">Steen (fett)</string>
+    <string name="layout_trans_neon">Transparent (experimentell)</string>
 </resources>

@@ -317,7 +317,7 @@
         </blockquote>
 
         <h2>Informazioni su Hacker's Keyboard NG</h2>
-        <p>Questa è una versione personale e modernizzata di <i>Hacker's Keyboard</i> di Klaus Weidner, curata da Jean-Pierre Rasquin (Yank555.lu). L'originale non viene più aggiornato dal 2019; NG mantiene la tastiera funzionante sulle versioni attuali di Android e aggiunge nuove funzioni: un pannello emoji con ricerca, una modalità e-ink, il tema Plain Black, il backup e il ripristino delle impostazioni e le traduzioni in lussemburghese, francese, tedesco e italiano.</p>
+        <p>Questa è una versione personale e modernizzata di <i>Hacker's Keyboard</i> di Klaus Weidner, curata da Jean-Pierre Rasquin (Yank555.lu). L'originale non viene più aggiornato dal 2019; NG mantiene la tastiera funzionante sulle versioni attuali di Android e aggiunge nuove funzioni: un pannello emoji con ricerca, una modalità e-ink, il tema «Nero semplice», il backup e il ripristino delle impostazioni e le traduzioni in lussemburghese, francese, tedesco e italiano.</p>
 
         <h2>Altre informazioni</h2>
         <p>Consulta la <a href='https://github.com/klausw/hackerskeyboard'>pagina del progetto</a> per altre informazioni, tra cui la guida, il tracker dei problemi e il gruppo di discussione.</p>
@@ -375,4 +375,13 @@
     <string name="backup_restore_failed">Ripristino non riuscito</string>
     <string name="backup_none_found">Nessun backup in questa cartella</string>
     <string name="backup_no_picker">Nessun selettore di cartelle disponibile su questo dispositivo</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich (etichette chiare)</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich (etichette scure)</string>
+    <string name="layout_material_light">Material chiaro</string>
+    <string name="layout_material_dark">Material scuro</string>
+    <string name="layout_material_black">Material nero</string>
+    <string name="layout_plain_black">Nero semplice</string>
+    <string name="layout_stone_bold">Pietra (grassetto)</string>
+    <string name="layout_trans_neon">Trasparente (sperimentale)</string>
 </resources>

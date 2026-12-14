@@ -317,7 +317,7 @@
         </blockquote>
 
         <h2>O Hacker's Keyboard NG</h2>
-        <p>Toto je osobná, modernizovaná verzia <i>Hacker's Keyboard</i> od Klausa Weidnera, ktorú udržiava Jean-Pierre Rasquin (Yank555.lu). Originál sa od roku 2019 neaktualizuje; NG udržiava klávesnicu funkčnú na súčasných verziách Androidu a pridáva nové funkcie: panel emoji s vyhľadávaním, režim e-ink, motív Plain Black, zálohu a obnovenie nastavení a preklady.</p>
+        <p>Toto je osobná, modernizovaná verzia <i>Hacker's Keyboard</i> od Klausa Weidnera, ktorú udržiava Jean-Pierre Rasquin (Yank555.lu). Originál sa od roku 2019 neaktualizuje; NG udržiava klávesnicu funkčnú na súčasných verziách Androidu a pridáva nové funkcie: panel emoji s vyhľadávaním, režim e-ink, motív „Jednoduchý čierny“, zálohu a obnovenie nastavení a preklady.</p>
 
         <h2>Ďalšie informácie</h2>
         <p>Ďalšie informácie vrátane návodu, sledovania chýb a diskusnej skupiny nájdete na <a href='https://github.com/klausw/hackerskeyboard'>stránke projektu</a>.</p>
@@ -375,4 +375,13 @@
     <string name="backup_restore_failed">Obnovenie zlyhalo</string>
     <string name="backup_none_found">V tomto priečinku nie sú žiadne zálohy</string>
     <string name="backup_no_picker">Na tomto zariadení nie je výber priečinkov</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich (svetlé popisy)</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich (tmavé popisy)</string>
+    <string name="layout_material_light">Material svetlý</string>
+    <string name="layout_material_dark">Material tmavý</string>
+    <string name="layout_material_black">Material čierny</string>
+    <string name="layout_plain_black">Jednoduchý čierny</string>
+    <string name="layout_stone_bold">Kameň (tučné)</string>
+    <string name="layout_trans_neon">Priehľadný (experimentálny)</string>
 </resources>

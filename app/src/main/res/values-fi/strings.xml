@@ -317,7 +317,7 @@
         </blockquote>
 
         <h2>Tietoja Hacker's Keyboard NG:stä</h2>
-        <p>Tämä on Klaus Weidnerin <i>Hacker's Keyboardin</i> henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre Rasquin (Yank555.lu). Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: emojipaneelin hakuineen, e-ink-tilan, Plain Black -teeman, asetusten varmuuskopioinnin ja palautuksen sekä käännöksiä.</p>
+        <p>Tämä on Klaus Weidnerin <i>Hacker's Keyboardin</i> henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre Rasquin (Yank555.lu). Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: emojipaneelin hakuineen, e-ink-tilan, ”Pelkkä musta” -teeman, asetusten varmuuskopioinnin ja palautuksen sekä käännöksiä.</p>
 
         <h2>Lisätietoja</h2>
         <p>Lisätietoja, kuten käyttöopas, vikaseuranta ja keskusteluryhmä, löytyy <a href='https://github.com/klausw/hackerskeyboard'>projektin sivulta</a>.</p>
@@ -375,4 +375,13 @@
     <string name="backup_restore_failed">Palautus epäonnistui</string>
     <string name="backup_none_found">Kansiossa ei ole varmuuskopioita</string>
     <string name="backup_no_picker">Laitteessa ei ole kansionvalitsinta</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich (vaaleat merkinnät)</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich (tummat merkinnät)</string>
+    <string name="layout_material_light">Material vaalea</string>
+    <string name="layout_material_dark">Material tumma</string>
+    <string name="layout_material_black">Material musta</string>
+    <string name="layout_plain_black">Pelkkä musta</string>
+    <string name="layout_stone_bold">Kivi (lihavoitu)</string>
+    <string name="layout_trans_neon">Läpinäkyvä (kokeellinen)</string>
 </resources>

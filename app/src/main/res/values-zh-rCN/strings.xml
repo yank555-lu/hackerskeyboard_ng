@@ -317,7 +317,7 @@
         </blockquote>
 
         <h2>关于 Hacker's Keyboard NG</h2>
-        <p>这是 Klaus Weidner 的 <i>Hacker's Keyboard</i> 的个人现代化版本，由 Jean-Pierre Rasquin (Yank555.lu) 维护。原版自 2019 年起已不再更新；NG 让键盘在当前 Android 版本上继续运行，并加入了新功能：带搜索的表情符号面板、墨水屏模式、Plain Black 主题、设置备份与恢复，以及多语言翻译。</p>
+        <p>这是 Klaus Weidner 的 <i>Hacker's Keyboard</i> 的个人现代化版本，由 Jean-Pierre Rasquin (Yank555.lu) 维护。原版自 2019 年起已不再更新；NG 让键盘在当前 Android 版本上继续运行，并加入了新功能：带搜索的表情符号面板、墨水屏模式、“纯黑” 主题、设置备份与恢复，以及多语言翻译。</p>
 
         <h2>更多信息</h2>
         <p>如需更多信息，包括用户指南、问题跟踪和讨论组，请访问<a href='https://github.com/klausw/hackerskeyboard'>项目主页</a>。</p>
@@ -375,4 +375,13 @@
     <string name="backup_restore_failed">恢复失败</string>
     <string name="backup_none_found">此文件夹中没有备份</string>
     <string name="backup_no_picker">此设备上没有文件夹选择器</string>
+    <!-- Theme names -->
+    <string name="layout_ics">Ice Cream Sandwich（浅色标签）</string>
+    <string name="layout_ics_darker">Ice Cream Sandwich（深色标签）</string>
+    <string name="layout_material_light">Material 浅色</string>
+    <string name="layout_material_dark">Material 深色</string>
+    <string name="layout_material_black">Material 黑色</string>
+    <string name="layout_plain_black">纯黑</string>
+    <string name="layout_stone_bold">石头（粗体）</string>
+    <string name="layout_trans_neon">透明（实验性）</string>
 </resources>
