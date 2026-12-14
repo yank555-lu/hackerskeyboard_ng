@@ -331,7 +331,6 @@
         <item>Mit der Taste selbst: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">Spracheingabe ist in dieser Version nicht verfügbar.</string>
-    <string name="recorrect_warning">Hinweis: Die Nachkorrektur funktioniert vor Gingerbread nicht richtig, da das System sie nicht unterstützt.</string>
     <string name="no_market_warning">Play Store kann nicht geöffnet werden.</string>
     <string name="main_setup_configure_imes">Tastatur aktivieren</string>
     <string name="main_setup_set_ime">Eingabemethode wählen</string>
@@ -348,7 +347,7 @@
     <string name="layout_trans_neon">Transparent (experimentell)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Über Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dies ist eine persönliche, modernisierte Version von Hacker\'s Keyboard von Klaus Weidner, gepflegt von Jean-Pierre Rasquin (yank555.lu@gmail.com). Das Original wird seit 2019 nicht mehr weiterentwickelt; NG hält die Tastatur auf aktuellen Android-Versionen lauffähig und bringt neue Funktionen: komplett überarbeitete Einstellungen, ein Emoji-Feld mit Suche, einen E-Ink-Modus mit schneller Bildwiederholung auf Onyx Boox, das Design „Schlicht Schwarz“, Sichern und Wiederherstellen der Einstellungen sowie Übersetzungen in 28 Sprachen.</string>
+    <string name="about_ng_text">Dies ist eine persönliche, modernisierte Version von Hacker\'s Keyboard von Klaus Weidner, gepflegt von Jean-Pierre Rasquin (yank555.lu@gmail.com). Das Original wird seit 2019 nicht mehr weiterentwickelt; NG hält die Tastatur auf aktuellen Android-Versionen lauffähig und bringt neue Funktionen: komplett überarbeitete Einstellungen, schnelleres hardwarebeschleunigtes Zeichnen, Namensvorschläge aus den Kontakten, ein Emoji-Feld mit Suche, einen E-Ink-Modus mit schneller Bildwiederholung auf Onyx Boox, das Design „Schlicht Schwarz“, Sichern und Wiederherstellen der Einstellungen sowie Übersetzungen in 28 Sprachen.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Einrichtung</string>
     <string name="setup_status_ready">Eingeschaltet und in Gebrauch</string>
@@ -386,4 +385,6 @@
     </string-array>
     <string name="title_onyx_clean">Geisterbilder beim Öffnen der Tastatur löschen</string>
     <string name="summary_onyx_clean">Ein kurzes schwarzes Aufblitzen, wenn die Tastatur erscheint</string>
+    <string name="contacts_suggestions">Namen aus Kontakten vorschlagen</string>
+    <string name="contacts_suggestions_summary">Schlägt auch die Namen Ihrer Kontakte vor (fragt nach Zugriff auf die Kontakte)</string>
 </resources>

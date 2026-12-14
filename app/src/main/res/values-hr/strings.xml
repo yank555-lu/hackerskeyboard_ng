@@ -279,7 +279,6 @@
         <item>Sa samom tipkom: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">Glasovni unos nije dostupan u ovoj verziji.</string>
-    <string name="recorrect_warning">Napomena: ponovno ispravljanje ne radi dobro prije Gingerbreada jer ga sustav ne podržava.</string>
     <string name="no_market_warning">Nije moguće otvoriti Trgovinu Play.</string>
     <string name="main_setup_configure_imes">Uključi tipkovnicu</string>
     <string name="main_setup_set_ime">Odaberi način unosa</string>
@@ -346,7 +345,7 @@
     <string name="layout_trans_neon">Prozirna (eksperimentalno)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O aplikaciji Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Ovo je osobna, modernizirana verzija aplikacije Hacker\'s Keyboard Klausa Weidnera koju održava Jean-Pierre Rasquin (yank555.lu@gmail.com). Izvornik se ne ažurira od 2019.; NG održava tipkovnicu funkcionalnom na trenutnim verzijama Androida i dodaje nove značajke: potpuno preuređene postavke, ploču s emojijima s pretraživanjem, e-ink način s brzim osvježavanjem na Onyx Booxu, temu „Obična crna“, sigurnosnu kopiju i vraćanje postavki te prijevode.</string>
+    <string name="about_ng_text">Ovo je osobna, modernizirana verzija aplikacije Hacker\'s Keyboard Klausa Weidnera koju održava Jean-Pierre Rasquin (yank555.lu@gmail.com). Izvornik se ne ažurira od 2019.; NG održava tipkovnicu funkcionalnom na trenutnim verzijama Androida i dodaje nove značajke: potpuno preuređene postavke, brže hardverski ubrzano iscrtavanje, prijedloge imena iz kontakata, ploču s emojijima s pretraživanjem, e-ink način s brzim osvježavanjem na Onyx Booxu, temu „Obična crna“, sigurnosnu kopiju i vraćanje postavki te prijevode.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Postavljanje</string>
     <string name="setup_status_ready">Uključena i u upotrebi</string>
@@ -384,4 +383,6 @@
     </string-array>
     <string name="title_onyx_clean">Ukloni zaostale slike pri otvaranju tipkovnice</string>
     <string name="summary_onyx_clean">Kratki crni bljesak svaki put kad se pojavi tipkovnica</string>
+    <string name="contacts_suggestions">Predlaži imena iz kontakata</string>
+    <string name="contacts_suggestions_summary">Predlaže i imena vaših kontakata (traži pristup kontaktima)</string>
 </resources>

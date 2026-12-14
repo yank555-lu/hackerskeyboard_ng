@@ -279,7 +279,6 @@
         <item>Met de toets zelf: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">Spraakinvoer is niet beschikbaar in deze versie.</string>
-    <string name="recorrect_warning">Let op: hercorrectie werkt vóór Gingerbread niet goed, omdat het systeem het niet ondersteunt.</string>
     <string name="no_market_warning">Kan de Play Store niet openen.</string>
     <string name="main_setup_configure_imes">Toetsenbord inschakelen</string>
     <string name="main_setup_set_ime">Invoermethode kiezen</string>
@@ -346,7 +345,7 @@
     <string name="layout_trans_neon">Transparant (experimenteel)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Over Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dit is een persoonlijke, gemoderniseerde versie van Hacker\'s Keyboard van Klaus Weidner, onderhouden door Jean-Pierre Rasquin (yank555.lu@gmail.com). Het origineel wordt sinds 2019 niet meer bijgewerkt; NG houdt het toetsenbord werkend op huidige Android-versies en voegt nieuwe functies toe: volledig vernieuwde instellingen, een emojipaneel met zoeken, een e-ink-modus met snelle verversing op Onyx Boox, het thema ‘Eenvoudig zwart’, back-up en herstel van de instellingen, en vertalingen.</string>
+    <string name="about_ng_text">Dit is een persoonlijke, gemoderniseerde versie van Hacker\'s Keyboard van Klaus Weidner, onderhouden door Jean-Pierre Rasquin (yank555.lu@gmail.com). Het origineel wordt sinds 2019 niet meer bijgewerkt; NG houdt het toetsenbord werkend op huidige Android-versies en voegt nieuwe functies toe: volledig vernieuwde instellingen, sneller hardwareversneld tekenen, naamsuggesties uit contacten, een emojipaneel met zoeken, een e-ink-modus met snelle verversing op Onyx Boox, het thema ‘Eenvoudig zwart’, back-up en herstel van de instellingen, en vertalingen.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Instellen</string>
     <string name="setup_status_ready">Ingeschakeld en in gebruik</string>
@@ -384,4 +383,6 @@
     </string-array>
     <string name="title_onyx_clean">Spookbeelden wissen bij openen van het toetsenbord</string>
     <string name="summary_onyx_clean">Een korte zwarte flits telkens als het toetsenbord verschijnt</string>
+    <string name="contacts_suggestions">Namen uit contacten voorstellen</string>
+    <string name="contacts_suggestions_summary">Stelt ook de namen van je contacten voor (vraagt toegang tot contacten)</string>
 </resources>

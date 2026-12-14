@@ -74,6 +74,21 @@ public final class GlobalKeyboardSettings {
     // Read by LatinIME: skin tone for all emoji, 0 = default yellow, 1-5 = light to dark.
     public int emojiSkinTone = 0;
     
+    // Read by LatinIME (each one used to be read in three places there)
+    public boolean connectbotTabHack = true;
+    public boolean fullscreenOverride = false;
+    public boolean forceKeyboardOn = false;
+    public int heightPortrait = 40;   // percent of the screen height, 15-75
+    public int heightLandscape = 40;
+    public String swipeUpAction = "";
+    public String swipeDownAction = "";
+    public String swipeLeftAction = "";
+    public String swipeRightAction = "";
+    public String volUpAction = "";
+    public String volDownAction = "";
+    public int vibrateLen = 0;
+    public int popupDuration = 0;
+
     /* Updated by LatinIME */
     //
     // Read by KeyboardSwitcher
@@ -83,11 +98,11 @@ public final class GlobalKeyboardSettings {
     // Read by LatinKeyboardView and KeyboardSwitcher
     public float keyboardHeightPercent = 40.0f; // percent of screen height
     //
-    // Read by LatinKeyboardBaseView
+    // Read by LatinKeyboardBaseView (settings, see initPrefs)
     public int hintMode = 0;
     public int renderMode = 0;
     //
-    // Read by PointerTracker
+    // Read by PointerTracker (setting, see initPrefs)
     public int longpressTimeout = 400;
     //
     // Read by LatinIMESettings
@@ -274,6 +289,88 @@ public final class GlobalKeyboardSettings {
             public int getFlags() { return FLAG_PREF_NONE; }
         });
 
+        // Settings LatinIME used to read itself.
+        addBooleanPref(LatinIME.PREF_CONNECTBOT_TAB_HACK, new BooleanPref() {
+            public void set(boolean val) { connectbotTabHack = val; }
+            public boolean getDefault() { return res.getBoolean(R.bool.default_connectbot_tab_hack); }
+            public int getFlags() { return FLAG_PREF_NONE; }
+        });
+        addBooleanPref(LatinIME.PREF_FULLSCREEN_OVERRIDE, new BooleanPref() {
+            public void set(boolean val) { fullscreenOverride = val; }
+            public boolean getDefault() { return res.getBoolean(R.bool.default_fullscreen_override); }
+            public int getFlags() { return FLAG_PREF_NEED_RELOAD; }
+        });
+        addBooleanPref(LatinIME.PREF_FORCE_KEYBOARD_ON, new BooleanPref() {
+            public void set(boolean val) { forceKeyboardOn = val; }
+            public boolean getDefault() { return res.getBoolean(R.bool.default_force_keyboard_on); }
+            public int getFlags() { return FLAG_PREF_NEED_RELOAD; }
+        });
+        addStringPref(LatinIME.PREF_HEIGHT_PORTRAIT, new StringPref() {
+            public void set(String val) { heightPortrait = heightPercent(val, getDefault()); }
+            public String getDefault() { return res.getString(R.string.default_height_portrait); }
+            public int getFlags() { return FLAG_PREF_NEED_RELOAD; }
+        });
+        addStringPref(LatinIME.PREF_HEIGHT_LANDSCAPE, new StringPref() {
+            public void set(String val) { heightLandscape = heightPercent(val, getDefault()); }
+            public String getDefault() { return res.getString(R.string.default_height_landscape); }
+            public int getFlags() { return FLAG_PREF_NEED_RELOAD; }
+        });
+        addStringPref(LatinIME.PREF_HINT_MODE, new StringPref() {
+            public void set(String val) { hintMode = LatinIME.getIntFromString(val, 0); }
+            public String getDefault() { return res.getString(R.string.default_hint_mode); }
+            public int getFlags() { return FLAG_PREF_NEED_RELOAD; }
+        });
+        addStringPref(LatinIME.PREF_LONGPRESS_TIMEOUT, new StringPref() {
+            public void set(String val) { longpressTimeout = intOr(val, getDefault()); }
+            public String getDefault() { return res.getString(R.string.default_long_press_duration); }
+            public int getFlags() { return FLAG_PREF_NONE; }
+        });
+        addStringPref(LatinIME.PREF_RENDER_MODE, new StringPref() {
+            public void set(String val) { renderMode = intOr(val, getDefault()); }
+            public String getDefault() { return res.getString(R.string.default_render_mode); }
+            public int getFlags() { return FLAG_PREF_NEED_RELOAD; }
+        });
+        addStringPref(LatinIME.PREF_SWIPE_UP, new StringPref() {
+            public void set(String val) { swipeUpAction = val; }
+            public String getDefault() { return res.getString(R.string.default_swipe_up); }
+            public int getFlags() { return FLAG_PREF_NONE; }
+        });
+        addStringPref(LatinIME.PREF_SWIPE_DOWN, new StringPref() {
+            public void set(String val) { swipeDownAction = val; }
+            public String getDefault() { return res.getString(R.string.default_swipe_down); }
+            public int getFlags() { return FLAG_PREF_NONE; }
+        });
+        addStringPref(LatinIME.PREF_SWIPE_LEFT, new StringPref() {
+            public void set(String val) { swipeLeftAction = val; }
+            public String getDefault() { return res.getString(R.string.default_swipe_left); }
+            public int getFlags() { return FLAG_PREF_NONE; }
+        });
+        addStringPref(LatinIME.PREF_SWIPE_RIGHT, new StringPref() {
+            public void set(String val) { swipeRightAction = val; }
+            public String getDefault() { return res.getString(R.string.default_swipe_right); }
+            public int getFlags() { return FLAG_PREF_NONE; }
+        });
+        addStringPref(LatinIME.PREF_VOL_UP, new StringPref() {
+            public void set(String val) { volUpAction = val; }
+            public String getDefault() { return res.getString(R.string.default_vol_up); }
+            public int getFlags() { return FLAG_PREF_NONE; }
+        });
+        addStringPref(LatinIME.PREF_VOL_DOWN, new StringPref() {
+            public void set(String val) { volDownAction = val; }
+            public String getDefault() { return res.getString(R.string.default_vol_down); }
+            public int getFlags() { return FLAG_PREF_NONE; }
+        });
+        addStringPref(LatinIME.PREF_VIBRATE_LEN, new StringPref() {
+            public void set(String val) { vibrateLen = intOr(val, getDefault()); }
+            public String getDefault() { return res.getString(R.string.vibrate_duration_ms); }
+            public int getFlags() { return FLAG_PREF_NONE; }
+        });
+        addStringPref(LatinIME.PREF_POPUP_DURATION, new StringPref() {
+            public void set(String val) { popupDuration = intOr(val, getDefault()); }
+            public String getDefault() { return res.getString(R.string.popup_duration_ms); }
+            public int getFlags() { return FLAG_PREF_NONE; }
+        });
+
         // Set initial values
         for (String key : mBoolPrefs.keySet()) {
             BooleanPref pref = mBoolPrefs.get(key);
@@ -313,6 +410,16 @@ public final class GlobalKeyboardSettings {
     
     public int unhandledFlags() {
         return mCurrentFlags;
+    }
+
+    /** A whole number from a setting such as "400" or "35.0"; the default if it has none. */
+    private static int intOr(String val, String def) {
+        return LatinIME.getIntFromString(val, LatinIME.getIntFromString(def, 0));
+    }
+
+    /** A keyboard height setting in percent, kept between 15 and 75. */
+    private static int heightPercent(String val, String def) {
+        return Math.max(15, Math.min(75, intOr(val, def)));
     }
 
     private void addBooleanPref(String key, BooleanPref setter) {

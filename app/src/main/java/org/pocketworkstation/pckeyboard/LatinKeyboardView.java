@@ -151,10 +151,8 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
 
         final Resources res = getResources();
 
-        // If true, popups are forced to remain inside the keyboard area. If false,
-        // they can extend above it. Enable clipping just for Android P since drawing
-        // outside the keyboard area doesn't work on that version.
-        boolean clippingEnabled = (Build.VERSION.SDK_INT >= 28 /* Build.VERSION_CODES.P */);
+        // Popups stay inside the keyboard area (drawing outside it doesn't work since Android 9).
+        final boolean clippingEnabled = true;
 
         if (previewLayout != 0) {
             mPreviewPopup = new PopupWindow(context);
@@ -639,16 +637,7 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
 
     @Override
     public void draw(Canvas c) {
-        LatinIMEUtil.GCUtils.getInstance().reset();
-        boolean tryGC = true;
-        for (int i = 0; i < LatinIMEUtil.GCUtils.GC_TRY_LOOP_MAX && tryGC; ++i) {
-            try {
-                super.draw(c);
-                tryGC = false;
-            } catch (OutOfMemoryError e) {
-                tryGC = LatinIMEUtil.GCUtils.getInstance().tryGCOrWait("LatinKeyboardView", e);
-            }
-        }
+        super.draw(c);
         if (DEBUG_AUTO_PLAY) {
             if (mPlaying) {
                 mHandler2.removeMessages(MSG_TOUCH_DOWN);

@@ -279,7 +279,6 @@
         <item>Magával a billentyűvel: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">A hangbevitel ebben a verzióban nem érhető el.</string>
-    <string name="recorrect_warning">Megjegyzés: az utólagos javítás Gingerbread előtt nem működik jól, mert a rendszer nem támogatja.</string>
     <string name="no_market_warning">A Play Áruház nem nyitható meg.</string>
     <string name="main_setup_configure_imes">Billentyűzet bekapcsolása</string>
     <string name="main_setup_set_ime">Beviteli mód kiválasztása</string>
@@ -346,7 +345,7 @@
     <string name="layout_trans_neon">Átlátszó (kísérleti)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">A Hacker\'s Keyboard NG-ről</string>
-    <string name="about_ng_text">Ez Klaus Weidner Hacker\'s Keyboard billentyűzetének személyes, modernizált változata, amelyet Jean-Pierre Rasquin (yank555.lu@gmail.com) tart karban. Az eredetit 2019 óta nem frissítik; az NG működőképesen tartja a billentyűzetet a mai Android-verziókon, és új funkciókat ad hozzá: teljesen átdolgozott beállításokat, emojipanelt kereséssel, e-ink módot gyors frissítéssel Onyx Boox eszközökön, az „Egyszerű fekete” témát, a beállítások mentését és visszaállítását, valamint fordításokat.</string>
+    <string name="about_ng_text">Ez Klaus Weidner Hacker\'s Keyboard billentyűzetének személyes, modernizált változata, amelyet Jean-Pierre Rasquin (yank555.lu@gmail.com) tart karban. Az eredetit 2019 óta nem frissítik; az NG működőképesen tartja a billentyűzetet a mai Android-verziókon, és új funkciókat ad hozzá: teljesen átdolgozott beállításokat, gyorsabb, hardveresen gyorsított rajzolást, névjavaslatokat a névjegyekből, emojipanelt kereséssel, e-ink módot gyors frissítéssel Onyx Boox eszközökön, az „Egyszerű fekete” témát, a beállítások mentését és visszaállítását, valamint fordításokat.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Beállítás</string>
     <string name="setup_status_ready">Bekapcsolva és használatban</string>
@@ -384,4 +383,6 @@
     </string-array>
     <string name="title_onyx_clean">Szellemképek törlése a billentyűzet megnyitásakor</string>
     <string name="summary_onyx_clean">Rövid fekete villanás, valahányszor megjelenik a billentyűzet</string>
+    <string name="contacts_suggestions">Nevek javaslata a névjegyekből</string>
+    <string name="contacts_suggestions_summary">A névjegyeid neveit is javasolja (hozzáférést kér a névjegyekhez)</string>
 </resources>

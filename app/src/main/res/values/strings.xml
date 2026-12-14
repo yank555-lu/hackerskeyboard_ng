@@ -626,7 +626,6 @@
     <string name="default_popup_content">1</string>
 
     <string name="voice_not_enabled_warning">Voice input is not available in this version.</string>
-    <string name="recorrect_warning">FYI: recorrection does not work correctly on pre-Gingerbread devices due to missing operating system support.</string>
     <string name="no_market_warning">Unable to launch Play Store.</string>
     <!-- Title for Latin keyboard debug settings activity / dialog -->
     <string name="english_ime_debug_settings" translatable="false">Debug settings</string>
@@ -694,7 +693,7 @@
     <string name="backup_no_picker">No folder picker available on this device</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">About Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">This is a personal, modernized version of Hacker\'s Keyboard by Klaus Weidner, maintained by Jean-Pierre Rasquin (yank555.lu@gmail.com). The original has not been updated since 2019; NG keeps the keyboard working on current Android versions and adds new features: completely reworked settings, an emoji panel with search, an e-ink mode with fast refresh on Onyx Boox, the Plain Black theme, settings backup and restore, and translations into 28 languages.</string>
+    <string name="about_ng_text">This is a personal, modernized version of Hacker\'s Keyboard by Klaus Weidner, maintained by Jean-Pierre Rasquin (yank555.lu@gmail.com). The original has not been updated since 2019; NG keeps the keyboard working on current Android versions and adds new features: completely reworked settings, faster hardware-accelerated drawing, name suggestions from contacts, an emoji panel with search, an e-ink mode with fast refresh on Onyx Boox, the Plain Black theme, settings backup and restore, and translations into 28 languages.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Setup</string>
     <string name="setup_status_ready">Switched on and in use</string>
@@ -735,4 +734,6 @@
     </string-array>
     <string name="title_onyx_clean">Clear ghosting when the keyboard opens</string>
     <string name="summary_onyx_clean">A short black flash each time the keyboard appears</string>
+    <string name="contacts_suggestions">Suggest names from contacts</string>
+    <string name="contacts_suggestions_summary">Also suggests the names of your contacts (asks for access to contacts)</string>
 </resources>

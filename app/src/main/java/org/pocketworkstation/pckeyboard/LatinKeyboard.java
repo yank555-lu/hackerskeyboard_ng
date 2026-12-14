@@ -120,7 +120,6 @@ public class LatinKeyboard extends Keyboard {
     public LatinKeyboard(Context context, int xmlLayoutResId, int mode, float kbHeightPercent) {
         super(context, 0, xmlLayoutResId, mode, kbHeightPercent);
         final Resources res = context.getResources();
-        //Log.i("PCKeyboard", "keyHeight=" + this.getKeyHeight());
         //this.setKeyHeight(30); // is useless, see http://code.google.com/p/android/issues/detail?id=4532
         mContext = context;
         mMode = mode;
@@ -524,7 +523,6 @@ public class LatinKeyboard extends Keyboard {
 
             final boolean allowVariableTextSize = true;
             Locale locale = mLanguageSwitcher.getInputLocale();
-            //Log.i("PCKeyboard", "input locale: " + locale);
             final String language = layoutSpaceBar(paint, locale,
                     mButtonArrowLeftIcon, mButtonArrowRightIcon, width, height,
                     getTextSizeFromTheme(android.R.style.TextAppearance_Small, 14),
@@ -722,7 +720,6 @@ public class LatinKeyboard extends Keyboard {
                 //   if distance from touch point is within a reasonable distance
                 //       make this the pref letter
                 // If no pref letter
-                //   return inside;
                 // else return thiskey == prefletter;
 
                 for (int i = 0; i < nearby.length; i++) {

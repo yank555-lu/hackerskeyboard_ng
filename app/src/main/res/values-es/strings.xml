@@ -279,7 +279,6 @@
         <item>Con la propia tecla: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">La entrada de voz no está disponible en esta versión.</string>
-    <string name="recorrect_warning">Nota: la recorrección no funciona bien antes de Gingerbread porque el sistema no la admite.</string>
     <string name="no_market_warning">No se puede abrir Play Store.</string>
     <string name="main_setup_configure_imes">Activar teclado</string>
     <string name="main_setup_set_ime">Elegir método de entrada</string>
@@ -346,7 +345,7 @@
     <string name="layout_trans_neon">Transparente (experimental)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Acerca de Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Esta es una versión personal y modernizada de Hacker\'s Keyboard de Klaus Weidner, mantenida por Jean-Pierre Rasquin (yank555.lu@gmail.com). El original no se actualiza desde 2019; NG mantiene el teclado funcionando en las versiones actuales de Android y añade funciones nuevas: ajustes completamente renovados, un panel de emoji con búsqueda, un modo e-ink con refresco rápido en Onyx Boox, el tema «Negro sencillo», copia de seguridad y restauración de los ajustes, y traducciones.</string>
+    <string name="about_ng_text">Esta es una versión personal y modernizada de Hacker\'s Keyboard de Klaus Weidner, mantenida por Jean-Pierre Rasquin (yank555.lu@gmail.com). El original no se actualiza desde 2019; NG mantiene el teclado funcionando en las versiones actuales de Android y añade funciones nuevas: ajustes completamente renovados, un dibujo más rápido acelerado por hardware, sugerencias de nombres de los contactos, un panel de emoji con búsqueda, un modo e-ink con refresco rápido en Onyx Boox, el tema «Negro sencillo», copia de seguridad y restauración de los ajustes, y traducciones.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configuración inicial</string>
     <string name="setup_status_ready">Activado y en uso</string>
@@ -384,4 +383,6 @@
     </string-array>
     <string name="title_onyx_clean">Borrar imágenes fantasma al abrir el teclado</string>
     <string name="summary_onyx_clean">Un breve destello negro cada vez que aparece el teclado</string>
+    <string name="contacts_suggestions">Sugerir nombres de contactos</string>
+    <string name="contacts_suggestions_summary">También sugiere los nombres de tus contactos (pide acceso a los contactos)</string>
 </resources>

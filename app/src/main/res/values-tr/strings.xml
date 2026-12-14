@@ -279,7 +279,6 @@
         <item>Tuşun kendisiyle: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">Sesle giriş bu sürümde kullanılamıyor.</string>
-    <string name="recorrect_warning">Not: yeniden düzeltme, sistem desteklemediği için Gingerbread öncesinde düzgün çalışmaz.</string>
     <string name="no_market_warning">Play Store açılamıyor.</string>
     <string name="main_setup_configure_imes">Klavyeyi etkinleştir</string>
     <string name="main_setup_set_ime">Giriş yöntemini seç</string>
@@ -346,7 +345,7 @@
     <string name="layout_trans_neon">Saydam (deneysel)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Hacker\'s Keyboard NG hakkında</string>
-    <string name="about_ng_text">Bu, Klaus Weidner\'in Hacker\'s Keyboard\'unun Jean-Pierre Rasquin (yank555.lu@gmail.com) tarafından sürdürülen kişisel, modernleştirilmiş bir sürümüdür. Orijinali 2019\'dan beri güncellenmiyor; NG klavyeyi güncel Android sürümlerinde çalışır durumda tutar ve yeni özellikler ekler: tamamen yenilenen ayarlar, aramalı emoji paneli, Onyx Boox\'ta hızlı yenilemeli e-ink modu, “Sade siyah” teması, ayarların yedeklenmesi ve geri yüklenmesi ile çeviriler.</string>
+    <string name="about_ng_text">Bu, Klaus Weidner\'in Hacker\'s Keyboard\'unun Jean-Pierre Rasquin (yank555.lu@gmail.com) tarafından sürdürülen kişisel, modernleştirilmiş bir sürümüdür. Orijinali 2019\'dan beri güncellenmiyor; NG klavyeyi güncel Android sürümlerinde çalışır durumda tutar ve yeni özellikler ekler: tamamen yenilenen ayarlar, donanım hızlandırmalı daha hızlı çizim, kişilerden ad önerileri, aramalı emoji paneli, Onyx Boox\'ta hızlı yenilemeli e-ink modu, “Sade siyah” teması, ayarların yedeklenmesi ve geri yüklenmesi ile çeviriler.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Kurulum</string>
     <string name="setup_status_ready">Açık ve kullanımda</string>
@@ -384,4 +383,6 @@
     </string-array>
     <string name="title_onyx_clean">Klavye açılınca gölgeleri temizle</string>
     <string name="summary_onyx_clean">Klavye her göründüğünde kısa bir siyah yanıp sönme</string>
+    <string name="contacts_suggestions">Kişilerden ad öner</string>
+    <string name="contacts_suggestions_summary">Kişilerinizin adlarını da önerir (kişilere erişim ister)</string>
 </resources>

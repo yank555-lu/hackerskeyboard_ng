@@ -101,7 +101,8 @@ public class LatinIME extends InputMethodService implements
     static final String PREF_VIBRATE_LEN = "vibrate_len";
     private static final String PREF_SOUND_ON = "sound_on";
     private static final String PREF_POPUP_ON = "popup_on";
-    private static final String PREF_POPUP_DURATION = "pref_popup_duration";
+    static final String PREF_CONTACTS_SUGGESTIONS = "pref_contacts_suggestions";
+    static final String PREF_POPUP_DURATION = "pref_popup_duration";
     private static final String PREF_AUTO_CAP = "auto_cap";
     private static final String PREF_QUICK_FIXES = "quick_fixes";
     private static final String PREF_SHOW_SUGGESTIONS = "show_suggestions";
@@ -157,7 +158,6 @@ public class LatinIME extends InputMethodService implements
     private static final int POS_METHOD = 0;
     private static final int POS_SETTINGS = 1;
 
-    // private LatinKeyboardView mInputView;
     private LinearLayout mCandidateViewContainer;
     private CandidateView mCandidateView;
     private Suggest mSuggest;
@@ -169,7 +169,7 @@ public class LatinIME extends InputMethodService implements
 
     private UserDictionary mUserDictionary;
     private UserBigramDictionary mUserBigramDictionary;
-    //private ContactsDictionary mContactsDictionary;
+    private ContactsDictionary mContactsDictionary;
     private AutoDictionary mAutoDictionary;
 
     private Resources mResources;
@@ -204,8 +204,6 @@ public class LatinIME extends InputMethodService implements
     private int mSavedShiftState;
     private boolean mPasswordText;
     private boolean mVibrateOn;
-    private int mVibrateLen;
-    private int mPopupDuration;
     private boolean mSoundOn;
     private boolean mPopupOn;
     private boolean mAutoCapPref;
@@ -214,25 +212,14 @@ public class LatinIME extends InputMethodService implements
     private boolean mQuickFixes;
     private boolean mShowSuggestions;
     private boolean mIsShowingHint;
-    private boolean mConnectbotTabHack;
-    private boolean mFullscreenOverride;
-    private boolean mForceKeyboardOn;
     private boolean mKeyboardNotification;
     private boolean mSuggestionsInLandscape;
     private boolean mSuggestionForceOn;
     private boolean mSuggestionForceOff;
-    private String mSwipeUpAction;
-    private String mSwipeDownAction;
-    private String mSwipeLeftAction;
-    private String mSwipeRightAction;
-    private String mVolUpAction;
-    private String mVolDownAction;
 
     public static final GlobalKeyboardSettings sKeyboardSettings = new GlobalKeyboardSettings(); 
     static LatinIME sInstance;
     
-    private int mHeightPortrait;
-    private int mHeightLandscape;
     private int mNumKeyboardModes = 3;
     private int mKeyboardModeOverridePortrait;
     private int mKeyboardModeOverrideLandscape;
@@ -366,7 +353,6 @@ public class LatinIME extends InputMethodService implements
         KeyboardSwitcher.init(this);
         super.onCreate();
         sInstance = this;
-        // setStatusIcon(R.drawable.ime_qwerty);
         mResources = getResources();
         final Configuration conf = mResources.getConfiguration();
         mOrientation = conf.orientation;
@@ -390,27 +376,10 @@ public class LatinIME extends InputMethodService implements
         Resources res = getResources();
         mReCorrectionEnabled = prefs.getBoolean(PREF_RECORRECTION_ENABLED,
                 res.getBoolean(R.bool.default_recorrection_enabled));
-        mConnectbotTabHack = prefs.getBoolean(PREF_CONNECTBOT_TAB_HACK,
-                res.getBoolean(R.bool.default_connectbot_tab_hack));
-        mFullscreenOverride = prefs.getBoolean(PREF_FULLSCREEN_OVERRIDE,
-                res.getBoolean(R.bool.default_fullscreen_override));
-        mForceKeyboardOn = prefs.getBoolean(PREF_FORCE_KEYBOARD_ON,
-                res.getBoolean(R.bool.default_force_keyboard_on));
         mKeyboardNotification = prefs.getBoolean(PREF_KEYBOARD_NOTIFICATION,
                 res.getBoolean(R.bool.default_keyboard_notification));
         mSuggestionsInLandscape = prefs.getBoolean(PREF_SUGGESTIONS_IN_LANDSCAPE,
                 res.getBoolean(R.bool.default_suggestions_in_landscape));
-        mHeightPortrait = getHeight(prefs, PREF_HEIGHT_PORTRAIT, res.getString(R.string.default_height_portrait));
-        mHeightLandscape = getHeight(prefs, PREF_HEIGHT_LANDSCAPE, res.getString(R.string.default_height_landscape));
-        LatinIME.sKeyboardSettings.hintMode = Integer.parseInt(prefs.getString(PREF_HINT_MODE, res.getString(R.string.default_hint_mode)));
-        LatinIME.sKeyboardSettings.longpressTimeout = getPrefInt(prefs, PREF_LONGPRESS_TIMEOUT, res.getString(R.string.default_long_press_duration));
-        LatinIME.sKeyboardSettings.renderMode = getPrefInt(prefs, PREF_RENDER_MODE, res.getString(R.string.default_render_mode));
-        mSwipeUpAction = prefs.getString(PREF_SWIPE_UP, res.getString(R.string.default_swipe_up));
-        mSwipeDownAction = prefs.getString(PREF_SWIPE_DOWN, res.getString(R.string.default_swipe_down));
-        mSwipeLeftAction = prefs.getString(PREF_SWIPE_LEFT, res.getString(R.string.default_swipe_left));
-        mSwipeRightAction = prefs.getString(PREF_SWIPE_RIGHT, res.getString(R.string.default_swipe_right));
-        mVolUpAction = prefs.getString(PREF_VOL_UP, res.getString(R.string.default_vol_up));
-        mVolDownAction = prefs.getString(PREF_VOL_DOWN, res.getString(R.string.default_vol_down));
         GlobalKeyboardSettings.ensureEinkDefault(prefs);
         // "Drawing method" used to have a third choice (2 = hardware layer); it is now
         // simply "Hardware" (0).
@@ -432,17 +401,7 @@ public class LatinIME extends InputMethodService implements
         pFilter.addAction("android.intent.action.PACKAGE_REMOVED");
         registerReceiver(mPluginManager, pFilter);
 
-        LatinIMEUtil.GCUtils.getInstance().reset();
-        boolean tryGC = true;
-        for (int i = 0; i < LatinIMEUtil.GCUtils.GC_TRY_LOOP_MAX && tryGC; ++i) {
-            try {
-                initSuggest(inputLanguage);
-                tryGC = false;
-            } catch (OutOfMemoryError e) {
-                tryGC = LatinIMEUtil.GCUtils.getInstance().tryGCOrWait(
-                        inputLanguage, e);
-            }
-        }
+        initSuggest(inputLanguage);
 
         mOrientation = conf.orientation;
 
@@ -462,7 +421,6 @@ public class LatinIME extends InputMethodService implements
     }
     
     private void updateKeyboardOptions() {
-        //Log.i(TAG, "setFullKeyboardOptions " + fullInPortrait + " " + heightPercentPortrait + " " + heightPercentLandscape);
         boolean isPortrait = isPortrait();
         int kbMode;
         mNumKeyboardModes = sKeyboardSettings.compactModeEnabled ? 3 : 2; // FIXME!
@@ -472,25 +430,20 @@ public class LatinIME extends InputMethodService implements
             kbMode = getKeyboardModeNum(sKeyboardSettings.keyboardModeLandscape, mKeyboardModeOverrideLandscape);
         }
         // Convert overall keyboard height to per-row percentage
-        int screenHeightPercent = isPortrait ? mHeightPortrait : mHeightLandscape;
+        int screenHeightPercent = isPortrait ? sKeyboardSettings.heightPortrait : sKeyboardSettings.heightLandscape;
         LatinIME.sKeyboardSettings.keyboardMode = kbMode;
         LatinIME.sKeyboardSettings.keyboardHeightPercent = (float) screenHeightPercent;
     }
 
     private void createNotificationChannel() {
-        // Create the NotificationChannel, but only on API 26+ because
-        // the NotificationChannel class is new and not in the support library
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            CharSequence name = getString(R.string.notification_channel_name);
-            String description = getString(R.string.notification_channel_description);
-            int importance = NotificationManager.IMPORTANCE_LOW;
-            NotificationChannel channel = new NotificationChannel(NOTIFICATION_CHANNEL_ID, name, importance);
-            channel.setDescription(description);
-            // Register the channel with the system; you can't change the importance
-            // or other notification behaviors after this
-            NotificationManager notificationManager = getSystemService(NotificationManager.class);
-            notificationManager.createNotificationChannel(channel);
-        }
+        CharSequence name = getString(R.string.notification_channel_name);
+        String description = getString(R.string.notification_channel_description);
+        NotificationChannel channel = new NotificationChannel(NOTIFICATION_CHANNEL_ID, name,
+                NotificationManager.IMPORTANCE_LOW);
+        channel.setDescription(description);
+        // Register the channel with the system; you can't change the importance
+        // or other notification behaviors after this
+        getSystemService(NotificationManager.class).createNotificationChannel(channel);
     }
 
     private boolean canPostNotifications() {
@@ -651,10 +604,6 @@ public class LatinIME extends InputMethodService implements
         if (mUserDictionary != null)
             mUserDictionary.close();
         mUserDictionary = new UserDictionary(this, mInputLocale);
-        //if (mContactsDictionary == null) {
-        //    mContactsDictionary = new ContactsDictionary(this,
-        //            Suggest.DIC_CONTACTS);
-        //}
         if (mAutoDictionary != null) {
             mAutoDictionary.close();
         }
@@ -667,7 +616,7 @@ public class LatinIME extends InputMethodService implements
                 mInputLocale, Suggest.DIC_USER);
         mSuggest.setUserBigramDictionary(mUserBigramDictionary);
         mSuggest.setUserDictionary(mUserDictionary);
-        //mSuggest.setContactsDictionary(mContactsDictionary);
+        updateContactsDictionary();
         mSuggest.setAutoDictionary(mAutoDictionary);
         updateCorrectionMode();
         mWordSeparators = mResources.getString(R.string.word_separators);
@@ -678,14 +627,36 @@ public class LatinIME extends InputMethodService implements
         LocaleUtils.restoreResources(orig, saveLocales, orig.getDisplayMetrics());
     }
 
+    /**
+     * Names from the contacts as suggestions (setting "Suggest names from contacts"), only
+     * while the setting is on and the contacts permission is granted.
+     */
+    private void updateContactsDictionary() {
+        boolean wanted = PreferenceManager.getDefaultSharedPreferences(this)
+                .getBoolean(PREF_CONTACTS_SUGGESTIONS, false)
+                && ContextCompat.checkSelfPermission(this, android.Manifest.permission.READ_CONTACTS)
+                        == PackageManager.PERMISSION_GRANTED;
+        if (wanted && mContactsDictionary == null) {
+            try {
+                mContactsDictionary = new ContactsDictionary(this, Suggest.DIC_CONTACTS);
+            } catch (RuntimeException e) {
+                Log.w(TAG, "Could not read the contacts", e);
+            }
+        } else if (!wanted && mContactsDictionary != null) {
+            mContactsDictionary.close();
+            mContactsDictionary = null;
+        }
+        if (mSuggest != null) mSuggest.setContactsDictionary(mContactsDictionary);
+    }
+
     @Override
     public void onDestroy() {
         if (mUserDictionary != null) {
             mUserDictionary.close();
         }
-        //if (mContactsDictionary != null) {
-        //    mContactsDictionary.close();
-        //}
+        if (mContactsDictionary != null) {
+            mContactsDictionary.close();
+        }
         unregisterReceiver(mReceiver);
         unregisterReceiver(mPluginManager);
         if (mNotificationReceiver != null) {
@@ -814,8 +785,6 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public View onCreateCandidatesView() {
-        //Log.i(TAG, "onCreateCandidatesView(), mCandidateViewContainer=" + mCandidateViewContainer);
-        //mKeyboardSwitcher.makeKeyboards(true);
         if (mCandidateViewContainer == null) {
             mCandidateViewContainer = (LinearLayout) getLayoutInflater().inflate(
                     R.layout.candidates, null);
@@ -841,7 +810,6 @@ public class LatinIME extends InputMethodService implements
     }
 
     private void removeCandidateViewContainer() {
-        //Log.i(TAG, "removeCandidateViewContainer(), mCandidateViewContainer=" + mCandidateViewContainer);
         if (mCandidateViewContainer != null) {
             mCandidateViewContainer.removeAllViews();
             ViewParent parent = mCandidateViewContainer.getParent();
@@ -871,7 +839,6 @@ public class LatinIME extends InputMethodService implements
         sKeyboardSettings.editorFieldId = attribute.fieldId;
         sKeyboardSettings.editorInputType = attribute.inputType;
 
-        //Log.i("PCKeyboard", "onStartInputView " + attribute + ", inputType= " + Integer.toHexString(attribute.inputType) + ", restarting=" + restarting);
         LatinKeyboardView inputView = mKeyboardSwitcher.getInputView();
         // In landscape mode, this method gets called without the input view
         // being created.
@@ -946,7 +913,6 @@ public class LatinIME extends InputMethodService implements
         case EditorInfo.TYPE_CLASS_TEXT:
             mKeyboardSwitcher.setKeyboardMode(KeyboardSwitcher.MODE_TEXT,
                     attribute.imeOptions, enableVoiceButton);
-            // startPrediction();
             mPredictionOnForMode = true;
             // Make sure that passwords are not displayed in candidate view
             if (mPasswordText) {
@@ -1020,7 +986,7 @@ public class LatinIME extends InputMethodService implements
 
         inputView.setPreviewEnabled(getPopupOn());
         applyEinkToCandidates();
-        inputView.setPreviewDuration(mPopupDuration);
+        inputView.setPreviewDuration(sKeyboardSettings.popupDuration);
         inputView.setProximityCorrectionEnabled(true);
         // If we just entered a text field, maybe it has some old text that
         // requires correction
@@ -1286,7 +1252,6 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public void onFinishCandidatesView(boolean finishingInput) {
-        //Log.i(TAG, "onFinishCandidatesView(), mCandidateViewContainer=" + mCandidateViewContainer);
         super.onFinishCandidatesView(finishingInput);
         if (mCandidateViewContainer != null) {
             removeCandidateViewContainer();
@@ -1296,8 +1261,7 @@ public class LatinIME extends InputMethodService implements
     @Override
     public boolean onEvaluateInputViewShown() {
     	boolean parent = super.onEvaluateInputViewShown();
-    	boolean wanted = mForceKeyboardOn || parent;
-    	//Log.i(TAG, "OnEvaluateInputViewShown, parent=" + parent + " + " wanted=" + wanted);
+    	boolean wanted = sKeyboardSettings.forceKeyboardOn || parent;
     	return wanted;
     }
     
@@ -1322,7 +1286,7 @@ public class LatinIME extends InputMethodService implements
         // mode
         float dimen = getResources().getDimension(
                 R.dimen.max_height_for_fullscreen);
-        if (displayHeight > dimen || mFullscreenOverride || isConnectbot()) {
+        if (displayHeight > dimen || sKeyboardSettings.fullscreenOverride || isConnectbot()) {
             return false;
         } else {
             return super.onEvaluateFullscreenMode();
@@ -1347,12 +1311,12 @@ public class LatinIME extends InputMethodService implements
             }
             break;
         case KeyEvent.KEYCODE_VOLUME_UP:
-            if (!mVolUpAction.equals("none") && isKeyboardVisible()) {
+            if (!sKeyboardSettings.volUpAction.equals("none") && isKeyboardVisible()) {
                 return true;
             }
             break;
         case KeyEvent.KEYCODE_VOLUME_DOWN:
-            if (!mVolDownAction.equals("none") && isKeyboardVisible()) {
+            if (!sKeyboardSettings.volDownAction.equals("none") && isKeyboardVisible()) {
                 return true;
             }
             break;
@@ -1383,13 +1347,13 @@ public class LatinIME extends InputMethodService implements
             }
             break;
         case KeyEvent.KEYCODE_VOLUME_UP:
-            if (!mVolUpAction.equals("none") && isKeyboardVisible()) {
-                return doSwipeAction(mVolUpAction);
+            if (!sKeyboardSettings.volUpAction.equals("none") && isKeyboardVisible()) {
+                return doSwipeAction(sKeyboardSettings.volUpAction);
             }
             break;
         case KeyEvent.KEYCODE_VOLUME_DOWN:
-            if (!mVolDownAction.equals("none") && isKeyboardVisible()) {
-                return doSwipeAction(mVolDownAction);
+            if (!sKeyboardSettings.volDownAction.equals("none") && isKeyboardVisible()) {
+                return doSwipeAction(sKeyboardSettings.volDownAction);
             }
             break;
         }
@@ -1432,7 +1396,6 @@ public class LatinIME extends InputMethodService implements
         updateShiftKeyState(getCurrentInputEditorInfo());
 //
 //        // FIXME: why the delay?
-//        mHandler.removeMessages(MSG_UPDATE_SHIFT_STATE);
 //        // TODO: Should remove this 300ms delay?
 //        mHandler.sendMessageDelayed(mHandler
 //                .obtainMessage(MSG_UPDATE_SHIFT_STATE), 300);
@@ -1445,14 +1408,12 @@ public class LatinIME extends InputMethodService implements
             boolean isShifted = mShiftKeyState.isChording();
             boolean isCapsLock = (oldState == Keyboard.SHIFT_CAPS_LOCKED || oldState == Keyboard.SHIFT_LOCKED);
             boolean isCaps = isCapsLock || getCursorCapsMode(ic, attr) != 0;
-            //Log.i(TAG, "updateShiftKeyState isShifted=" + isShifted + " isCaps=" + isCaps + " isMomentary=" + mShiftKeyState.isMomentary() + " cursorCaps=" + getCursorCapsMode(ic, attr));
             int newState = Keyboard.SHIFT_OFF;
             if (isShifted) {
                 newState = (mSavedShiftState == Keyboard.SHIFT_LOCKED) ? Keyboard.SHIFT_CAPS : Keyboard.SHIFT_ON;
             } else if (isCaps) {
                 newState = isCapsLock ? getCapsOrShiftLockState() : Keyboard.SHIFT_CAPS;
             }
-            //Log.i(TAG, "updateShiftKeyState " + oldState + " -> " + newState);
             mKeyboardSwitcher.setShiftState(newState);
         }
         if (ic != null) {
@@ -1610,20 +1571,10 @@ public class LatinIME extends InputMethodService implements
     }
 
     private void openSettingsFromKey() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            // Input method selector is available as a button in the soft key area, so just launch
-            // HK settings directly. This also works around the alert dialog being clipped
-            // in Android O.
-            // A keyboard isn't an activity, so the settings need a task of their own
-            // (Android 9+ refuses to start them otherwise).
-            startActivity(new Intent(this, LatinIMESettings.class)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        } else {
-            // Show an options menu with choices to change input method or open HK settings.
-            if (!isShowingOptionDialog()) {
-                 showOptionsMenu();
-            }
-        }
+        // The keyboard picker is a button in the navigation bar, so open the settings
+        // directly. A keyboard isn't an activity, so the settings need a task of their own.
+        startActivity(new Intent(this, LatinIMESettings.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     }
 
     // A long press opens whichever of settings and emoji the key doesn't open on a tap.
@@ -1891,7 +1842,6 @@ public class LatinIME extends InputMethodService implements
     private void sendModifierKeysDown(boolean shifted) {
         InputConnection ic = getCurrentInputConnection();
         if (shifted) {
-            //Log.i(TAG, "send SHIFT down");
             sendShiftKey(ic, true);
         }
         if (mModCtrl && (!mCtrlKeyState.isChording() || delayChordingCtrlModifier())) {
@@ -1920,7 +1870,6 @@ public class LatinIME extends InputMethodService implements
             if (!mCtrlKeyState.isChording()) setModCtrl(false);
         }
         if (shifted) {
-            //Log.i(TAG, "send SHIFT up");
             if (sendKey) sendShiftKey(ic, false);
             int shiftState = getShiftState();
             if (!(mShiftKeyState.isChording() || shiftState == Keyboard.SHIFT_LOCKED)) {
@@ -1981,21 +1930,12 @@ public class LatinIME extends InputMethodService implements
             CTRL_SEQUENCES.put(-LatinKeyboardView.KEYCODE_FKEY_F10, KeyEvent.KEYCODE_0);
 
             // Natively supported by ConnectBot
-            // ESC_SEQUENCES.put(-LatinKeyboardView.KEYCODE_DPAD_UP, "OA");
-            // ESC_SEQUENCES.put(-LatinKeyboardView.KEYCODE_DPAD_DOWN, "OB");
-            // ESC_SEQUENCES.put(-LatinKeyboardView.KEYCODE_DPAD_LEFT, "OD");
-            // ESC_SEQUENCES.put(-LatinKeyboardView.KEYCODE_DPAD_RIGHT, "OC");
 
             // No VT equivalents?
-            // ESC_SEQUENCES.put(-LatinKeyboardView.KEYCODE_DPAD_CENTER, "");
-            // ESC_SEQUENCES.put(-LatinKeyboardView.KEYCODE_SYSRQ, "");
-            // ESC_SEQUENCES.put(-LatinKeyboardView.KEYCODE_BREAK, "");
-            // ESC_SEQUENCES.put(-LatinKeyboardView.KEYCODE_NUM_LOCK, "");
-            // ESC_SEQUENCES.put(-LatinKeyboardView.KEYCODE_SCROLL_LOCK, "");
         }
         InputConnection ic = getCurrentInputConnection();
         Integer ctrlseq = null;
-        if (mConnectbotTabHack) {
+        if (sKeyboardSettings.connectbotTabHack) {
             ctrlseq = CTRL_SEQUENCES.get(code);
         }
         String seq = ESC_SEQUENCES.get(code);
@@ -2043,7 +1983,6 @@ public class LatinIME extends InputMethodService implements
         // (on some keyboards)
         asciiToKeyCode[' '] = KeyEvent.KEYCODE_SPACE | KF_SHIFTABLE;
         //asciiToKeyCode['!'] = KeyEvent.KEYCODE_;
-        //asciiToKeyCode['"'] = KeyEvent.KEYCODE_;
         asciiToKeyCode['#'] = KeyEvent.KEYCODE_POUND;
         //asciiToKeyCode['$'] = KeyEvent.KEYCODE_;
         //asciiToKeyCode['%'] = KeyEvent.KEYCODE_;
@@ -2068,7 +2007,6 @@ public class LatinIME extends InputMethodService implements
         asciiToKeyCode['\\'] = KeyEvent.KEYCODE_BACKSLASH;
         asciiToKeyCode[']'] = KeyEvent.KEYCODE_RIGHT_BRACKET;
         //asciiToKeyCode['^'] = KeyEvent.KEYCODE_;
-        //asciiToKeyCode['_'] = KeyEvent.KEYCODE_;
         asciiToKeyCode['`'] = KeyEvent.KEYCODE_GRAVE;
         //asciiToKeyCode['{'] = KeyEvent.KEYCODE_;
         //asciiToKeyCode['|'] = KeyEvent.KEYCODE_;
@@ -2168,8 +2106,6 @@ public class LatinIME extends InputMethodService implements
             InputConnection ic = getCurrentInputConnection();
             ic.clearMetaKeyStates(KeyEvent.META_SHIFT_ON | KeyEvent.META_ALT_ON | KeyEvent.META_SYM_ON);
             //EditorInfo ei = getCurrentInputEditorInfo();
-            //Log.i(TAG, "capsmode=" + ic.getCursorCapsMode(ei.inputType));
-            //sendModifiedKeyDownUp(KeyEvent.KEYCODE_0 + ch - '0');
             //return;
         }
 
@@ -2179,7 +2115,7 @@ public class LatinIME extends InputMethodService implements
     
     private void sendTab() {
         InputConnection ic = getCurrentInputConnection();
-        boolean tabHack = isConnectbot() && mConnectbotTabHack;
+        boolean tabHack = isConnectbot() && sKeyboardSettings.connectbotTabHack;
 
         // FIXME: tab and ^I don't work in connectbot, hackish workaround
         if (tabHack) {
@@ -2210,7 +2146,6 @@ public class LatinIME extends InputMethodService implements
 
     private boolean processMultiKey(int primaryCode) {
         if (mDeadAccentBuffer.composeBuffer.length() > 0) {
-            //Log.i(TAG, "processMultiKey: pending DeadAccent, length=" + mDeadAccentBuffer.composeBuffer.length());
             mDeadAccentBuffer.execute(primaryCode);
             mDeadAccentBuffer.clear();
             return true;
@@ -2304,7 +2239,6 @@ public class LatinIME extends InputMethodService implements
             if (mVoiceRecognitionTrigger.isInstalled()) {
                 mVoiceRecognitionTrigger.startVoiceRecognition();
             }
-            //startListening(false /* was a button press, was not a swipe */);
             break;
         case 9 /* Tab */:
             if (processMultiKey(primaryCode)) {
@@ -2353,9 +2287,7 @@ public class LatinIME extends InputMethodService implements
             break;
         default:
             if (!mComposeMode && mDeadKeysActive && Character.getType(primaryCode) == Character.NON_SPACING_MARK) {
-                //Log.i(TAG, "possible dead character: " + primaryCode);
                 if (!mDeadAccentBuffer.execute(primaryCode)) {
-                    //Log.i(TAG, "double dead key");
                     break; // pressing a dead key twice produces spacing equivalent
                 }
                 updateShiftKeyState(getCurrentInputEditorInfo());
@@ -2478,25 +2410,21 @@ public class LatinIME extends InputMethodService implements
     }
 
     private void setModCtrl(boolean val) {
-        // Log.i("LatinIME", "setModCtrl "+ mModCtrl + "->" + val + ", chording=" + mCtrlKeyState.isChording());
         mKeyboardSwitcher.setCtrlIndicator(val);
         mModCtrl = val;
     }
 
     private void setModAlt(boolean val) {
-        //Log.i("LatinIME", "setModAlt "+ mModAlt + "->" + val + ", chording=" + mAltKeyState.isChording());
         mKeyboardSwitcher.setAltIndicator(val);
         mModAlt = val;
     }
 
     private void setModMeta(boolean val) {
-        //Log.i("LatinIME", "setModMeta "+ mModMeta + "->" + val + ", chording=" + mMetaKeyState.isChording());
         mKeyboardSwitcher.setMetaIndicator(val);
         mModMeta = val;
     }
 
     private void setModFn(boolean val) {
-        //Log.i("LatinIME", "setModFn " + mModFn + "->" + val + ", chording=" + mFnKeyState.isChording());
         mModFn = val;
         mKeyboardSwitcher.setFn(val);
         mKeyboardSwitcher.setCtrlIndicator(mModCtrl);
@@ -2563,7 +2491,6 @@ public class LatinIME extends InputMethodService implements
     }
 
     private void handleShiftInternal(boolean forceState, int newState) {
-        //Log.i(TAG, "handleShiftInternal forceNormal=" + forceNormal);
         mHandler.removeMessages(MSG_UPDATE_SHIFT_STATE);
         KeyboardSwitcher switcher = mKeyboardSwitcher;
         if (switcher.isAlphabetMode()) {
@@ -2834,7 +2761,6 @@ public class LatinIME extends InputMethodService implements
         List<CharSequence> stringList = mSuggest.getSuggestions(
                 mKeyboardSwitcher.getInputView(), word, false, prevWord);
         // long stopTime = System.currentTimeMillis(); // TIME MEASUREMENT!
-        // Log.d("LatinIME","Suggest Total Time - " + (stopTime - startTime));
 
         int[] nextLettersFrequencies = mSuggest.getNextLettersFrequencies();
 
@@ -3195,7 +3121,6 @@ public class LatinIME extends InputMethodService implements
     private void sendSpace() {
         sendModifiableKeyChar((char) ASCII_SPACE);
         updateShiftKeyState(getCurrentInputEditorInfo());
-        // onKey(KEY_SPACE[0], KEY_SPACE);
     }
 
     public boolean preferCapitalization() {
@@ -3231,7 +3156,6 @@ public class LatinIME extends InputMethodService implements
         SettingsBackup.onSettingChanged(this, key);
         // The recent emoji list is saved on every emoji picked; nothing else uses it.
         if (EmojiData.PREF_RECENTS.equals(key)) return;
-        Log.i("PCKeyboard", "onSharedPreferenceChanged()");
         boolean needReload = false;
         Resources res = getResources();
         
@@ -3258,33 +3182,15 @@ public class LatinIME extends InputMethodService implements
             Log.w(TAG, "Not all flag settings handled, remaining=" + unhandledFlags);
         }
 
-        if (PREF_SELECTED_LANGUAGES.equals(key)) {
+        if (PREF_CONTACTS_SUGGESTIONS.equals(key)) {
+            updateContactsDictionary();
+        } else if (PREF_SELECTED_LANGUAGES.equals(key)) {
             mLanguageSwitcher.loadLocales(sharedPreferences);
             mRefreshKeyboardRequired = true;
         } else if (PREF_RECORRECTION_ENABLED.equals(key)) {
             mReCorrectionEnabled = sharedPreferences.getBoolean(
                     PREF_RECORRECTION_ENABLED, res
                             .getBoolean(R.bool.default_recorrection_enabled));
-            if (mReCorrectionEnabled) {
-                // It doesn't work right on pre-Gingerbread phones.
-                Toast.makeText(getApplicationContext(),
-                        res.getString(R.string.recorrect_warning), Toast.LENGTH_LONG)
-                        .show();
-            }
-        } else if (PREF_CONNECTBOT_TAB_HACK.equals(key)) {
-            mConnectbotTabHack = sharedPreferences.getBoolean(
-                    PREF_CONNECTBOT_TAB_HACK, res
-                            .getBoolean(R.bool.default_connectbot_tab_hack));
-        } else if (PREF_FULLSCREEN_OVERRIDE.equals(key)) {
-            mFullscreenOverride = sharedPreferences.getBoolean(
-                    PREF_FULLSCREEN_OVERRIDE, res
-                            .getBoolean(R.bool.default_fullscreen_override));
-            needReload = true;
-        } else if (PREF_FORCE_KEYBOARD_ON.equals(key)) {
-            mForceKeyboardOn = sharedPreferences.getBoolean(
-                    PREF_FORCE_KEYBOARD_ON, res
-                            .getBoolean(R.bool.default_force_keyboard_on));
-            needReload = true;
         } else if (PREF_KEYBOARD_NOTIFICATION.equals(key)) {
             mKeyboardNotification = sharedPreferences.getBoolean(
                     PREF_KEYBOARD_NOTIFICATION, res
@@ -3305,41 +3211,6 @@ public class LatinIME extends InputMethodService implements
             mSuggestionForceOff = false;
             mSuggestionForceOn = false;
             needReload = true;
-        } else if (PREF_HEIGHT_PORTRAIT.equals(key)) {
-            mHeightPortrait = getHeight(sharedPreferences,
-                    PREF_HEIGHT_PORTRAIT, res.getString(R.string.default_height_portrait));
-            needReload = true;
-        } else if (PREF_HEIGHT_LANDSCAPE.equals(key)) {
-            mHeightLandscape = getHeight(sharedPreferences,
-                    PREF_HEIGHT_LANDSCAPE, res.getString(R.string.default_height_landscape));
-            needReload = true;
-        } else if (PREF_HINT_MODE.equals(key)) {
-            LatinIME.sKeyboardSettings.hintMode = Integer.parseInt(sharedPreferences.getString(PREF_HINT_MODE,
-                    res.getString(R.string.default_hint_mode)));
-            needReload = true;
-        } else if (PREF_LONGPRESS_TIMEOUT.equals(key)) {
-               LatinIME.sKeyboardSettings.longpressTimeout = getPrefInt(sharedPreferences, PREF_LONGPRESS_TIMEOUT,
-                       res.getString(R.string.default_long_press_duration));
-        } else if (PREF_RENDER_MODE.equals(key)) {
-            LatinIME.sKeyboardSettings.renderMode = getPrefInt(sharedPreferences, PREF_RENDER_MODE,
-                    res.getString(R.string.default_render_mode));
-            needReload = true;
-        } else if (PREF_SWIPE_UP.equals(key)) {
-            mSwipeUpAction = sharedPreferences.getString(PREF_SWIPE_UP, res.getString(R.string.default_swipe_up));
-        } else if (PREF_SWIPE_DOWN.equals(key)) {
-            mSwipeDownAction = sharedPreferences.getString(PREF_SWIPE_DOWN, res.getString(R.string.default_swipe_down));
-        } else if (PREF_SWIPE_LEFT.equals(key)) {
-            mSwipeLeftAction = sharedPreferences.getString(PREF_SWIPE_LEFT, res.getString(R.string.default_swipe_left));
-        } else if (PREF_SWIPE_RIGHT.equals(key)) {
-            mSwipeRightAction = sharedPreferences.getString(PREF_SWIPE_RIGHT, res.getString(R.string.default_swipe_right));
-        } else if (PREF_VOL_UP.equals(key)) {
-            mVolUpAction = sharedPreferences.getString(PREF_VOL_UP, res.getString(R.string.default_vol_up));
-        } else if (PREF_VOL_DOWN.equals(key)) {
-            mVolDownAction = sharedPreferences.getString(PREF_VOL_DOWN, res.getString(R.string.default_vol_down));
-        } else if (PREF_VIBRATE_LEN.equals(key)) {
-            mVibrateLen = getPrefInt(sharedPreferences, PREF_VIBRATE_LEN, getResources().getString(R.string.vibrate_duration_ms));
-        } else if (PREF_POPUP_DURATION.equals(key)) {
-            mPopupDuration = getPrefInt(sharedPreferences, PREF_POPUP_DURATION, getResources().getString(R.string.popup_duration_ms));
         }
 
         updateKeyboardOptions();
@@ -3349,7 +3220,6 @@ public class LatinIME extends InputMethodService implements
     }
 
     private boolean doSwipeAction(String action) {
-        //Log.i(TAG, "doSwipeAction + " + action);
         if (action == null || action.equals("") || action.equals("none")) {
             return false;
         } else if (action.equals("close")) {
@@ -3385,20 +3255,20 @@ public class LatinIME extends InputMethodService implements
             reloadKeyboards();
         } else if (action.equals("height_up")) {
             if (isPortrait()) {
-                mHeightPortrait += 5;
-                if (mHeightPortrait > 70) mHeightPortrait = 70;
+                sKeyboardSettings.heightPortrait += 5;
+                if (sKeyboardSettings.heightPortrait > 70) sKeyboardSettings.heightPortrait = 70;
             } else {
-                mHeightLandscape += 5;
-                if (mHeightLandscape > 70) mHeightLandscape = 70;                
+                sKeyboardSettings.heightLandscape += 5;
+                if (sKeyboardSettings.heightLandscape > 70) sKeyboardSettings.heightLandscape = 70;                
             }
             toggleLanguage(true, true);
         } else if (action.equals("height_down")) {
             if (isPortrait()) {
-                mHeightPortrait -= 5;
-                if (mHeightPortrait < 15) mHeightPortrait = 15;
+                sKeyboardSettings.heightPortrait -= 5;
+                if (sKeyboardSettings.heightPortrait < 15) sKeyboardSettings.heightPortrait = 15;
             } else {
-                mHeightLandscape -= 5;
-                if (mHeightLandscape < 15) mHeightLandscape = 15;                
+                sKeyboardSettings.heightLandscape -= 5;
+                if (sKeyboardSettings.heightLandscape < 15) sKeyboardSettings.heightLandscape = 15;                
             }
             toggleLanguage(true, true);
         } else {
@@ -3408,19 +3278,19 @@ public class LatinIME extends InputMethodService implements
     }
 
     public boolean swipeRight() {
-        return doSwipeAction(mSwipeRightAction);
+        return doSwipeAction(sKeyboardSettings.swipeRightAction);
     }
 
     public boolean swipeLeft() {
-        return doSwipeAction(mSwipeLeftAction);
+        return doSwipeAction(sKeyboardSettings.swipeLeftAction);
     }
 
     public boolean swipeDown() {
-        return doSwipeAction(mSwipeDownAction);
+        return doSwipeAction(sKeyboardSettings.swipeDownAction);
     }
 
     public boolean swipeUp() {
-        return doSwipeAction(mSwipeUpAction);
+        return doSwipeAction(sKeyboardSettings.swipeUpAction);
     }
 
     public void onPress(int primaryCode) {
@@ -3472,7 +3342,6 @@ public class LatinIME extends InputMethodService implements
         // Reset any drag flags in the keyboard
         ((LatinKeyboard) mKeyboardSwitcher.getInputView().getKeyboard())
                 .keyReleased();
-        // vibrate();
         final boolean distinctMultiTouch = mKeyboardSwitcher
                 .hasDistinctMultitouch();
         InputConnection ic = getCurrentInputConnection();
@@ -3563,7 +3432,6 @@ public class LatinIME extends InputMethodService implements
             // If that's the case, try to set a relative target volume.
             int mediaMax = mAudioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
             int mediaVol = mAudioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
-            //Log.i(TAG, "getKeyClickVolume relative, media vol=" + mediaVol + "/" + mediaMax);
             float channelVol = (float) mediaVol / mediaMax;
             if (method == 2) {
                 targetVol *= channelVol;
@@ -3574,7 +3442,6 @@ public class LatinIME extends InputMethodService implements
         }
         // Set absolute volume, treating the percentage as a logarithmic control
         float vol = (float) Math.pow(10.0, FX_VOLUME_RANGE_DB * (targetVol - 1) / 20);
-        //Log.i(TAG, "getKeyClickVolume absolute, target=" + targetVol + " amp=" + vol);
         return vol;
     }
     
@@ -3609,7 +3476,7 @@ public class LatinIME extends InputMethodService implements
         if (!mVibrateOn) {
             return;
         }
-        vibrate(mVibrateLen);
+        vibrate(sKeyboardSettings.vibrateLen);
     }
 
     void vibrate(int len) {
@@ -3686,11 +3553,9 @@ public class LatinIME extends InputMethodService implements
         SharedPreferences sp = PreferenceManager
                 .getDefaultSharedPreferences(this);
         mVibrateOn = sp.getBoolean(PREF_VIBRATE_ON, false);
-        mVibrateLen = getPrefInt(sp, PREF_VIBRATE_LEN, getResources().getString(R.string.vibrate_duration_ms));
         mSoundOn = sp.getBoolean(PREF_SOUND_ON, false);
         mPopupOn = sp.getBoolean(PREF_POPUP_ON, mResources
                 .getBoolean(R.bool.default_popup_preview));
-        mPopupDuration = getPrefInt(sp, PREF_POPUP_DURATION, getResources().getString(R.string.popup_duration_ms));
         mAutoCapPref = sp.getBoolean(PREF_AUTO_CAP, getResources().getBoolean(
                 R.bool.default_auto_cap));
         mQuickFixes = sp.getBoolean(PREF_QUICK_FIXES, true);
@@ -3818,7 +3683,7 @@ public class LatinIME extends InputMethodService implements
         p.println("  mSoundOn=" + mSoundOn);
         p.println("  mVibrateOn=" + mVibrateOn);
         p.println("  mPopupOn=" + mPopupOn);
-        p.println("  mPopupDuration=" + mPopupDuration);
+        p.println("  sKeyboardSettings.popupDuration=" + sKeyboardSettings.popupDuration);
     }
 
     // Characters per second measurement
@@ -3854,7 +3719,6 @@ public class LatinIME extends InputMethodService implements
 
     static int getPrefInt(SharedPreferences prefs, String prefName, int defVal) {
         String prefVal = prefs.getString(prefName, Integer.toString(defVal));
-        //Log.i("PCKeyboard", "getPrefInt " + prefName + " = " + prefVal + ", default " + defVal);
         return getIntFromString(prefVal, defVal);
     }
 

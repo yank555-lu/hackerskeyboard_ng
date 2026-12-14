@@ -279,7 +279,6 @@
         <item>含按鍵本身：3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">此版本不支援語音輸入。</string>
-    <string name="recorrect_warning">注意：由於系統不支援，Gingerbread 之前的版本無法正常重新修正。</string>
     <string name="no_market_warning">無法開啟 Play 商店。</string>
     <string name="main_setup_configure_imes">啟用鍵盤</string>
     <string name="main_setup_set_ime">選擇輸入法</string>
@@ -346,7 +345,7 @@
     <string name="layout_trans_neon">透明（實驗性）</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">關於 Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">這是 Klaus Weidner 的 Hacker\'s Keyboard 的個人現代化版本，由 Jean-Pierre Rasquin (yank555.lu@gmail.com) 維護。原版自 2019 年起已不再更新；NG 讓鍵盤能在目前的 Android 版本上繼續運作，並加入新功能：全面重新設計的設定、可搜尋的表情符號面板、支援 Onyx Boox 快速更新的電子紙模式、「純黑」 主題、設定備份與還原，以及多語言翻譯。</string>
+    <string name="about_ng_text">這是 Klaus Weidner 的 Hacker\'s Keyboard 的個人現代化版本，由 Jean-Pierre Rasquin (yank555.lu@gmail.com) 維護。原版自 2019 年起已不再更新；NG 讓鍵盤能在目前的 Android 版本上繼續運作，並加入新功能：全面重新設計的設定、更快的硬體加速繪製、聯絡人姓名建議、可搜尋的表情符號面板、支援 Onyx Boox 快速更新的電子紙模式、「純黑」 主題、設定備份與還原，以及多語言翻譯。</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">設定精靈</string>
     <string name="setup_status_ready">已啟用並正在使用</string>
@@ -384,4 +383,6 @@
     </string-array>
     <string name="title_onyx_clean">開啟鍵盤時清除殘影</string>
     <string name="summary_onyx_clean">每次鍵盤出現時短暫黑閃一次</string>
+    <string name="contacts_suggestions">建議聯絡人姓名</string>
+    <string name="contacts_suggestions_summary">同時建議您聯絡人的姓名（需要存取聯絡人）</string>
 </resources>

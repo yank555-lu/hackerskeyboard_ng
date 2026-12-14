@@ -18,7 +18,8 @@ Claude, Anthropic's AI, does the heavy lifting on NG: code, translations and bui
 - Keyboard stretched evenly to the full screen width, with equal side margins.
 - Hardware-accelerated drawing (GPU) by default, with less work per key press; Appearance > Drawing method can switch back to software drawing.
 - Smaller download: release builds are shrunk with R8, key icons are sharp vector drawings, only ARM processors are built for, and the emoji search words are stored compactly.
-- Settings backup and restore to a folder of your choice: nightly, manual and after-change backups, each with its own keep count.
+- Optional name suggestions from your contacts (Typing > Suggest names from contacts; asks for the contacts permission only when switched on).
+- Settings backup and restore to a folder of your choice: nightly, manual and after-change backups, each with its own keep count. After-change backups are planned through WorkManager, so they happen even if Android stops the keyboard.
 - Settings and main page translated into 28 languages, with an App language setting to override the system language.
 - Includes all upstream changes up to v1.41.1, Material Black theme and the Esperanto alternate characters.
 

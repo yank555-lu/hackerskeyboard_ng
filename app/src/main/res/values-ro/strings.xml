@@ -279,7 +279,6 @@
         <item>Cu tasta însăși: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
     <string name="voice_not_enabled_warning">Introducerea vocală nu este disponibilă în această versiune.</string>
-    <string name="recorrect_warning">Notă: recorectarea nu funcționează corect înainte de Gingerbread, deoarece sistemul nu o acceptă.</string>
     <string name="no_market_warning">Magazinul Play nu poate fi deschis.</string>
     <string name="main_setup_configure_imes">Activează tastatura</string>
     <string name="main_setup_set_ime">Alege metoda de introducere</string>
@@ -346,7 +345,7 @@
     <string name="layout_trans_neon">Transparent (experimental)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Despre Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Aceasta este o versiune personală și modernizată a Hacker\'s Keyboard de Klaus Weidner, întreținută de Jean-Pierre Rasquin (yank555.lu@gmail.com). Originalul nu mai este actualizat din 2019; NG menține tastatura funcțională pe versiunile actuale de Android și adaugă funcții noi: setări complet refăcute, un panou de emoji cu căutare, un mod e-ink cu reîmprospătare rapidă pe Onyx Boox, tema „Negru simplu”, backup și restabilirea setărilor, precum și traduceri.</string>
+    <string name="about_ng_text">Aceasta este o versiune personală și modernizată a Hacker\'s Keyboard de Klaus Weidner, întreținută de Jean-Pierre Rasquin (yank555.lu@gmail.com). Originalul nu mai este actualizat din 2019; NG menține tastatura funcțională pe versiunile actuale de Android și adaugă funcții noi: setări complet refăcute, desenare mai rapidă cu accelerare hardware, sugestii de nume din contacte, un panou de emoji cu căutare, un mod e-ink cu reîmprospătare rapidă pe Onyx Boox, tema „Negru simplu”, backup și restabilirea setărilor, precum și traduceri.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configurare</string>
     <string name="setup_status_ready">Activată și în uz</string>
@@ -384,4 +383,6 @@
     </string-array>
     <string name="title_onyx_clean">Șterge imaginile fantomă la deschiderea tastaturii</string>
     <string name="summary_onyx_clean">O scurtă licărire neagră de fiecare dată când apare tastatura</string>
+    <string name="contacts_suggestions">Sugerează nume din contacte</string>
+    <string name="contacts_suggestions_summary">Sugerează și numele contactelor tale (cere acces la contacte)</string>
 </resources>
