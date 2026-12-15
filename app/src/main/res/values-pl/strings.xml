@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Wyłączone: aplikacja nigdy nie łączy się z internetem</string>
     <string name="update_online_confirm_title">Używać internetu?</string>
     <string name="update_online_confirm_text">Aplikacja będzie wtedy łączyć się z GitHubem, aby szukać nowych wersji (raz dziennie, jeśli automatyczne sprawdzanie jest włączone) i je pobierać. Nic, co wpisujesz, nie jest nigdy wysyłane. Możesz to wyłączyć w dowolnej chwili.</string>
-    <string name="summary_update_offline_check">Otwiera stronę wersji w przeglądarce</string>
+    <string name="update_open_releases">Otwórz stronę pobierania wersji</string>
     <string name="summary_update_offline">Internet wyłączony: aktualizacje ze strony wersji</string>
 </resources>

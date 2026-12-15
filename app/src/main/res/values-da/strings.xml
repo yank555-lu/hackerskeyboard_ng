@@ -406,6 +406,6 @@
     <string name="summary_update_online_off">Fra: appen går aldrig online</string>
     <string name="update_online_confirm_title">Brug internettet?</string>
     <string name="update_online_confirm_text">Appen forbinder sig så til GitHub for at søge efter nye versioner (en gang om dagen, hvis automatisk søgning er slået til) og hente dem. Intet af det, du skriver, bliver nogensinde sendt. Du kan altid slå det fra igen.</string>
-    <string name="summary_update_offline_check">Åbner siden med versioner i browseren</string>
+    <string name="update_open_releases">Åbn downloadsiden for versioner</string>
     <string name="summary_update_offline">Internet fra: opdateringer fra siden med versioner</string>
 </resources>

@@ -406,6 +406,6 @@
     <string name="summary_update_online_off">Aus: die App geht nie online</string>
     <string name="update_online_confirm_title">Internet verwenden?</string>
     <string name="update_online_confirm_text">Die App verbindet sich dann mit GitHub, um nach neuen Versionen zu suchen (einmal am Tag, wenn die automatische Suche an ist) und sie herunterzuladen. Was Sie tippen, wird nie gesendet. Sie können das jederzeit wieder ausschalten.</string>
-    <string name="summary_update_offline_check">Öffnet die Seite mit den Versionen im Browser</string>
+    <string name="update_open_releases">Download-Seite der Versionen öffnen</string>
     <string name="summary_update_offline">Internet aus: Updates über die Versionsseite</string>
 </resources>

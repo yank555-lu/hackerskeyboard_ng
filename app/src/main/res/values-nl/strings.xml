@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Uit: de app gaat nooit online</string>
     <string name="update_online_confirm_title">Internet gebruiken?</string>
     <string name="update_online_confirm_text">De app maakt dan verbinding met GitHub om naar nieuwe versies te zoeken (één keer per dag als automatisch zoeken aan staat) en ze te downloaden. Wat je typt, wordt nooit verstuurd. Je kunt dit altijd weer uitzetten.</string>
-    <string name="summary_update_offline_check">Opent de versiepagina in de browser</string>
+    <string name="update_open_releases">Downloadpagina van de versies openen</string>
     <string name="summary_update_offline">Internet uit: updates via de versiepagina</string>
 </resources>

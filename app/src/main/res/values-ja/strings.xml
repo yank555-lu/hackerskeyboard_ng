@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">オフ: アプリは一切インターネットに接続しません</string>
     <string name="update_online_confirm_title">インターネットを使用しますか?</string>
     <string name="update_online_confirm_text">アプリは新しいバージョンの確認（自動確認がオンの場合は 1 日 1 回）とダウンロードのために GitHub に接続します。入力した内容が送信されることはありません。いつでもオフにできます。</string>
-    <string name="summary_update_offline_check">ブラウザでリリースページを開きます</string>
+    <string name="update_open_releases">リリースのダウンロードページを開く</string>
     <string name="summary_update_offline">インターネット オフ: リリースページから手動でアップデート</string>
 </resources>

@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Вимк.: застосунок ніколи не виходить в інтернет</string>
     <string name="update_online_confirm_title">Використовувати інтернет?</string>
     <string name="update_online_confirm_text">Застосунок підключатиметься до GitHub, щоб шукати нові версії (раз на день, якщо ввімкнено автоматичну перевірку) і завантажувати їх. Те, що ви друкуєте, ніколи не надсилається. Це можна вимкнути будь-коли.</string>
-    <string name="summary_update_offline_check">Відкриває сторінку версій у браузері</string>
+    <string name="update_open_releases">Відкрити сторінку завантаження версій</string>
     <string name="summary_update_offline">Інтернет вимкнено: оновлення зі сторінки версій</string>
 </resources>

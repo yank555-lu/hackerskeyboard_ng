@@ -592,6 +592,6 @@
     <string name="summary_update_online_off">Выкл.: приложение никогда не выходит в интернет</string>
     <string name="update_online_confirm_title">Использовать интернет?</string>
     <string name="update_online_confirm_text">Приложение будет подключаться к GitHub, чтобы искать новые версии (раз в день, если включена автоматическая проверка) и загружать их. То, что вы печатаете, никогда не отправляется. Это можно отключить в любой момент.</string>
-    <string name="summary_update_offline_check">Открывает страницу версий в браузере</string>
+    <string name="update_open_releases">Открыть страницу загрузки версий</string>
     <string name="summary_update_offline">Интернет выключен: обновления со страницы версий</string>
 </resources>

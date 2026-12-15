@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Pois: sovellus ei koskaan muodosta verkkoyhteyttä</string>
     <string name="update_online_confirm_title">Käytetäänkö internetiä?</string>
     <string name="update_online_confirm_text">Sovellus muodostaa silloin yhteyden GitHubiin etsiäkseen uusia versioita (kerran päivässä, jos automaattinen haku on päällä) ja ladatakseen ne. Mitään kirjoittamaasi ei koskaan lähetetä. Voit poistaa tämän käytöstä milloin tahansa.</string>
-    <string name="summary_update_offline_check">Avaa versiosivun selaimessa</string>
+    <string name="update_open_releases">Avaa versioiden lataussivu</string>
     <string name="summary_update_offline">Internet pois: päivitykset versiosivulta</string>
 </resources>

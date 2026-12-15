@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Dezactivat: aplicația nu se conectează niciodată la internet</string>
     <string name="update_online_confirm_title">Folosești internetul?</string>
     <string name="update_online_confirm_text">Aplicația se va conecta atunci la GitHub pentru a căuta versiuni noi (o dată pe zi, dacă verificarea automată este activată) și pentru a le descărca. Nimic din ce tastezi nu este trimis vreodată. Poți dezactiva oricând.</string>
-    <string name="summary_update_offline_check">Deschide pagina versiunilor în browser</string>
+    <string name="update_open_releases">Deschide pagina de descărcare a versiunilor</string>
     <string name="summary_update_offline">Internet dezactivat: actualizări din pagina versiunilor</string>
 </resources>

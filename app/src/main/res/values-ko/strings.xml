@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">꺼짐: 앱이 인터넷에 연결하지 않습니다</string>
     <string name="update_online_confirm_title">인터넷을 사용할까요?</string>
     <string name="update_online_confirm_text">앱이 새 버전을 확인(자동 확인이 켜져 있으면 하루에 한 번)하고 다운로드하기 위해 GitHub에 연결합니다. 입력한 내용은 절대 전송되지 않습니다. 언제든지 끌 수 있습니다.</string>
-    <string name="summary_update_offline_check">브라우저에서 릴리스 페이지를 엽니다</string>
+    <string name="update_open_releases">릴리스 다운로드 페이지 열기</string>
     <string name="summary_update_offline">인터넷 꺼짐: 릴리스 페이지에서 업데이트</string>
 </resources>

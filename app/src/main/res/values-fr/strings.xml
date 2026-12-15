@@ -406,6 +406,6 @@
     <string name="summary_update_online_off">Désactivé : l\'application ne va jamais en ligne</string>
     <string name="update_online_confirm_title">Utiliser Internet ?</string>
     <string name="update_online_confirm_text">L\'application se connectera alors à GitHub pour chercher les nouvelles versions (une fois par jour si la recherche automatique est activée) et les télécharger. Rien de ce que vous tapez n\'est jamais envoyé. Vous pouvez désactiver cela à tout moment.</string>
-    <string name="summary_update_offline_check">Ouvre la page des versions dans le navigateur</string>
+    <string name="update_open_releases">Ouvrir la page de téléchargement des versions</string>
     <string name="summary_update_offline">Internet désactivé : mises à jour depuis la page des versions</string>
 </resources>

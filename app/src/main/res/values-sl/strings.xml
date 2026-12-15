@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Izklopljeno: aplikacija se nikoli ne poveže z internetom</string>
     <string name="update_online_confirm_title">Uporabim internet?</string>
     <string name="update_online_confirm_text">Aplikacija se bo nato povezovala z GitHubom, da išče nove različice (enkrat na dan, če je samodejno preverjanje vklopljeno) in jih prenaša. Nič, kar vtipkate, se nikoli ne pošlje. To lahko kadar koli izklopite.</string>
-    <string name="summary_update_offline_check">Odpre stran z različicami v brskalniku</string>
+    <string name="update_open_releases">Odpri stran za prenos različic</string>
     <string name="summary_update_offline">Internet izklopljen: posodobitve s strani z različicami</string>
 </resources>

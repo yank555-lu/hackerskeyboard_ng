@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Ανενεργό: η εφαρμογή δεν συνδέεται ποτέ στο internet</string>
     <string name="update_online_confirm_title">Χρήση internet;</string>
     <string name="update_online_confirm_text">Η εφαρμογή θα συνδέεται στο GitHub για να αναζητά νέες εκδόσεις (μία φορά την ημέρα αν ο αυτόματος έλεγχος είναι ενεργός) και να τις κατεβάζει. Ό,τι πληκτρολογείτε δεν αποστέλλεται ποτέ. Μπορείτε να το απενεργοποιήσετε οποτεδήποτε.</string>
-    <string name="summary_update_offline_check">Ανοίγει τη σελίδα εκδόσεων στο πρόγραμμα περιήγησης</string>
+    <string name="update_open_releases">Άνοιγμα σελίδας λήψης εκδόσεων</string>
     <string name="summary_update_offline">Internet ανενεργό: ενημερώσεις από τη σελίδα εκδόσεων</string>
 </resources>
