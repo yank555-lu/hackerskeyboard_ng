@@ -368,6 +368,7 @@
     <string name="summary_emoji">Huidskleur en instellingentoets</string>
     <string name="title_advanced">Geavanceerd</string>
     <string name="about_claude">Claude, de AI van Anthropic, doet het zware werk aan NG: code, vertalingen en builds. Jean-Pierre levert de ideeën, test alles en neemt de beslissingen.</string>
+    <string name="title_ng_project">Pagina van het NG-project</string>
     <string name="title_original_project">Pagina van het oorspronkelijke project</string>
     <!-- Labels in the top-level settings summaries -->
     <string name="label_layouts">Indelingen</string>

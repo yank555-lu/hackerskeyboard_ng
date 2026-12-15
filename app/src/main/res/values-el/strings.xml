@@ -368,6 +368,7 @@
     <string name="summary_emoji">Τόνος δέρματος και πλήκτρο ρυθμίσεων</string>
     <string name="title_advanced">Για προχωρημένους</string>
     <string name="about_claude">Το Claude, η τεχνητή νοημοσύνη της Anthropic, κάνει τη βαριά δουλειά στο NG: κώδικα, μεταφράσεις και builds. Ο Jean-Pierre φέρνει τις ιδέες, δοκιμάζει τα πάντα και παίρνει τις αποφάσεις.</string>
+    <string name="title_ng_project">Σελίδα του έργου NG</string>
     <string name="title_original_project">Σελίδα του αρχικού έργου</string>
     <!-- Labels in the top-level settings summaries -->
     <string name="label_layouts">Διατάξεις</string>

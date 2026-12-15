@@ -368,6 +368,7 @@
     <string name="summary_emoji">Tono della pelle e tasto impostazioni</string>
     <string name="title_advanced">Avanzate</string>
     <string name="about_claude">Claude, l\'IA di Anthropic, fa il grosso del lavoro su NG: codice, traduzioni e build. Jean-Pierre porta le idee, prova tutto e prende le decisioni.</string>
+    <string name="title_ng_project">Pagina del progetto NG</string>
     <string name="title_original_project">Pagina del progetto originale</string>
     <!-- Labels in the top-level settings summaries -->
     <string name="label_layouts">Layout</string>

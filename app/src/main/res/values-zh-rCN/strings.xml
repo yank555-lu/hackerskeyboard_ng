@@ -368,6 +368,7 @@
     <string name="summary_emoji">肤色和设置键</string>
     <string name="title_advanced">高级</string>
     <string name="about_claude">NG 的主要工作（代码、翻译和构建）由 Anthropic 的 AI Claude 完成。Jean-Pierre 提供想法、测试一切并做出决定。</string>
+    <string name="title_ng_project">NG 项目页面</string>
     <string name="title_original_project">原始项目页面</string>
     <!-- Labels in the top-level settings summaries -->
     <string name="label_layouts">布局</string>

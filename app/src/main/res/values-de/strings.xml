@@ -370,6 +370,7 @@
     <string name="summary_emoji">Hautfarbe und Einstellungstaste</string>
     <string name="title_advanced">Erweitert</string>
     <string name="about_claude">Claude, die KI von Anthropic, erledigt die Hauptarbeit an NG: Code, Übersetzungen und Builds. Jean-Pierre liefert die Ideen, testet alles und trifft die Entscheidungen.</string>
+    <string name="title_ng_project">Seite des NG-Projekts</string>
     <string name="title_original_project">Seite des Originalprojekts</string>
     <!-- Labels in the top-level settings summaries -->
     <string name="label_layouts">Layouts</string>

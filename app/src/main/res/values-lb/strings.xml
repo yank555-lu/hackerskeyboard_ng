@@ -342,6 +342,7 @@
     <string name="summary_emoji">Hautfaarf an Astellungstast</string>
     <string name="title_advanced">Erweidert</string>
     <string name="about_claude">De Claude, d\'KI vun Anthropic, mécht de gréissten Deel vun der Aarbecht un NG: Code, Iwwersetzungen a Builds. De Jean-Pierre bréngt d\'Iddien, test alles an hëlt d\'Decisiounen.</string>
+    <string name="title_ng_project">Säit vum NG-Projet</string>
     <string name="title_original_project">Säit vum ursprénglechen Projet</string>
     <!-- Labels in the top-level settings summaries -->
     <string name="label_layouts">Layouts</string>

@@ -368,6 +368,7 @@
     <string name="summary_emoji">Ihonsävy ja asetusnäppäin</string>
     <string name="title_advanced">Lisäasetukset</string>
     <string name="about_claude">Claude, Anthropicin tekoäly, tekee NG:n raskaan työn: koodin, käännökset ja koontiversiot. Jean-Pierre tuo ideat, testaa kaiken ja tekee päätökset.</string>
+    <string name="title_ng_project">NG-projektin sivu</string>
     <string name="title_original_project">Alkuperäisen projektin sivu</string>
     <!-- Labels in the top-level settings summaries -->
     <string name="label_layouts">Asettelut</string>
