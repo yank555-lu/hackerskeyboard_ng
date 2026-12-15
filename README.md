@@ -54,7 +54,7 @@ To build locally anyway: JDK 17 or newer and the Android SDK (with NDK and CMake
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE). Based on the AOSP Gingerbread keyboard and Hacker's Keyboard; see [README-hackerskeyboard.txt](README-hackerskeyboard.txt) for the original notes.
+Apache License 2.0, see [LICENSE](LICENSE). Based on the AOSP Gingerbread keyboard and Hacker's Keyboard ([original project](https://github.com/klausw/hackerskeyboard)).
 
 ---
 
