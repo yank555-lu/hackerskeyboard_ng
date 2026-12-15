@@ -360,10 +360,13 @@ public class LatinIME extends InputMethodService implements
                 .getDefaultSharedPreferences(this);
         mLanguageSwitcher = new LanguageSwitcher(this);
         mLanguageSwitcher.loadLocales(prefs);
-        // Make sure the nightly settings backup is planned (e.g. after an update). In the
+        // Make sure the nightly backup and the daily update check are planned. In the
         // background: setting up WorkManager would delay the keyboard's first appearance.
         final Context appContext = getApplicationContext();
-        LatinIMEUtil.runInBackground(() -> BackupWorker.schedule(appContext, false));
+        LatinIMEUtil.runInBackground(() -> {
+            BackupWorker.schedule(appContext, false);
+            UpdateWorker.schedule(appContext, false); // the daily update check
+        });
         mKeyboardSwitcher = KeyboardSwitcher.getInstance();
         mKeyboardSwitcher.setLanguageSwitcher(mLanguageSwitcher);
         Locale systemLocale = LocaleUtils.getLocale(conf);

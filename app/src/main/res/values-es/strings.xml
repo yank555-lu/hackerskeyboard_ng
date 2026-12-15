@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Transparente (experimental)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Acerca de Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Esta es una versión personal y modernizada de Hacker\'s Keyboard de Klaus Weidner, mantenida por Jean-Pierre. El original no se actualiza desde 2019; NG mantiene el teclado funcionando en las versiones actuales de Android y añade funciones nuevas: ajustes completamente renovados, un dibujo más rápido acelerado por hardware, sugerencias de nombres de los contactos, un panel de emoji con búsqueda, un modo e-ink con refresco rápido en Onyx Boox, el tema «Negro sencillo», copia de seguridad y restauración de los ajustes, y traducciones.</string>
+    <string name="about_ng_text">Esta es una versión personal y modernizada de Hacker\'s Keyboard de Klaus Weidner, mantenida por Jean-Pierre. El original no se actualiza desde 2019; NG mantiene el teclado funcionando en las versiones actuales de Android y añade funciones nuevas: ajustes completamente renovados, un dibujo más rápido acelerado por hardware, sugerencias de nombres de los contactos, un panel de emoji con búsqueda, un modo e-ink con refresco rápido en Onyx Boox, el tema «Negro sencillo», copia de seguridad y restauración de los ajustes, actualizaciones desde la propia app, y traducciones.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configuración inicial</string>
     <string name="setup_status_ready">Activado y en uso</string>
@@ -385,4 +385,18 @@
     <string name="summary_onyx_clean">Un breve destello negro cada vez que aparece el teclado</string>
     <string name="contacts_suggestions">Sugerir nombres de contactos</string>
     <string name="contacts_suggestions_summary">También sugiere los nombres de tus contactos (pide acceso a los contactos)</string>
+    <!-- In-app updates (Updater, SettingsScreens.Updates). -->
+    <string name="title_updates">Actualizaciones</string>
+    <string name="title_update_auto">Buscar actualizaciones automáticamente</string>
+    <string name="summary_update_auto">Una vez al día, con una notificación cuando sale una versión nueva</string>
+    <string name="summary_update_auto_off">La búsqueda automática está desactivada</string>
+    <string name="update_checking">Buscando actualizaciones…</string>
+    <string name="update_up_to_date">Actualizado</string>
+    <string name="update_available">La versión %1$s está disponible</string>
+    <string name="update_tap_to_install">Toca para instalarla</string>
+    <string name="update_downloading">Descargando… %1$d %%</string>
+    <string name="update_failed">Error al actualizar: %1$s</string>
+    <string name="update_install">Descargar e instalar</string>
+    <string name="update_check_now">Buscar ahora</string>
+    <string name="title_update_releases">Todas las versiones</string>
 </resources>

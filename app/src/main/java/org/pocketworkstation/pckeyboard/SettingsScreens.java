@@ -53,7 +53,7 @@ public final class SettingsScreens {
     private SettingsScreens() {}
 
     /** Top level (res/xml/prefs.xml): one entry per group screen. */
-    public static class Root extends PrefFragmentBase {
+    public static class Root extends PrefFragmentBase implements Updater.Listener {
         @Override
         protected int getPreferencesXml() {
             return R.xml.prefs;
@@ -62,7 +62,24 @@ public final class SettingsScreens {
         @Override
         public void onResume() {
             super.onResume();
+            Updater.addListener(this);
             updateSummaries();
+            // Look for a new version once per app start, so the Updates entry can say so.
+            Context app = requireContext().getApplicationContext();
+            if (Updater.isAutoCheckOn(app) && Updater.status() == Updater.Status.IDLE) {
+                LatinIMEUtil.runInBackground(() -> Updater.check(app));
+            }
+        }
+
+        @Override
+        public void onPause() {
+            Updater.removeListener(this);
+            super.onPause();
+        }
+
+        @Override
+        public void onUpdateStatusChanged() {
+            if (isAdded()) updateSummaries();
         }
 
         @Override
@@ -120,7 +137,19 @@ public final class SettingsScreens {
                     label(R.string.title_emoji_skin_tone, entry(prefs, "pref_emoji_skin_tone", "0",
                             R.array.emoji_skin_tone_entries, R.array.emoji_skin_tone_values))));
             setSummary("screen_backup", backupSummary(c, prefs));
+            setSummary("screen_updates", updatesSummary(c));
             setSummary("screen_about", SettingsBackup.appVersion(c));
+        }
+
+        private String updatesSummary(Context c) {
+            if (Updater.status() == Updater.Status.AVAILABLE && Updater.release() != null) {
+                return getString(R.string.update_available, Updater.release().version);
+            }
+            if (!Updater.isAutoCheckOn(c)) return getString(R.string.summary_update_auto_off);
+            if (Updater.status() == Updater.Status.UP_TO_DATE) {
+                return getString(R.string.update_up_to_date);
+            }
+            return getString(R.string.summary_update_auto);
         }
 
         private void setSummary(String key, CharSequence summary) {
@@ -506,6 +535,137 @@ public final class SettingsScreens {
         @Override
         protected int getPreferencesXml() {
             return R.xml.prefs_emoji;
+        }
+    }
+
+    /**
+     * Updates (res/xml/prefs_updates.xml): the installed version, a check for a new one
+     * on GitHub, its release notes and a button to download and install it ({@link Updater}).
+     */
+    public static class Updates extends PrefFragmentBase implements Updater.Listener {
+        @Override
+        protected int getPreferencesXml() {
+            return R.xml.prefs_updates;
+        }
+
+        @Override
+        public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+            super.onCreatePreferences(savedInstanceState, rootKey);
+            Preference installed = findPreference("update_installed");
+            if (installed != null) installed.setSummary(SettingsBackup.appVersion(requireContext()));
+            Preference checkNow = findPreference("update_check_now");
+            if (checkNow != null) {
+                checkNow.setOnPreferenceClickListener(p -> {
+                    checkInBackground();
+                    return true;
+                });
+            }
+            Preference install = findPreference("update_install");
+            if (install != null) install.setOnPreferenceClickListener(p -> {
+                install();
+                return true;
+            });
+            if (savedInstanceState == null) requestNotificationPermissionIfNeeded();
+        }
+
+        @Override
+        public void onResume() {
+            super.onResume();
+            Updater.addListener(this);
+            // Opening the screen checks right away, unless that already happened.
+            Updater.Status status = Updater.status();
+            if (status == Updater.Status.IDLE || status == Updater.Status.FAILED) {
+                checkInBackground();
+            }
+            updateViews();
+        }
+
+        @Override
+        public void onPause() {
+            Updater.removeListener(this);
+            super.onPause();
+        }
+
+        @Override
+        public void onUpdateStatusChanged() {
+            if (isAdded()) updateViews();
+        }
+
+        @Override
+        public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
+            super.onSharedPreferenceChanged(prefs, key);
+            if (Updater.PREF_AUTO_CHECK.equals(key)) {
+                UpdateWorker.schedule(requireContext(), true);
+                requestNotificationPermissionIfNeeded();
+            }
+        }
+
+        private void checkInBackground() {
+            Context app = requireContext().getApplicationContext();
+            LatinIMEUtil.runInBackground(() -> Updater.check(app));
+        }
+
+        private void install() {
+            Updater.Release release = Updater.release();
+            if (release == null) return;
+            Context c = requireContext();
+            // Android asks once whether this app may install updates.
+            if (!Updater.canInstall(c)) {
+                startActivity(Updater.installPermissionIntent(c));
+                return;
+            }
+            Context app = c.getApplicationContext();
+            LatinIMEUtil.runInBackground(() -> Updater.downloadAndInstall(app, release));
+        }
+
+        private void updateViews() {
+            Updater.Status status = Updater.status();
+            Updater.Release release = Updater.release();
+            Preference statusPref = findPreference("update_status");
+            if (statusPref != null) {
+                String text;
+                switch (status) {
+                    case CHECKING: text = getString(R.string.update_checking); break;
+                    case UP_TO_DATE: text = getString(R.string.update_up_to_date); break;
+                    case AVAILABLE: case DOWNLOADING:
+                        text = release != null
+                                ? getString(R.string.update_available, release.version) : "";
+                        break;
+                    case FAILED: text = getString(R.string.update_failed, Updater.error()); break;
+                    default: text = "";
+                }
+                statusPref.setTitle(text);
+                statusPref.setVisible(!text.isEmpty());
+                // The release notes: the changes since the previous version.
+                boolean notes = release != null && !release.notes.isEmpty()
+                        && (status == Updater.Status.AVAILABLE || status == Updater.Status.DOWNLOADING);
+                statusPref.setSummary(notes ? release.notes : null);
+            }
+            Preference install = findPreference("update_install");
+            if (install != null) {
+                install.setVisible(status == Updater.Status.AVAILABLE
+                        || status == Updater.Status.DOWNLOADING);
+                install.setEnabled(status == Updater.Status.AVAILABLE);
+                install.setSummary(status == Updater.Status.DOWNLOADING
+                        ? getString(R.string.update_downloading, Updater.percent()) : null);
+            }
+            Preference checkNow = findPreference("update_check_now");
+            if (checkNow != null) {
+                checkNow.setEnabled(status != Updater.Status.CHECKING
+                        && status != Updater.Status.DOWNLOADING);
+            }
+        }
+
+        /** Android 13+: the daily check's notification needs the user's OK. */
+        private void requestNotificationPermissionIfNeeded() {
+            if (Build.VERSION.SDK_INT < 33) return;
+            if (!Updater.isAutoCheckOn(requireContext())) return;
+            if (ContextCompat.checkSelfPermission(requireContext(),
+                    Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
+            requireActivity().requestPermissions(
+                    new String[] { Manifest.permission.POST_NOTIFICATIONS }, 2);
         }
     }
 

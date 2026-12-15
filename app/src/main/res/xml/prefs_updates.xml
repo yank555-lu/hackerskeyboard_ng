@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings screen "Updates" (SettingsScreens.Updates, Updater). -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:key="prefs_updates"
+    android:title="@string/title_updates">
+
+    <Preference
+        android:key="update_installed"
+        android:title="@string/title_version"
+        android:selectable="false" />
+
+    <!-- "Version x is available" and its release notes, "Up to date", etc. -->
+    <org.pocketworkstation.pckeyboard.TextPreference
+        android:key="update_status"
+        android:selectable="false" />
+
+    <Preference
+        android:key="update_install"
+        android:title="@string/update_install"
+        app:isPreferenceVisible="false" />
+
+    <Preference
+        android:key="update_check_now"
+        android:title="@string/update_check_now" />
+
+    <CheckBoxPreference
+        android:key="pref_update_check"
+        android:title="@string/title_update_auto"
+        android:summary="@string/summary_update_auto"
+        android:persistent="true"
+        android:defaultValue="true" />
+
+    <Preference
+        android:key="update_releases"
+        android:title="@string/title_update_releases"
+        android:summary="@string/update_releases_url">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://github.com/yank555-lu/hackerskeyboard_ng-releases/releases" />
+    </Preference>
+</PreferenceScreen>

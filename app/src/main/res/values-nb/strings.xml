@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Gjennomsiktig (eksperimentelt)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Om Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dette er en personlig, modernisert versjon av Hacker\'s Keyboard av Klaus Weidner, vedlikeholdt av Jean-Pierre. Originalen har ikke blitt oppdatert siden 2019; NG holder tastaturet i gang på dagens Android-versjoner og legger til nye funksjoner: fullstendig omarbeidede innstillinger, raskere maskinvareakselerert tegning, navneforslag fra kontakter, et emojipanel med søk, en e-ink-modus med rask oppdatering på Onyx Boox, temaet «Enkelt svart», sikkerhetskopi og gjenoppretting av innstillinger, og oversettelser.</string>
+    <string name="about_ng_text">Dette er en personlig, modernisert versjon av Hacker\'s Keyboard av Klaus Weidner, vedlikeholdt av Jean-Pierre. Originalen har ikke blitt oppdatert siden 2019; NG holder tastaturet i gang på dagens Android-versjoner og legger til nye funksjoner: fullstendig omarbeidede innstillinger, raskere maskinvareakselerert tegning, navneforslag fra kontakter, et emojipanel med søk, en e-ink-modus med rask oppdatering på Onyx Boox, temaet «Enkelt svart», sikkerhetskopi og gjenoppretting av innstillinger, oppdateringer direkte i appen, og oversettelser.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Oppsett</string>
     <string name="setup_status_ready">Slått på og i bruk</string>
@@ -385,4 +385,18 @@
     <string name="summary_onyx_clean">Et kort svart blink hver gang tastaturet vises</string>
     <string name="contacts_suggestions">Foreslå navn fra kontakter</string>
     <string name="contacts_suggestions_summary">Foreslår også navnene på kontaktene dine (ber om tilgang til kontakter)</string>
+    <!-- In-app updates (Updater, SettingsScreens.Updates). -->
+    <string name="title_updates">Oppdateringer</string>
+    <string name="title_update_auto">Se etter oppdateringer automatisk</string>
+    <string name="summary_update_auto">Én gang om dagen, med et varsel når en ny versjon kommer</string>
+    <string name="summary_update_auto_off">Automatisk søk er av</string>
+    <string name="update_checking">Ser etter oppdateringer…</string>
+    <string name="update_up_to_date">Oppdatert</string>
+    <string name="update_available">Versjon %1$s er tilgjengelig</string>
+    <string name="update_tap_to_install">Trykk for å installere den</string>
+    <string name="update_downloading">Laster ned… %1$d %%</string>
+    <string name="update_failed">Oppdateringen mislyktes: %1$s</string>
+    <string name="update_install">Last ned og installer</string>
+    <string name="update_check_now">Se etter nå</string>
+    <string name="title_update_releases">Alle versjoner</string>
 </resources>

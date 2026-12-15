@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">透明（实验性）</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">关于 Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">这是 Klaus Weidner 的 Hacker\'s Keyboard 的个人现代化版本，由 Jean-Pierre 维护。原版自 2019 年起已不再更新；NG 让键盘在当前 Android 版本上继续运行，并加入了新功能：全面重做的设置、更快的硬件加速绘制、联系人姓名建议、带搜索的表情符号面板、支持 Onyx Boox 快速刷新的墨水屏模式、“纯黑” 主题、设置备份与恢复，以及多语言翻译。</string>
+    <string name="about_ng_text">这是 Klaus Weidner 的 Hacker\'s Keyboard 的个人现代化版本，由 Jean-Pierre 维护。原版自 2019 年起已不再更新；NG 让键盘在当前 Android 版本上继续运行，并加入了新功能：全面重做的设置、更快的硬件加速绘制、联系人姓名建议、带搜索的表情符号面板、支持 Onyx Boox 快速刷新的墨水屏模式、“纯黑” 主题、设置备份与恢复、应用内更新，以及多语言翻译。</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">设置向导</string>
     <string name="setup_status_ready">已启用并正在使用</string>
@@ -385,4 +385,18 @@
     <string name="summary_onyx_clean">每次键盘出现时短暂黑闪一次</string>
     <string name="contacts_suggestions">建议联系人姓名</string>
     <string name="contacts_suggestions_summary">同时建议您联系人的姓名（需要访问联系人）</string>
+    <!-- In-app updates (Updater, SettingsScreens.Updates). -->
+    <string name="title_updates">更新</string>
+    <string name="title_update_auto">自动检查更新</string>
+    <string name="summary_update_auto">每天一次，有新版本时发送通知</string>
+    <string name="summary_update_auto_off">自动检查已关闭</string>
+    <string name="update_checking">正在检查更新…</string>
+    <string name="update_up_to_date">已是最新版本</string>
+    <string name="update_available">版本 %1$s 可用</string>
+    <string name="update_tap_to_install">点按即可安装</string>
+    <string name="update_downloading">正在下载… %1$d%%</string>
+    <string name="update_failed">更新失败：%1$s</string>
+    <string name="update_install">下载并安装</string>
+    <string name="update_check_now">立即检查</string>
+    <string name="title_update_releases">所有版本</string>
 </resources>

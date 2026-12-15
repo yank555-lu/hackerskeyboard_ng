@@ -84,6 +84,12 @@
             android:fragment="org.pocketworkstation.pckeyboard.SettingsBackupFragment" />
 
     <Preference
+            android:key="screen_updates"
+            android:title="@string/title_updates"
+            android:icon="@drawable/ic_settings_updates"
+            android:fragment="org.pocketworkstation.pckeyboard.SettingsScreens$Updates" />
+
+    <Preference
             android:key="screen_about"
             android:title="@string/about_ng_title"
             android:icon="@drawable/ic_settings_about"

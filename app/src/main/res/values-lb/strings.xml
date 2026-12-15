@@ -319,7 +319,7 @@
     <string name="layout_trans_neon">Transparent (experimentell)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Iwwer Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: komplett iwwerschafften Astellungen, méi séier, hardwarebeschleunegt Zeechnen, Virschléi vun Nimm aus de Kontakter, e Feld fir Emoji mat Sich, en E-Ink-Modus mat schneller Bildopfrëschung op Onyx Boox, den Design „Slicht schwaarz“, Sécheren an Zrécksetzen vun den Astellungen, an Iwwersetzungen an 28 Sproochen.</string>
+    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: komplett iwwerschafften Astellungen, méi séier, hardwarebeschleunegt Zeechnen, Virschléi vun Nimm aus de Kontakter, e Feld fir Emoji mat Sich, en E-Ink-Modus mat schneller Bildopfrëschung op Onyx Boox, den Design „Slicht schwaarz“, Sécheren an Zrécksetzen vun den Astellungen, Updates direkt an der App, an Iwwersetzungen an 28 Sproochen.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Ariichten</string>
     <string name="setup_status_ready">Ageschalt an a Gebrauch</string>
@@ -359,4 +359,18 @@
     <string name="summary_onyx_clean">E kuerze schwaarze Blëtz, all Kéier wann d\'Tastatur erschéngt</string>
     <string name="contacts_suggestions">Nimm aus de Kontakter virschloen</string>
     <string name="contacts_suggestions_summary">Schléit och d\'Nimm vun Äre Kontakter vir (freet no Zougrëff op d\'Kontakter)</string>
+    <!-- In-app updates (Updater, SettingsScreens.Updates). -->
+    <string name="title_updates">Updates</string>
+    <string name="title_update_auto">Automatesch no Updates kucken</string>
+    <string name="summary_update_auto">Eemol am Dag, mat enger Notifikatioun, wann eng nei Versioun do ass</string>
+    <string name="summary_update_auto_off">Automatesch kucken ass aus</string>
+    <string name="update_checking">Et gëtt no Updates gekuckt…</string>
+    <string name="update_up_to_date">Alles um neiste Stand</string>
+    <string name="update_available">D\'Versioun %1$s ass do</string>
+    <string name="update_tap_to_install">Dréck fir se z\'installéieren</string>
+    <string name="update_downloading">Gëtt erofgelueden… %1$d%%</string>
+    <string name="update_failed">Update huet net geklappt: %1$s</string>
+    <string name="update_install">Eroflueden an installéieren</string>
+    <string name="update_check_now">Elo kucken</string>
+    <string name="title_update_releases">All Versiounen</string>
 </resources>

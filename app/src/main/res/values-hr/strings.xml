@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Prozirna (eksperimentalno)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O aplikaciji Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Ovo je osobna, modernizirana verzija aplikacije Hacker\'s Keyboard Klausa Weidnera koju održava Jean-Pierre. Izvornik se ne ažurira od 2019.; NG održava tipkovnicu funkcionalnom na trenutnim verzijama Androida i dodaje nove značajke: potpuno preuređene postavke, brže hardverski ubrzano iscrtavanje, prijedloge imena iz kontakata, ploču s emojijima s pretraživanjem, e-ink način s brzim osvježavanjem na Onyx Booxu, temu „Obična crna“, sigurnosnu kopiju i vraćanje postavki te prijevode.</string>
+    <string name="about_ng_text">Ovo je osobna, modernizirana verzija aplikacije Hacker\'s Keyboard Klausa Weidnera koju održava Jean-Pierre. Izvornik se ne ažurira od 2019.; NG održava tipkovnicu funkcionalnom na trenutnim verzijama Androida i dodaje nove značajke: potpuno preuređene postavke, brže hardverski ubrzano iscrtavanje, prijedloge imena iz kontakata, ploču s emojijima s pretraživanjem, e-ink način s brzim osvježavanjem na Onyx Booxu, temu „Obična crna“, sigurnosnu kopiju i vraćanje postavki, ažuriranja izravno u aplikaciji te prijevode.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Postavljanje</string>
     <string name="setup_status_ready">Uključena i u upotrebi</string>
@@ -385,4 +385,18 @@
     <string name="summary_onyx_clean">Kratki crni bljesak svaki put kad se pojavi tipkovnica</string>
     <string name="contacts_suggestions">Predlaži imena iz kontakata</string>
     <string name="contacts_suggestions_summary">Predlaže i imena vaših kontakata (traži pristup kontaktima)</string>
+    <!-- In-app updates (Updater, SettingsScreens.Updates). -->
+    <string name="title_updates">Ažuriranja</string>
+    <string name="title_update_auto">Automatski traži ažuriranja</string>
+    <string name="summary_update_auto">Jednom dnevno, s obavijesti kad izađe nova verzija</string>
+    <string name="summary_update_auto_off">Automatsko traženje je isključeno</string>
+    <string name="update_checking">Traženje ažuriranja…</string>
+    <string name="update_up_to_date">Ažurno</string>
+    <string name="update_available">Dostupna je verzija %1$s</string>
+    <string name="update_tap_to_install">Dodirnite za instalaciju</string>
+    <string name="update_downloading">Preuzimanje… %1$d %%</string>
+    <string name="update_failed">Ažuriranje nije uspjelo: %1$s</string>
+    <string name="update_install">Preuzmi i instaliraj</string>
+    <string name="update_check_now">Traži sada</string>
+    <string name="title_update_releases">Sve verzije</string>
 </resources>

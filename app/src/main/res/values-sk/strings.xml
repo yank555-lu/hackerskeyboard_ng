@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Priehľadný (experimentálny)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Toto je osobná, modernizovaná verzia Hacker\'s Keyboard od Klausa Weidnera, ktorú udržiava Jean-Pierre. Originál sa od roku 2019 neaktualizuje; NG udržiava klávesnicu funkčnú na súčasných verziách Androidu a pridáva nové funkcie: úplne prepracované nastavenia, rýchlejšie hardvérovo akcelerované vykresľovanie, návrhy mien z kontaktov, panel emoji s vyhľadávaním, režim e-ink s rýchlym obnovovaním na Onyx Boox, motív „Jednoduchý čierny“, zálohu a obnovenie nastavení a preklady.</string>
+    <string name="about_ng_text">Toto je osobná, modernizovaná verzia Hacker\'s Keyboard od Klausa Weidnera, ktorú udržiava Jean-Pierre. Originál sa od roku 2019 neaktualizuje; NG udržiava klávesnicu funkčnú na súčasných verziách Androidu a pridáva nové funkcie: úplne prepracované nastavenia, rýchlejšie hardvérovo akcelerované vykresľovanie, návrhy mien z kontaktov, panel emoji s vyhľadávaním, režim e-ink s rýchlym obnovovaním na Onyx Boox, motív „Jednoduchý čierny“, zálohu a obnovenie nastavení, aktualizácie priamo v aplikácii a preklady.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Nastavenie klávesnice</string>
     <string name="setup_status_ready">Zapnutá a používaná</string>
@@ -385,4 +385,18 @@
     <string name="summary_onyx_clean">Krátke čierne bliknutie pri každom zobrazení klávesnice</string>
     <string name="contacts_suggestions">Navrhovať mená z kontaktov</string>
     <string name="contacts_suggestions_summary">Navrhuje aj mená vašich kontaktov (požiada o prístup ku kontaktom)</string>
+    <!-- In-app updates (Updater, SettingsScreens.Updates). -->
+    <string name="title_updates">Aktualizácie</string>
+    <string name="title_update_auto">Automaticky hľadať aktualizácie</string>
+    <string name="summary_update_auto">Raz denne, s upozornením, keď vyjde nová verzia</string>
+    <string name="summary_update_auto_off">Automatické hľadanie je vypnuté</string>
+    <string name="update_checking">Hľadajú sa aktualizácie…</string>
+    <string name="update_up_to_date">Aktuálne</string>
+    <string name="update_available">Je k dispozícii verzia %1$s</string>
+    <string name="update_tap_to_install">Klepnutím ju nainštalujete</string>
+    <string name="update_downloading">Sťahuje sa… %1$d %%</string>
+    <string name="update_failed">Aktualizácia zlyhala: %1$s</string>
+    <string name="update_install">Stiahnuť a nainštalovať</string>
+    <string name="update_check_now">Hľadať teraz</string>
+    <string name="title_update_releases">Všetky verzie</string>
 </resources>

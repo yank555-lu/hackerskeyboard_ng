@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Läpinäkyvä (kokeellinen)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Tietoja Hacker\'s Keyboard NG:stä</string>
-    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre. Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: kokonaan uudistetut asetukset, nopeamman laitteistokiihdytetyn piirron, nimiehdotukset yhteystiedoista, emojipaneelin hakuineen, e-ink-tilan nopealla päivityksellä Onyx Booxilla, ”Pelkkä musta” -teeman, asetusten varmuuskopioinnin ja palautuksen sekä käännöksiä.</string>
+    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre. Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: kokonaan uudistetut asetukset, nopeamman laitteistokiihdytetyn piirron, nimiehdotukset yhteystiedoista, emojipaneelin hakuineen, e-ink-tilan nopealla päivityksellä Onyx Booxilla, ”Pelkkä musta” -teeman, asetusten varmuuskopioinnin ja palautuksen, päivitykset suoraan sovelluksessa sekä käännöksiä.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Käyttöönotto</string>
     <string name="setup_status_ready">Käytössä ja valittuna</string>
@@ -385,4 +385,18 @@
     <string name="summary_onyx_clean">Lyhyt musta välähdys aina, kun näppäimistö tulee näkyviin</string>
     <string name="contacts_suggestions">Ehdota nimiä yhteystiedoista</string>
     <string name="contacts_suggestions_summary">Ehdottaa myös yhteystietojesi nimiä (pyytää pääsyä yhteystietoihin)</string>
+    <!-- In-app updates (Updater, SettingsScreens.Updates). -->
+    <string name="title_updates">Päivitykset</string>
+    <string name="title_update_auto">Etsi päivityksiä automaattisesti</string>
+    <string name="summary_update_auto">Kerran päivässä, ilmoituksella kun uusi versio julkaistaan</string>
+    <string name="summary_update_auto_off">Automaattinen haku on pois päältä</string>
+    <string name="update_checking">Etsitään päivityksiä…</string>
+    <string name="update_up_to_date">Ajan tasalla</string>
+    <string name="update_available">Versio %1$s on saatavilla</string>
+    <string name="update_tap_to_install">Asenna napauttamalla</string>
+    <string name="update_downloading">Ladataan… %1$d %%</string>
+    <string name="update_failed">Päivitys epäonnistui: %1$s</string>
+    <string name="update_install">Lataa ja asenna</string>
+    <string name="update_check_now">Etsi nyt</string>
+    <string name="title_update_releases">Kaikki versiot</string>
 </resources>

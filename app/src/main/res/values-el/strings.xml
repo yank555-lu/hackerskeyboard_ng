@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Διαφανές (πειραματικό)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Σχετικά με το Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Αυτή είναι μια προσωπική, εκσυγχρονισμένη έκδοση του Hacker\'s Keyboard του Klaus Weidner, που συντηρεί ο Jean-Pierre. Το πρωτότυπο δεν ενημερώνεται από το 2019· το NG κρατά το πληκτρολόγιο λειτουργικό στις τρέχουσες εκδόσεις Android και προσθέτει νέες λειτουργίες: πλήρως ανανεωμένες ρυθμίσεις, ταχύτερη σχεδίαση με επιτάχυνση υλικού, προτάσεις ονομάτων από τις επαφές, πίνακα emoji με αναζήτηση, λειτουργία e-ink με γρήγορη ανανέωση σε Onyx Boox, το θέμα «Απλό μαύρο», αντίγραφο ασφαλείας και επαναφορά ρυθμίσεων, καθώς και μεταφράσεις.</string>
+    <string name="about_ng_text">Αυτή είναι μια προσωπική, εκσυγχρονισμένη έκδοση του Hacker\'s Keyboard του Klaus Weidner, που συντηρεί ο Jean-Pierre. Το πρωτότυπο δεν ενημερώνεται από το 2019· το NG κρατά το πληκτρολόγιο λειτουργικό στις τρέχουσες εκδόσεις Android και προσθέτει νέες λειτουργίες: πλήρως ανανεωμένες ρυθμίσεις, ταχύτερη σχεδίαση με επιτάχυνση υλικού, προτάσεις ονομάτων από τις επαφές, πίνακα emoji με αναζήτηση, λειτουργία e-ink με γρήγορη ανανέωση σε Onyx Boox, το θέμα «Απλό μαύρο», αντίγραφο ασφαλείας και επαναφορά ρυθμίσεων, ενημερώσεις μέσα από την εφαρμογή, καθώς και μεταφράσεις.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Ρύθμιση</string>
     <string name="setup_status_ready">Ενεργό και σε χρήση</string>
@@ -385,4 +385,18 @@
     <string name="summary_onyx_clean">Μια σύντομη μαύρη λάμψη κάθε φορά που εμφανίζεται το πληκτρολόγιο</string>
     <string name="contacts_suggestions">Πρόταση ονομάτων από τις επαφές</string>
     <string name="contacts_suggestions_summary">Προτείνει και τα ονόματα των επαφών σας (ζητά πρόσβαση στις επαφές)</string>
+    <!-- In-app updates (Updater, SettingsScreens.Updates). -->
+    <string name="title_updates">Ενημερώσεις</string>
+    <string name="title_update_auto">Αυτόματος έλεγχος για ενημερώσεις</string>
+    <string name="summary_update_auto">Μία φορά την ημέρα, με ειδοποίηση όταν βγαίνει νέα έκδοση</string>
+    <string name="summary_update_auto_off">Ο αυτόματος έλεγχος είναι ανενεργός</string>
+    <string name="update_checking">Έλεγχος για ενημερώσεις…</string>
+    <string name="update_up_to_date">Ενημερωμένο</string>
+    <string name="update_available">Η έκδοση %1$s είναι διαθέσιμη</string>
+    <string name="update_tap_to_install">Πατήστε για εγκατάσταση</string>
+    <string name="update_downloading">Λήψη… %1$d%%</string>
+    <string name="update_failed">Η ενημέρωση απέτυχε: %1$s</string>
+    <string name="update_install">Λήψη και εγκατάσταση</string>
+    <string name="update_check_now">Έλεγχος τώρα</string>
+    <string name="title_update_releases">Όλες οι εκδόσεις</string>
 </resources>

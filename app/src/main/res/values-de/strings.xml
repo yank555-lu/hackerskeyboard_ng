@@ -347,7 +347,7 @@
     <string name="layout_trans_neon">Transparent (experimentell)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Über Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dies ist eine persönliche, modernisierte Version von Hacker\'s Keyboard von Klaus Weidner, gepflegt von Jean-Pierre. Das Original wird seit 2019 nicht mehr weiterentwickelt; NG hält die Tastatur auf aktuellen Android-Versionen lauffähig und bringt neue Funktionen: komplett überarbeitete Einstellungen, schnelleres hardwarebeschleunigtes Zeichnen, Namensvorschläge aus den Kontakten, ein Emoji-Feld mit Suche, einen E-Ink-Modus mit schneller Bildwiederholung auf Onyx Boox, das Design „Schlicht Schwarz“, Sichern und Wiederherstellen der Einstellungen sowie Übersetzungen in 28 Sprachen.</string>
+    <string name="about_ng_text">Dies ist eine persönliche, modernisierte Version von Hacker\'s Keyboard von Klaus Weidner, gepflegt von Jean-Pierre. Das Original wird seit 2019 nicht mehr weiterentwickelt; NG hält die Tastatur auf aktuellen Android-Versionen lauffähig und bringt neue Funktionen: komplett überarbeitete Einstellungen, schnelleres hardwarebeschleunigtes Zeichnen, Namensvorschläge aus den Kontakten, ein Emoji-Feld mit Suche, einen E-Ink-Modus mit schneller Bildwiederholung auf Onyx Boox, das Design „Schlicht Schwarz“, Sichern und Wiederherstellen der Einstellungen, Updates direkt in der App sowie Übersetzungen in 28 Sprachen.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Einrichtung</string>
     <string name="setup_status_ready">Eingeschaltet und in Gebrauch</string>
@@ -387,4 +387,18 @@
     <string name="summary_onyx_clean">Ein kurzes schwarzes Aufblitzen, wenn die Tastatur erscheint</string>
     <string name="contacts_suggestions">Namen aus Kontakten vorschlagen</string>
     <string name="contacts_suggestions_summary">Schlägt auch die Namen Ihrer Kontakte vor (fragt nach Zugriff auf die Kontakte)</string>
+    <!-- In-app updates (Updater, SettingsScreens.Updates). -->
+    <string name="title_updates">Updates</string>
+    <string name="title_update_auto">Automatisch nach Updates suchen</string>
+    <string name="summary_update_auto">Einmal am Tag, mit einer Benachrichtigung, wenn eine neue Version erscheint</string>
+    <string name="summary_update_auto_off">Automatische Suche ist aus</string>
+    <string name="update_checking">Suche nach Updates…</string>
+    <string name="update_up_to_date">Auf dem neuesten Stand</string>
+    <string name="update_available">Version %1$s ist verfügbar</string>
+    <string name="update_tap_to_install">Tippen Sie, um sie zu installieren</string>
+    <string name="update_downloading">Wird heruntergeladen… %1$d%%</string>
+    <string name="update_failed">Update fehlgeschlagen: %1$s</string>
+    <string name="update_install">Herunterladen und installieren</string>
+    <string name="update_check_now">Jetzt suchen</string>
+    <string name="title_update_releases">Alle Versionen</string>
 </resources>
