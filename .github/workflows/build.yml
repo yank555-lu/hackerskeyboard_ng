@@ -1,9 +1,8 @@
 name: Build
 
+# Only on request (JP, to save GitHub Actions minutes and storage): Actions > Build > Run workflow,
+# or Claude starts it when JP says "build". Pushes and pull requests don't build.
 on:
-  push:
-    branches: [master-ng]
-  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -53,8 +52,9 @@ jobs:
           echo "APP_VERSION_SUFFIX=-dev" >> "$GITHUB_ENV"
           echo "Latest release $last, building $major.$minor.$((patch + 1))-dev"
 
-      - name: Build APKs
-        run: ./gradlew --stacktrace assembleDebug assembleRelease
+      # Release APK only (the one that gets installed); no debug APK, to save time and storage.
+      - name: Build release APK
+        run: ./gradlew --stacktrace assembleRelease
 
       # Shows which key signed the APK. It must match the installed keyboard's
       # key (SHA256 7C:54:62:...:D5:C7), or the update won't install over it.
@@ -69,13 +69,7 @@ jobs:
         with:
           name: hackerskeyboard-release-${{ github.sha }}
           path: app/build/outputs/apk/release/*.apk
-          retention-days: 30
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: hackerskeyboard-debug-${{ github.sha }}
-          path: app/build/outputs/apk/debug/*.apk
-          retention-days: 30
+          retention-days: 7
 
       # Keeps only the 5 newest test builds: deletes the artifacts of older Build runs, so the
       # account's Actions storage (0.5 GB on the free plan) doesn't fill up. Releases are not
