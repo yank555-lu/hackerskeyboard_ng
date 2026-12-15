@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Прозора (експериментальна)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Про Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Це особиста, оновлена версія Hacker\'s Keyboard Клауса Вайднера, яку підтримує Jean-Pierre. Оригінал не оновлюється з 2019 року; NG підтримує роботу клавіатури на сучасних версіях Android і додає нові функції: повністю перероблені налаштування, швидше малювання з апаратним прискоренням, підказки імен із контактів, панель емодзі з пошуком, режим e-ink зі швидким оновленням на Onyx Boox, тему «Проста чорна», резервне копіювання й відновлення налаштувань, оновлення просто в застосунку, а також переклади.</string>
+    <string name="about_ng_text">Це особиста, оновлена версія Hacker\'s Keyboard Клауса Вайднера, яку підтримує Jean-Pierre. Оригінал не оновлюється з 2019 року; NG підтримує роботу клавіатури на сучасних версіях Android і додає нові функції: повністю перероблені налаштування, швидше малювання з апаратним прискоренням, підказки імен із контактів, панель емодзі з пошуком, режим e-ink зі швидким оновленням на Onyx Boox, тему «Проста чорна», резервне копіювання й відновлення налаштувань, необов\'язкові оновлення просто в застосунку, а також переклади.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Налаштування</string>
     <string name="setup_status_ready">Увімкнена й використовується</string>
@@ -399,4 +399,11 @@
     <string name="update_install">Завантажити й установити</string>
     <string name="update_check_now">Перевірити зараз</string>
     <string name="title_update_releases">Усі версії</string>
+    <string name="title_update_online">Використовувати інтернет для оновлень</string>
+    <string name="summary_update_online_on">Увімк.: шукає нові версії на GitHub і встановлює їх тут</string>
+    <string name="summary_update_online_off">Вимк.: застосунок ніколи не виходить в інтернет</string>
+    <string name="update_online_confirm_title">Використовувати інтернет?</string>
+    <string name="update_online_confirm_text">Застосунок підключатиметься до GitHub, щоб шукати нові версії (раз на день, якщо ввімкнено автоматичну перевірку) і завантажувати їх. Те, що ви друкуєте, ніколи не надсилається. Це можна вимкнути будь-коли.</string>
+    <string name="summary_update_offline_check">Відкриває сторінку версій у браузері</string>
+    <string name="summary_update_offline">Інтернет вимкнено: оновлення зі сторінки версій</string>
 </resources>

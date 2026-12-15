@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Läpinäkyvä (kokeellinen)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Tietoja Hacker\'s Keyboard NG:stä</string>
-    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre. Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: kokonaan uudistetut asetukset, nopeamman laitteistokiihdytetyn piirron, nimiehdotukset yhteystiedoista, emojipaneelin hakuineen, e-ink-tilan nopealla päivityksellä Onyx Booxilla, ”Pelkkä musta” -teeman, asetusten varmuuskopioinnin ja palautuksen, päivitykset suoraan sovelluksessa sekä käännöksiä.</string>
+    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre. Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: kokonaan uudistetut asetukset, nopeamman laitteistokiihdytetyn piirron, nimiehdotukset yhteystiedoista, emojipaneelin hakuineen, e-ink-tilan nopealla päivityksellä Onyx Booxilla, ”Pelkkä musta” -teeman, asetusten varmuuskopioinnin ja palautuksen, valinnaiset päivitykset suoraan sovelluksessa sekä käännöksiä.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Käyttöönotto</string>
     <string name="setup_status_ready">Käytössä ja valittuna</string>
@@ -399,4 +399,11 @@
     <string name="update_install">Lataa ja asenna</string>
     <string name="update_check_now">Etsi nyt</string>
     <string name="title_update_releases">Kaikki versiot</string>
+    <string name="title_update_online">Käytä internetiä päivityksiin</string>
+    <string name="summary_update_online_on">Päällä: etsii uusia versioita GitHubista ja asentaa ne tässä</string>
+    <string name="summary_update_online_off">Pois: sovellus ei koskaan muodosta verkkoyhteyttä</string>
+    <string name="update_online_confirm_title">Käytetäänkö internetiä?</string>
+    <string name="update_online_confirm_text">Sovellus muodostaa silloin yhteyden GitHubiin etsiäkseen uusia versioita (kerran päivässä, jos automaattinen haku on päällä) ja ladatakseen ne. Mitään kirjoittamaasi ei koskaan lähetetä. Voit poistaa tämän käytöstä milloin tahansa.</string>
+    <string name="summary_update_offline_check">Avaa versiosivun selaimessa</string>
+    <string name="summary_update_offline">Internet pois: päivitykset versiosivulta</string>
 </resources>

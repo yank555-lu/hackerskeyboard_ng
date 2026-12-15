@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Transparente (experimental)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Sobre o Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Esta é uma versão pessoal e modernizada do Hacker\'s Keyboard de Klaus Weidner, mantida por Jean-Pierre. O original não é atualizado desde 2019; o NG mantém o teclado a funcionar nas versões atuais do Android e acrescenta novas funções: definições totalmente renovadas, desenho mais rápido com aceleração por hardware, sugestões de nomes dos contactos, um painel de emoji com pesquisa, um modo e-ink com atualização rápida no Onyx Boox, o tema «Preto simples», cópia de segurança e restauro das definições, atualizações na própria app, e traduções.</string>
+    <string name="about_ng_text">Esta é uma versão pessoal e modernizada do Hacker\'s Keyboard de Klaus Weidner, mantida por Jean-Pierre. O original não é atualizado desde 2019; o NG mantém o teclado a funcionar nas versões atuais do Android e acrescenta novas funções: definições totalmente renovadas, desenho mais rápido com aceleração por hardware, sugestões de nomes dos contactos, um painel de emoji com pesquisa, um modo e-ink com atualização rápida no Onyx Boox, o tema «Preto simples», cópia de segurança e restauro das definições, atualizações opcionais na própria app, e traduções.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configuração inicial</string>
     <string name="setup_status_ready">Ativado e em uso</string>
@@ -399,4 +399,11 @@
     <string name="update_install">Transferir e instalar</string>
     <string name="update_check_now">Procurar agora</string>
     <string name="title_update_releases">Todas as versões</string>
+    <string name="title_update_online">Usar a Internet para atualizações</string>
+    <string name="summary_update_online_on">Ativado: procura novas versões no GitHub e instala-as aqui</string>
+    <string name="summary_update_online_off">Desativado: a app nunca se liga à Internet</string>
+    <string name="update_online_confirm_title">Usar a Internet?</string>
+    <string name="update_online_confirm_text">A app vai ligar-se ao GitHub para procurar novas versões (uma vez por dia se a procura automática estiver ativada) e transferi-las. Nada do que escreve é alguma vez enviado. Pode desativar isto a qualquer momento.</string>
+    <string name="summary_update_offline_check">Abre a página de versões no navegador</string>
+    <string name="summary_update_offline">Internet desativada: atualizações a partir da página de versões</string>
 </resources>

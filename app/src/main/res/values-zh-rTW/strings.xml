@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">透明（實驗性）</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">關於 Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">這是 Klaus Weidner 的 Hacker\'s Keyboard 的個人現代化版本，由 Jean-Pierre 維護。原版自 2019 年起已不再更新；NG 讓鍵盤能在目前的 Android 版本上繼續運作，並加入新功能：全面重新設計的設定、更快的硬體加速繪製、聯絡人姓名建議、可搜尋的表情符號面板、支援 Onyx Boox 快速更新的電子紙模式、「純黑」 主題、設定備份與還原、應用程式內更新，以及多語言翻譯。</string>
+    <string name="about_ng_text">這是 Klaus Weidner 的 Hacker\'s Keyboard 的個人現代化版本，由 Jean-Pierre 維護。原版自 2019 年起已不再更新；NG 讓鍵盤能在目前的 Android 版本上繼續運作，並加入新功能：全面重新設計的設定、更快的硬體加速繪製、聯絡人姓名建議、可搜尋的表情符號面板、支援 Onyx Boox 快速更新的電子紙模式、「純黑」 主題、設定備份與還原、可選的應用程式內更新，以及多語言翻譯。</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">設定精靈</string>
     <string name="setup_status_ready">已啟用並正在使用</string>
@@ -399,4 +399,11 @@
     <string name="update_install">下載並安裝</string>
     <string name="update_check_now">立即檢查</string>
     <string name="title_update_releases">所有版本</string>
+    <string name="title_update_online">使用網路進行更新</string>
+    <string name="summary_update_online_on">開啟：在 GitHub 上檢查新版本並在此安裝</string>
+    <string name="summary_update_online_off">關閉：應用程式從不連網</string>
+    <string name="update_online_confirm_title">使用網路？</string>
+    <string name="update_online_confirm_text">應用程式將連線至 GitHub 檢查新版本（若開啟自動檢查則每天一次）並下載。您輸入的內容絕不會被傳送。您可以隨時關閉此功能。</string>
+    <string name="summary_update_offline_check">在瀏覽器中開啟版本頁面</string>
+    <string name="summary_update_offline">網路已關閉：從版本頁面手動更新</string>
 </resources>

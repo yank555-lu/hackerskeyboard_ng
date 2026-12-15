@@ -693,7 +693,7 @@
     <string name="backup_no_picker">No folder picker available on this device</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">About Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">This is a personal, modernized version of Hacker\'s Keyboard by Klaus Weidner, maintained by Jean-Pierre. The original has not been updated since 2019; NG keeps the keyboard working on current Android versions and adds new features: completely reworked settings, faster hardware-accelerated drawing, name suggestions from contacts, an emoji panel with search, an e-ink mode with fast refresh on Onyx Boox, the Plain Black theme, settings backup and restore, in-app updates, and translations into 28 languages.</string>
+    <string name="about_ng_text">This is a personal, modernized version of Hacker\'s Keyboard by Klaus Weidner, maintained by Jean-Pierre. The original has not been updated since 2019; NG keeps the keyboard working on current Android versions and adds new features: completely reworked settings, faster hardware-accelerated drawing, name suggestions from contacts, an emoji panel with search, an e-ink mode with fast refresh on Onyx Boox, the Plain Black theme, settings backup and restore, optional in-app updates, and translations into 28 languages.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Setup</string>
     <string name="setup_status_ready">Switched on and in use</string>
@@ -750,5 +750,12 @@
     <string name="update_install">Download and install</string>
     <string name="update_check_now">Check now</string>
     <string name="title_update_releases">All releases</string>
+    <string name="title_update_online">Use the internet for updates</string>
+    <string name="summary_update_online_on">On: checks GitHub for new versions and installs them here</string>
+    <string name="summary_update_online_off">Off: the app never goes online</string>
+    <string name="update_online_confirm_title">Use the internet?</string>
+    <string name="update_online_confirm_text">The app will then connect to GitHub to look for new versions (once a day if automatic checks are on) and to download them. Nothing you type is ever sent. You can switch this off at any time.</string>
+    <string name="summary_update_offline_check">Opens the releases page in your browser</string>
+    <string name="summary_update_offline">Internet off: updates from the releases page</string>
     <string name="update_releases_url" translatable="false">github.com/yank555-lu/hackerskeyboard_ng-releases</string>
 </resources>

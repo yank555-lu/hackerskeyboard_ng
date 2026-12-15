@@ -59,8 +59,9 @@ import java.util.regex.Pattern;
  * releases repo, and downloads and installs its APK. Android only installs it over
  * this app if it's signed with the same key, so an update can't come from anyone else.
  *
- * This is the only code in the app that uses the internet. It never runs from the
- * keyboard itself: only from the Updates screen and the daily {@link UpdateWorker}.
+ * This is the only code in the app that uses the internet, and only after the user
+ * switched on "Use the internet for updates" ({@link #PREF_ONLINE}). It never runs
+ * from the keyboard itself: only from the settings and the daily {@link UpdateWorker}.
  */
 public final class Updater {
     private static final String TAG = "HK/Updater";
@@ -69,6 +70,11 @@ public final class Updater {
     static final String REPO = "yank555-lu/hackerskeyboard_ng-releases";
     static final String RELEASES_PAGE = "https://github.com/" + REPO + "/releases";
 
+    /**
+     * Setting "Use the internet for updates", off by default: until the user agrees, the
+     * app never goes online, and "Check now" opens the releases page in the browser.
+     */
+    static final String PREF_ONLINE = "pref_update_online";
     /** Setting "Check for updates automatically" (daily check + notification). */
     static final String PREF_AUTO_CHECK = "pref_update_check";
     static final String EXTRA_OPEN_UPDATES = "org.pocketworkstation.pckeyboard.OPEN_UPDATES";
@@ -123,8 +129,15 @@ public final class Updater {
         });
     }
 
-    static boolean isAutoCheckOn(Context context) {
+    /** Has the user agreed that the app may go online for updates? */
+    static boolean isOnlineAllowed(Context context) {
         return PreferenceManager.getDefaultSharedPreferences(context)
+                .getBoolean(PREF_ONLINE, false);
+    }
+
+    /** Daily automatic checks: only when the internet is allowed and the switch is on. */
+    static boolean isAutoCheckOn(Context context) {
+        return isOnlineAllowed(context) && PreferenceManager.getDefaultSharedPreferences(context)
                 .getBoolean(PREF_AUTO_CHECK, true);
     }
 
@@ -165,6 +178,11 @@ public final class Updater {
      * installed app. Blocks: call it from a background thread.
      */
     static Release check(Context context) {
+        if (!isOnlineAllowed(context)) { // the user hasn't agreed to go online
+            sRelease = null;
+            setStatus(Status.IDLE);
+            return null;
+        }
         setStatus(Status.CHECKING);
         HttpURLConnection conn = null;
         try {
@@ -254,6 +272,7 @@ public final class Updater {
      * user to confirm. Blocks: call it from a background thread.
      */
     static void downloadAndInstall(Context context, Release release) {
+        if (!isOnlineAllowed(context)) return;
         sPercent = 0;
         setStatus(Status.DOWNLOADING);
         HttpURLConnection conn = null;
