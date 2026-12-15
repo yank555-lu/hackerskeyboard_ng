@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">关闭：应用从不联网</string>
     <string name="update_online_confirm_title">使用网络？</string>
     <string name="update_online_confirm_text">应用将连接 GitHub 检查新版本（如开启自动检查则每天一次）并下载。您输入的内容绝不会被发送。您可以随时关闭此功能。</string>
-    <string name="summary_update_offline_check">在浏览器中打开版本页面</string>
+    <string name="update_open_releases">打开版本下载页面</string>
     <string name="summary_update_offline">网络已关闭：从版本页面手动更新</string>
 </resources>

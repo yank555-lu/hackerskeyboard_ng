@@ -692,8 +692,12 @@ public final class SettingsScreens {
             if (checkNow != null) {
                 checkNow.setEnabled(status != Updater.Status.CHECKING
                         && status != Updater.Status.DOWNLOADING);
-                checkNow.setSummary(online ? null : getString(R.string.summary_update_offline_check));
+                // Offline, the button opens the releases page instead (JP's wording).
+                checkNow.setTitle(online ? R.string.update_check_now : R.string.update_open_releases);
             }
+            // The "All releases" link would only repeat that button while offline.
+            Preference releases = findPreference("update_releases");
+            if (releases != null) releases.setVisible(online);
         }
 
         /** Android 13+: the daily check's notification needs the user's OK. */

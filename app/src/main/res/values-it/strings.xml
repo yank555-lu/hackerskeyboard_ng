@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Disattivo: l\'app non va mai online</string>
     <string name="update_online_confirm_title">Usare Internet?</string>
     <string name="update_online_confirm_text">L\'app si collegherà a GitHub per cercare nuove versioni (una volta al giorno se la ricerca automatica è attiva) e per scaricarle. Ciò che digiti non viene mai inviato. Puoi disattivarlo in qualsiasi momento.</string>
-    <string name="summary_update_offline_check">Apre la pagina delle versioni nel browser</string>
+    <string name="update_open_releases">Apri la pagina di download delle versioni</string>
     <string name="summary_update_offline">Internet disattivato: aggiornamenti dalla pagina delle versioni</string>
 </resources>

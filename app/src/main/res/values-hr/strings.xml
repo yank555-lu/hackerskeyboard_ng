@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Isključeno: aplikacija se nikad ne spaja na internet</string>
     <string name="update_online_confirm_title">Koristiti internet?</string>
     <string name="update_online_confirm_text">Aplikacija će se tada spajati na GitHub kako bi tražila nove verzije (jednom dnevno ako je automatsko traženje uključeno) i preuzimala ih. Ništa što upišete nikad se ne šalje. To možete isključiti u bilo kojem trenutku.</string>
-    <string name="summary_update_offline_check">Otvara stranicu s verzijama u pregledniku</string>
+    <string name="update_open_releases">Otvori stranicu za preuzimanje verzija</string>
     <string name="summary_update_offline">Internet isključen: ažuriranja sa stranice s verzijama</string>
 </resources>

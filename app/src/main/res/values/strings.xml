@@ -755,7 +755,7 @@
     <string name="summary_update_online_off">Off: the app never goes online</string>
     <string name="update_online_confirm_title">Use the internet?</string>
     <string name="update_online_confirm_text">The app will then connect to GitHub to look for new versions (once a day if automatic checks are on) and to download them. Nothing you type is ever sent. You can switch this off at any time.</string>
-    <string name="summary_update_offline_check">Opens the releases page in your browser</string>
+    <string name="update_open_releases">Open the release download page</string>
     <string name="summary_update_offline">Internet off: updates from the releases page</string>
     <string name="update_releases_url" translatable="false">github.com/yank555-lu/hackerskeyboard_ng-releases</string>
 </resources>

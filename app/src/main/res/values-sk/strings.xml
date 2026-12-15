@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Vypnuté: aplikácia sa nikdy nepripojí na internet</string>
     <string name="update_online_confirm_title">Používať internet?</string>
     <string name="update_online_confirm_text">Aplikácia sa potom bude pripájať na GitHub, aby hľadala nové verzie (raz denne, ak je zapnuté automatické hľadanie) a sťahovala ich. Nič z toho, čo napíšete, sa nikdy neodosiela. Kedykoľvek to môžete vypnúť.</string>
-    <string name="summary_update_offline_check">Otvorí stránku s verziami v prehliadači</string>
+    <string name="update_open_releases">Otvoriť stránku na stiahnutie verzií</string>
     <string name="summary_update_offline">Internet vypnutý: aktualizácie zo stránky s verziami</string>
 </resources>

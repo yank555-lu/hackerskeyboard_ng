@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Ki: az alkalmazás soha nem csatlakozik az internethez</string>
     <string name="update_online_confirm_title">Használja az internetet?</string>
     <string name="update_online_confirm_text">Az alkalmazás ekkor a GitHubhoz csatlakozik, hogy új verziókat keressen (naponta egyszer, ha az automatikus keresés be van kapcsolva) és letöltse őket. Semmit sem küld el abból, amit begépel. Ezt bármikor kikapcsolhatja.</string>
-    <string name="summary_update_offline_check">Megnyitja a verziók oldalát a böngészőben</string>
+    <string name="update_open_releases">A verziók letöltési oldalának megnyitása</string>
     <string name="summary_update_offline">Internet kikapcsolva: frissítések a verziók oldaláról</string>
 </resources>

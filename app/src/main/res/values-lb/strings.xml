@@ -378,6 +378,6 @@
     <string name="summary_update_online_off">Aus: d\'App geet ni online</string>
     <string name="update_online_confirm_title">Internet benotzen?</string>
     <string name="update_online_confirm_text">D\'App verbënnt sech dann mat GitHub, fir no neie Versiounen ze kucken (eemol am Dag, wann automatesch kucken un ass) a fir se erofzelueden. Wat Dir tippt, gëtt ni verschéckt. Dir kënnt dat ëmmer erëm ausschalten.</string>
-    <string name="summary_update_offline_check">Mécht d\'Säit mat de Versiounen am Browser op</string>
+    <string name="update_open_releases">Download-Säit vun de Versiounen opmaachen</string>
     <string name="summary_update_offline">Internet aus: Updates vun der Säit mat de Versiounen</string>
 </resources>

@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Desativado: a app nunca se liga à Internet</string>
     <string name="update_online_confirm_title">Usar a Internet?</string>
     <string name="update_online_confirm_text">A app vai ligar-se ao GitHub para procurar novas versões (uma vez por dia se a procura automática estiver ativada) e transferi-las. Nada do que escreve é alguma vez enviado. Pode desativar isto a qualquer momento.</string>
-    <string name="summary_update_offline_check">Abre a página de versões no navegador</string>
+    <string name="update_open_releases">Abrir a página de transferência das versões</string>
     <string name="summary_update_offline">Internet desativada: atualizações a partir da página de versões</string>
 </resources>

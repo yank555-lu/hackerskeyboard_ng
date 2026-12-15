@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Av: appen kobler seg aldri til internett</string>
     <string name="update_online_confirm_title">Bruke internett?</string>
     <string name="update_online_confirm_text">Appen kobler seg da til GitHub for å se etter nye versjoner (én gang om dagen hvis automatisk søk er på) og laste dem ned. Ingenting du skriver, blir noen gang sendt. Du kan slå dette av når som helst.</string>
-    <string name="summary_update_offline_check">Åpner versjonssiden i nettleseren</string>
+    <string name="update_open_releases">Åpne nedlastingssiden for versjoner</string>
     <string name="summary_update_offline">Internett av: oppdateringer fra versjonssiden</string>
 </resources>

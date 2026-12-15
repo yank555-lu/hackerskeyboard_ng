@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Kapalı: uygulama asla internete bağlanmaz</string>
     <string name="update_online_confirm_title">İnternet kullanılsın mı?</string>
     <string name="update_online_confirm_text">Uygulama yeni sürümleri aramak (otomatik denetim açıksa günde bir kez) ve indirmek için GitHub\'a bağlanır. Yazdığınız hiçbir şey asla gönderilmez. Bunu istediğiniz zaman kapatabilirsiniz.</string>
-    <string name="summary_update_offline_check">Sürümler sayfasını tarayıcıda açar</string>
+    <string name="update_open_releases">Sürüm indirme sayfasını aç</string>
     <string name="summary_update_offline">İnternet kapalı: güncellemeler sürümler sayfasından</string>
 </resources>

@@ -404,6 +404,6 @@
     <string name="summary_update_online_off">Desactivat: l\'aplicació no es connecta mai</string>
     <string name="update_online_confirm_title">Vols fer servir Internet?</string>
     <string name="update_online_confirm_text">L\'aplicació es connectarà a GitHub per cercar versions noves (un cop al dia si la cerca automàtica està activada) i baixar-les. Mai s\'envia res del que escrius. Ho pots desactivar en qualsevol moment.</string>
-    <string name="summary_update_offline_check">Obre la pàgina de versions al navegador</string>
+    <string name="update_open_releases">Obre la pàgina de baixada de versions</string>
     <string name="summary_update_offline">Internet desactivat: actualitzacions des de la pàgina de versions</string>
 </resources>
