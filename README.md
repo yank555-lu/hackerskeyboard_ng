@@ -54,7 +54,7 @@ To build locally anyway: JDK 17 or newer and the Android SDK (with NDK and CMake
 
 - `master-ng`: development branch (default). All work goes here through pull requests.
 - `v1.41.1ng`: the 2019 state this fork started from, kept untouched.
-- `master`: old branch, not used.
+- `master`: Klaus Weidner's original code, an exact 1:1 copy of [klausw/hackerskeyboard](https://github.com/klausw/hackerskeyboard) master (9202d9d), kept untouched for reference.
 
 ## License
 
