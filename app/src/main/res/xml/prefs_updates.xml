@@ -10,6 +10,15 @@
         android:title="@string/title_version"
         android:selectable="false" />
 
+    <!-- Off by default: the app only goes online once the user agrees (Updater.PREF_ONLINE). -->
+    <CheckBoxPreference
+        android:key="pref_update_online"
+        android:title="@string/title_update_online"
+        android:summaryOn="@string/summary_update_online_on"
+        android:summaryOff="@string/summary_update_online_off"
+        android:persistent="true"
+        android:defaultValue="false" />
+
     <!-- "Version x is available" and its release notes, "Up to date", etc. -->
     <org.pocketworkstation.pckeyboard.TextPreference
         android:key="update_status"
@@ -25,6 +34,7 @@
         android:title="@string/update_check_now" />
 
     <CheckBoxPreference
+        android:dependency="pref_update_online"
         android:key="pref_update_check"
         android:title="@string/title_update_auto"
         android:summary="@string/summary_update_auto"

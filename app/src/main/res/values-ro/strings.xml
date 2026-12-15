@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Transparent (experimental)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Despre Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Aceasta este o versiune personală și modernizată a Hacker\'s Keyboard de Klaus Weidner, întreținută de Jean-Pierre. Originalul nu mai este actualizat din 2019; NG menține tastatura funcțională pe versiunile actuale de Android și adaugă funcții noi: setări complet refăcute, desenare mai rapidă cu accelerare hardware, sugestii de nume din contacte, un panou de emoji cu căutare, un mod e-ink cu reîmprospătare rapidă pe Onyx Boox, tema „Negru simplu”, backup și restabilirea setărilor, actualizări direct din aplicație, precum și traduceri.</string>
+    <string name="about_ng_text">Aceasta este o versiune personală și modernizată a Hacker\'s Keyboard de Klaus Weidner, întreținută de Jean-Pierre. Originalul nu mai este actualizat din 2019; NG menține tastatura funcțională pe versiunile actuale de Android și adaugă funcții noi: setări complet refăcute, desenare mai rapidă cu accelerare hardware, sugestii de nume din contacte, un panou de emoji cu căutare, un mod e-ink cu reîmprospătare rapidă pe Onyx Boox, tema „Negru simplu”, backup și restabilirea setărilor, actualizări opționale direct din aplicație, precum și traduceri.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configurare</string>
     <string name="setup_status_ready">Activată și în uz</string>
@@ -399,4 +399,11 @@
     <string name="update_install">Descarcă și instalează</string>
     <string name="update_check_now">Caută acum</string>
     <string name="title_update_releases">Toate versiunile</string>
+    <string name="title_update_online">Folosește internetul pentru actualizări</string>
+    <string name="summary_update_online_on">Activat: caută versiuni noi pe GitHub și le instalează aici</string>
+    <string name="summary_update_online_off">Dezactivat: aplicația nu se conectează niciodată la internet</string>
+    <string name="update_online_confirm_title">Folosești internetul?</string>
+    <string name="update_online_confirm_text">Aplicația se va conecta atunci la GitHub pentru a căuta versiuni noi (o dată pe zi, dacă verificarea automată este activată) și pentru a le descărca. Nimic din ce tastezi nu este trimis vreodată. Poți dezactiva oricând.</string>
+    <string name="summary_update_offline_check">Deschide pagina versiunilor în browser</string>
+    <string name="summary_update_offline">Internet dezactivat: actualizări din pagina versiunilor</string>
 </resources>

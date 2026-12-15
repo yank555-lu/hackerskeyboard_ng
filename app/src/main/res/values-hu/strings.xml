@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Átlátszó (kísérleti)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">A Hacker\'s Keyboard NG-ről</string>
-    <string name="about_ng_text">Ez Klaus Weidner Hacker\'s Keyboard billentyűzetének személyes, modernizált változata, amelyet Jean-Pierre tart karban. Az eredetit 2019 óta nem frissítik; az NG működőképesen tartja a billentyűzetet a mai Android-verziókon, és új funkciókat ad hozzá: teljesen átdolgozott beállításokat, gyorsabb, hardveresen gyorsított rajzolást, névjavaslatokat a névjegyekből, emojipanelt kereséssel, e-ink módot gyors frissítéssel Onyx Boox eszközökön, az „Egyszerű fekete” témát, a beállítások mentését és visszaállítását, alkalmazáson belüli frissítéseket, valamint fordításokat.</string>
+    <string name="about_ng_text">Ez Klaus Weidner Hacker\'s Keyboard billentyűzetének személyes, modernizált változata, amelyet Jean-Pierre tart karban. Az eredetit 2019 óta nem frissítik; az NG működőképesen tartja a billentyűzetet a mai Android-verziókon, és új funkciókat ad hozzá: teljesen átdolgozott beállításokat, gyorsabb, hardveresen gyorsított rajzolást, névjavaslatokat a névjegyekből, emojipanelt kereséssel, e-ink módot gyors frissítéssel Onyx Boox eszközökön, az „Egyszerű fekete” témát, a beállítások mentését és visszaállítását, választható, alkalmazáson belüli frissítéseket, valamint fordításokat.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Beállítás</string>
     <string name="setup_status_ready">Bekapcsolva és használatban</string>
@@ -399,4 +399,11 @@
     <string name="update_install">Letöltés és telepítés</string>
     <string name="update_check_now">Keresés most</string>
     <string name="title_update_releases">Összes verzió</string>
+    <string name="title_update_online">Internet használata a frissítésekhez</string>
+    <string name="summary_update_online_on">Be: új verziókat keres a GitHubon, és itt telepíti őket</string>
+    <string name="summary_update_online_off">Ki: az alkalmazás soha nem csatlakozik az internethez</string>
+    <string name="update_online_confirm_title">Használja az internetet?</string>
+    <string name="update_online_confirm_text">Az alkalmazás ekkor a GitHubhoz csatlakozik, hogy új verziókat keressen (naponta egyszer, ha az automatikus keresés be van kapcsolva) és letöltse őket. Semmit sem küld el abból, amit begépel. Ezt bármikor kikapcsolhatja.</string>
+    <string name="summary_update_offline_check">Megnyitja a verziók oldalát a böngészőben</string>
+    <string name="summary_update_offline">Internet kikapcsolva: frissítések a verziók oldaláról</string>
 </resources>

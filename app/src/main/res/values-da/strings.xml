@@ -347,7 +347,7 @@
     <string name="layout_trans_neon">Gennemsigtigt (eksperimentelt)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Om Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dette er en personlig, moderniseret version af Hacker\'s Keyboard af Klaus Weidner, vedligeholdt af Jean-Pierre. Originalen er ikke blevet opdateret siden 2019; NG holder tastaturet kørende på nuværende Android-versioner og tilføjer nye funktioner: fuldstændig omarbejdede indstillinger, hurtigere hardwareaccelereret tegning, navneforslag fra kontakter, et emojipanel med søgning, en e-ink-tilstand med hurtig opdatering på Onyx Boox, temaet »Enkelt sort«, sikkerhedskopi og gendannelse af indstillinger, opdateringer direkte i appen samt oversættelser.</string>
+    <string name="about_ng_text">Dette er en personlig, moderniseret version af Hacker\'s Keyboard af Klaus Weidner, vedligeholdt af Jean-Pierre. Originalen er ikke blevet opdateret siden 2019; NG holder tastaturet kørende på nuværende Android-versioner og tilføjer nye funktioner: fuldstændig omarbejdede indstillinger, hurtigere hardwareaccelereret tegning, navneforslag fra kontakter, et emojipanel med søgning, en e-ink-tilstand med hurtig opdatering på Onyx Boox, temaet »Enkelt sort«, sikkerhedskopi og gendannelse af indstillinger, valgfrie opdateringer direkte i appen samt oversættelser.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Opsætning</string>
     <string name="setup_status_ready">Aktiveret og i brug</string>
@@ -401,4 +401,11 @@
     <string name="update_install">Download og installer</string>
     <string name="update_check_now">Søg nu</string>
     <string name="title_update_releases">Alle versioner</string>
+    <string name="title_update_online">Brug internettet til opdateringer</string>
+    <string name="summary_update_online_on">Til: søger efter nye versioner på GitHub og installerer dem her</string>
+    <string name="summary_update_online_off">Fra: appen går aldrig online</string>
+    <string name="update_online_confirm_title">Brug internettet?</string>
+    <string name="update_online_confirm_text">Appen forbinder sig så til GitHub for at søge efter nye versioner (en gang om dagen, hvis automatisk søgning er slået til) og hente dem. Intet af det, du skriver, bliver nogensinde sendt. Du kan altid slå det fra igen.</string>
+    <string name="summary_update_offline_check">Åbner siden med versioner i browseren</string>
+    <string name="summary_update_offline">Internet fra: opdateringer fra siden med versioner</string>
 </resources>

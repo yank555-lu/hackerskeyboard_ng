@@ -142,6 +142,7 @@ public final class SettingsScreens {
         }
 
         private String updatesSummary(Context c) {
+            if (!Updater.isOnlineAllowed(c)) return getString(R.string.summary_update_offline);
             if (Updater.status() == Updater.Status.AVAILABLE && Updater.release() != null) {
                 return getString(R.string.update_available, Updater.release().version);
             }
@@ -556,8 +557,27 @@ public final class SettingsScreens {
             Preference checkNow = findPreference("update_check_now");
             if (checkNow != null) {
                 checkNow.setOnPreferenceClickListener(p -> {
-                    checkInBackground();
+                    if (Updater.isOnlineAllowed(requireContext())) {
+                        checkInBackground();
+                    } else {
+                        openReleasesPage(); // offline: check by hand in the browser
+                    }
                     return true;
+                });
+            }
+            // Going online needs the user's OK first: explain, then switch on.
+            androidx.preference.TwoStatePreference online = findPreference(Updater.PREF_ONLINE);
+            if (online != null) {
+                online.setOnPreferenceChangeListener((pref, newValue) -> {
+                    if (!Boolean.TRUE.equals(newValue)) return true;
+                    new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                            .setTitle(R.string.update_online_confirm_title)
+                            .setMessage(R.string.update_online_confirm_text)
+                            .setPositiveButton(android.R.string.ok,
+                                    (d, w) -> online.setChecked(true))
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show();
+                    return false; // turned on by the dialog's OK
                 });
             }
             Preference install = findPreference("update_install");
@@ -572,11 +592,7 @@ public final class SettingsScreens {
         public void onResume() {
             super.onResume();
             Updater.addListener(this);
-            // Opening the screen checks right away, unless that already happened.
-            Updater.Status status = Updater.status();
-            if (status == Updater.Status.IDLE || status == Updater.Status.FAILED) {
-                checkInBackground();
-            }
+            checkIfAllowed();
             updateViews();
         }
 
@@ -594,9 +610,31 @@ public final class SettingsScreens {
         @Override
         public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
             super.onSharedPreferenceChanged(prefs, key);
-            if (Updater.PREF_AUTO_CHECK.equals(key)) {
+            if (Updater.PREF_AUTO_CHECK.equals(key) || Updater.PREF_ONLINE.equals(key)) {
                 UpdateWorker.schedule(requireContext(), true);
                 requestNotificationPermissionIfNeeded();
+            }
+            if (Updater.PREF_ONLINE.equals(key)) {
+                checkIfAllowed();
+                updateViews();
+            }
+        }
+
+        /** Opening the screen (or going online) checks right away, unless that already happened. */
+        private void checkIfAllowed() {
+            if (!Updater.isOnlineAllowed(requireContext())) return;
+            Updater.Status status = Updater.status();
+            if (status == Updater.Status.IDLE || status == Updater.Status.FAILED) {
+                checkInBackground();
+            }
+        }
+
+        private void openReleasesPage() {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW,
+                        android.net.Uri.parse(Updater.RELEASES_PAGE)));
+            } catch (android.content.ActivityNotFoundException e) {
+                // no browser
             }
         }
 
@@ -619,7 +657,8 @@ public final class SettingsScreens {
         }
 
         private void updateViews() {
-            Updater.Status status = Updater.status();
+            boolean online = Updater.isOnlineAllowed(requireContext());
+            Updater.Status status = online ? Updater.status() : Updater.Status.IDLE;
             Updater.Release release = Updater.release();
             Preference statusPref = findPreference("update_status");
             if (statusPref != null) {
@@ -653,6 +692,7 @@ public final class SettingsScreens {
             if (checkNow != null) {
                 checkNow.setEnabled(status != Updater.Status.CHECKING
                         && status != Updater.Status.DOWNLOADING);
+                checkNow.setSummary(online ? null : getString(R.string.summary_update_offline_check));
             }
         }
 

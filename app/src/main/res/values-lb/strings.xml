@@ -319,7 +319,7 @@
     <string name="layout_trans_neon">Transparent (experimentell)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Iwwer Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: komplett iwwerschafften Astellungen, méi séier, hardwarebeschleunegt Zeechnen, Virschléi vun Nimm aus de Kontakter, e Feld fir Emoji mat Sich, en E-Ink-Modus mat schneller Bildopfrëschung op Onyx Boox, den Design „Slicht schwaarz“, Sécheren an Zrécksetzen vun den Astellungen, Updates direkt an der App, an Iwwersetzungen an 28 Sproochen.</string>
+    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: komplett iwwerschafften Astellungen, méi séier, hardwarebeschleunegt Zeechnen, Virschléi vun Nimm aus de Kontakter, e Feld fir Emoji mat Sich, en E-Ink-Modus mat schneller Bildopfrëschung op Onyx Boox, den Design „Slicht schwaarz“, Sécheren an Zrécksetzen vun den Astellungen, optional Updates direkt an der App, an Iwwersetzungen an 28 Sproochen.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Ariichten</string>
     <string name="setup_status_ready">Ageschalt an a Gebrauch</string>
@@ -367,10 +367,17 @@
     <string name="update_checking">Et gëtt no Updates gekuckt…</string>
     <string name="update_up_to_date">Alles um neiste Stand</string>
     <string name="update_available">D\'Versioun %1$s ass do</string>
-    <string name="update_tap_to_install">Dréck fir se z\'installéieren</string>
+    <string name="update_tap_to_install">Dréckt hei, fir se z\'installéieren</string>
     <string name="update_downloading">Gëtt erofgelueden… %1$d%%</string>
     <string name="update_failed">Update huet net geklappt: %1$s</string>
     <string name="update_install">Eroflueden an installéieren</string>
     <string name="update_check_now">Elo kucken</string>
     <string name="title_update_releases">All Versiounen</string>
+    <string name="title_update_online">Internet fir Updates benotzen</string>
+    <string name="summary_update_online_on">Un: kuckt op GitHub no neie Versiounen an installéiert se hei</string>
+    <string name="summary_update_online_off">Aus: d\'App geet ni online</string>
+    <string name="update_online_confirm_title">Internet benotzen?</string>
+    <string name="update_online_confirm_text">D\'App verbënnt sech dann mat GitHub, fir no neie Versiounen ze kucken (eemol am Dag, wann automatesch kucken un ass) a fir se erofzelueden. Wat Dir tippt, gëtt ni verschéckt. Dir kënnt dat ëmmer erëm ausschalten.</string>
+    <string name="summary_update_offline_check">Mécht d\'Säit mat de Versiounen am Browser op</string>
+    <string name="summary_update_offline">Internet aus: Updates vun der Säit mat de Versiounen</string>
 </resources>

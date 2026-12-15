@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Gjennomsiktig (eksperimentelt)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Om Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dette er en personlig, modernisert versjon av Hacker\'s Keyboard av Klaus Weidner, vedlikeholdt av Jean-Pierre. Originalen har ikke blitt oppdatert siden 2019; NG holder tastaturet i gang på dagens Android-versjoner og legger til nye funksjoner: fullstendig omarbeidede innstillinger, raskere maskinvareakselerert tegning, navneforslag fra kontakter, et emojipanel med søk, en e-ink-modus med rask oppdatering på Onyx Boox, temaet «Enkelt svart», sikkerhetskopi og gjenoppretting av innstillinger, oppdateringer direkte i appen, og oversettelser.</string>
+    <string name="about_ng_text">Dette er en personlig, modernisert versjon av Hacker\'s Keyboard av Klaus Weidner, vedlikeholdt av Jean-Pierre. Originalen har ikke blitt oppdatert siden 2019; NG holder tastaturet i gang på dagens Android-versjoner og legger til nye funksjoner: fullstendig omarbeidede innstillinger, raskere maskinvareakselerert tegning, navneforslag fra kontakter, et emojipanel med søk, en e-ink-modus med rask oppdatering på Onyx Boox, temaet «Enkelt svart», sikkerhetskopi og gjenoppretting av innstillinger, valgfrie oppdateringer direkte i appen, og oversettelser.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Oppsett</string>
     <string name="setup_status_ready">Slått på og i bruk</string>
@@ -399,4 +399,11 @@
     <string name="update_install">Last ned og installer</string>
     <string name="update_check_now">Se etter nå</string>
     <string name="title_update_releases">Alle versjoner</string>
+    <string name="title_update_online">Bruk internett til oppdateringer</string>
+    <string name="summary_update_online_on">På: ser etter nye versjoner på GitHub og installerer dem her</string>
+    <string name="summary_update_online_off">Av: appen kobler seg aldri til internett</string>
+    <string name="update_online_confirm_title">Bruke internett?</string>
+    <string name="update_online_confirm_text">Appen kobler seg da til GitHub for å se etter nye versjoner (én gang om dagen hvis automatisk søk er på) og laste dem ned. Ingenting du skriver, blir noen gang sendt. Du kan slå dette av når som helst.</string>
+    <string name="summary_update_offline_check">Åpner versjonssiden i nettleseren</string>
+    <string name="summary_update_offline">Internett av: oppdateringer fra versjonssiden</string>
 </resources>

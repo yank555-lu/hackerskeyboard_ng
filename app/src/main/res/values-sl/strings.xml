@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Prozorna (preizkusno)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O aplikaciji Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">To je osebna, posodobljena različica aplikacije Hacker\'s Keyboard Klausa Weidnerja, ki jo vzdržuje Jean-Pierre. Izvirnik se ne posodablja od leta 2019; NG ohranja tipkovnico delujočo v trenutnih različicah Androida in dodaja nove funkcije: popolnoma prenovljene nastavitve, hitrejše strojno pospešeno izrisovanje, predloge imen iz stikov, ploščo z emojiji z iskanjem, način e-ink s hitrim osveževanjem na Onyx Boox, temo »Preprosta črna«, varnostno kopiranje in obnovitev nastavitev, posodobitve kar v aplikaciji ter prevode.</string>
+    <string name="about_ng_text">To je osebna, posodobljena različica aplikacije Hacker\'s Keyboard Klausa Weidnerja, ki jo vzdržuje Jean-Pierre. Izvirnik se ne posodablja od leta 2019; NG ohranja tipkovnico delujočo v trenutnih različicah Androida in dodaja nove funkcije: popolnoma prenovljene nastavitve, hitrejše strojno pospešeno izrisovanje, predloge imen iz stikov, ploščo z emojiji z iskanjem, način e-ink s hitrim osveževanjem na Onyx Boox, temo »Preprosta črna«, varnostno kopiranje in obnovitev nastavitev, izbirne posodobitve kar v aplikaciji ter prevode.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Nastavitev</string>
     <string name="setup_status_ready">Vklopljena in v uporabi</string>
@@ -399,4 +399,11 @@
     <string name="update_install">Prenesi in namesti</string>
     <string name="update_check_now">Preveri zdaj</string>
     <string name="title_update_releases">Vse različice</string>
+    <string name="title_update_online">Uporabi internet za posodobitve</string>
+    <string name="summary_update_online_on">Vklopljeno: išče nove različice na GitHubu in jih namesti tukaj</string>
+    <string name="summary_update_online_off">Izklopljeno: aplikacija se nikoli ne poveže z internetom</string>
+    <string name="update_online_confirm_title">Uporabim internet?</string>
+    <string name="update_online_confirm_text">Aplikacija se bo nato povezovala z GitHubom, da išče nove različice (enkrat na dan, če je samodejno preverjanje vklopljeno) in jih prenaša. Nič, kar vtipkate, se nikoli ne pošlje. To lahko kadar koli izklopite.</string>
+    <string name="summary_update_offline_check">Odpre stran z različicami v brskalniku</string>
+    <string name="summary_update_offline">Internet izklopljen: posodobitve s strani z različicami</string>
 </resources>

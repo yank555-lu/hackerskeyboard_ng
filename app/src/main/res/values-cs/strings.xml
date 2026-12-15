@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Průhledný (experimentální)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Toto je osobní, modernizovaná verze Hacker\'s Keyboard od Klause Weidnera, kterou udržuje Jean-Pierre. Originál se od roku 2019 neaktualizuje; NG udržuje klávesnici funkční na současných verzích Androidu a přidává nové funkce: zcela přepracované nastavení, rychlejší hardwarově akcelerované vykreslování, návrhy jmen z kontaktů, panel emoji s vyhledáváním, režim e-ink s rychlým obnovováním na Onyx Boox, motiv „Prostý černý“, zálohu a obnovení nastavení, aktualizace přímo v aplikaci a překlady.</string>
+    <string name="about_ng_text">Toto je osobní, modernizovaná verze Hacker\'s Keyboard od Klause Weidnera, kterou udržuje Jean-Pierre. Originál se od roku 2019 neaktualizuje; NG udržuje klávesnici funkční na současných verzích Androidu a přidává nové funkce: zcela přepracované nastavení, rychlejší hardwarově akcelerované vykreslování, návrhy jmen z kontaktů, panel emoji s vyhledáváním, režim e-ink s rychlým obnovováním na Onyx Boox, motiv „Prostý černý“, zálohu a obnovení nastavení, volitelné aktualizace přímo v aplikaci a překlady.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Nastavení klávesnice</string>
     <string name="setup_status_ready">Zapnutá a používaná</string>
@@ -399,4 +399,11 @@
     <string name="update_install">Stáhnout a nainstalovat</string>
     <string name="update_check_now">Hledat nyní</string>
     <string name="title_update_releases">Všechny verze</string>
+    <string name="title_update_online">Používat internet pro aktualizace</string>
+    <string name="summary_update_online_on">Zapnuto: hledá nové verze na GitHubu a instaluje je zde</string>
+    <string name="summary_update_online_off">Vypnuto: aplikace se nikdy nepřipojí k internetu</string>
+    <string name="update_online_confirm_title">Používat internet?</string>
+    <string name="update_online_confirm_text">Aplikace se pak bude připojovat ke GitHubu, aby hledala nové verze (jednou denně, pokud je zapnuté automatické hledání) a stahovala je. Nic z toho, co napíšete, se nikdy neodesílá. Kdykoli to můžete vypnout.</string>
+    <string name="summary_update_offline_check">Otevře stránku s verzemi v prohlížeči</string>
+    <string name="summary_update_offline">Internet vypnutý: aktualizace ze stránky s verzemi</string>
 </resources>

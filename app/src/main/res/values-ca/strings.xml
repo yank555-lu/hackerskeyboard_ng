@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Transparent (experimental)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Quant a Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Aquesta és una versió personal i modernitzada de Hacker\'s Keyboard de Klaus Weidner, mantinguda per Jean-Pierre. L\'original no s\'actualitza des del 2019; NG manté el teclat funcionant a les versions actuals d\'Android i afegeix funcions noves: una configuració completament renovada, un dibuix més ràpid amb acceleració per maquinari, suggeriments de noms dels contactes, un panell d\'emoji amb cerca, un mode e-ink amb refresc ràpid a Onyx Boox, el tema «Negre senzill», còpia de seguretat i restauració de la configuració, actualitzacions des de l\'aplicació, i traduccions.</string>
+    <string name="about_ng_text">Aquesta és una versió personal i modernitzada de Hacker\'s Keyboard de Klaus Weidner, mantinguda per Jean-Pierre. L\'original no s\'actualitza des del 2019; NG manté el teclat funcionant a les versions actuals d\'Android i afegeix funcions noves: una configuració completament renovada, un dibuix més ràpid amb acceleració per maquinari, suggeriments de noms dels contactes, un panell d\'emoji amb cerca, un mode e-ink amb refresc ràpid a Onyx Boox, el tema «Negre senzill», còpia de seguretat i restauració de la configuració, actualitzacions opcionals des de l\'aplicació, i traduccions.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configuració inicial</string>
     <string name="setup_status_ready">Activat i en ús</string>
@@ -399,4 +399,11 @@
     <string name="update_install">Baixa i instal·la</string>
     <string name="update_check_now">Cerca ara</string>
     <string name="title_update_releases">Totes les versions</string>
+    <string name="title_update_online">Fes servir Internet per a les actualitzacions</string>
+    <string name="summary_update_online_on">Activat: cerca versions noves a GitHub i les instal·la aquí</string>
+    <string name="summary_update_online_off">Desactivat: l\'aplicació no es connecta mai</string>
+    <string name="update_online_confirm_title">Vols fer servir Internet?</string>
+    <string name="update_online_confirm_text">L\'aplicació es connectarà a GitHub per cercar versions noves (un cop al dia si la cerca automàtica està activada) i baixar-les. Mai s\'envia res del que escrius. Ho pots desactivar en qualsevol moment.</string>
+    <string name="summary_update_offline_check">Obre la pàgina de versions al navegador</string>
+    <string name="summary_update_offline">Internet desactivat: actualitzacions des de la pàgina de versions</string>
 </resources>

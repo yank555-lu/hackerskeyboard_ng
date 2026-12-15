@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Διαφανές (πειραματικό)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Σχετικά με το Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Αυτή είναι μια προσωπική, εκσυγχρονισμένη έκδοση του Hacker\'s Keyboard του Klaus Weidner, που συντηρεί ο Jean-Pierre. Το πρωτότυπο δεν ενημερώνεται από το 2019· το NG κρατά το πληκτρολόγιο λειτουργικό στις τρέχουσες εκδόσεις Android και προσθέτει νέες λειτουργίες: πλήρως ανανεωμένες ρυθμίσεις, ταχύτερη σχεδίαση με επιτάχυνση υλικού, προτάσεις ονομάτων από τις επαφές, πίνακα emoji με αναζήτηση, λειτουργία e-ink με γρήγορη ανανέωση σε Onyx Boox, το θέμα «Απλό μαύρο», αντίγραφο ασφαλείας και επαναφορά ρυθμίσεων, ενημερώσεις μέσα από την εφαρμογή, καθώς και μεταφράσεις.</string>
+    <string name="about_ng_text">Αυτή είναι μια προσωπική, εκσυγχρονισμένη έκδοση του Hacker\'s Keyboard του Klaus Weidner, που συντηρεί ο Jean-Pierre. Το πρωτότυπο δεν ενημερώνεται από το 2019· το NG κρατά το πληκτρολόγιο λειτουργικό στις τρέχουσες εκδόσεις Android και προσθέτει νέες λειτουργίες: πλήρως ανανεωμένες ρυθμίσεις, ταχύτερη σχεδίαση με επιτάχυνση υλικού, προτάσεις ονομάτων από τις επαφές, πίνακα emoji με αναζήτηση, λειτουργία e-ink με γρήγορη ανανέωση σε Onyx Boox, το θέμα «Απλό μαύρο», αντίγραφο ασφαλείας και επαναφορά ρυθμίσεων, προαιρετικές ενημερώσεις μέσα από την εφαρμογή, καθώς και μεταφράσεις.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Ρύθμιση</string>
     <string name="setup_status_ready">Ενεργό και σε χρήση</string>
@@ -399,4 +399,11 @@
     <string name="update_install">Λήψη και εγκατάσταση</string>
     <string name="update_check_now">Έλεγχος τώρα</string>
     <string name="title_update_releases">Όλες οι εκδόσεις</string>
+    <string name="title_update_online">Χρήση internet για ενημερώσεις</string>
+    <string name="summary_update_online_on">Ενεργό: αναζητά νέες εκδόσεις στο GitHub και τις εγκαθιστά εδώ</string>
+    <string name="summary_update_online_off">Ανενεργό: η εφαρμογή δεν συνδέεται ποτέ στο internet</string>
+    <string name="update_online_confirm_title">Χρήση internet;</string>
+    <string name="update_online_confirm_text">Η εφαρμογή θα συνδέεται στο GitHub για να αναζητά νέες εκδόσεις (μία φορά την ημέρα αν ο αυτόματος έλεγχος είναι ενεργός) και να τις κατεβάζει. Ό,τι πληκτρολογείτε δεν αποστέλλεται ποτέ. Μπορείτε να το απενεργοποιήσετε οποτεδήποτε.</string>
+    <string name="summary_update_offline_check">Ανοίγει τη σελίδα εκδόσεων στο πρόγραμμα περιήγησης</string>
+    <string name="summary_update_offline">Internet ανενεργό: ενημερώσεις από τη σελίδα εκδόσεων</string>
 </resources>
