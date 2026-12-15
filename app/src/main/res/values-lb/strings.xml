@@ -72,15 +72,11 @@
     <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
     <string name="english_ime_settings">Astellungen vum Hacker\'s Keyboard</string>
     <string name="english_ime_input_options">Agabeoptiounen</string>
-    <string name="title_keyboard_view_settings">Usiicht vun der Tastatur</string>
     <string name="title_keyboard_height_portrait">Héicht vun der Tastatur, Héichformat</string>
     <string name="title_keyboard_height_landscape">Héicht vun der Tastatur, Queechformat</string>
-    <string name="title_key_layout_options">Optiounen fir de Layout vun den Tasten</string>
     <string name="title_key_behavior_settings">Verhalen vun den Tasten</string>
     <string name="title_long_press_alternate_keys">Aner Tasten (laang drécken)</string>
     <string name="title_suggested_punctuation">Virgeschloen Satzzeechen</string>
-    <string name="title_input_mode_settings">Astellungen fir den Agabemodus</string>
-    <string name="title_debugging">Feelersich</string>
     <string name="title_input_connection_details">Detailer vun der Agabeverbindung</string>
     <string name="title_version">Versioun</string>
     <string name="title_swipe_gestures">Wëschgesten (experimentell)</string>
@@ -88,21 +84,8 @@
     <string name="vibrate_on_keypress">Vibréieren beim Drécken</string>
     <string name="sound_on_keypress">Toun beim Drécken</string>
     <string name="popup_on_keypress">Tast vergréisseren beim Drécken</string>
-    <string name="hit_correction">Tippfeeler verbesseren</string>
-    <string name="hit_correction_summary">Agabefeeler verbesseren</string>
-    <string name="hit_correction_land">Agabefeeler am Queechformat</string>
-    <string name="hit_correction_land_summary">Agabefeeler verbesseren</string>
-    <string name="auto_correction">Wuertvirschléi</string>
-    <string name="auto_correction_summary">Dat lescht Wuert automatesch verbesseren</string>
-    <string name="prediction">Wuertvirschléi</string>
     <string name="prediction_category">Astellungen fir d\'Wuertvirschléi</string>
-    <string name="prediction_summary">Wierder beim Tippen automatesch ergänzen</string>
-    <string name="auto_complete_dialog_title">Automatesch ergänzen</string>
-    <string name="prediction_landscape">Textfeld méi grouss maachen</string>
-    <string name="prediction_landscape_summary">Wuertvirschléi am Queechformat verstoppen</string>
     <string name="auto_cap">Automatesch grouss schreiwen</string>
-    <string name="auto_cap_summary">Den Ufank vun engem Saz grouss schreiwen</string>
-    <string name="auto_punctuate">Automatesch Satzzeechen</string>
     <string name="quick_fixes">Séier Verbesserungen</string>
     <string name="quick_fixes_summary">Verbessert dacks gemaachte Tippfeeler</string>
     <string name="show_suggestions">Virschléi weisen</string>
@@ -113,39 +96,11 @@
     <string name="settings_key_mode_auto_name">Automatesch</string>
     <string name="settings_key_mode_always_show_name">Ëmmer weisen</string>
     <string name="settings_key_mode_always_hide_name">Ni weisen</string>
-    <string name="bigram_suggestion">Virschléi mat Wuertpueren</string>
-    <string name="bigram_suggestion_summary">Dat viregt Wuert fir besser Virschléi notzen</string>
-    <string-array name="prediction_modes">
-        <item>Keng</item>
-        <item>Einfach</item>
-        <item>Erweidert</item>
-    </string-array>
     <string name="added_word"><xliff:g id="word">%s</xliff:g> : gespäichert</string>
-    <string name="tip_long_press">Eng Tast gedréckt halen, fir Akzenter ze gesinn (ë, é, asw.)</string>
-    <string name="tip_dismiss">Mat der Zréck-Tast ↶ kanns de d\'Tastatur ëmmer zoumaachen</string>
-    <string name="tip_access_symbols">Zuelen a Symboler</string>
-    <string name="tip_add_to_dictionary">Dat Wuert ganz lénks gedréckt halen, fir et an d\'Wierderbuch opzehuelen</string>
-    <string name="touch_to_continue">Op dësen Tipp drécken, fir weiderzemaachen »</string>
-    <string name="touch_to_finish">Hei drécken, fir den Tipp zouzemaachen an unzefänken ze tippen!</string>
     <string name="label_go_key">Lass</string>
     <string name="label_next_key">Weider</string>
     <string name="label_done_key">Fäerdeg</string>
     <string name="label_send_key">Schécken</string>
-    <string name="voice_warning_title">Sproochagab</string>
-    <string name="voice_warning_locale_not_supported">D\'Sproochagab gëtt et nach net fir deng Sprooch, mee se funktionéiert op Englesch.</string>
-    <string name="voice_warning_may_not_understand">D\'Sproochagab ass eng experimentell Funktioun, déi d\'Sproocherkennung vu Google iwwert d\'Netz notzt.</string>
-    <string name="voice_warning_how_to_turn_off">Fir d\'Sproochagab auszeschalten, an d\'Astellungen vun der Tastatur goen.</string>
-    <string name="voice_hint_dialog_message">Fir d\'Sproochagab, op de Mikro drécken oder mam Fanger iwwer d\'Tastatur wëschen.</string>
-    <string name="voice_listening">Elo schwätzen</string>
-    <string name="voice_working">Amgaang</string>
-    <string name="voice_error">Feeler. Probéier w.e.g. nach eng Kéier.</string>
-    <string name="voice_network_error">Keng Verbindung</string>
-    <string name="voice_too_much_speech">Feeler, ze vill geschwat.</string>
-    <string name="voice_audio_error">Problem mam Toun</string>
-    <string name="voice_server_error">Serverfeeler</string>
-    <string name="voice_speech_timeout">Näischt gehéiert</string>
-    <string name="voice_no_match">Näischt fonnt</string>
-    <string name="voice_not_installed">Sproochsich net installéiert</string>
     <string name="voice_swipe_hint"><b>Tipp:</b> Iwwer d\'Tastatur wëschen, fir ze schwätzen</string>
     <string name="voice_punctuation_hint"><b>Tipp:</b> Probéier d\'nächst Kéier Satzzeechen ze soen, wéi \"Punkt\", \"Komma\" oder \"Froezeechen\".</string>
     <string name="cancel">Ofbriechen</string>
@@ -160,11 +115,6 @@
         <item>Mikro op der Symboltastatur</item>
         <item>Sproochagab ass aus</item>
     </string-array>
-    <string name="auto_submit">No der Sproochagab automatesch schécken</string>
-    <string name="auto_submit_summary">Beim Sichen oder fir dat nächst Feld automatesch Enter drécken.</string>
-    <string name="close_the_keyboard"><font size="17"><b>Tastatur zoumaachen\n</b></font><font size="3">\n</font>Op d\'Zréck-Tast drécken.</string>
-    <string name="touch_and_hold"><font size="17"><b>Eng Tast gedréckt halen fir Optiounen\n</b></font><font size="3">\n</font>Satzzeechen an Akzenter.</string>
-    <string name="keyboard_settings"><font size="17"><b>Astellungen vun der Tastatur\n</b></font><font size="3">\n</font>D\'<b>\?123\</b>-Tast gedréckt halen.</string>
     <string name="selectInputMethod">Agabemethod wielen</string>
     <string name="language_selection_title">Agabesproochen</string>
     <string name="language_selection_summary">Mam Fanger iwwer d\'Leertast wëschen, fir d\'Sprooch ze wiesselen</string>
@@ -176,11 +126,7 @@
     <string name="prefs_enable_recorrection_summary">Op agetippte Wierder drécken, fir se ze verbesseren</string>
     <string name="pref_screen_feedback_title">Réckmeldung vun den Tasten</string>
     <string name="pref_screen_feedback_title_summary">Toun, Vibratioun, Virschau vun den Tasten asw.</string>
-    <string name="pref_screen_view_title">Design a Beschrëftung</string>
-    <string name="pref_screen_view_title_summary">Design an d\'Beschrëftung vun den Tasten</string>
     <string name="keyboard_layout">Design vun der Tastatur</string>
-    <string name="subtype_mode_keyboard">Tastatur</string>
-    <string name="subtype_mode_voice">Stëmm</string>
     <string name="title_keyboard_mode_portrait">Tastaturmodus, Héichformat</string>
     <string name="title_keyboard_mode_landscape">Tastaturmodus, Queechformat</string>
     <string-array name="keyboard_mode_entries">
@@ -302,11 +248,8 @@
         <item>Mat Groussbuschtaf: 3 ⇒ #³, e ⇒ Eé</item>
         <item>Mat der Tast selwer: 3 ⇒ 3#³, e ⇒ eEé</item>
     </string-array>
-    <string name="voice_not_enabled_warning">D\'Sproochagab gëtt et net an dëser Versioun.</string>
-    <string name="no_market_warning">De Play Store geet net op.</string>
     <string name="main_setup_configure_imes">Tastatur aschalten</string>
     <string name="main_setup_set_ime">Agabemethod wielen</string>
-    <string name="text_test">Testen</string>
     <string name="notification_action_settings">Astellungen</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (hell Beschrëftung)</string>
