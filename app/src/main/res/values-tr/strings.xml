@@ -368,6 +368,7 @@
     <string name="summary_emoji">Ten rengi ve ayarlar tuşu</string>
     <string name="title_advanced">Gelişmiş</string>
     <string name="about_claude">Anthropic\'in yapay zekâsı Claude, NG\'deki ağır işi yapıyor: kod, çeviriler ve derlemeler. Jean-Pierre fikirleri getiriyor, her şeyi test ediyor ve kararları veriyor.</string>
+    <string name="title_ng_project">NG proje sayfası</string>
     <string name="title_original_project">Orijinal proje sayfası</string>
     <!-- Labels in the top-level settings summaries -->
     <string name="label_layouts">Düzenler</string>

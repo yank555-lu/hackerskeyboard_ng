@@ -368,6 +368,7 @@
     <string name="summary_emoji">Відтінок шкіри й клавіша налаштувань</string>
     <string name="title_advanced">Додатково</string>
     <string name="about_claude">Claude, ШІ від Anthropic, виконує основну роботу над NG: код, переклади й збірки. Жан-П’єр пропонує ідеї, усе тестує й ухвалює рішення.</string>
+    <string name="title_ng_project">Сторінка проєкту NG</string>
     <string name="title_original_project">Сторінка оригінального проєкту</string>
     <!-- Labels in the top-level settings summaries -->
     <string name="label_layouts">Розкладки</string>

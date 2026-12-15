@@ -27,6 +27,15 @@
         android:summary="@string/about_claude" />
 
     <Preference
+        android:key="ng_project"
+        android:title="@string/title_ng_project"
+        android:summary="@string/ng_project_url">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://github.com/yank555-lu/hackerskeyboard_ng" />
+    </Preference>
+
+    <Preference
         android:key="original_project"
         android:title="@string/title_original_project"
         android:summary="@string/original_project_url">
