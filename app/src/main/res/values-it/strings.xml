@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Trasparente (sperimentale)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Informazioni su Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Questa è una versione personale e modernizzata di Hacker\'s Keyboard di Klaus Weidner, curata da Jean-Pierre. L\'originale non viene più aggiornato dal 2019; NG mantiene la tastiera funzionante sulle versioni attuali di Android e aggiunge nuove funzioni: impostazioni completamente rinnovate, un disegno più veloce con accelerazione hardware, suggerimenti di nomi dai contatti, un pannello emoji con ricerca, una modalità e-ink con aggiornamento rapido su Onyx Boox, il tema «Nero semplice», il backup e il ripristino delle impostazioni e le traduzioni in 28 lingue.</string>
+    <string name="about_ng_text">Questa è una versione personale e modernizzata di Hacker\'s Keyboard di Klaus Weidner, curata da Jean-Pierre. L\'originale non viene più aggiornato dal 2019; NG mantiene la tastiera funzionante sulle versioni attuali di Android e aggiunge nuove funzioni: impostazioni completamente rinnovate, un disegno più veloce con accelerazione hardware, suggerimenti di nomi dai contatti, un pannello emoji con ricerca, una modalità e-ink con aggiornamento rapido su Onyx Boox, il tema «Nero semplice», il backup e il ripristino delle impostazioni, gli aggiornamenti direttamente dall\'app e le traduzioni in 28 lingue.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configurazione</string>
     <string name="setup_status_ready">Attivata e in uso</string>
@@ -385,4 +385,18 @@
     <string name="summary_onyx_clean">Un breve lampo nero ogni volta che appare la tastiera</string>
     <string name="contacts_suggestions">Suggerisci i nomi dei contatti</string>
     <string name="contacts_suggestions_summary">Suggerisce anche i nomi dei tuoi contatti (chiede l\'accesso ai contatti)</string>
+    <!-- In-app updates (Updater, SettingsScreens.Updates). -->
+    <string name="title_updates">Aggiornamenti</string>
+    <string name="title_update_auto">Cerca aggiornamenti automaticamente</string>
+    <string name="summary_update_auto">Una volta al giorno, con una notifica quando esce una nuova versione</string>
+    <string name="summary_update_auto_off">Ricerca automatica disattivata</string>
+    <string name="update_checking">Ricerca aggiornamenti…</string>
+    <string name="update_up_to_date">Aggiornato</string>
+    <string name="update_available">È disponibile la versione %1$s</string>
+    <string name="update_tap_to_install">Tocca per installarla</string>
+    <string name="update_downloading">Download in corso… %1$d%%</string>
+    <string name="update_failed">Aggiornamento non riuscito: %1$s</string>
+    <string name="update_install">Scarica e installa</string>
+    <string name="update_check_now">Cerca ora</string>
+    <string name="title_update_releases">Tutte le versioni</string>
 </resources>

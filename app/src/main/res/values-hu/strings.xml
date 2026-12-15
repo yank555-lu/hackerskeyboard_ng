@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Átlátszó (kísérleti)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">A Hacker\'s Keyboard NG-ről</string>
-    <string name="about_ng_text">Ez Klaus Weidner Hacker\'s Keyboard billentyűzetének személyes, modernizált változata, amelyet Jean-Pierre tart karban. Az eredetit 2019 óta nem frissítik; az NG működőképesen tartja a billentyűzetet a mai Android-verziókon, és új funkciókat ad hozzá: teljesen átdolgozott beállításokat, gyorsabb, hardveresen gyorsított rajzolást, névjavaslatokat a névjegyekből, emojipanelt kereséssel, e-ink módot gyors frissítéssel Onyx Boox eszközökön, az „Egyszerű fekete” témát, a beállítások mentését és visszaállítását, valamint fordításokat.</string>
+    <string name="about_ng_text">Ez Klaus Weidner Hacker\'s Keyboard billentyűzetének személyes, modernizált változata, amelyet Jean-Pierre tart karban. Az eredetit 2019 óta nem frissítik; az NG működőképesen tartja a billentyűzetet a mai Android-verziókon, és új funkciókat ad hozzá: teljesen átdolgozott beállításokat, gyorsabb, hardveresen gyorsított rajzolást, névjavaslatokat a névjegyekből, emojipanelt kereséssel, e-ink módot gyors frissítéssel Onyx Boox eszközökön, az „Egyszerű fekete” témát, a beállítások mentését és visszaállítását, alkalmazáson belüli frissítéseket, valamint fordításokat.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Beállítás</string>
     <string name="setup_status_ready">Bekapcsolva és használatban</string>
@@ -385,4 +385,18 @@
     <string name="summary_onyx_clean">Rövid fekete villanás, valahányszor megjelenik a billentyűzet</string>
     <string name="contacts_suggestions">Nevek javaslata a névjegyekből</string>
     <string name="contacts_suggestions_summary">A névjegyeid neveit is javasolja (hozzáférést kér a névjegyekhez)</string>
+    <!-- In-app updates (Updater, SettingsScreens.Updates). -->
+    <string name="title_updates">Frissítések</string>
+    <string name="title_update_auto">Frissítések automatikus keresése</string>
+    <string name="summary_update_auto">Naponta egyszer, értesítéssel, ha új verzió jelenik meg</string>
+    <string name="summary_update_auto_off">Az automatikus keresés ki van kapcsolva</string>
+    <string name="update_checking">Frissítések keresése…</string>
+    <string name="update_up_to_date">Naprakész</string>
+    <string name="update_available">Elérhető a(z) %1$s verzió</string>
+    <string name="update_tap_to_install">Koppintson a telepítéshez</string>
+    <string name="update_downloading">Letöltés… %1$d%%</string>
+    <string name="update_failed">A frissítés nem sikerült: %1$s</string>
+    <string name="update_install">Letöltés és telepítés</string>
+    <string name="update_check_now">Keresés most</string>
+    <string name="title_update_releases">Összes verzió</string>
 </resources>

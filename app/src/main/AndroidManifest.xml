@@ -6,8 +6,13 @@
     <uses-permission android:name="android.permission.WRITE_USER_DICTIONARY" />
     <!-- Only used when "Suggest names from contacts" is switched on. -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
-    <!-- Android 13+: needed for the optional "keyboard notification" setting. -->
+    <!-- Android 13+: needed for the optional "keyboard notification" setting and the
+         "new version available" notification. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- In-app updates (Updater): only the update check and download use the internet,
+         never the keyboard itself. Installing needs the user's OK once. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- Android 11+: apps only see other apps they declare here. These are the
          add-on dictionary packages (Hacker's Keyboard and AnySoftKeyboard formats). -->
@@ -77,5 +82,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+        <!-- Gets Android's answer when an update is handed to the installer. -->
+        <receiver android:name=".Updater$InstallReceiver" android:exported="false" />
     </application>
 </manifest>

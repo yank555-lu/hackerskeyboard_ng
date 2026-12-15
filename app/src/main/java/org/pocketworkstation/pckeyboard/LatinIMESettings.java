@@ -49,10 +49,26 @@ public class LatinIMESettings extends PrefActivityBase
         super.onCreate(savedInstanceState);
         FragmentManager fm = getSupportFragmentManager();
         fm.addOnBackStackChangedListener(this::updateBackArrow);
-        if (savedInstanceState == null && !SettingsScreens.Setup.isReady(this)) {
-            openScreen(new SettingsScreens.Setup());
+        if (savedInstanceState == null) {
+            if (getIntent().getBooleanExtra(Updater.EXTRA_OPEN_UPDATES, false)) {
+                openScreen(new SettingsScreens.Updates()); // from the update notification
+            } else if (!SettingsScreens.Setup.isReady(this)) {
+                openScreen(new SettingsScreens.Setup());
+            }
+            // Make sure the daily update check is planned.
+            android.content.Context app = getApplicationContext();
+            LatinIMEUtil.runInBackground(() -> UpdateWorker.schedule(app, false));
         }
         updateBackArrow();
+    }
+
+    /** The update notification was tapped while the settings were already open. */
+    @Override
+    public void onNewIntent(@NonNull android.content.Intent intent) {
+        super.onNewIntent(intent);
+        if (intent.getBooleanExtra(Updater.EXTRA_OPEN_UPDATES, false)) {
+            openScreen(new SettingsScreens.Updates());
+        }
     }
 
     /** A top-level entry was tapped: show its screen on top. */

@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Transparent (experimental)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Despre Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Aceasta este o versiune personală și modernizată a Hacker\'s Keyboard de Klaus Weidner, întreținută de Jean-Pierre. Originalul nu mai este actualizat din 2019; NG menține tastatura funcțională pe versiunile actuale de Android și adaugă funcții noi: setări complet refăcute, desenare mai rapidă cu accelerare hardware, sugestii de nume din contacte, un panou de emoji cu căutare, un mod e-ink cu reîmprospătare rapidă pe Onyx Boox, tema „Negru simplu”, backup și restabilirea setărilor, precum și traduceri.</string>
+    <string name="about_ng_text">Aceasta este o versiune personală și modernizată a Hacker\'s Keyboard de Klaus Weidner, întreținută de Jean-Pierre. Originalul nu mai este actualizat din 2019; NG menține tastatura funcțională pe versiunile actuale de Android și adaugă funcții noi: setări complet refăcute, desenare mai rapidă cu accelerare hardware, sugestii de nume din contacte, un panou de emoji cu căutare, un mod e-ink cu reîmprospătare rapidă pe Onyx Boox, tema „Negru simplu”, backup și restabilirea setărilor, actualizări direct din aplicație, precum și traduceri.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configurare</string>
     <string name="setup_status_ready">Activată și în uz</string>
@@ -385,4 +385,18 @@
     <string name="summary_onyx_clean">O scurtă licărire neagră de fiecare dată când apare tastatura</string>
     <string name="contacts_suggestions">Sugerează nume din contacte</string>
     <string name="contacts_suggestions_summary">Sugerează și numele contactelor tale (cere acces la contacte)</string>
+    <!-- In-app updates (Updater, SettingsScreens.Updates). -->
+    <string name="title_updates">Actualizări</string>
+    <string name="title_update_auto">Caută actualizări automat</string>
+    <string name="summary_update_auto">O dată pe zi, cu o notificare când apare o versiune nouă</string>
+    <string name="summary_update_auto_off">Căutarea automată este dezactivată</string>
+    <string name="update_checking">Se caută actualizări…</string>
+    <string name="update_up_to_date">Actualizat</string>
+    <string name="update_available">Versiunea %1$s este disponibilă</string>
+    <string name="update_tap_to_install">Atinge pentru a o instala</string>
+    <string name="update_downloading">Se descarcă… %1$d%%</string>
+    <string name="update_failed">Actualizarea a eșuat: %1$s</string>
+    <string name="update_install">Descarcă și instalează</string>
+    <string name="update_check_now">Caută acum</string>
+    <string name="title_update_releases">Toate versiunile</string>
 </resources>

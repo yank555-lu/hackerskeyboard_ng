@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Прозора (експериментальна)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Про Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Це особиста, оновлена версія Hacker\'s Keyboard Клауса Вайднера, яку підтримує Jean-Pierre. Оригінал не оновлюється з 2019 року; NG підтримує роботу клавіатури на сучасних версіях Android і додає нові функції: повністю перероблені налаштування, швидше малювання з апаратним прискоренням, підказки імен із контактів, панель емодзі з пошуком, режим e-ink зі швидким оновленням на Onyx Boox, тему «Проста чорна», резервне копіювання й відновлення налаштувань, а також переклади.</string>
+    <string name="about_ng_text">Це особиста, оновлена версія Hacker\'s Keyboard Клауса Вайднера, яку підтримує Jean-Pierre. Оригінал не оновлюється з 2019 року; NG підтримує роботу клавіатури на сучасних версіях Android і додає нові функції: повністю перероблені налаштування, швидше малювання з апаратним прискоренням, підказки імен із контактів, панель емодзі з пошуком, режим e-ink зі швидким оновленням на Onyx Boox, тему «Проста чорна», резервне копіювання й відновлення налаштувань, оновлення просто в застосунку, а також переклади.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Налаштування</string>
     <string name="setup_status_ready">Увімкнена й використовується</string>
@@ -385,4 +385,18 @@
     <string name="summary_onyx_clean">Короткий чорний спалах щоразу, коли з’являється клавіатура</string>
     <string name="contacts_suggestions">Пропонувати імена з контактів</string>
     <string name="contacts_suggestions_summary">Також пропонує імена ваших контактів (запитує доступ до контактів)</string>
+    <!-- In-app updates (Updater, SettingsScreens.Updates). -->
+    <string name="title_updates">Оновлення</string>
+    <string name="title_update_auto">Перевіряти оновлення автоматично</string>
+    <string name="summary_update_auto">Раз на день, зі сповіщенням про вихід нової версії</string>
+    <string name="summary_update_auto_off">Автоматичну перевірку вимкнено</string>
+    <string name="update_checking">Перевірка оновлень…</string>
+    <string name="update_up_to_date">Встановлено останню версію</string>
+    <string name="update_available">Доступна версія %1$s</string>
+    <string name="update_tap_to_install">Торкніться, щоб установити</string>
+    <string name="update_downloading">Завантаження… %1$d%%</string>
+    <string name="update_failed">Не вдалося оновити: %1$s</string>
+    <string name="update_install">Завантажити й установити</string>
+    <string name="update_check_now">Перевірити зараз</string>
+    <string name="title_update_releases">Усі версії</string>
 </resources>
