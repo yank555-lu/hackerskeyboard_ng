@@ -9,6 +9,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write # to delete older build artifacts
     steps:
       - uses: actions/checkout@v5
         with:
@@ -73,3 +76,23 @@ jobs:
           name: hackerskeyboard-debug-${{ github.sha }}
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 30
+
+      # Keeps only the 5 newest test builds: deletes the artifacts of older Build runs, so the
+      # account's Actions storage (0.5 GB on the free plan) doesn't fill up. Releases are not
+      # touched; they live in the public release repo. Run ids grow over time, so the highest
+      # 5 run ids are the newest builds.
+      - name: Delete older test builds (keep the newest 5)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEEP: 5
+        run: |
+          list="$RUNNER_TEMP/artifacts.txt"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.name | startswith("hackerskeyboard-")) | "\(.workflow_run.id) \(.id)"' > "$list"
+          keep=$(cut -d' ' -f1 "$list" | sort -urn | head -n "$KEEP")
+          while read -r run id; do
+            if ! grep -qx "$run" <<< "$keep"; then
+              echo "Deleting artifact $id (run $run)"
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
+            fi
+          done < "$list"
