@@ -6,9 +6,9 @@ A personal, modernized fork of [Hacker's Keyboard](https://github.com/klausw/hac
 
 Claude, Anthropic's AI, does the heavy lifting on NG: code, translations and builds. Jean-Pierre brings the ideas, tests everything and makes the decisions.
 
-<img src="docs/screenshot-plain-black.jpg" alt="Plain Black theme, Luxembourgish layout" width="49%"> <img src="docs/screenshot-material-black.jpg" alt="Material Black theme, Luxembourgish layout" width="49%">
+<img src="docs/screenshot-plain-black.jpg" alt="Plain Black theme, Luxembourgish layout" width="49%"> <img src="docs/screenshot-material-dark.jpg" alt="Material Dark theme, Luxembourgish layout" width="49%">
 
-*Luxembourgish full layout in the Plain Black (left) and Material Black (right) themes.*
+*Luxembourgish full layout in the Plain Black (left) and Material Dark (right) themes.*
 
 ## What's different from upstream
 
