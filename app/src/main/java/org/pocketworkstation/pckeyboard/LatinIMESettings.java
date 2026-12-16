@@ -90,13 +90,13 @@ public class LatinIMESettings extends PrefActivityBase
                 .commit();
     }
 
-    /** Back arrow in the title bar on every screen but the top level. */
+    /**
+     * Back arrow in the title bar on every screen. On the top level it closes the app
+     * (JP: handy on the Onyx, where the system Back gesture is awkward).
+     */
     private void updateBackArrow() {
         ActionBar bar = getSupportActionBar();
-        if (bar != null) {
-            bar.setDisplayHomeAsUpEnabled(
-                    getSupportFragmentManager().getBackStackEntryCount() > 0);
-        }
+        if (bar != null) bar.setDisplayHomeAsUpEnabled(true);
     }
 
     @Override

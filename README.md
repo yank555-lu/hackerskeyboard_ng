@@ -6,6 +6,10 @@ A personal, modernized fork of [Hacker's Keyboard](https://github.com/klausw/hac
 
 Claude, Anthropic's AI, does the heavy lifting on NG: code, translations and builds. Jean-Pierre brings the ideas, tests everything and makes the decisions.
 
+<img src="docs/screenshot-plain-black.jpg" alt="Plain Black theme, Luxembourgish layout" width="49%"> <img src="docs/screenshot-material-dark.jpg" alt="Material Dark theme, Luxembourgish layout" width="49%">
+
+*Luxembourgish full layout in the Plain Black (left) and Material Dark (right) themes.*
+
 ## What's different from upstream
 
 - Runs on Android 9 (API 28) and newer, built for Android 17 (targetSdk 37), including edge-to-edge and the gesture or 3-button navigation bar.
@@ -22,14 +26,14 @@ Claude, Anthropic's AI, does the heavy lifting on NG: code, translations and bui
 - Optional name suggestions from your contacts (Typing > Suggest names from contacts; asks for the contacts permission only when switched on).
 - Settings backup and restore to a folder of your choice: nightly, manual and after-change backups, each with its own keep count. After-change backups are planned through WorkManager, so they happen even if Android stops the keyboard.
 - Optional in-app updates from the public releases repo (`hackerskeyboard_ng-releases`). Privacy first: the app only goes online after you switch on Settings > Updates > "Use the internet for updates" (off by default); until then "Check now" simply opens the releases page in your browser. Once on, the Updates screen shows the installed version, checks for a new one, shows its release notes and downloads and installs it (Android asks to confirm), and a daily check (can be switched off) shows a notification when a new version is out. Only the updater uses the internet permission; the keyboard itself never goes online, and nothing you type is ever sent.
-- Settings and main page translated into 28 languages, with an App language setting to override the system language.
+- Settings translated into 28 languages, with an App language setting to override the system language.
 - Includes all upstream changes up to v1.41.1, Material Black theme and the Esperanto alternate characters.
 
 Versions are named `vX.Y.Z NG (Yank555.lu)`.
 
 ## Installing
 
-Download the APK from the latest release in the releases repository and install it on the device. New versions install over old ones because every build is signed with the same key.
+Download the APK from the [latest release](https://github.com/yank555-lu/hackerskeyboard_ng-releases/releases/latest) and install it on the device. New versions install over old ones because every build is signed with the same key. After that, Settings > Updates can fetch new versions for you once you allow it to use the internet, or open the release download page in your browser.
 
 After the first install, open the app: it starts on the Setup screen, which switches the keyboard on in Android and makes it the current keyboard.
 
@@ -37,7 +41,7 @@ After the first install, open the app: it starts on the Setup screen, which swit
 
 Builds run on GitHub Actions; no local Android Studio setup is needed.
 
-- **Build** (`.github/workflows/build.yml`) runs on every push to `master-ng`, on pull requests, and by hand. It uploads debug and release APKs as artifacts and keeps only the 5 newest builds, deleting older ones so the free plan's Actions storage doesn't fill up. These test builds are numbered one above the latest release (e.g. `v2.1.2-dev` after 2.1.1), so they install over it.
+- **Build** (`.github/workflows/build.yml`) runs only on request: Actions > Build > Run workflow (pick the branch). It uploads the release APK as an artifact (kept 7 days) and keeps only the 5 newest builds. These test builds are numbered one above the latest release (e.g. `v2.1.2-dev` after 2.1.1), so they install over it.
 - **Release** (`.github/workflows/release.yml`): Actions > Release > Run workflow, enter a version such as `2.2.0`. It tags the commit `v2.2.0-ng`, builds the signed APK and publishes it as a release in `hackerskeyboard_ng-releases`. A version that failed before publishing can be run again; a version that is already published is refused.
 
 Repository secrets used by the workflows:
@@ -51,15 +55,17 @@ To build locally anyway: JDK 17 or newer and the Android SDK (with NDK and CMake
 
 - `master-ng`: development branch (default). All work goes here through pull requests.
 - `v1.41.1ng`: the 2019 state this fork started from, kept untouched.
-- `master`: old branch, not used.
+- `master`: Klaus Weidner's original code, an exact 1:1 copy of [klausw/hackerskeyboard](https://github.com/klausw/hackerskeyboard) master (9202d9d), kept untouched for reference.
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE). Based on the AOSP Gingerbread keyboard and Hacker's Keyboard; see [README-hackerskeyboard.txt](README-hackerskeyboard.txt) for the original notes.
+Apache License 2.0, see [LICENSE](LICENSE). Based on the AOSP Gingerbread keyboard and Hacker's Keyboard ([original project](https://github.com/klausw/hackerskeyboard)).
 
 ---
 
 ## Original upstream description
+
+*Kept from Klaus Weidner's README. Play Store, wiki and discussion group links were removed: they describe the original app, not NG.*
 
 ### Overview
 
@@ -80,19 +86,6 @@ Serbian (Српски), Slovak (Slovenčina), Slovenian
 Latinoamérica), Swedish (Svenska), Tamil (தமிழ்), Thai (ไทย), Turkish (Türkçe),
 and Ukrainian (українська мова).
 
-To install, get **[Hacker's
-Keyboard](https://play.google.com/store/apps/details?id=org.pocketworkstation.pckeyboard)**
-from the Play Store, plus optional [dictionary
-packs](https://play.google.com/store/apps/developer?id=Klaus+Weidner).
-
 ## Additional resources ##
 
-See the **[Release Notes](https://github.com/klausw/hackerskeyboard/wiki/ReleaseNotes)** for changes in the Play Store released versions.
-
-Having problems? See the **[User's Guide](https://github.com/klausw/hackerskeyboard/wiki/UsersGuide)** and **[FAQ](https://github.com/klausw/hackerskeyboard/wiki/FrequentlyAskedQuestions)**, and check the [issue tracker](https://github.com/klausw/hackerskeyboard/issues) for known bugs or filing new ones.
-
-Comments, requests, or contributions? Join the [discussion group](http://groups.google.com/group/hackerskeyboard/).
-
 Application developers: see [the page about keyboard support in applications](https://github.com/klausw/hackerskeyboard/wiki/KeyboardSupportInApplications) if you want to enable the additional keys in your Android application, the same method also works for hardware USB or Bluetooth keyboards.
-
-![hk-5row-en-s.png](hk-5row-en-s.png)
