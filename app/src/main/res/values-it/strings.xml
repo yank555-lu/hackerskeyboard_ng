@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard è la tastiera in uso</string>
     <string name="setup_choose_todo">Tocca e scegli Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Scrivi qui per provare la tastiera</string>
+    <string name="setup_test_number_hint">Digita qui un numero per provare il tastierino numerico</string>
     <string name="title_languages">Lingue</string>
     <string name="summary_languages">Lingue di immissione e lingua dell\'app</string>
     <string name="title_appearance">Aspetto</string>

@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard es el teclado en uso</string>
     <string name="setup_choose_todo">Toca y elige Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Escribe aquí para probar el teclado</string>
+    <string name="setup_test_number_hint">Escribe un número aquí para probar el teclado numérico</string>
     <string name="title_languages">Idiomas</string>
     <string name="summary_languages">Idiomas de entrada e idioma de la app</string>
     <string name="title_appearance">Apariencia</string>

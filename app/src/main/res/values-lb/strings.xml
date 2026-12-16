@@ -274,6 +274,7 @@
     <string name="setup_active">Hacker\'s Keyboard ass déi aktuell Tastatur</string>
     <string name="setup_choose_todo">Tippen an Hacker\'s Keyboard auswielen</string>
     <string name="setup_test_hint">Hei tippen, fir d\'Tastatur auszeprobéieren</string>
+    <string name="setup_test_number_hint">Tippt hei eng Zuel, fir den Zifferenblock ze probéieren</string>
     <string name="title_languages">Sproochen</string>
     <string name="summary_languages">Sproochen vun der Agab an der App</string>
     <string name="title_appearance">Ausgesinn</string>

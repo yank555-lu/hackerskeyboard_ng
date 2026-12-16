@@ -300,6 +300,7 @@
     <string name="setup_active">Hacker\'s Keyboard ist die aktuelle Tastatur</string>
     <string name="setup_choose_todo">Tippen und Hacker\'s Keyboard auswählen</string>
     <string name="setup_test_hint">Hier tippen, um die Tastatur auszuprobieren</string>
+    <string name="setup_test_number_hint">Geben Sie hier eine Zahl ein, um den Ziffernblock auszuprobieren</string>
     <string name="title_languages">Sprachen</string>
     <string name="summary_languages">Eingabesprachen und App-Sprache</string>
     <string name="title_appearance">Darstellung</string>

@@ -298,6 +298,7 @@
     <string name="setup_active">A Hacker\'s Keyboard a használt billentyűzet</string>
     <string name="setup_choose_todo">Koppintson, és válassza a Hacker\'s Keyboardot</string>
     <string name="setup_test_hint">Írjon ide a billentyűzet kipróbálásához</string>
+    <string name="setup_test_number_hint">Írjon be ide egy számot a számbillentyűzet kipróbálásához</string>
     <string name="title_languages">Nyelvek</string>
     <string name="summary_languages">Beviteli nyelvek és az alkalmazás nyelve</string>
     <string name="title_appearance">Megjelenés</string>

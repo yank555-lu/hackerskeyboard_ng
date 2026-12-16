@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard är tangentbordet som används</string>
     <string name="setup_choose_todo">Tryck och välj Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Skriv här för att prova tangentbordet</string>
+    <string name="setup_test_number_hint">Skriv ett nummer här för att prova det numeriska tangentbordet</string>
     <string name="title_languages">Språk</string>
     <string name="summary_languages">Inmatningsspråk och appens språk</string>
     <string name="title_appearance">Utseende</string>

@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard jest używaną klawiaturą</string>
     <string name="setup_choose_todo">Dotknij i wybierz Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Pisz tutaj, aby wypróbować klawiaturę</string>
+    <string name="setup_test_number_hint">Wpisz tutaj liczbę, aby wypróbować klawiaturę numeryczną</string>
     <string name="title_languages">Języki</string>
     <string name="summary_languages">Języki wprowadzania i język aplikacji</string>
     <string name="title_appearance">Wygląd</string>

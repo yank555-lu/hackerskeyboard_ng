@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard가 사용 중인 키보드입니다</string>
     <string name="setup_choose_todo">탭하여 Hacker\'s Keyboard 선택</string>
     <string name="setup_test_hint">여기에 입력하여 키보드 사용해 보기</string>
+    <string name="setup_test_number_hint">여기에 숫자를 입력해 숫자 패드를 사용해 보세요</string>
     <string name="title_languages">언어</string>
     <string name="summary_languages">입력 언어 및 앱 언어</string>
     <string name="title_appearance">모양</string>

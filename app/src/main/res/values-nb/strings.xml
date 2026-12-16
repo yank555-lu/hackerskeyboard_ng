@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard er tastaturet i bruk</string>
     <string name="setup_choose_todo">Trykk og velg Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Skriv her for å prøve tastaturet</string>
+    <string name="setup_test_number_hint">Skriv et tall her for å prøve talltastaturet</string>
     <string name="title_languages">Språk</string>
     <string name="summary_languages">Inndataspråk og appspråk</string>
     <string name="title_appearance">Utseende</string>

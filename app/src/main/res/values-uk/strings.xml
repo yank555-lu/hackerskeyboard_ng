@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard — поточна клавіатура</string>
     <string name="setup_choose_todo">Торкніться й виберіть Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Введіть текст тут, щоб спробувати клавіатуру</string>
+    <string name="setup_test_number_hint">Введіть тут число, щоб спробувати цифрову клавіатуру</string>
     <string name="title_languages">Мови</string>
     <string name="summary_languages">Мови введення й мова застосунку</string>
     <string name="title_appearance">Вигляд</string>

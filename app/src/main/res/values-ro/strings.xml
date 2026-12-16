@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard este tastatura în uz</string>
     <string name="setup_choose_todo">Atingeți și alegeți Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Scrieți aici pentru a încerca tastatura</string>
+    <string name="setup_test_number_hint">Tastează aici un număr pentru a încerca tastatura numerică</string>
     <string name="title_languages">Limbi</string>
     <string name="summary_languages">Limbi de introducere și limba aplicației</string>
     <string name="title_appearance">Aspect</string>

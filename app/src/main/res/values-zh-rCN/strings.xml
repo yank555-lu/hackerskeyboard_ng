@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard 是当前使用的键盘</string>
     <string name="setup_choose_todo">点按并选择 Hacker\'s Keyboard</string>
     <string name="setup_test_hint">在此输入以试用键盘</string>
+    <string name="setup_test_number_hint">在此输入数字以试用数字键盘</string>
     <string name="title_languages">语言</string>
     <string name="summary_languages">输入语言和应用语言</string>
     <string name="title_appearance">外观</string>

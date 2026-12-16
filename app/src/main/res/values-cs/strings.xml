@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard je používaná klávesnice</string>
     <string name="setup_choose_todo">Klepněte a vyberte Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Pište sem a vyzkoušejte klávesnici</string>
+    <string name="setup_test_number_hint">Sem napište číslo a vyzkoušejte numerickou klávesnici</string>
     <string name="title_languages">Jazyky</string>
     <string name="summary_languages">Jazyky zadávání a jazyk aplikace</string>
     <string name="title_appearance">Vzhled</string>

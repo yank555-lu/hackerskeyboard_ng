@@ -632,6 +632,7 @@
     <string name="setup_active">Hacker\'s Keyboard is the keyboard in use</string>
     <string name="setup_choose_todo">Tap and pick Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Type here to try the keyboard</string>
+    <string name="setup_test_number_hint">Type a number here to try the number pad</string>
     <string name="title_languages">Languages</string>
     <string name="summary_languages">Input languages and app language</string>
     <string name="title_appearance">Appearance</string>
