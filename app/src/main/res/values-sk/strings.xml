@@ -345,7 +345,7 @@
     <string name="layout_trans_neon">Priehľadný (experimentálny)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Toto je osobná, modernizovaná verzia Hacker\'s Keyboard od Klausa Weidnera, ktorú udržiava Jean-Pierre. Originál sa od roku 2019 neaktualizuje; NG udržiava klávesnicu funkčnú na súčasných verziách Androidu a pridáva nové funkcie: úplne prepracované nastavenia, rýchlejšie hardvérovo akcelerované vykresľovanie, návrhy mien z kontaktov, panel emoji s vyhľadávaním, režim e-ink s rýchlym obnovovaním na Onyx Boox, motív „Jednoduchý čierny“, zálohu a obnovenie nastavení, voliteľné aktualizácie priamo v aplikácii a preklady.</string>
+    <string name="about_ng_text">Toto je osobná, modernizovaná verzia Hacker\'s Keyboard od Klausa Weidnera, ktorú udržiava Jean-Pierre. Originál sa od roku 2019 neaktualizuje; NG udržiava klávesnicu funkčnú na súčasných verziách Androidu a pridáva nové funkcie: úplne prepracované nastavenia, rýchlejšie hardvérovo akcelerované vykresľovanie, návrhy mien z kontaktov, panel emoji s vyhľadávaním, režim e-ink s rýchlym obnovovaním na Onyx Boox, motív „Jednoduchý čierny“, numerickú klávesnicu s Del a šípkami, zálohu a obnovenie nastavení, voliteľné aktualizácie priamo v aplikácii a preklady.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Nastavenie klávesnice</string>
     <string name="setup_status_ready">Zapnutá a používaná</string>
