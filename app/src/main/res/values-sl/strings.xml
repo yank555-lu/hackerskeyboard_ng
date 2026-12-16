@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard je tipkovnica v uporabi</string>
     <string name="setup_choose_todo">Tapnite in izberite Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Tipkajte tukaj, da preizkusite tipkovnico</string>
+    <string name="setup_test_number_hint">Tukaj vtipkajte številko, da preizkusite številsko tipkovnico</string>
     <string name="title_languages">Jeziki</string>
     <string name="summary_languages">Jeziki vnosa in jezik aplikacije</string>
     <string name="title_appearance">Videz</string>

@@ -486,6 +486,7 @@
     <string name="setup_active">Hacker\'s Keyboard — текущая клавиатура</string>
     <string name="setup_choose_todo">Нажмите и выберите Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Введите текст здесь, чтобы попробовать клавиатуру</string>
+    <string name="setup_test_number_hint">Введите здесь число, чтобы попробовать цифровую клавиатуру</string>
     <string name="title_languages">Языки</string>
     <string name="summary_languages">Языки ввода и язык приложения</string>
     <string name="title_appearance">Внешний вид</string>

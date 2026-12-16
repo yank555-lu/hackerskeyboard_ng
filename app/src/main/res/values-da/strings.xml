@@ -300,6 +300,7 @@
     <string name="setup_active">Hacker\'s Keyboard er tastaturet i brug</string>
     <string name="setup_choose_todo">Tryk og vælg Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Skriv her for at prøve tastaturet</string>
+    <string name="setup_test_number_hint">Skriv et tal her for at prøve taltastaturet</string>
     <string name="title_languages">Sprog</string>
     <string name="summary_languages">Inputsprog og appens sprog</string>
     <string name="title_appearance">Udseende</string>

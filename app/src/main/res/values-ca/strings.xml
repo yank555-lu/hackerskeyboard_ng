@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard és el teclat en ús</string>
     <string name="setup_choose_todo">Toca i tria Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Escriu aquí per provar el teclat</string>
+    <string name="setup_test_number_hint">Escriu un número aquí per provar el teclat numèric</string>
     <string name="title_languages">Idiomes</string>
     <string name="summary_languages">Idiomes d\'entrada i idioma de l\'aplicació</string>
     <string name="title_appearance">Aparença</string>

@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard on valittu näppäimistö</string>
     <string name="setup_choose_todo">Napauta ja valitse Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Kokeile näppäimistöä kirjoittamalla tähän</string>
+    <string name="setup_test_number_hint">Kirjoita tähän numero kokeillaksesi numeronäppäimistöä</string>
     <string name="title_languages">Kielet</string>
     <string name="summary_languages">Syöttökielet ja sovelluksen kieli</string>
     <string name="title_appearance">Ulkoasu</string>

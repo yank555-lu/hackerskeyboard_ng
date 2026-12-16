@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard is het toetsenbord in gebruik</string>
     <string name="setup_choose_todo">Tik en kies Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Typ hier om het toetsenbord te proberen</string>
+    <string name="setup_test_number_hint">Typ hier een nummer om het numerieke toetsenblok te proberen</string>
     <string name="title_languages">Talen</string>
     <string name="summary_languages">Invoertalen en app-taal</string>
     <string name="title_appearance">Weergave</string>

@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard が使用中のキーボードです</string>
     <string name="setup_choose_todo">タップして Hacker\'s Keyboard を選択</string>
     <string name="setup_test_hint">ここに入力してキーボードを試す</string>
+    <string name="setup_test_number_hint">ここに数字を入力してテンキーを試せます</string>
     <string name="title_languages">言語</string>
     <string name="summary_languages">入力言語とアプリの言語</string>
     <string name="title_appearance">外観</string>

@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Setup screen: a text field to try the keyboard (SettingsScreens.Setup). -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Setup screen: fields to try the keyboard (SettingsScreens.Setup): one for text,
+     one for numbers, which opens the number pad (JP). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:orientation="vertical"
     android:paddingStart="16dp"
     android:paddingEnd="16dp"
     android:paddingTop="8dp"
@@ -16,4 +18,14 @@
         android:hint="@string/setup_test_hint"
         android:importantForAutofill="no"
         android:inputType="textMultiLine|textCapSentences" />
-</FrameLayout>
+
+    <EditText
+        android:id="@+id/setup_test_number"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:minHeight="48dp"
+        android:hint="@string/setup_test_number_hint"
+        android:importantForAutofill="no"
+        android:inputType="phone" />
+</LinearLayout>

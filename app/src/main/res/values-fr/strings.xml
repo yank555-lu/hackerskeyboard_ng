@@ -300,6 +300,7 @@
     <string name="setup_active">Hacker\'s Keyboard est le clavier utilisé</string>
     <string name="setup_choose_todo">Touchez et choisissez Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Tapez ici pour essayer le clavier</string>
+    <string name="setup_test_number_hint">Tapez un nombre ici pour essayer le pavé numérique</string>
     <string name="title_languages">Langues</string>
     <string name="summary_languages">Langues de saisie et langue de l\'application</string>
     <string name="title_appearance">Apparence</string>

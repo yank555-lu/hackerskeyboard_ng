@@ -298,6 +298,7 @@
     <string name="setup_active">Το Hacker\'s Keyboard είναι το πληκτρολόγιο σε χρήση</string>
     <string name="setup_choose_todo">Πατήστε και επιλέξτε Hacker\'s Keyboard</string>
     <string name="setup_test_hint">Πληκτρολογήστε εδώ για να δοκιμάσετε το πληκτρολόγιο</string>
+    <string name="setup_test_number_hint">Πληκτρολογήστε εδώ έναν αριθμό για να δοκιμάσετε το αριθμητικό πληκτρολόγιο</string>
     <string name="title_languages">Γλώσσες</string>
     <string name="summary_languages">Γλώσσες εισαγωγής και γλώσσα εφαρμογής</string>
     <string name="title_appearance">Εμφάνιση</string>

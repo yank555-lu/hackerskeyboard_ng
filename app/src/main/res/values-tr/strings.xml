@@ -298,6 +298,7 @@
     <string name="setup_active">Hacker\'s Keyboard kullanılan klavye</string>
     <string name="setup_choose_todo">Dokunun ve Hacker\'s Keyboard\'u seçin</string>
     <string name="setup_test_hint">Klavyeyi denemek için buraya yazın</string>
+    <string name="setup_test_number_hint">Sayı tuş takımını denemek için buraya bir sayı yazın</string>
     <string name="title_languages">Diller</string>
     <string name="summary_languages">Giriş dilleri ve uygulama dili</string>
     <string name="title_appearance">Görünüm</string>
