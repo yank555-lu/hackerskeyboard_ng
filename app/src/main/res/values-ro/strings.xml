@@ -286,7 +286,7 @@
     <string name="layout_trans_neon">Transparent (experimental)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Despre Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Aceasta este o versiune personală și modernizată a Hacker\'s Keyboard de Klaus Weidner, întreținută de Jean-Pierre. Originalul nu mai este actualizat din 2019; NG menține tastatura funcțională pe versiunile actuale de Android și adaugă funcții noi: setări complet refăcute, desenare mai rapidă cu accelerare hardware, sugestii de nume din contacte, un panou de emoji cu căutare, un mod e-ink cu reîmprospătare rapidă pe Onyx Boox, tema „Negru simplu”, backup și restabilirea setărilor, actualizări opționale direct din aplicație, precum și traduceri.</string>
+    <string name="about_ng_text">Aceasta este o versiune personală și modernizată a Hacker\'s Keyboard de Klaus Weidner, întreținută de Jean-Pierre. Originalul nu mai este actualizat din 2019; NG menține tastatura funcțională pe versiunile actuale de Android și adaugă funcții noi: setări complet refăcute, desenare mai rapidă cu accelerare hardware, sugestii de nume din contacte, un panou de emoji cu căutare, un mod e-ink cu reîmprospătare rapidă pe Onyx Boox, tema „Negru simplu”, o tastatură numerică cu Del și săgeți, backup și restabilirea setărilor, actualizări opționale direct din aplicație, precum și traduceri.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configurare</string>
     <string name="setup_status_ready">Activată și în uz</string>

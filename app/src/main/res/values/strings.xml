@@ -620,7 +620,7 @@
     <string name="backup_no_picker">No folder picker available on this device</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">About Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">This is a personal, modernized version of Hacker\'s Keyboard by Klaus Weidner, maintained by Jean-Pierre. The original has not been updated since 2019; NG keeps the keyboard working on current Android versions and adds new features: completely reworked settings, faster hardware-accelerated drawing, name suggestions from contacts, an emoji panel with search, an e-ink mode with fast refresh on Onyx Boox, the Plain Black theme, settings backup and restore, optional in-app updates, and translations into 28 languages.</string>
+    <string name="about_ng_text">This is a personal, modernized version of Hacker\'s Keyboard by Klaus Weidner, maintained by Jean-Pierre. The original has not been updated since 2019; NG keeps the keyboard working on current Android versions and adds new features: completely reworked settings, faster hardware-accelerated drawing, name suggestions from contacts, an emoji panel with search, an e-ink mode with fast refresh on Onyx Boox, the Plain Black theme, a number pad with Del and cursor keys, settings backup and restore, optional in-app updates, and translations into 28 languages.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Setup</string>
     <string name="setup_status_ready">Switched on and in use</string>
