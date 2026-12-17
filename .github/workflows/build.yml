@@ -41,6 +41,18 @@ jobs:
             echo "::warning::No SIGNING_KEYSTORE_B64 secret; using a throwaway debug key."
           fi
 
+      # The new 4096-bit release key (key rotation, tools/signing/sign-rotated.sh).
+      # Until its secrets exist, APKs stay signed with the old key only.
+      - name: Set up new signing key
+        env:
+          SIGNING_NEW_KEYSTORE_B64: ${{ secrets.SIGNING_NEW_KEYSTORE_B64 }}
+          SIGNING_NEW_PASSWORD: ${{ secrets.SIGNING_NEW_PASSWORD }}
+        run: |
+          if [ -n "$SIGNING_NEW_KEYSTORE_B64" ] && [ -n "$SIGNING_NEW_PASSWORD" ]; then
+            echo "$SIGNING_NEW_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/new.p12"
+            echo "NEW_KEYSTORE_FILE=$RUNNER_TEMP/new.p12" >> "$GITHUB_ENV"
+          fi
+
       # Test builds must have a higher version than the latest release, or Android
       # refuses to install them over it. Latest release 2.1.1 -> this build is "2.1.2-dev".
       - name: Work out the test build version
@@ -56,13 +68,18 @@ jobs:
       - name: Build release APK
         run: ./gradlew --stacktrace assembleRelease
 
-      # Shows which key signed the APK. It must match the installed keyboard's
-      # key (SHA256 7C:54:62:...:D5:C7), or the update won't install over it.
+      - name: Sign with key rotation
+        env:
+          NEW_KEY_PASSWORD: ${{ secrets.SIGNING_NEW_PASSWORD }}
+        run: tools/signing/sign-rotated.sh app/build/outputs/apk/release/*.apk
+
+      # Shows which keys signed the APK. The old key (SHA256 7C:54:62:...:D5:C7) must be
+      # there (directly, or in the rotation lineage), or the update won't install over it.
       - name: Show signing key fingerprint
         # apksigner, not keytool: with minSdk 28 the APK has no old-style (v1) JAR signature.
         run: |
           APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
-          "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/*.apk | grep -E 'DN|SHA-256'
+          "$APKSIGNER" verify --print-certs --verbose app/build/outputs/apk/release/*.apk | grep -E 'DN|SHA-256|ineage'
 
       # The release APK is the one to install on your devices.
       - uses: actions/upload-artifact@v6

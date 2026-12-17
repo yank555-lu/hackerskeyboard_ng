@@ -48,6 +48,7 @@ Repository secrets used by the workflows:
 
 - `SIGNING_KEYSTORE_B64`: the signing keystore, base64 encoded. Without it, builds fall back to a throwaway debug key (Release refuses to run).
 - `RELEASES_TOKEN`: a fine-grained token with "Contents: read and write" on `hackerskeyboard_ng-releases` only.
+- `SIGNING_NEW_KEYSTORE_B64` and `SIGNING_NEW_PASSWORD`: the new 4096-bit release key (PKCS12, alias `hackerskeyboard-ng`) and its password. When both are set, every APK is signed with **key rotation** (`tools/signing/sign-rotated.sh`): the old key (a 1024-bit Android debug key) hands over to the new one through APK Signature Scheme v3, so installed keyboards update without uninstalling, and Android 9+ trusts only the new key afterwards. Keep the old key secret too: it is needed to sign the rotation lineage.
 
 To build locally anyway: JDK 17 or newer and the Android SDK (with NDK and CMake), then `./gradlew assembleDebug`.
 
