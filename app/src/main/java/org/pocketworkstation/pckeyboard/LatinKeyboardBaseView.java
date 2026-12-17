@@ -614,8 +614,13 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         mKeyRepeatInterval = res.getInteger(R.integer.config_key_repeat_interval);
     }
 
+    /** True for a keyboard whose hints always show, whatever the hint setting (number pad). */
+    protected boolean alwaysShowHints() {
+        return false;
+    }
+
     private boolean showHints7Bit() {
-        return LatinIME.sKeyboardSettings.hintMode >= 1;
+        return LatinIME.sKeyboardSettings.hintMode >= 1 || alwaysShowHints();
     }
 
     private boolean showHintsAll() {
