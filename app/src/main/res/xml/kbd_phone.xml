@@ -19,7 +19,7 @@
 -->
 
 <!-- Number pad (phone numbers). Five columns (JP, 3.4.0): digits, then two narrow
-     columns with - and ., the cursor keys, backspace and forward delete side by side,
+     columns with . and -, the cursor keys, forward delete and backspace side by side,
      and a wide Done/Enter key in the bottom right corner. -->
 <Keyboard
     xmlns:android="http://schemas.android.com/apk/res-auto"
@@ -41,11 +41,11 @@
             android:codes="51"
             android:keyIcon="@drawable/sym_keyboard_num3" />
         <Key
-            android:keyLabel="-"
+            android:keyLabel="."
             android:keyWidth="16.7%p"
             android:isModifier="true" />
         <Key
-            android:keyLabel="."
+            android:keyLabel="-"
             android:keyWidth="16.7%p"
             android:isModifier="true"
             android:keyEdgeFlags="right" />
@@ -89,15 +89,15 @@
             android:codes="57"
             android:keyIcon="@drawable/sym_keyboard_num9" />
         <Key
-            android:codes="@integer/key_delete"
-            android:keyIcon="@drawable/sym_keyboard_delete"
-            android:iconPreview="@drawable/sym_keyboard_feedback_delete"
+            android:codes="@integer/key_forward_del"
+            android:keyLabel="Del"
             android:keyWidth="16.7%p"
             android:isModifier="true"
             android:isRepeatable="true" />
         <Key
-            android:codes="@integer/key_forward_del"
-            android:keyLabel="Del"
+            android:codes="@integer/key_delete"
+            android:keyIcon="@drawable/sym_keyboard_delete"
+            android:iconPreview="@drawable/sym_keyboard_feedback_delete"
             android:keyWidth="16.7%p"
             android:isModifier="true"
             android:isRepeatable="true"
