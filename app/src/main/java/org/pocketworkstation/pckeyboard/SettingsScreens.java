@@ -137,7 +137,8 @@ public final class SettingsScreens {
                     label(R.string.title_emoji_skin_tone, entry(prefs, "pref_emoji_skin_tone", "0",
                             R.array.emoji_skin_tone_entries, R.array.emoji_skin_tone_values))));
             setSummary("screen_backup", backupSummary(c, prefs));
-            setSummary("screen_updates", updatesSummary(c));
+            // Installed version first, so it shows without opening the page (JP).
+            setSummary("screen_updates", Updater.installedVersion(c) + " · " + updatesSummary(c));
             setSummary("screen_about", SettingsBackup.appVersion(c));
         }
 
