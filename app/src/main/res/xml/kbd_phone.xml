@@ -21,7 +21,7 @@
 <!-- Number pad (phone numbers), computer style (JP, 3.4.2): 7 8 9 on top, 1 2 3 at the
      bottom. Digits are plain big centred labels; 0 shows + in its top right corner
      (always shown, whatever the hint setting), long-press 0 types +. Two narrow
-     columns on the right: space and -, the cursor keys, forward delete and backspace;
+     columns on the right: forward delete and backspace, space and -, the cursor keys;
      bottom row *#( 0 . and a wide Done/Enter key in the bottom right. -->
 <Keyboard
     xmlns:android="http://schemas.android.com/apk/res-auto"
@@ -43,15 +43,18 @@
             android:codes="57"
             android:keyLabel="9" />
         <Key
-            android:codes="@integer/key_space"
-            android:keyIcon="@drawable/sym_keyboard_space"
-            android:iconPreview="@drawable/sym_keyboard_feedback_space"
-            android:keyWidth="16.7%p"
-            android:isModifier="true" />
-        <Key
-            android:keyLabel="-"
+            android:codes="@integer/key_forward_del"
+            android:keyLabel="Del"
             android:keyWidth="16.7%p"
             android:isModifier="true"
+            android:isRepeatable="true" />
+        <Key
+            android:codes="@integer/key_delete"
+            android:keyIcon="@drawable/sym_keyboard_delete"
+            android:iconPreview="@drawable/sym_keyboard_feedback_delete"
+            android:keyWidth="16.7%p"
+            android:isModifier="true"
+            android:isRepeatable="true"
             android:keyEdgeFlags="right" />
     </Row>
     <Row>
@@ -66,19 +69,15 @@
             android:codes="54"
             android:keyLabel="6" />
         <Key
-            android:codes="@integer/key_dpad_left"
-            android:keyLabel="&#x25c1;"
+            android:codes="@integer/key_space"
+            android:keyIcon="@drawable/sym_keyboard_space"
+            android:iconPreview="@drawable/sym_keyboard_feedback_space"
             android:keyWidth="16.7%p"
-            android:isModifier="true"
-            android:isRepeatable="true"
-            android:isCursor="true" />
+            android:isModifier="true" />
         <Key
-            android:codes="@integer/key_dpad_right"
-            android:keyLabel="&#x25b7;"
+            android:keyLabel="-"
             android:keyWidth="16.7%p"
             android:isModifier="true"
-            android:isRepeatable="true"
-            android:isCursor="true"
             android:keyEdgeFlags="right" />
     </Row>
     <Row>
@@ -93,18 +92,19 @@
             android:codes="51"
             android:keyLabel="3" />
         <Key
-            android:codes="@integer/key_forward_del"
-            android:keyLabel="Del"
-            android:keyWidth="16.7%p"
-            android:isModifier="true"
-            android:isRepeatable="true" />
-        <Key
-            android:codes="@integer/key_delete"
-            android:keyIcon="@drawable/sym_keyboard_delete"
-            android:iconPreview="@drawable/sym_keyboard_feedback_delete"
+            android:codes="@integer/key_dpad_left"
+            android:keyLabel="&#x25c1;"
             android:keyWidth="16.7%p"
             android:isModifier="true"
             android:isRepeatable="true"
+            android:isCursor="true" />
+        <Key
+            android:codes="@integer/key_dpad_right"
+            android:keyLabel="&#x25b7;"
+            android:keyWidth="16.7%p"
+            android:isModifier="true"
+            android:isRepeatable="true"
+            android:isCursor="true"
             android:keyEdgeFlags="right" />
     </Row>
     <Row
