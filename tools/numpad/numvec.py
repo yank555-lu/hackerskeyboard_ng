@@ -1,5 +1,6 @@
 # Generates sharp vector versions of the old 95x51 hdpi number pad key icons
-# (sym_keyboard_num*), matching their size and layout.
+# (sym_keyboard_num*), matching their size and layout. Since 3.4.2 the digit keys are
+# plain text labels, so only the *#( / * / # icons are still generated here.
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
@@ -45,18 +46,8 @@ def fit_glyph(font,ch,box):
     sp=SVGPathPen(gs); g.draw(TransformPen(sp,(s,0,0,-s,tx,ty))); return sp.getCommands()
 D=25/CAP; L=17/CAP
 # Width of the letter group in the old icons (pixels).
-WIDTHS={'num2':37,'num3':34,'num4':35,'num5':30,'num6':48,'num7':50,'num8':37,'num9':51}
+WIDTHS={}
 icons={
- 'num1':[('M','1',7,None)],
- 'num2':[('M','2',4,None),('L','ABC',35,None)],
- 'num3':[('M','3',5,None),('L','DEF',36,None)],
- 'num4':[('M','4',3,None),('L','GHI',35,None)],
- 'num5':[('M','5',4,None),('L','JKL',31,None)],
- 'num6':[('M','6',4,None),('L','MNO',35,None)],
- 'num7':[('M','7',5,None),('L','PQRS',36,None)],
- 'num8':[('M','8',5,None),('L','TUV',35,None)],
- 'num9':[('M','9',5,None),('L','WXYZ',35,None)],
- 'num0':[('M','0',4,None),('F','+',(36,18,52,34),None)],
  'numalt':[('F','*',(12,16,32,36),None),('F','#',(43,17,60,36),None),('F','(',(72,15,80,40),None)],
  'numstar':[('F','*',(31,11,63,41),None)],
  'numpound':[('F','#',(33,11,61,42),None)],
