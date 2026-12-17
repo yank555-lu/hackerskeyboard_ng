@@ -201,6 +201,12 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
         mPhoneKeyboard = phoneKeyboard;
     }
 
+    // The number pad's + on the 0 key works (long-press), so it is always shown.
+    @Override
+    protected boolean alwaysShowHints() {
+        return getKeyboard() == mPhoneKeyboard;
+    }
+
     public void setExtensionLayoutResId (int id) {
         mExtensionLayoutResId = id;
     }
