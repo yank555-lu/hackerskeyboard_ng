@@ -20,7 +20,7 @@ Claude, Anthropic's AI, does the heavy lifting on NG: code, translations and bui
 - E-ink mode for e-paper devices (switches on by itself on Onyx Boox): black and white keys, no key preview, no animations, only changed keys redrawn. On Onyx Boox the keyboard also uses a fast refresh waveform through the Onyx SDK (Fast or Fastest, set in Appearance), with an optional ghosting cleanup each time it opens.
 - Plain Black theme: the e-ink look in black and dark grey, with normal animations. Theme names are translated.
 - Keyboard stretched evenly to the full screen width, with equal side margins.
-- Number pad (phone number fields) with five columns: digits, . and -, cursor keys ◁ ▷, forward delete (Del) and backspace side by side, and a wide Done key in the bottom right corner. Digit keys are sharp vector drawings.
+- Number pad (phone number fields) with five columns: digits, space and -, cursor keys ◁ ▷, forward delete (Del) and backspace side by side, a . key next to 0, and a wide Done key in the bottom right corner. Digit keys are sharp vector drawings.
 - Hardware-accelerated drawing (GPU) by default, with less work per key press; Appearance > Drawing method can switch back to software drawing.
 - Smaller download: release builds are shrunk with R8, key icons are sharp vector drawings, only ARM processors are built for, and the emoji search words are stored compactly.
 - Optional name suggestions from your contacts (Typing > Suggest names from contacts; asks for the contacts permission only when switched on).

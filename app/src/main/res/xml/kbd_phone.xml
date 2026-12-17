@@ -18,9 +18,9 @@
 */
 -->
 
-<!-- Number pad (phone numbers). Five columns (JP, 3.4.0): digits, then two narrow
-     columns with . and -, the cursor keys, forward delete and backspace side by side,
-     and a wide Done/Enter key in the bottom right corner. -->
+<!-- Number pad (phone numbers). Five columns (JP, 3.4.0/3.4.2): digits, then two
+     narrow columns with space and -, the cursor keys, forward delete and backspace
+     side by side; bottom row *#( 0 . and a wide Done/Enter key in the bottom right. -->
 <Keyboard
     xmlns:android="http://schemas.android.com/apk/res-auto"
     android:keyWidth="22.2%p"
@@ -41,7 +41,9 @@
             android:codes="51"
             android:keyIcon="@drawable/sym_keyboard_num3" />
         <Key
-            android:keyLabel="."
+            android:codes="@integer/key_space"
+            android:keyIcon="@drawable/sym_keyboard_space"
+            android:iconPreview="@drawable/sym_keyboard_feedback_space"
             android:keyWidth="16.7%p"
             android:isModifier="true" />
         <Key
@@ -115,9 +117,7 @@
             android:codes="48"
             android:keyIcon="@drawable/sym_keyboard_num0" />
         <Key
-            android:codes="@integer/key_space"
-            android:keyIcon="@drawable/sym_keyboard_space"
-            android:iconPreview="@drawable/sym_keyboard_feedback_space" />
+            android:keyLabel="." />
         <Key
             android:codes="@integer/key_return"
             android:keyIcon="@drawable/sym_keyboard_return"
