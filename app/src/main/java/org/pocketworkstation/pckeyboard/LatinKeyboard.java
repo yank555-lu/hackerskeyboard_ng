@@ -147,8 +147,9 @@ public class LatinKeyboard extends Keyboard {
         mIsAlphaKeyboard = xmlLayoutResId == R.xml.kbd_qwerty;
         mIsAlphaFullKeyboard = xmlLayoutResId == R.xml.kbd_full;
         mIsFnFullKeyboard = xmlLayoutResId == R.xml.kbd_full_fn || xmlLayoutResId == R.xml.kbd_compact_fn;
-        // Fn key label: ABC on the Fn layer (a tap goes back to the letters); 123 when
-        // "Fn key opens: Number pad" (Fn is then a long press).
+        // Fn key label: ABC on the Fn layer (a tap goes back to the letters); otherwise
+        // the corner hint names what a long press opens: Fn shows 123, and with
+        // "Fn key opens: Number pad" the key reads 123 with an Fn hint.
         for (Key key : getKeys()) {
             if (key.codes == null || key.codes.length == 0
                     || key.codes[0] != LatinKeyboardView.KEYCODE_FN) continue;
@@ -157,6 +158,8 @@ public class LatinKeyboard extends Keyboard {
             } else if (LatinIME.sKeyboardSettings.fnKeyOpensNumpad) {
                 key.label = "123";
                 key.fixedHint = "Fn"; // Fn is a long press
+            } else {
+                key.fixedHint = "123"; // the number pad is a long press
             }
         }
         // The index of space key is available only after Keyboard constructor has finished.
