@@ -2211,8 +2211,22 @@ public class LatinIME extends InputMethodService implements
                 setModMeta(!mModMeta);
             break;
         case LatinKeyboardView.KEYCODE_FN:
-            if (!distinctMultiTouch)
+            if (sKeyboardSettings.fnKeyOpensNumpad) {
+                toggleNumberPad();
+            } else if (!distinctMultiTouch) {
                 setModFn(!mModFn);
+            }
+            break;
+        case LatinKeyboardView.KEYCODE_FN_LONGPRESS:
+            // A long press does what a tap doesn't (setting "Fn key opens").
+            if (sKeyboardSettings.fnKeyOpensNumpad) {
+                setModFn(!mModFn);
+            } else {
+                toggleNumberPad();
+            }
+            break;
+        case LatinKeyboardView.KEYCODE_NUMPAD_TOGGLE:
+            toggleNumberPad();
             break;
         case Keyboard.KEYCODE_CANCEL:
             if (!isShowingOptionDialog()) {
@@ -2425,6 +2439,13 @@ public class LatinIME extends InputMethodService implements
     private void setModMeta(boolean val) {
         mKeyboardSwitcher.setMetaIndicator(val);
         mModMeta = val;
+    }
+
+    // Number pad by hand (Fn key, long press on the number pad's *#( key). Fn is
+    // switched off first, so the letters come back without the Fn layer.
+    private void toggleNumberPad() {
+        if (mModFn) setModFn(false);
+        mKeyboardSwitcher.toggleNumberPad();
     }
 
     private void setModFn(boolean val) {
@@ -3327,7 +3348,7 @@ public class LatinIME extends InputMethodService implements
             setModMeta(!mModMeta);
             mMetaKeyState.onPress();
             sendMetaKey(ic, true, true);
-        } else if (distinctMultiTouch
+        } else if (distinctMultiTouch && !sKeyboardSettings.fnKeyOpensNumpad
                 && primaryCode == LatinKeyboardView.KEYCODE_FN) {
             setModFn(!mModFn);
             mFnKeyState.onPress();
@@ -3384,7 +3405,7 @@ public class LatinIME extends InputMethodService implements
             }
             sendMetaKey(ic, false, true);
             mMetaKeyState.onRelease();
-        } else if (distinctMultiTouch
+        } else if (distinctMultiTouch && !sKeyboardSettings.fnKeyOpensNumpad
                 && primaryCode == LatinKeyboardView.KEYCODE_FN) {
             if (mFnKeyState.isChording()) {
                 setModFn(false);

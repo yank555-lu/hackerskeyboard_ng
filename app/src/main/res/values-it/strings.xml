@@ -286,7 +286,7 @@
     <string name="layout_trans_neon">Trasparente (sperimentale)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Informazioni su Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Questa è una versione personale e modernizzata di Hacker\'s Keyboard di Klaus Weidner, curata da Jean-Pierre. L\'originale non viene più aggiornato dal 2019; NG mantiene la tastiera funzionante sulle versioni attuali di Android e aggiunge nuove funzioni: impostazioni completamente rinnovate, un disegno più veloce con accelerazione hardware, suggerimenti di nomi dai contatti, un pannello emoji con ricerca, una modalità e-ink con aggiornamento rapido su Onyx Boox, il tema «Nero semplice», un tastierino numerico con Canc e frecce, il backup e il ripristino delle impostazioni, gli aggiornamenti facoltativi direttamente dall\'app e le traduzioni in 28 lingue.</string>
+    <string name="about_ng_text">Questa è una versione personale e modernizzata di Hacker\'s Keyboard di Klaus Weidner, curata da Jean-Pierre. L\'originale non viene più aggiornato dal 2019; NG mantiene la tastiera funzionante sulle versioni attuali di Android e aggiunge nuove funzioni: impostazioni completamente rinnovate, un disegno più veloce con accelerazione hardware, suggerimenti di nomi dai contatti, un pannello emoji con ricerca, una modalità e-ink con aggiornamento rapido su Onyx Boox, il tema «Nero semplice», un tastierino numerico con Canc, Tab e frecce che il tasto Fn apre ovunque, il backup e il ripristino delle impostazioni, gli aggiornamenti facoltativi direttamente dall\'app e le traduzioni in 28 lingue.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configurazione</string>
     <string name="setup_status_ready">Attivata e in uso</string>
@@ -349,4 +349,9 @@
     <string name="update_online_confirm_text">L\'app si collegherà a GitHub per cercare nuove versioni (una volta al giorno se la ricerca automatica è attiva) e per scaricarle. Ciò che digiti non viene mai inviato. Puoi disattivarlo in qualsiasi momento.</string>
     <string name="update_open_releases">Apri la pagina di download delle versioni</string>
     <string name="summary_update_offline">Internet disattivato: aggiornamenti dalla pagina delle versioni</string>
+    <string name="title_fn_key_action">Il tasto Fn apre</string>
+    <string-array name="fn_key_action_entries">
+        <item>Tasti Fn</item>
+        <item>Tastierino numerico</item>
+    </string-array>
 </resources>

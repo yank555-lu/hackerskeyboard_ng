@@ -71,6 +71,8 @@ public final class GlobalKeyboardSettings {
     // Read by LatinIME and LatinKeyboard: the settings key opens the emoji panel
     // (a long press then opens the settings).
     public boolean settingsKeyOpensEmoji = false;
+    // "Fn key opens": Fn keys (default) or the number pad; a long press does the other.
+    public boolean fnKeyOpensNumpad = false;
     // Read by LatinIME: skin tone for all emoji, 0 = default yellow, 1-5 = light to dark.
     public int emojiSkinTone = 0;
     
@@ -187,6 +189,11 @@ public final class GlobalKeyboardSettings {
         addStringPref("pref_settings_key_action", new StringPref() {
             public void set(String val) { settingsKeyOpensEmoji = "emoji".equals(val); }
             public String getDefault() { return "settings"; }
+            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS; }
+        });
+        addStringPref("pref_fn_key_action", new StringPref() {
+            public void set(String val) { fnKeyOpensNumpad = "numpad".equals(val); }
+            public String getDefault() { return "fn"; }
             public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS; }
         });
         addStringPref("pref_emoji_skin_tone", new StringPref() {

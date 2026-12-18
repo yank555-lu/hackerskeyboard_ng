@@ -288,7 +288,7 @@
     <string name="layout_trans_neon">Transparent (experimentell)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Über Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dies ist eine persönliche, modernisierte Version von Hacker\'s Keyboard von Klaus Weidner, gepflegt von Jean-Pierre. Das Original wird seit 2019 nicht mehr weiterentwickelt; NG hält die Tastatur auf aktuellen Android-Versionen lauffähig und bringt neue Funktionen: komplett überarbeitete Einstellungen, schnelleres hardwarebeschleunigtes Zeichnen, Namensvorschläge aus den Kontakten, ein Emoji-Feld mit Suche, einen E-Ink-Modus mit schneller Bildwiederholung auf Onyx Boox, das Design „Schlicht Schwarz“, einen Ziffernblock mit Entf- und Pfeiltasten, Sichern und Wiederherstellen der Einstellungen, optionale Updates direkt in der App sowie Übersetzungen in 28 Sprachen.</string>
+    <string name="about_ng_text">Dies ist eine persönliche, modernisierte Version von Hacker\'s Keyboard von Klaus Weidner, gepflegt von Jean-Pierre. Das Original wird seit 2019 nicht mehr weiterentwickelt; NG hält die Tastatur auf aktuellen Android-Versionen lauffähig und bringt neue Funktionen: komplett überarbeitete Einstellungen, schnelleres hardwarebeschleunigtes Zeichnen, Namensvorschläge aus den Kontakten, ein Emoji-Feld mit Suche, einen E-Ink-Modus mit schneller Bildwiederholung auf Onyx Boox, das Design „Schlicht Schwarz“, einen Ziffernblock mit Entf-, Tab- und Pfeiltasten, den die Fn-Taste überall öffnen kann, Sichern und Wiederherstellen der Einstellungen, optionale Updates direkt in der App sowie Übersetzungen in 28 Sprachen.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Einrichtung</string>
     <string name="setup_status_ready">Eingeschaltet und in Gebrauch</string>
@@ -351,4 +351,9 @@
     <string name="update_online_confirm_text">Die App verbindet sich dann mit GitHub, um nach neuen Versionen zu suchen (einmal am Tag, wenn die automatische Suche an ist) und sie herunterzuladen. Was Sie tippen, wird nie gesendet. Sie können das jederzeit wieder ausschalten.</string>
     <string name="update_open_releases">Download-Seite der Versionen öffnen</string>
     <string name="summary_update_offline">Internet aus: Updates über die Versionsseite</string>
+    <string name="title_fn_key_action">Fn-Taste öffnet</string>
+    <string-array name="fn_key_action_entries">
+        <item>Fn-Tasten</item>
+        <item>Ziffernblock</item>
+    </string-array>
 </resources>

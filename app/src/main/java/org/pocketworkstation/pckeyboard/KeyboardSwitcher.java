@@ -276,7 +276,31 @@ public class KeyboardSwitcher implements
         return mHasVoice && (isSymbols != mVoiceOnPrimary);
     }
 
+    // Mode the field had before the user switched to the number pad by hand (Fn key);
+    // -1 when the number pad wasn't opened by hand.
+    private int mModeBeforeNumpad = -1;
+
+    /**
+     * Switches by hand between the number pad and the letters, in any field. Back from
+     * the number pad goes to the field's own layout, or to the letters in a number field.
+     */
+    public void toggleNumberPad() {
+        int mode;
+        if (mMode == MODE_PHONE) {
+            mode = mModeBeforeNumpad >= 0 && mModeBeforeNumpad != MODE_PHONE
+                    ? mModeBeforeNumpad : MODE_TEXT;
+            mModeBeforeNumpad = -1;
+        } else {
+            mModeBeforeNumpad = mMode;
+            mode = MODE_PHONE;
+        }
+        mAutoModeSwitchState = AUTO_MODE_SWITCH_STATE_ALPHA;
+        mPreferSymbols = false;
+        setKeyboardMode(mode, mImeOptions, mHasVoice, false);
+    }
+
     public void setKeyboardMode(int mode, int imeOptions, boolean enableVoice) {
+        mModeBeforeNumpad = -1;
         mAutoModeSwitchState = AUTO_MODE_SWITCH_STATE_ALPHA;
         mPreferSymbols = mode == MODE_SYMBOLS;
         if (mode == MODE_SYMBOLS) {

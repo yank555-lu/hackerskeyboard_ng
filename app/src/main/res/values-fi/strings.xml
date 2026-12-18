@@ -286,7 +286,7 @@
     <string name="layout_trans_neon">Läpinäkyvä (kokeellinen)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Tietoja Hacker\'s Keyboard NG:stä</string>
-    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre. Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: kokonaan uudistetut asetukset, nopeamman laitteistokiihdytetyn piirron, nimiehdotukset yhteystiedoista, emojipaneelin hakuineen, e-ink-tilan nopealla päivityksellä Onyx Booxilla, ”Pelkkä musta” -teeman, numeronäppäimistön Del- ja nuolinäppäimillä, asetusten varmuuskopioinnin ja palautuksen, valinnaiset päivitykset suoraan sovelluksessa sekä käännöksiä.</string>
+    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre. Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia: kokonaan uudistetut asetukset, nopeamman laitteistokiihdytetyn piirron, nimiehdotukset yhteystiedoista, emojipaneelin hakuineen, e-ink-tilan nopealla päivityksellä Onyx Booxilla, ”Pelkkä musta” -teeman, numeronäppäimistön Del-, Tab- ja nuolinäppäimillä, jonka Fn-näppäin avaa missä vain, asetusten varmuuskopioinnin ja palautuksen, valinnaiset päivitykset suoraan sovelluksessa sekä käännöksiä.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Käyttöönotto</string>
     <string name="setup_status_ready">Käytössä ja valittuna</string>
@@ -349,4 +349,9 @@
     <string name="update_online_confirm_text">Sovellus muodostaa silloin yhteyden GitHubiin etsiäkseen uusia versioita (kerran päivässä, jos automaattinen haku on päällä) ja ladatakseen ne. Mitään kirjoittamaasi ei koskaan lähetetä. Voit poistaa tämän käytöstä milloin tahansa.</string>
     <string name="update_open_releases">Avaa versioiden lataussivu</string>
     <string name="summary_update_offline">Internet pois: päivitykset versiosivulta</string>
+    <string name="title_fn_key_action">Fn-näppäin avaa</string>
+    <string-array name="fn_key_action_entries">
+        <item>Fn-näppäimet</item>
+        <item>Numeronäppäimistö</item>
+    </string-array>
 </resources>

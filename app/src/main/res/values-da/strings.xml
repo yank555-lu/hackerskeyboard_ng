@@ -288,7 +288,7 @@
     <string name="layout_trans_neon">Gennemsigtigt (eksperimentelt)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Om Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dette er en personlig, moderniseret version af Hacker\'s Keyboard af Klaus Weidner, vedligeholdt af Jean-Pierre. Originalen er ikke blevet opdateret siden 2019; NG holder tastaturet kørende på nuværende Android-versioner og tilføjer nye funktioner: fuldstændig omarbejdede indstillinger, hurtigere hardwareaccelereret tegning, navneforslag fra kontakter, et emojipanel med søgning, en e-ink-tilstand med hurtig opdatering på Onyx Boox, temaet »Enkelt sort«, et taltastatur med Del og piletaster, sikkerhedskopi og gendannelse af indstillinger, valgfrie opdateringer direkte i appen samt oversættelser.</string>
+    <string name="about_ng_text">Dette er en personlig, moderniseret version af Hacker\'s Keyboard af Klaus Weidner, vedligeholdt af Jean-Pierre. Originalen er ikke blevet opdateret siden 2019; NG holder tastaturet kørende på nuværende Android-versioner og tilføjer nye funktioner: fuldstændig omarbejdede indstillinger, hurtigere hardwareaccelereret tegning, navneforslag fra kontakter, et emojipanel med søgning, en e-ink-tilstand med hurtig opdatering på Onyx Boox, temaet »Enkelt sort«, et taltastatur med Del, Tab og piletaster, som Fn-tasten åbner overalt, sikkerhedskopi og gendannelse af indstillinger, valgfrie opdateringer direkte i appen samt oversættelser.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Opsætning</string>
     <string name="setup_status_ready">Aktiveret og i brug</string>
@@ -351,4 +351,9 @@
     <string name="update_online_confirm_text">Appen forbinder sig så til GitHub for at søge efter nye versioner (en gang om dagen, hvis automatisk søgning er slået til) og hente dem. Intet af det, du skriver, bliver nogensinde sendt. Du kan altid slå det fra igen.</string>
     <string name="update_open_releases">Åbn downloadsiden for versioner</string>
     <string name="summary_update_offline">Internet fra: opdateringer fra siden med versioner</string>
+    <string name="title_fn_key_action">Fn-tasten åbner</string>
+    <string-array name="fn_key_action_entries">
+        <item>Fn-taster</item>
+        <item>Numerisk tastatur</item>
+    </string-array>
 </resources>
