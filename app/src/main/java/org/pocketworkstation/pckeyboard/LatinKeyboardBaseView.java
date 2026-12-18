@@ -1013,6 +1013,9 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         // Scale the key labels based on the median key size (worked out once per keyboard).
         if (!mLabelSizesValid) computeLabelSizes(keys);
 
+        // Corner hints at 60% of the key text; smaller on the number pad pages, whose
+        // big keys make the main text (and so the hints) larger.
+        final float hintScale = alwaysShowHints() ? 0.4f : 0.6f;
         int keysDrawn = 0;
         for (int i = 0; i < keyCount; i++) {
             final Key key = keys[i];
@@ -1079,7 +1082,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 // Draw hint label (if present) behind the main key
                 String hint = key.getHintLabel(showHints7Bit(), showHintsAll());
                 if (!hint.equals("") && !(key.isShifted() && key.shiftLabel != null && hint.charAt(0) == key.shiftLabel.charAt(0))) {
-                    int hintTextSize = (int)(mKeyTextSize * 0.6 * mLabelScale);
+                    int hintTextSize = (int)(mKeyTextSize * hintScale * mLabelScale);
                     paintHint.setTextSize(hintTextSize);
 
                     final int hintLabelHeight = getLabelHeight(paintHint, hintTextSize);
@@ -1095,7 +1098,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 // Draw alternate hint label (if present) behind the main key
                 String altHint = key.getAltHintLabel(showHints7Bit(), showHintsAll());
                 if (!altHint.equals("") && !key.isShifted()) {
-                    int hintTextSize = (int)(mKeyTextSize * 0.6 * mLabelScale);
+                    int hintTextSize = (int)(mKeyTextSize * hintScale * mLabelScale);
                     paintHint.setTextSize(hintTextSize);
 
                     final int hintLabelHeight = getLabelHeight(paintHint, hintTextSize);
