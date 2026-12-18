@@ -201,7 +201,8 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
         mPhoneKeyboard = phoneKeyboard;
     }
 
-    // The number pad's + on the 0 key works (long-press), so it is always shown.
+    // Hints on the number pad and its symbols page (+ on 0, [ { on ( ...) always show:
+    // they are real long-press characters. mPhoneKeyboard is whichever page is shown.
     @Override
     protected boolean alwaysShowHints() {
         return getKeyboard() == mPhoneKeyboard;
