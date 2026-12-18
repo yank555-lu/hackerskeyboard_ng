@@ -288,7 +288,7 @@
     <string name="layout_trans_neon">Transparent (expérimental)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">À propos de Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Ceci est une version personnelle et modernisée de Hacker\'s Keyboard de Klaus Weidner, maintenue par Jean-Pierre. L\'original n\'est plus mis à jour depuis 2019 ; NG fait fonctionner le clavier sur les versions actuelles d\'Android et ajoute de nouvelles fonctions : des paramètres entièrement repensés, un affichage plus rapide accéléré par le matériel, des suggestions de noms tirées des contacts, un panneau d\'emoji avec recherche, un mode e-ink avec rafraîchissement rapide sur Onyx Boox, le thème « Noir simple », un pavé numérique avec Suppr et flèches, la sauvegarde et la restauration des paramètres, les mises à jour facultatives depuis l\'application, et des traductions en 28 langues.</string>
+    <string name="about_ng_text">Ceci est une version personnelle et modernisée de Hacker\'s Keyboard de Klaus Weidner, maintenue par Jean-Pierre. L\'original n\'est plus mis à jour depuis 2019 ; NG fait fonctionner le clavier sur les versions actuelles d\'Android et ajoute de nouvelles fonctions : des paramètres entièrement repensés, un affichage plus rapide accéléré par le matériel, des suggestions de noms tirées des contacts, un panneau d\'emoji avec recherche, un mode e-ink avec rafraîchissement rapide sur Onyx Boox, le thème « Noir simple », un pavé numérique avec Suppr, Tab et flèches que la touche Fn ouvre partout, la sauvegarde et la restauration des paramètres, les mises à jour facultatives depuis l\'application, et des traductions en 28 langues.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configuration</string>
     <string name="setup_status_ready">Activé et utilisé</string>
@@ -351,4 +351,9 @@
     <string name="update_online_confirm_text">L\'application se connectera alors à GitHub pour chercher les nouvelles versions (une fois par jour si la recherche automatique est activée) et les télécharger. Rien de ce que vous tapez n\'est jamais envoyé. Vous pouvez désactiver cela à tout moment.</string>
     <string name="update_open_releases">Ouvrir la page de téléchargement des versions</string>
     <string name="summary_update_offline">Internet désactivé : mises à jour depuis la page des versions</string>
+    <string name="title_fn_key_action">La touche Fn ouvre</string>
+    <string-array name="fn_key_action_entries">
+        <item>Touches Fn</item>
+        <item>Pavé numérique</item>
+    </string-array>
 </resources>

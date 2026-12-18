@@ -183,6 +183,10 @@ public class LatinKeyboard extends Keyboard {
             m123Key = key;
             m123Label = key.label;
             break;
+        case LatinKeyboardView.KEYCODE_FN:
+            // "Fn key opens: Number pad": the key reads 123 (Fn is a long press).
+            if (LatinIME.sKeyboardSettings.fnKeyOpensNumpad) key.label = "123";
+            break;
         }
 
         return key;

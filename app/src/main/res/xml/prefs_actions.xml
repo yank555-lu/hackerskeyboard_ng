@@ -80,6 +80,15 @@
         android:title="@string/title_key_behavior_settings">
 
         <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
+                android:key="pref_fn_key_action"
+                android:title="@string/title_fn_key_action"
+                android:persistent="true"
+                android:entries="@array/fn_key_action_entries"
+                android:entryValues="@array/fn_key_action_values"
+                android:defaultValue="fn"
+                />
+
+        <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
                 android:key="pref_ctrl_a_override"
                 android:title="@string/title_ctrl_a_override"
                 android:persistent="true"

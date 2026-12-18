@@ -286,7 +286,7 @@
     <string name="layout_trans_neon">Saydam (deneysel)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Hacker\'s Keyboard NG hakkında</string>
-    <string name="about_ng_text">Bu, Klaus Weidner\'in Hacker\'s Keyboard\'unun Jean-Pierre tarafından sürdürülen kişisel, modernleştirilmiş bir sürümüdür. Orijinali 2019\'dan beri güncellenmiyor; NG klavyeyi güncel Android sürümlerinde çalışır durumda tutar ve yeni özellikler ekler: tamamen yenilenen ayarlar, donanım hızlandırmalı daha hızlı çizim, kişilerden ad önerileri, aramalı emoji paneli, Onyx Boox\'ta hızlı yenilemeli e-ink modu, “Sade siyah” teması, Del ve ok tuşlu sayı tuş takımı, ayarların yedeklenmesi ve geri yüklenmesi, isteğe bağlı uygulama içi güncellemeler ile çeviriler.</string>
+    <string name="about_ng_text">Bu, Klaus Weidner\'in Hacker\'s Keyboard\'unun Jean-Pierre tarafından sürdürülen kişisel, modernleştirilmiş bir sürümüdür. Orijinali 2019\'dan beri güncellenmiyor; NG klavyeyi güncel Android sürümlerinde çalışır durumda tutar ve yeni özellikler ekler: tamamen yenilenen ayarlar, donanım hızlandırmalı daha hızlı çizim, kişilerden ad önerileri, aramalı emoji paneli, Onyx Boox\'ta hızlı yenilemeli e-ink modu, “Sade siyah” teması, Fn tuşunun her yerde açabildiği Del, Tab ve ok tuşlu sayı tuş takımı, ayarların yedeklenmesi ve geri yüklenmesi, isteğe bağlı uygulama içi güncellemeler ile çeviriler.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Kurulum</string>
     <string name="setup_status_ready">Açık ve kullanımda</string>
@@ -349,4 +349,9 @@
     <string name="update_online_confirm_text">Uygulama yeni sürümleri aramak (otomatik denetim açıksa günde bir kez) ve indirmek için GitHub\'a bağlanır. Yazdığınız hiçbir şey asla gönderilmez. Bunu istediğiniz zaman kapatabilirsiniz.</string>
     <string name="update_open_releases">Sürüm indirme sayfasını aç</string>
     <string name="summary_update_offline">İnternet kapalı: güncellemeler sürümler sayfasından</string>
+    <string name="title_fn_key_action">Fn tuşu açar</string>
+    <string-array name="fn_key_action_entries">
+        <item>Fn tuşları</item>
+        <item>Sayı tuş takımı</item>
+    </string-array>
 </resources>

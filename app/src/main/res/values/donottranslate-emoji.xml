@@ -5,6 +5,10 @@
         <item>settings</item>
         <item>emoji</item>
     </string-array>
+    <string-array name="fn_key_action_values" translatable="false">
+        <item>fn</item>
+        <item>numpad</item>
+    </string-array>
     <string-array name="emoji_skin_tone_values" translatable="false">
         <item>0</item>
         <item>1</item>

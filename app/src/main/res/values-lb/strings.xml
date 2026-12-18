@@ -262,7 +262,7 @@
     <string name="layout_trans_neon">Transparent (experimentell)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Iwwer Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: komplett iwwerschafften Astellungen, méi séier, hardwarebeschleunegt Zeechnen, Virschléi vun Nimm aus de Kontakter, e Feld fir Emoji mat Sich, en E-Ink-Modus mat schneller Bildopfrëschung op Onyx Boox, den Design „Slicht schwaarz“, en Zifferenblock mat Entf- a Feiltasten, Sécheren an Zrécksetzen vun den Astellungen, optional Updates direkt an der App, an Iwwersetzungen an 28 Sproochen.</string>
+    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen: komplett iwwerschafften Astellungen, méi séier, hardwarebeschleunegt Zeechnen, Virschléi vun Nimm aus de Kontakter, e Feld fir Emoji mat Sich, en E-Ink-Modus mat schneller Bildopfrëschung op Onyx Boox, den Design „Slicht schwaarz“, en Zifferenblock mat Entf-, Tab- a Feiltasten, deen d\'Fn-Tast iwwerall opmaache kann, Sécheren an Zrécksetzen vun den Astellungen, optional Updates direkt an der App, an Iwwersetzungen an 28 Sproochen.</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Ariichten</string>
     <string name="setup_status_ready">Ageschalt an a Gebrauch</string>
@@ -325,4 +325,9 @@
     <string name="update_online_confirm_text">D\'App verbënnt sech dann mat GitHub, fir no neie Versiounen ze kucken (eemol am Dag, wann automatesch kucken un ass) a fir se erofzelueden. Wat Dir tippt, gëtt ni verschéckt. Dir kënnt dat ëmmer erëm ausschalten.</string>
     <string name="update_open_releases">Download-Säit vun de Versiounen opmaachen</string>
     <string name="summary_update_offline">Internet aus: Updates vun der Säit mat de Versiounen</string>
+    <string name="title_fn_key_action">D\'Fn-Tast mécht op</string>
+    <string-array name="fn_key_action_entries">
+        <item>Fn-Tasten</item>
+        <item>Zifferenblock</item>
+    </string-array>
 </resources>

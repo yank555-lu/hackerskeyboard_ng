@@ -52,6 +52,9 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
     static final int KEYCODE_NEXT_LANGUAGE = -104;
     static final int KEYCODE_PREV_LANGUAGE = -105;
     static final int KEYCODE_EMOJI = -106;
+    // Long press on Fn, and the switch between letters and number pad (3.4.4).
+    static final int KEYCODE_FN_LONGPRESS = -107;
+    static final int KEYCODE_NUMPAD_TOGGLE = -108;
     static final int KEYCODE_COMPOSE = -10024;
     
 	// The following keycodes match (negative) KeyEvent keycodes.
@@ -255,9 +258,14 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
             return invokeOnKey(KEYCODE_OPTIONS_LONGPRESS);
         } else if (primaryCode == KEYCODE_DPAD_CENTER) {
             return invokeOnKey(KEYCODE_COMPOSE);
+        } else if (primaryCode == KEYCODE_FN) {
+            return invokeOnKey(KEYCODE_FN_LONGPRESS);
         } else if (primaryCode == '0' && getKeyboard() == mPhoneKeyboard) {
             // Long pressing on 0 in phone number keypad gives you a '+'.
             return invokeOnKey('+');
+        } else if (primaryCode == Keyboard.KEYCODE_MODE_CHANGE && getKeyboard() == mPhoneKeyboard) {
+            // Long press on *#( / 123 on the number pad: back to the letters.
+            return invokeOnKey(KEYCODE_NUMPAD_TOGGLE);
         } else {
             return super.onLongPress(key);
         }
