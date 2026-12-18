@@ -260,9 +260,6 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
             return invokeOnKey(KEYCODE_COMPOSE);
         } else if (primaryCode == KEYCODE_FN) {
             return invokeOnKey(KEYCODE_FN_LONGPRESS);
-        } else if (primaryCode == '0' && getKeyboard() == mPhoneKeyboard) {
-            // Long pressing on 0 in phone number keypad gives you a '+'.
-            return invokeOnKey('+');
         } else if (primaryCode == Keyboard.KEYCODE_MODE_CHANGE && getKeyboard() == mPhoneKeyboard) {
             // Long press on *#( / 123 on the number pad: back to the letters.
             return invokeOnKey(KEYCODE_NUMPAD_TOGGLE);
