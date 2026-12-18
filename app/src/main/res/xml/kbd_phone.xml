@@ -113,6 +113,7 @@
         <Key
             android:codes="@integer/key_symbol"
             android:keyLabel="*#("
+            android:shiftLabel="ABC"
             android:keyEdgeFlags="left" />
         <Key
             android:codes="48"
