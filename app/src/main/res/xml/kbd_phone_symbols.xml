@@ -122,6 +122,7 @@
         <Key
             android:codes="@integer/key_symbol"
             android:keyLabel="@string/label_phone_key"
+            android:shiftLabel="ABC"
             android:keyEdgeFlags="left" />
         <Key
             android:keyLabel="," />

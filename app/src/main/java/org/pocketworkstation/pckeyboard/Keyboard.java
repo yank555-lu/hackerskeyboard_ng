@@ -650,7 +650,12 @@ public class Keyboard {
             if (hint == null || hintMode != mode) {
                 hintMode = mode;
                 hint = "";
-                if (shiftLabel != null && !isSimpleUppercase) {
+                if (shiftLabel != null && shiftLabel.length() > 1
+                        && codes != null && codes.length > 0 && codes[0] < 0) {
+                    // A function key with a word as hint (ABC on the number pad's
+                    // *#( key): shown whole whenever hints are shown.
+                    if (wantAscii || wantAll) hint = shiftLabel.toString();
+                } else if (shiftLabel != null && !isSimpleUppercase) {
                     char c = shiftLabel.charAt(0);
                     if (wantAll || wantAscii && isNotAlpha(c)) {
                         hint = Character.toString(c);
