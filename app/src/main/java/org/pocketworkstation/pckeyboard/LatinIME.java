@@ -2212,7 +2212,12 @@ public class LatinIME extends InputMethodService implements
             break;
         case LatinKeyboardView.KEYCODE_FN:
             if (sKeyboardSettings.fnKeyOpensNumpad) {
-                toggleNumberPad();
+                // On the Fn layer (opened by a long press) a tap goes back to the letters.
+                if (mModFn) {
+                    setModFn(false);
+                } else {
+                    toggleNumberPad();
+                }
             } else if (!distinctMultiTouch) {
                 setModFn(!mModFn);
             }

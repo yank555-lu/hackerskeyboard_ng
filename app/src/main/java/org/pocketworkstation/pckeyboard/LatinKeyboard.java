@@ -147,6 +147,17 @@ public class LatinKeyboard extends Keyboard {
         mIsAlphaKeyboard = xmlLayoutResId == R.xml.kbd_qwerty;
         mIsAlphaFullKeyboard = xmlLayoutResId == R.xml.kbd_full;
         mIsFnFullKeyboard = xmlLayoutResId == R.xml.kbd_full_fn || xmlLayoutResId == R.xml.kbd_compact_fn;
+        // Fn key label: ABC on the Fn layer (a tap goes back to the letters); 123 when
+        // "Fn key opens: Number pad" (Fn is then a long press).
+        for (Key key : getKeys()) {
+            if (key.codes == null || key.codes.length == 0
+                    || key.codes[0] != LatinKeyboardView.KEYCODE_FN) continue;
+            if (mIsFnFullKeyboard) {
+                key.label = "ABC";
+            } else if (LatinIME.sKeyboardSettings.fnKeyOpensNumpad) {
+                key.label = "123";
+            }
+        }
         // The index of space key is available only after Keyboard constructor has finished.
         mSpaceKeyIndexArray = new int[] { indexOf(LatinIME.ASCII_SPACE) };
         // TODO remove this initialization after cleanup
@@ -182,10 +193,6 @@ public class LatinKeyboard extends Keyboard {
         case KEYCODE_MODE_CHANGE:
             m123Key = key;
             m123Label = key.label;
-            break;
-        case LatinKeyboardView.KEYCODE_FN:
-            // "Fn key opens: Number pad": the key reads 123 (Fn is a long press).
-            if (LatinIME.sKeyboardSettings.fnKeyOpensNumpad) key.label = "123";
             break;
         }
 
