@@ -156,6 +156,7 @@ public class LatinKeyboard extends Keyboard {
                 key.label = "ABC";
             } else if (LatinIME.sKeyboardSettings.fnKeyOpensNumpad) {
                 key.label = "123";
+                key.fixedHint = "Fn"; // Fn is a long press
             }
         }
         // The index of space key is available only after Keyboard constructor has finished.

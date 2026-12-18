@@ -1063,8 +1063,9 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             boolean shouldDrawIcon = true;
             if (label != null) {
                 // For characters, use large font. For labels like "Done", use small font.
-                final int labelSize;
-                if (label.length() > 1 && key.codes.length < 2) {
+                int labelSize;
+                final boolean isWord = label.length() > 1 && key.codes.length < 2;
+                if (isWord) {
                     labelSize = (int)(mLabelTextSize * mLabelScale);
                     paint.setTypeface(Typeface.DEFAULT);
                 } else {
@@ -1073,6 +1074,15 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 }
                 paint.setFakeBoldText(key.isCursor);
                 paint.setTextSize(labelSize);
+                if (isWord) {
+                    // Words (ABC, NumL, SyRq...) shrink to fit 3/4 of the key's width.
+                    final float maxWidth = (key.width - padding.left - padding.right) * 0.75f;
+                    final float width = paint.measureText(label);
+                    if (width > maxWidth) {
+                        labelSize = (int) (labelSize * maxWidth / width);
+                        paint.setTextSize(labelSize);
+                    }
+                }
 
                 final int labelHeight = getLabelHeight(paint, labelSize);
 

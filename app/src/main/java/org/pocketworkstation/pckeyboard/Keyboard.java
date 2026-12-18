@@ -303,6 +303,8 @@ public class Keyboard {
         public boolean popupReversed;
         public boolean isCursor;
         public String hint; // Set by LatinKeyboardBaseView
+        /** A fixed corner hint (word), shown whenever hints are on, e.g. Fn on the 123 key. */
+        public String fixedHint;
         public String altHint; // Set by LatinKeyboardBaseView
 
         /**
@@ -646,6 +648,7 @@ public class Keyboard {
 
         public String getHintLabel(boolean wantAscii, boolean wantAll) {
             // Cached, but worked out again if the hint setting changed since.
+            if (fixedHint != null) return wantAscii || wantAll ? fixedHint : "";
             int mode = (wantAscii ? 1 : 0) | (wantAll ? 2 : 0);
             if (hint == null || hintMode != mode) {
                 hintMode = mode;
