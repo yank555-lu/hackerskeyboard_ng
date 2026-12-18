@@ -20,7 +20,7 @@
 
 <!-- Number pad (phone numbers), computer style (JP, 3.4.2): 7 8 9 on top, 1 2 3 at the
      bottom. Digits are plain big centred labels; 0 shows + in its top right corner
-     (always shown, whatever the hint setting), long-press 0 types +. Two narrow
+     (always shown, whatever the hint setting), long-press 0 offers + like any other key. Two narrow
      columns on the right: forward delete and backspace, space and -, the cursor keys;
      bottom row *#( 0 . (long-press , : ;), Tab and Done/Enter in the bottom right. -->
 <Keyboard
@@ -118,7 +118,8 @@
         <Key
             android:codes="48"
             android:keyLabel="0"
-            android:shiftLabel="+" />
+            android:shiftLabel="+"
+            android:popupCharacters="+" />
         <Key
             android:keyLabel="."
             android:shiftLabel=","
