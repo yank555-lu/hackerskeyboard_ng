@@ -41,7 +41,7 @@ After the first install, open the app: it starts on the Setup screen, which swit
 
 Builds run on GitHub Actions; no local Android Studio setup is needed.
 
-- **Build** (`.github/workflows/build.yml`) runs only on request: Actions > Build > Run workflow (pick the branch). It uploads the release APK as an artifact (kept 7 days) and keeps only the 5 newest builds. These test builds are numbered one above the latest release (e.g. `v2.1.2-dev` after 2.1.1), so they install over it.
+- **Build** (`.github/workflows/build.yml`) runs only on request: Actions > Build > Run workflow (pick the branch). It uploads the release APK as an artifact (kept 7 days) and keeps only the 5 newest builds. These test builds are numbered one above the latest release (e.g. `v2.1.2-dev` after 2.1.1), so they install over it. When that release comes out, the app's update check offers it over the test build.
 - **Release** (`.github/workflows/release.yml`): Actions > Release > Run workflow, enter a version such as `2.2.0`. It tags the commit `v2.2.0-ng`, builds the signed APK and publishes it as a release in `hackerskeyboard_ng-releases`. A version that failed before publishing can be run again; a version that is already published is refused.
 
 Repository secrets used by the workflows:
