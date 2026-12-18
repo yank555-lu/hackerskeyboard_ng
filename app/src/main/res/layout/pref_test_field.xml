@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Setup screen: fields to try the keyboard (SettingsScreens.Setup): one for text,
-     one for numbers, which opens the number pad (JP). -->
+     one for numbers, which opens the number pad (JP). Phone fields only accept a few
+     characters, so android:digits lists every key the number pad pages can type
+     (keeps inputType phone, so the number pad still opens). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -27,5 +29,6 @@
         android:minHeight="48dp"
         android:hint="@string/setup_test_number_hint"
         android:importantForAutofill="no"
-        android:inputType="phone" />
+        android:inputType="phone"
+        android:digits="0123456789 +-.,:;*#()/%=€$£^~&amp;![]{}&lt;&gt;\\|" />
 </LinearLayout>
