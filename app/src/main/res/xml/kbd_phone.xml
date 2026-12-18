@@ -22,7 +22,7 @@
      bottom. Digits are plain big centred labels; 0 shows + in its top right corner
      (always shown, whatever the hint setting), long-press 0 types +. Two narrow
      columns on the right: forward delete and backspace, space and -, the cursor keys;
-     bottom row *#( 0 . and a wide Done/Enter key in the bottom right. -->
+     bottom row *#( 0 . (long-press , : ;), Tab and Done/Enter in the bottom right. -->
 <Keyboard
     xmlns:android="http://schemas.android.com/apk/res-auto"
     android:keyWidth="22.2%p"
@@ -119,11 +119,18 @@
             android:keyLabel="0"
             android:shiftLabel="+" />
         <Key
-            android:keyLabel="." />
+            android:keyLabel="."
+            android:shiftLabel=","
+            android:popupCharacters=",:;" />
+        <Key
+            android:codes="@integer/key_tab"
+            android:keyIcon="@drawable/sym_keyboard_tab"
+            android:keyWidth="16.7%p"
+            android:isModifier="true" />
         <Key
             android:codes="@integer/key_return"
             android:keyIcon="@drawable/sym_keyboard_return"
-            android:keyWidth="33.4%p"
+            android:keyWidth="16.7%p"
             android:isModifier="true"
             android:keyEdgeFlags="right" />
     </Row>

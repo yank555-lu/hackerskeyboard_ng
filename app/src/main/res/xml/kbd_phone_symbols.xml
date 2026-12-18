@@ -18,7 +18,7 @@
 */
 -->
 
-<!-- Number pad symbols page (JP, 3.4.3). Same five columns as the number pad, so the
+<!-- Number pad symbols page (JP, 3.4.3; Tab next to Done 3.4.4). Same five columns as the number pad, so the
      keys both pages share stay in place (Del, backspace, space, -, arrows, ., Done).
      The old dialer keys N, Pause (,) and Wait (;) are gone. The grey corner hints are
      shiftLabel (top) and the first long-press character (below), always shown on the
@@ -128,9 +128,14 @@
         <Key
             android:keyLabel="." />
         <Key
+            android:codes="@integer/key_tab"
+            android:keyIcon="@drawable/sym_keyboard_tab"
+            android:keyWidth="16.7%p"
+            android:isModifier="true" />
+        <Key
             android:codes="@integer/key_return"
             android:keyIcon="@drawable/sym_keyboard_return"
-            android:keyWidth="33.4%p"
+            android:keyWidth="16.7%p"
             android:isModifier="true"
             android:keyEdgeFlags="right" />
     </Row>
