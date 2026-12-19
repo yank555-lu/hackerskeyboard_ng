@@ -12,22 +12,77 @@ Claude, Anthropic's AI, does the heavy lifting on NG: code, translations and bui
 
 ## What's different from upstream
 
-- Runs on Android 9 (API 28) and newer, built for Android 17 (targetSdk 37), including edge-to-edge and the gesture or 3-button navigation bar.
-- Modern build: Gradle wrapper, Android Gradle Plugin 9, AndroidX, NDK with 16 KB page support.
-- The app is the settings: no separate main page. A short top level with icons (Setup, Languages, Appearance, Layout, Typing, Sound & vibration, Gestures & keys, Emoji, Backup & restore, Updates, About) opens one screen per group, and each entry's summary shows its current state (layouts and app language, theme and height, swipe actions, last backup, ...). Setup switches the keyboard on, makes it the current one and has two fields to try it, one for text and one for numbers (number pad); the app opens there until the keyboard is in use. About shows the maintainer's avatar, the version, the NG story and links to the NG and original project pages. Built with AndroidX Preference, light and dark theme, orange accent.
-- Extra layouts and tweaks: Luxembourgish (lb) and Swiss French (fr-CH) layouts, lb function keyboard, popup speed and duration settings, long-press popups centred on the row above the pressed key (never covering the row you type on) that keep your choice while your finger stays in its row (sized in keys, so big tablets and the tall number pad keys work too), slow swiping, AutoCaps fixes.
-- Emoji panel with search (Unicode emoji 17.0 with keywords), recently used emoji and one global skin tone. The settings key or the smiley key opens it. The emoji and search words load in the background when the keyboard first shows, so the panel opens without a pause.
-- E-ink mode for e-paper devices (switches on by itself on Onyx Boox): black and white keys, no key preview, no animations, only changed keys redrawn. On Onyx Boox the keyboard also uses a fast refresh waveform through the Onyx SDK (Fast or Fastest, set in Appearance), with an optional ghosting cleanup each time it opens.
-- Plain Black theme: the e-ink look in black and dark grey, with normal animations. Theme names are translated.
-- Keyboard stretched evenly to the full screen width, with equal side margins.
-- Number pad (phone number fields), computer style (7 8 9 on top, 1 2 3 at the bottom), with five columns: big centred digits without the old ABC letters, forward delete (Del) and backspace side by side on the top row, then space and -, then cursor keys ◁ ▷, a . key next to 0 (long-press for , : ;) and 0 itself (always shows + in its corner; long-press 0 types +), and Tab next to Done in the bottom right corner. The *#( key opens a symbols page with the same shape (keys both pages share stay in place, Tab and Done included): ( / ) * # % = € : , . with grey corner hints for their long-press extras ([ { < on (, ] } > on ), \ | on /, ^ on *, ~ on #, & on %, + on -, ! on =, $ £ on €, ; on :). The old dialer keys N, Pause and Wait are gone. All keys are plain text, no pictures. Setting "Fn key opens" (Gestures & keys): Fn keys (default) or the number pad, a long press does the other (Fn shows a small 123 hint, or reads 123 with an Fn hint; on the Fn layer it reads ABC and goes back to the letters), so the number pad opens in any field; a long press on *#( (or 123) on the number pad goes back to the letters (both show an ABC hint). Setup's number test field accepts every number pad key.
-- Hardware-accelerated drawing (GPU) by default, with less work per key press; Appearance > Drawing method can switch back to software drawing.
-- Smaller download: release builds are shrunk with R8, key icons are sharp vector drawings, only ARM processors are built for, and the emoji search words are stored compactly.
-- Optional name suggestions from your contacts (Typing > Suggest names from contacts; asks for the contacts permission only when switched on).
-- Settings backup and restore to a folder of your choice: nightly, manual and after-change backups, each with its own keep count. After-change backups are planned through WorkManager, so they happen even if Android stops the keyboard.
-- Optional in-app updates from the public releases repo (`hackerskeyboard_ng-releases`). Privacy first: the app only goes online after you switch on Settings > Updates > "Use the internet for updates" (off by default); until then "Check now" simply opens the releases page in your browser. Once on, the Updates screen shows the installed version, checks for a new one, shows its release notes and downloads and installs it (Android asks to confirm), and a daily check (can be switched off) shows a notification when a new version is out. Only the updater uses the internet permission; the keyboard itself never goes online, and nothing you type is ever sent.
-- Settings translated into 28 languages, with an App language setting to override the system language.
-- Includes all upstream changes up to v1.41.1, Material Black theme and the Esperanto alternate characters.
+NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2019), in the areas below. It includes everything in 1.41.1 plus the later upstream Esperanto alternate characters, so this list covers only what NG adds or changes.
+
+### Platform, speed and size
+
+- Runs on Android 9 (API 28) and newer and is built for Android 17 (targetSdk 37).
+- Works edge-to-edge with both gesture and 3-button navigation.
+- Modern build: Gradle wrapper, Android Gradle Plugin 9, AndroidX, NDK with 16 KB memory page support.
+- Drawing on the GPU by default, with less work per key press. On e-ink only the keys that change are redrawn. Appearance > Drawing method can switch back to software drawing.
+- Emoji and their search words load in the background when the keyboard first shows, so the emoji panel opens without a pause.
+- Download is about 3 MB, thanks to R8 code shrinking, vector key icons, ARM-only builds and compactly stored emoji search words.
+
+### Settings app
+
+- The app is the settings. The old main page with its buttons and dictionary-pack links is gone.
+- A short top level with icons: Setup, Languages, Appearance, Layout, Typing, Sound & vibration, Gestures & keys, Emoji, Backup & restore, Updates, About. Each entry's summary shows its current state (layouts and app language, theme and height, swipe actions, last backup, ...).
+- Setup switches the keyboard on, makes it the current one and has two test fields, one for text and one for numbers (it accepts every number pad key). The app opens there until the keyboard is in use.
+- About shows the maintainer's avatar, the version, the NG story with a short feature list, and links to the NG and original project pages.
+- Light and dark theme with an orange accent (AndroidX Preference).
+
+### Look: themes and e-ink
+
+- E-ink mode for e-paper screens: white keys, black labels, thin frames, no key preview, no animations, only changed keys redrawn. It switches on by itself on Onyx Boox.
+- On Onyx Boox the keyboard uses the fast refresh modes of the Onyx SDK (Normal, Fast or Fastest, set in Appearance), with an optional ghosting cleanup each time it opens.
+- New Plain Black theme: the e-ink look in black and dark grey, with normal animations.
+- Theme names are translated.
+- The keyboard is stretched evenly to the full screen width, with equal margins left and right.
+
+### Keys and layouts
+
+- Luxembourgish (lb) and Swiss French (fr-CH) layouts, plus a Luxembourgish function keyboard.
+- New number pad (phone number fields), computer style (7 8 9 on top), five columns: big centred digits, Del and backspace side by side, space and -, cursor keys ◁ ▷, Tab and Done. 0 always shows + in its corner (long-press for +); long-press . for , : ;
+- A symbols page in the same shape (keys both pages share stay in place): ( / ) * # % = € : , . with grey corner hints for their long-press extras ([ { < on (, ] } > on ), \ | on /, ^ on *, ~ on #, & on %, + on -, ! on =, $ £ on €, ; on :). The old dialer keys N, Pause and Wait are gone.
+- All number pad keys are plain text, no pictures.
+- Setting "Fn key opens" (Gestures & keys): the Fn keys (default) or the number pad, with a long press doing the other (Fn shows a small 123 hint, or reads 123 with an Fn hint; on the Fn layer it reads ABC). So the number pad can be opened in any field; a long press on *#( or 123 on the number pad goes back to the letters (both show an ABC hint).
+- The smiley key and, optionally, the settings key open the emoji panel.
+
+### Typing and popups
+
+- Long-press popups are centred on the row above the pressed key and never cover the row you type on, whatever the key height (number pad, tablets).
+- While your finger stays in the pressed key's row, lifting it types the highlighted popup key. The range is measured in keys, so big tablets work as well as phones.
+- Popup speed and popup duration settings.
+- Slow swiping and AutoCaps fixes.
+- Optional name suggestions from your contacts (Typing > Suggest names from contacts). The contacts permission is asked only when you switch it on.
+
+### Emoji
+
+- New emoji panel with all Unicode 17.0 emoji, sorted in categories.
+- Search by keyword, in English and the keyboard's language, using the normal keyboard with a search strip above it.
+- Recently used emoji (one page, 100 remembered); long-press one to remove it.
+- One global skin tone setting instead of a popup per emoji.
+- Emoji the device's font can't draw are hidden.
+
+### Languages
+
+- Settings fully translated into 28 languages, including Luxembourgish, French, German and Italian.
+- An App language setting overrides the system language for the settings.
+- Upstream's Esperanto alternate characters, released after 1.41.1, are included.
+
+### Backup, updates and privacy
+
+- Settings backup and restore to a folder you choose: nightly, manual and after-change backups, each kind with its own keep count. After-change backups are planned through WorkManager, so they happen even if Android stops the keyboard.
+- Optional in-app updates from the public releases repo (`hackerskeyboard_ng-releases`), with release notes, download and install (Android asks to confirm), and a daily check that can be switched off. A test build (`-dev`) is offered the release with the same number.
+- Privacy first: the app only goes online after you switch on Settings > Updates > "Use the internet for updates" (off by default). Until then, "Check now" opens the release page in your browser.
+- Only the updater uses the internet. The keyboard itself never goes online, and nothing you type is ever sent.
+
+### Removed
+
+- The old main page, its "More" button and the dictionary-pack links (bundled dictionaries are planned instead).
+- Android versions older than 9.
+- The dialer keys N, Pause and Wait on the number pad.
+- Unused code, old icons and leftover strings.
 
 Versions are named `vX.Y.Z NG (Yank555.lu)`.
 

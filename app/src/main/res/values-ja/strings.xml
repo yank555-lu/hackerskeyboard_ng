@@ -286,7 +286,7 @@
     <string name="layout_trans_neon">透明（試験的）</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Hacker\'s Keyboard NG について</string>
-    <string name="about_ng_text">これは Klaus Weidner による Hacker\'s Keyboard の個人的な最新化版で、Jean-Pierre がメンテナンスしています。オリジナルは 2019 年以降更新されていません。NG は現在の Android でキーボードが動くように保ち、新機能を追加しています: 全面的に作り直した設定、ハードウェアアクセラレーションによる高速描画、連絡先からの名前候補、検索付き絵文字パネル、Onyx Boox での高速リフレッシュ付き E-ink モード、「シンプルブラック」 テーマ、Fn キーでどこでも開ける、Del・Tab・矢印キー付きのテンキー、設定のバックアップと復元、任意のアプリ内アップデート、そして翻訳です。</string>
+    <string name="about_ng_text">これは Klaus Weidner による Hacker\'s Keyboard の個人的な最新化版で、Jean-Pierre がメンテナンスしています。オリジナルは 2019 年以降更新されていません。NG は現在の Android でキーボードが動くように保ち、新機能を追加しています:\n\n• Android 9〜17 で動作、描画が高速、わずか 3 MB\n• セットアップ、テスト入力欄、現在の状態の概要がある設定アプリ\n• Onyx Boox で高速リフレッシュする E-ink モード、「シンプルブラック」テーマ\n• Del・Tab・カーソルキー付きのテンキー（Fn キーで開くことも可）\n• タブレットでも使いやすくなった長押しポップアップ\n• 検索・最近使った絵文字・共通の肌の色を備えた絵文字パネル\n• 28 言語の設定、バックアップと復元\n• アプリ内アップデート（任意）。許可したときだけオンライン</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">セットアップ</string>
     <string name="setup_status_ready">有効で使用中</string>
