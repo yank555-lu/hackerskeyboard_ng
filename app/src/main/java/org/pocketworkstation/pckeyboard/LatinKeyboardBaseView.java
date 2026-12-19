@@ -1443,6 +1443,23 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         mMiniKeyboardContainer = container;
     }
 
+    /**
+     * Middle of the row above a key: the key straight above it, or, on the top row, where
+     * that row would be if it had the same height.
+     */
+    private int rowAboveCenterY(Key key) {
+        final int centerX = key.x + key.width / 2;
+        Key above = null;
+        for (Key k : mKeys) {
+            if (k.y + k.height <= key.y && k.x <= centerX && centerX < k.x + k.width
+                    && (above == null || k.y > above.y)) {
+                above = k;
+            }
+        }
+        return above != null ? above.y + above.height / 2
+                : key.y - mKeyboard.getVerticalGap() - key.height / 2;
+    }
+
     private Keyboard getLongPressKeyboard(Key popupKey) {
         final WeakHashMap<Key, Keyboard> cache;
         if (popupKey.isDistinctCaps()) {
@@ -1510,13 +1527,11 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             popupX -= mMiniKeyboardContainer.getMeasuredWidth();
             popupX += mMiniKeyboardContainer.getPaddingRight();
         }
-        int popupY = popupKey.y + mWindowOffset[1];
-        popupY += getPaddingTop();
-        popupY -= mMiniKeyboardContainer.getMeasuredHeight();
-        popupY += mMiniKeyboardContainer.getPaddingBottom();
+        // The popup's (bottom) row is centred on the row above the pressed key, whatever the
+        // key heights (number pad, tablets).
+        int popupY = rowAboveCenterY(popupKey) + mWindowOffset[1] + getPaddingTop();
+        popupY -= mMiniKeyboardContainer.getPaddingTop() + mMiniKeyDetector.getBottomRowCenterY();
         final int x = popupX;
-        // Always right above the pressed key, whatever the key height (the key preview
-        // bubble has a fixed height, so lining up with it put the popup too low on tall keys).
         final int y = popupY;
 
         int adjustedX = x;

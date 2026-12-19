@@ -61,6 +61,11 @@ class MiniKeyboardKeyDetector extends KeyDetector {
         return keys;
     }
 
+    /** Middle of the popup's lowest row of keys. */
+    int getBottomRowCenterY() {
+        return mBottomRowCenterY;
+    }
+
     /** Sets the bottom edge of the long-pressed key's row, in popup coordinates. */
     void setRowBottom(int rowBottom) {
         mRowBottom = rowBottom;
