@@ -232,6 +232,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     protected long mMiniKeyboardPopupTime;
     protected int[] mWindowOffset;
     protected final float mMiniKeyboardSlideAllowance;
+    private MiniKeyboardKeyDetector mMiniKeyDetector;
     protected int mMiniKeyboardTrackerId;
 
     /** Listener for {@link OnKeyboardActionListener}. */
@@ -1435,7 +1436,8 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             }
         });
         // Override default ProximityKeyDetector.
-        mMiniKeyboard.mKeyDetector = new MiniKeyboardKeyDetector(mMiniKeyboardSlideAllowance);
+        mMiniKeyDetector = new MiniKeyboardKeyDetector(mMiniKeyboardSlideAllowance);
+        mMiniKeyboard.mKeyDetector = mMiniKeyDetector;
         // Remove gesture detector on mini-keyboard
         mMiniKeyboard.mGestureDetector = null;
 
@@ -1538,6 +1540,9 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         }
         mMiniKeyboardOriginX = adjustedX + mMiniKeyboardContainer.getPaddingLeft() - mWindowOffset[0];
         mMiniKeyboardOriginY = y + mMiniKeyboardContainer.getPaddingTop() - mWindowOffset[1];
+        // The finger may stay anywhere in the pressed key's row (gap included) below the popup.
+        mMiniKeyDetector.setRowBottom(popupKey.y + popupKey.height + mKeyboard.getVerticalGap()
+                - mMiniKeyboardOriginY);
         mMiniKeyboard.setPopupOffset(adjustedX, y);
         mMiniKeyboard.setShiftState(getShiftState());
         // Mini keyboard needs no pop-up key preview displayed.
