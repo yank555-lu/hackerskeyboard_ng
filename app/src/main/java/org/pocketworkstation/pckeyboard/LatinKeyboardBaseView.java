@@ -1444,19 +1444,17 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     }
 
     /**
-     * Middle of the row above a key (the lowest keys that end above it), or, on the top row,
-     * where that row would be if it had the same height. Rows are found by height only: the
-     * gaps between keys mean there isn't always a key straight above.
+     * The row above a key: its lowest keys that end above it, found by height only (the gaps
+     * between keys mean there isn't always a key straight above). Null on the top row.
      */
-    private int rowAboveCenterY(Key key) {
+    private Key keyInRowAbove(Key key) {
         Key above = null;
         for (Key k : mKeys) {
             if (k.y + k.height <= key.y && (above == null || k.y + k.height > above.y + above.height)) {
                 above = k;
             }
         }
-        return above != null ? above.y + above.height / 2
-                : key.y - mKeyboard.getVerticalGap() - key.height / 2;
+        return above;
     }
 
     private Keyboard getLongPressKeyboard(Key popupKey) {
@@ -1527,9 +1525,19 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             popupX += mMiniKeyboardContainer.getPaddingRight();
         }
         // The popup's (bottom) row is centred on the row above the pressed key, whatever the
-        // key heights (number pad, tablets).
-        int popupY = rowAboveCenterY(popupKey) + mWindowOffset[1] + getPaddingTop();
-        popupY -= mMiniKeyboardContainer.getPaddingTop() + mMiniKeyDetector.getBottomRowCenterY();
+        // key heights (number pad, tablets), but the popup never reaches below that row, so it
+        // never covers the row you're typing on. On the top row, a row of the same height is
+        // assumed.
+        final Key above = keyInRowAbove(popupKey);
+        final int rowBottom = above != null ? above.y + above.height
+                : popupKey.y - mKeyboard.getVerticalGap();
+        final int rowCenter = above != null ? above.y + above.height / 2
+                : rowBottom - popupKey.height / 2;
+        final int top = mWindowOffset[1] + getPaddingTop();
+        int popupY = Math.min(
+                top + rowCenter - mMiniKeyboardContainer.getPaddingTop()
+                        - mMiniKeyDetector.getBottomRowCenterY(),
+                top + rowBottom - mMiniKeyboardContainer.getMeasuredHeight());
         final int x = popupX;
         final int y = popupY;
 
