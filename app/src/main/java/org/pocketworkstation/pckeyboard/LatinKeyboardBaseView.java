@@ -1121,11 +1121,19 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                     }
                 }
 
-                // Draw main key label
-                final int centerX = Math.round(
-                        (key.width + padding.left - padding.right) / 2
-                        * (!altHint.equals("") && !key.isShifted()
-                                ? KEY_LABEL_ALTHINT_HORIZONTAL_ADJUSTMENT_FACTOR : 1f));
+                // Draw main key label, centred. With a second (lower) hint the label only moves
+                // left as far as it must to clear the hints (narrow keys), never on wide keys.
+                int centerX = (key.width + padding.left - padding.right) / 2;
+                if (!altHint.equals("") && !key.isShifted()) {
+                    final float hintWidth = Math.max(paintHint.measureText(altHint),
+                            hint.equals("") ? 0f : paintHint.measureText(hint));
+                    final float room = key.width - padding.right - hintWidth - hintWidth / 2
+                            - paint.measureText(label) / 2;
+                    if (centerX > room) {
+                        centerX = Math.max(Math.round(room),
+                                Math.round(centerX * KEY_LABEL_ALTHINT_HORIZONTAL_ADJUSTMENT_FACTOR));
+                    }
+                }
                 final int centerY = (key.height + padding.top - padding.bottom) / 2;
                 final float baseline = centerY
                         + labelHeight * KEY_LABEL_VERTICAL_ADJUSTMENT_FACTOR;
