@@ -1444,15 +1444,14 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     }
 
     /**
-     * Middle of the row above a key: the key straight above it, or, on the top row, where
-     * that row would be if it had the same height.
+     * Middle of the row above a key (the lowest keys that end above it), or, on the top row,
+     * where that row would be if it had the same height. Rows are found by height only: the
+     * gaps between keys mean there isn't always a key straight above.
      */
     private int rowAboveCenterY(Key key) {
-        final int centerX = key.x + key.width / 2;
         Key above = null;
         for (Key k : mKeys) {
-            if (k.y + k.height <= key.y && k.x <= centerX && centerX < k.x + k.width
-                    && (above == null || k.y > above.y)) {
+            if (k.y + k.height <= key.y && (above == null || k.y + k.height > above.y + above.height)) {
                 above = k;
             }
         }
