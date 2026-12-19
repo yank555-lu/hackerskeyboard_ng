@@ -141,12 +141,11 @@ public final class Updater {
                 .getBoolean(PREF_AUTO_CHECK, true);
     }
 
-    /** The installed version, e.g. "3.2.4" (from "v3.2.4 NG (Yank555.lu)"). */
+    /** The installed version name, e.g. "v3.2.4 NG (Yank555.lu)" or "v3.2.5-dev NG (Yank555.lu)". */
     static String installedVersion(Context context) {
         try {
-            String name = context.getPackageManager()
+            return context.getPackageManager()
                     .getPackageInfo(context.getPackageName(), 0).versionName;
-            return numbers(name);
         } catch (Exception e) {
             return "0";
         }
@@ -161,7 +160,11 @@ public final class Updater {
         return m.find() ? m.group(1) : "0";
     }
 
-    /** Compares "1.2.3"-style versions number by number. */
+    /**
+     * Compares "1.2.3"-style versions number by number. A test build ("-dev") counts
+     * as older than the release with the same numbers, so that release is offered
+     * over it (both share one versionCode, so Android installs it).
+     */
     static boolean isNewer(String candidate, String installed) {
         String[] a = numbers(candidate).split("\\.");
         String[] b = numbers(installed).split("\\.");
@@ -170,7 +173,8 @@ public final class Updater {
             int y = i < b.length ? Integer.parseInt(b[i]) : 0;
             if (x != y) return x > y;
         }
-        return false;
+        return installed != null && installed.contains("-dev")
+                && (candidate == null || !candidate.contains("-dev"));
     }
 
     /**

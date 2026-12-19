@@ -21,14 +21,54 @@ import org.pocketworkstation.pckeyboard.Keyboard.Key;
 class MiniKeyboardKeyDetector extends KeyDetector {
     private static final int MAX_NEARBY_KEYS = 1;
 
-    private final int mSlideAllowanceSquare;
-    private final int mSlideAllowanceSquareTop;
+    private final float mSlideAllowance;
+    private int mSlideAllowanceSquare;
+    private int mSlideAllowanceSquareTop;
+    /** Bottom edge of the popup's lowest keys, and the middle of that row. */
+    private int mKeysBottom;
+    private int mBottomRowCenterY;
+    /**
+     * Bottom edge of the long-pressed key's row, in popup coordinates. Below the popup the
+     * finger may roam freely within that row; leaving it downwards cancels.
+     */
+    private int mRowBottom = Integer.MAX_VALUE;
 
     public MiniKeyboardKeyDetector(float slideAllowance) {
         super();
-        mSlideAllowanceSquare = (int)(slideAllowance * slideAllowance);
+        mSlideAllowance = slideAllowance;
+    }
+
+    @Override
+    public Key[] setKeyboard(Keyboard keyboard, float correctionX, float correctionY) {
+        Key[] keys = super.setKeyboard(keyboard, correctionX, correctionY);
+        int bottom = 0, centerY = 0, maxWidth = 0;
+        for (Key key : keys) {
+            if (key.y + key.height > bottom) {
+                bottom = key.y + key.height;
+                centerY = key.y + key.height / 2;
+            }
+            if (key.width > maxWidth) maxWidth = key.width;
+        }
+        mKeysBottom = bottom;
+        mBottomRowCenterY = centerY;
+        // The allowance is in inches, which relies on the screen size the device reports
+        // (wrong on some tablets): never let it be smaller than one popup key.
+        float allowance = Math.max(mSlideAllowance, maxWidth);
+        mSlideAllowanceSquare = (int)(allowance * allowance);
         // Top slide allowance is slightly longer (sqrt(2) times) than other edges.
         mSlideAllowanceSquareTop = mSlideAllowanceSquare * 2;
+        mRowBottom = Integer.MAX_VALUE;
+        return keys;
+    }
+
+    /** Middle of the popup's lowest row of keys. */
+    int getBottomRowCenterY() {
+        return mBottomRowCenterY;
+    }
+
+    /** Sets the bottom edge of the long-pressed key's row, in popup coordinates. */
+    void setRowBottom(int rowBottom) {
+        mRowBottom = rowBottom;
     }
 
     @Override
@@ -38,9 +78,11 @@ class MiniKeyboardKeyDetector extends KeyDetector {
 
     @Override
     public int getKeyIndexAndNearbyCodes(int x, int y, int[] allKeys) {
+        if (y > mRowBottom) return LatinKeyboardBaseView.NOT_A_KEY; // left the key row
         final Key[] keys = getKeys();
         final int touchX = getTouchX(x);
-        final int touchY = getTouchY(y);
+        // Below the popup only the sideways position counts.
+        final int touchY = y >= mKeysBottom ? mBottomRowCenterY : getTouchY(y);
         int closestKeyIndex = LatinKeyboardBaseView.NOT_A_KEY;
         int closestKeyDist = (y < 0) ? mSlideAllowanceSquareTop : mSlideAllowanceSquare;
         final int keyCount = keys.length;

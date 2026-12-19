@@ -212,7 +212,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     protected int mPopupPreviewOffsetX;
     protected int mPopupPreviewOffsetY;
     protected int mWindowY;
-    protected int mPopupPreviewDisplayedY;
     protected final int mDelayBeforePreview;
     protected final int mDelayBeforeSpacePreview;
 
@@ -232,6 +231,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     protected long mMiniKeyboardPopupTime;
     protected int[] mWindowOffset;
     protected final float mMiniKeyboardSlideAllowance;
+    private MiniKeyboardKeyDetector mMiniKeyDetector;
     protected int mMiniKeyboardTrackerId;
 
     /** Listener for {@link OnKeyboardActionListener}. */
@@ -1331,8 +1331,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             mPreviewPopup.showAtLocation(mMiniKeyboardParent, Gravity.NO_GRAVITY,
                     popupPreviewX, popupPreviewY);
         }
-        // Record popup preview position to display mini-keyboard later at the same positon
-        mPopupPreviewDisplayedY = popupPreviewY;
         mPreviewText.setVisibility(VISIBLE);
     }
 
@@ -1435,7 +1433,8 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             }
         });
         // Override default ProximityKeyDetector.
-        mMiniKeyboard.mKeyDetector = new MiniKeyboardKeyDetector(mMiniKeyboardSlideAllowance);
+        mMiniKeyDetector = new MiniKeyboardKeyDetector(mMiniKeyboardSlideAllowance);
+        mMiniKeyboard.mKeyDetector = mMiniKeyDetector;
         // Remove gesture detector on mini-keyboard
         mMiniKeyboard.mGestureDetector = null;
 
@@ -1444,16 +1443,18 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         mMiniKeyboardContainer = container;
     }
 
-    private static boolean isOneRowKeys(List<Key> keys) {
-        if (keys.size() == 0) return false;
-        final int edgeFlags = keys.get(0).edgeFlags;
-        // HACK: The first key of mini keyboard which was inflated from xml and has multiple rows,
-        // does not have both top and bottom edge flags on at the same time.  On the other hand,
-        // the first key of mini keyboard that was created with popupCharacters must have both top
-        // and bottom edge flags on.
-        // When you want to use one row mini-keyboard from xml file, make sure that the row has
-        // both top and bottom edge flags set.
-        return (edgeFlags & Keyboard.EDGE_TOP) != 0 && (edgeFlags & Keyboard.EDGE_BOTTOM) != 0;
+    /**
+     * The row above a key: its lowest keys that end above it, found by height only (the gaps
+     * between keys mean there isn't always a key straight above). Null on the top row.
+     */
+    private Key keyInRowAbove(Key key) {
+        Key above = null;
+        for (Key k : mKeys) {
+            if (k.y + k.height <= key.y && (above == null || k.y + k.height > above.y + above.height)) {
+                above = k;
+            }
+        }
+        return above;
     }
 
     private Keyboard getLongPressKeyboard(Key popupKey) {
@@ -1523,12 +1524,22 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             popupX -= mMiniKeyboardContainer.getMeasuredWidth();
             popupX += mMiniKeyboardContainer.getPaddingRight();
         }
-        int popupY = popupKey.y + mWindowOffset[1];
-        popupY += getPaddingTop();
-        popupY -= mMiniKeyboardContainer.getMeasuredHeight();
-        popupY += mMiniKeyboardContainer.getPaddingBottom();
+        // The popup's (bottom) row is centred on the row above the pressed key, whatever the
+        // key heights (number pad, tablets), but the popup never reaches below that row, so it
+        // never covers the row you're typing on. On the top row, a row of the same height is
+        // assumed.
+        final Key above = keyInRowAbove(popupKey);
+        final int rowBottom = above != null ? above.y + above.height
+                : popupKey.y - mKeyboard.getVerticalGap();
+        final int rowCenter = above != null ? above.y + above.height / 2
+                : rowBottom - popupKey.height / 2;
+        final int top = mWindowOffset[1] + getPaddingTop();
+        int popupY = Math.min(
+                top + rowCenter - mMiniKeyboardContainer.getPaddingTop()
+                        - mMiniKeyDetector.getBottomRowCenterY(),
+                top + rowBottom - mMiniKeyboardContainer.getMeasuredHeight());
         final int x = popupX;
-        final int y = mShowPreview && isOneRowKeys(miniKeys) ? mPopupPreviewDisplayedY : popupY;
+        final int y = popupY;
 
         int adjustedX = x;
         if (x < 0) {
@@ -1538,6 +1549,9 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         }
         mMiniKeyboardOriginX = adjustedX + mMiniKeyboardContainer.getPaddingLeft() - mWindowOffset[0];
         mMiniKeyboardOriginY = y + mMiniKeyboardContainer.getPaddingTop() - mWindowOffset[1];
+        // The finger may stay anywhere in the pressed key's row (gap included) below the popup.
+        mMiniKeyDetector.setRowBottom(popupKey.y + popupKey.height + mKeyboard.getVerticalGap()
+                - mMiniKeyboardOriginY);
         mMiniKeyboard.setPopupOffset(adjustedX, y);
         mMiniKeyboard.setShiftState(getShiftState());
         // Mini keyboard needs no pop-up key preview displayed.
