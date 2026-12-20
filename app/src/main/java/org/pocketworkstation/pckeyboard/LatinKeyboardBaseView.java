@@ -1411,6 +1411,12 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             return false;
         if (tracker.isInSlidingKeyInput())
             return false;
+        final int codeOnUp = longPressCodeOnUp(popupKey);
+        if (codeOnUp != 0) {
+            // Acts only if the finger lifts without sliding away (see PointerTracker).
+            tracker.setCodeOnUp(codeOnUp);
+            return false;
+        }
         boolean result = onLongPress(popupKey);
         if (result) {
             dismissKeyPreview();
@@ -1657,6 +1663,14 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     private MotionEvent generateMiniKeyboardMotionEvent(int action, int x, int y, long eventTime) {
         return MotionEvent.obtain(mMiniKeyboardPopupTime, eventTime, action,
                     x - mMiniKeyboardOriginX, y - mMiniKeyboardOriginY, 0);
+    }
+
+    /**
+     * Key code for a long press that should only act when the finger lifts without having
+     * slid to another key, or 0 for a normal long press.
+     */
+    protected int longPressCodeOnUp(Key key) {
+        return 0;
     }
 
     /*package*/ boolean enableSlideKeyHack() {

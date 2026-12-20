@@ -260,13 +260,24 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
             return invokeOnKey(KEYCODE_COMPOSE);
         } else if (primaryCode == KEYCODE_FN) {
             return invokeOnKey(KEYCODE_FN_LONGPRESS);
-        } else if (primaryCode == Keyboard.KEYCODE_MODE_CHANGE) {
-            // Mode keys only exist on the 4-row layouts and the number pad. Long press on
-            // ?123 / ABC opens the number pad; on the pad's *#( / 123 it goes back to the letters.
+        } else if (primaryCode == Keyboard.KEYCODE_MODE_CHANGE && getKeyboard() == mPhoneKeyboard) {
+            // Long press on *#( / 123 on the number pad: back to the letters.
             return invokeOnKey(KEYCODE_NUMPAD_TOGGLE);
         } else {
             return super.onLongPress(key);
         }
+    }
+
+    @Override
+    protected int longPressCodeOnUp(Key key) {
+        // Long press on ?123 / ABC of the 4-row layouts opens the number pad, but only when
+        // the finger lifts without moving: holding the key and then sliding to a symbol
+        // still types the symbol.
+        if (key.codes != null && key.codes.length > 0
+                && key.codes[0] == Keyboard.KEYCODE_MODE_CHANGE && getKeyboard() != mPhoneKeyboard) {
+            return KEYCODE_NUMPAD_TOGGLE;
+        }
+        return 0;
     }
 
     private boolean invokeOnKey(int primaryCode) {
