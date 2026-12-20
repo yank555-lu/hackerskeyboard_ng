@@ -271,8 +271,8 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
     @Override
     protected int longPressCodeOnUp(Key key) {
         // Long press on ?123 / ABC of the 4-row layouts opens the number pad, but only when
-        // the finger lifts without moving: holding the key and then sliding to a symbol
-        // still types the symbol.
+        // the finger is lifted on that key: holding it and then sliding to a symbol still
+        // types the symbol.
         if (key.codes != null && key.codes.length > 0
                 && key.codes[0] == Keyboard.KEYCODE_MODE_CHANGE && getKeyboard() != mPhoneKeyboard) {
             return KEYCODE_NUMPAD_TOGGLE;
