@@ -71,6 +71,9 @@ public class PointerTracker {
 
     // true if this pointer is in sliding key input
     private boolean mIsInSlidingKeyInput;
+    // Key code sent when the finger lifts without having slid to another key (a long press
+    // that only counts if the finger stays put, see setCodeOnUp). 0 = none.
+    private int mCodeOnUp;
 
     // For multi-tap
     private int mLastSentIndex;
@@ -267,6 +270,11 @@ public class PointerTracker {
         mKeyAlreadyProcessed = true;
     }
 
+    /** After a long press: send this code on lift, unless the finger slides to another key first. */
+    public void setCodeOnUp(int code) {
+        mCodeOnUp = code;
+    }
+
     public void onTouchEvent(int action, int x, int y, long eventTime) {
         switch (action) {
         case MotionEvent.ACTION_MOVE:
@@ -294,6 +302,7 @@ public class PointerTracker {
         mKeyAlreadyProcessed = false;
         mIsRepeatableKey = false;
         mIsInSlidingKeyInput = false;
+        mCodeOnUp = 0;
         checkMultiTap(eventTime, keyIndex);
         if (mListener != null) {
             if (isValidKeyIndex(keyIndex)) {
@@ -427,6 +436,9 @@ public class PointerTracker {
         mHandler.cancelKeyTimers();
         mHandler.cancelPopupPreview();
         showKeyPreviewAndUpdateKey(NOT_A_KEY);
+        final boolean slid = mIsInSlidingKeyInput;
+        final int codeOnUp = mCodeOnUp;
+        mCodeOnUp = 0;
         mIsInSlidingKeyInput = false;
         sendSlideKeys();
         if (mKeyAlreadyProcessed)
@@ -440,6 +452,9 @@ public class PointerTracker {
         }
         if (!mIsRepeatableKey) {
             detectAndSendKey(keyIndex, x, y, eventTime);
+        }
+        if (codeOnUp != 0 && !slid && mListener != null) {
+            mListener.onKey(codeOnUp, null, x, y);
         }
 
         if (isValidKeyIndex(keyIndex))
