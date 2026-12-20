@@ -42,13 +42,13 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 
 ### Keys and layouts
 
-- Luxembourgish (lb) and Swiss French (fr-CH) layouts, plus a Luxembourgish function keyboard.
+- Luxembourgish (lb) and Swiss French (fr-CH) layouts, plus a Luxembourgish function keyboard. Luxembourgish also has a 4-row layout (QWERTZ, accents on long press, digits on long press of the top row).
 - New number pad (phone number fields), computer style (7 8 9 on top), five columns: big centred digits, Del and backspace side by side, space and -, cursor keys ◁ ▷, Tab and Done. 0 always shows + in its corner (long-press for +); long-press . for , : ;
 - A symbols page in the same shape (keys both pages share stay in place): ( / ) * # % = € : , . with grey corner hints for their long-press extras ([ { < on (, ] } > on ), \ | on /, ^ on *, ~ on #, & on %, + on -, ! on =, $ £ on €, ; on :). The old dialer keys N, Pause and Wait are gone.
 - All number pad keys are plain text, no pictures.
-- Setting "Fn key opens" (Gestures & keys): the Fn keys (default) or the number pad, with a long press doing the other (Fn shows a small 123 hint, or reads 123 with an Fn hint; on the Fn layer it reads ABC). So the number pad can be opened in any field; a long press on *#( or 123 on the number pad goes back to the letters (both show an ABC hint).
+- Setting "Fn key opens" (Gestures & keys): the Fn keys (default) or the number pad, with a long press doing the other (Fn shows a small 123 hint, or reads 123 with an Fn hint; on the Fn layer it reads ABC). So the number pad can be opened in any field; a long press on *#( or 123 on the number pad goes back to the letters (both show an ABC hint). On the 4-row layouts, a long press on ?123 (or ABC) opens the number pad too.
 - The smiley key and, optionally, the settings key open the emoji panel.
-- The number pad always uses the normal long-press delay (the longer delay for sliding from ?123 stays on the 4-row layouts).
+- The number pad always uses the normal long-press delay (the longer delay for sliding from ?123 stays on the 4-row layouts, so the long press on ?123 that opens the number pad takes 3 times the delay there).
 - The settings key of the 4-row layouts follows "Settings key opens" too: it shows the settings or emoji icon and a long-press hint.
 
 ### Typing and popups
