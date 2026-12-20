@@ -1639,7 +1639,13 @@ public class LatinIME extends InputMethodService implements
             public void onEmojiSearch() {
                 startEmojiSearch();
             }
-        }, keys.getHeight(), keyboardBackground(keys), keys.getKeyTextColor(),
+
+            @Override
+            public void onEmojiKey(int keyEventCode) {
+                sendDownUpKeyEvents(keyEventCode);
+            }
+        }, keys.getHeight(), keyboardBackground(keys), keys.getKeyBackgroundState(),
+                keys.getKeyTextColor(),
                 sKeyboardSettings.emojiSkinTone);
         setCandidatesViewShownInternal(false, false);
         setInputView(mEmojiPanel);
