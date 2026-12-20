@@ -272,8 +272,8 @@ public class PointerTracker {
     }
 
     /**
-     * After a long press: when the finger is lifted, send this code if it is lifted on the
-     * long-pressed key (same key code); lifted on another key, that key is typed as usual.
+     * After a long press: when the finger is lifted on the long-pressed key (same key code),
+     * send this code instead of the key's tap; lifted on another key, that key acts as usual.
      */
     public void setCodeOnUp(int code, int longPressedKeyCode) {
         mCodeOnUp = code;
@@ -458,11 +458,14 @@ public class PointerTracker {
         final Key upKey = getKey(keyIndex);
         final boolean sendCodeOnUp = codeOnUp != 0 && upKey != null && upKey.codes != null
                 && upKey.codes.length > 0 && upKey.codes[0] == mCodeOnUpKey;
-        if (!mIsRepeatableKey) {
+        if (sendCodeOnUp) {
+            // The long press acts instead of the key's tap.
+            if (mListener != null) {
+                mListener.onRelease(upKey.codes[0]);
+                mListener.onKey(codeOnUp, null, x, y);
+            }
+        } else if (!mIsRepeatableKey) {
             detectAndSendKey(keyIndex, x, y, eventTime);
-        }
-        if (sendCodeOnUp && mListener != null) {
-            mListener.onKey(codeOnUp, null, x, y);
         }
 
         if (isValidKeyIndex(keyIndex))
