@@ -275,7 +275,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     // (see computeLabelSizes) instead of on every redraw.
     private boolean mLabelSizesValid = false;
     /** Text size of the letters layout and the view width it was computed for (Fn layer). */
-    private int mLettersKeyTextSize;
+    private float mLettersKeyTextSize;
     private int mLettersViewWidth;
     // Colour filters for recoloured symbols; the theme colours don't change, so made once.
     private PorterDuffColorFilter mIconColorFilter;
