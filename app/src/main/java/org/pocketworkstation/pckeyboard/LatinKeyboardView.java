@@ -23,7 +23,6 @@ import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
 import org.pocketworkstation.pckeyboard.Keyboard.Key;
 
 import android.os.Build;
@@ -260,7 +259,7 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
         if (primaryCode == KEYCODE_OPTIONS) {
             // The other of settings / emoji panel (setting "Settings key opens").
             return showActionPopup(key, KEYCODE_OPTIONS_LONGPRESS, null,
-                    LatinIME.sKeyboardSettings.settingsKeyOpensEmoji ? settingsIcon() : emojiIcon());
+                    ((LatinKeyboard) getKeyboard()).settingsKeyLongPressIcon());
         } else if (primaryCode == KEYCODE_DPAD_CENTER) {
             return invokeOnKey(KEYCODE_COMPOSE);
         } else if (primaryCode == KEYCODE_FN) {
@@ -276,24 +275,6 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
         } else {
             return super.onLongPress(key);
         }
-    }
-
-    // Icons for the settings key's popup, loaded once.
-    private Drawable mPopupSettingsIcon;
-    private Drawable mPopupEmojiIcon;
-
-    private Drawable settingsIcon() {
-        if (mPopupSettingsIcon == null) {
-            mPopupSettingsIcon = getResources().getDrawable(R.drawable.sym_keyboard_settings, null);
-        }
-        return mPopupSettingsIcon;
-    }
-
-    private Drawable emojiIcon() {
-        if (mPopupEmojiIcon == null) {
-            mPopupEmojiIcon = getResources().getDrawable(R.drawable.sym_keyboard_emoji, null);
-        }
-        return mPopupEmojiIcon;
     }
 
     private boolean invokeOnKey(int primaryCode) {

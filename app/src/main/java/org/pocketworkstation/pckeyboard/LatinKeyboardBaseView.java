@@ -684,11 +684,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         mIgnoreMove = true;
     }
     
-    /**
-     * Space on the left that belongs to a navigation bar on the left side of the screen.
-     * The keys are drawn to the right of it (via the view's left padding), and touch
-     * positions are corrected to match.
-     */
     /** The key background of the current theme, to draw the emoji panel's keys alike. */
     public Drawable.ConstantState getKeyBackgroundState() {
         return mKeyBackground == null ? null : mKeyBackground.getConstantState();
@@ -699,6 +694,11 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         return mKeyTextColor;
     }
 
+    /**
+     * Space on the left that belongs to a navigation bar on the left side of the screen.
+     * The keys are drawn to the right of it (via the view's left padding), and touch
+     * positions are corrected to match.
+     */
     public void setSideInsetLeft(int inset) {
         if (inset == mSideInsetLeft) return;
         mSideInsetLeft = inset;

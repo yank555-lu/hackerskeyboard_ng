@@ -333,6 +333,11 @@ public class LatinKeyboard extends Keyboard {
         }
     }
 
+    /** Icon of what a long press on the settings key opens: the other of settings / emoji. */
+    Drawable settingsKeyLongPressIcon() {
+        return LatinIME.sKeyboardSettings.settingsKeyOpensEmoji ? mSettingsIcon : mEmojiIcon;
+    }
+
     /** The Fn layer of the full or compact layout (its labels use the letters' text size). */
     boolean isFnLayer() {
         return mIsFnFullKeyboard;
