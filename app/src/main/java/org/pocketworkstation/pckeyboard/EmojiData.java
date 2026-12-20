@@ -49,7 +49,7 @@ final class EmojiData {
 
     // Remembered recents. The Recent tab shows as many as fit on one page (see EmojiPanel),
     // so this is kept larger than a page to survive rotation or a taller keyboard.
-    private static final int MAX_RECENTS = 100;
+    static final int MAX_RECENTS = 100;
     static final String PREF_RECENTS = "emoji_recents";
     private static final String RECENTS_SEPARATOR = " ";
 
