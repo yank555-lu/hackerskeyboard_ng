@@ -527,13 +527,11 @@ public class PointerTracker {
     }
 
     private void startLongPressTimer(int keyIndex) {
-        Key key = getKey(keyIndex);
-        boolean modeKey = key != null && key.codes != null && key.codes.length > 0
-                && key.codes[0] == Keyboard.KEYCODE_MODE_CHANGE;
-        if (mKeyboardSwitcher.isInMomentaryAutoModeSwitchState() && !modeKey) {
-            // We use longer timeout for sliding finger input started from the symbols mode key,
-            // but a long press on that key itself (number pad: back to letters) uses the
-            // normal long-press delay.
+        if (mKeyboardSwitcher.isInMomentaryAutoModeSwitchState()
+                && !mKeyboardSwitcher.isNumberPad()) {
+            // We use longer timeout for sliding finger input started from the symbols mode key
+            // (4-row layouts). Not on the number pad, where sliding between its pages makes
+            // no sense and a long press on *#( / 123 goes back to the letters.
             mHandler.startLongPressTimer(LatinIME.sKeyboardSettings.longpressTimeout * 3, keyIndex, this);
         } else {
             mHandler.startLongPressTimer(LatinIME.sKeyboardSettings.longpressTimeout, keyIndex, this);

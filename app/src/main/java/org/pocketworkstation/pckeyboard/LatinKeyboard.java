@@ -63,6 +63,7 @@ public class LatinKeyboard extends Keyboard {
     private Key mShiftKey;
     private Key mEnterKey;
     private Key mF1Key;
+    private boolean mIsLettersFullOrCompact;
     private final Drawable mHintIcon;
     private Key mSpaceKey;
     private Key m123Key;
@@ -147,12 +148,22 @@ public class LatinKeyboard extends Keyboard {
         mIsAlphaKeyboard = xmlLayoutResId == R.xml.kbd_qwerty;
         mIsAlphaFullKeyboard = xmlLayoutResId == R.xml.kbd_full;
         mIsFnFullKeyboard = xmlLayoutResId == R.xml.kbd_full_fn || xmlLayoutResId == R.xml.kbd_compact_fn;
+        mIsLettersFullOrCompact = mIsAlphaFullKeyboard || xmlLayoutResId == R.xml.kbd_compact;
         // Fn key label: ABC on the Fn layer (a tap goes back to the letters); otherwise
         // the corner hint names what a long press opens: Fn shows 123, and with
         // "Fn key opens: Number pad" the key reads 123 with an Fn hint.
         for (Key key : getKeys()) {
-            if (key.codes == null || key.codes.length == 0
-                    || key.codes[0] != LatinKeyboardView.KEYCODE_FN) continue;
+            if (key.codes == null || key.codes.length == 0) continue;
+            if (key.codes[0] == LatinKeyboardView.KEYCODE_OPTIONS && key != mF1Key) {
+                // The settings key of the 4-row layouts: show what a tap opens (settings or
+                // emoji, setting "Settings key opens"), with the long-press hint.
+                final boolean emoji = LatinIME.sKeyboardSettings.settingsKeyOpensEmoji;
+                key.icon = new BitmapDrawable(mRes, drawSynthesizedSettingsHintImage(
+                        key.width, key.height, emoji ? mEmojiIcon : mSettingsIcon, mHintIcon));
+                key.iconPreview = emoji ? null : mSettingsPreviewIcon;
+                continue;
+            }
+            if (key.codes[0] != LatinKeyboardView.KEYCODE_FN) continue;
             if (mIsFnFullKeyboard) {
                 key.label = "ABC";
             } else if (LatinIME.sKeyboardSettings.fnKeyOpensNumpad) {
@@ -320,6 +331,16 @@ public class LatinKeyboard extends Keyboard {
                 m123Key.label = m123Label;
             }
         }
+    }
+
+    /** The Fn layer of the full or compact layout (its labels use the letters' text size). */
+    boolean isFnLayer() {
+        return mIsFnFullKeyboard;
+    }
+
+    /** The letters of the full or compact layout. */
+    boolean isLettersFullOrCompact() {
+        return mIsLettersFullOrCompact;
     }
 
     private void updateF1Key() {

@@ -274,6 +274,9 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     // Label sizes depend only on the key sizes, so they are worked out once per keyboard
     // (see computeLabelSizes) instead of on every redraw.
     private boolean mLabelSizesValid = false;
+    /** Text size of the letters layout and the view width it was computed for (Fn layer). */
+    private int mLettersKeyTextSize;
+    private int mLettersViewWidth;
     // Colour filters for recoloured symbols; the theme colours don't change, so made once.
     private PorterDuffColorFilter mIconColorFilter;
     private PorterDuffColorFilter mShadowColorFilter;
@@ -929,10 +932,22 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         }
     }
 
-    /** Label text sizes: 60% of the median key's smaller side (labels like "Done": 3/4 of that). */
+    /**
+     * Label text sizes: 60% of the median key's smaller side (labels like "Done": 3/4 of that).
+     * The Fn layer has fewer, wider keys; it reuses the letters' sizes (same view width), so
+     * keys both layers share (Esc, Ctrl, Del...) look the same.
+     */
     private void computeLabelSizes(Key[] keys) {
         final int keyCount = keys.length;
         if (keyCount == 0) return;
+        final LatinKeyboard latin = mKeyboard instanceof LatinKeyboard ? (LatinKeyboard) mKeyboard : null;
+        if (latin != null && latin.isFnLayer() && mLettersKeyTextSize > 0
+                && mLettersViewWidth == mViewWidth) {
+            mKeyTextSize = mLettersKeyTextSize;
+            mLabelTextSize = mKeyTextSize * 3 / 4;
+            mLabelSizesValid = true;
+            return;
+        }
         int[] widths = new int[keyCount];
         int[] heights = new int[keyCount];
         for (int i = 0; i < keyCount; i++) {
@@ -946,6 +961,10 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         mKeyTextSize = Math.min(medianKeyHeight * 6 / 10, medianKeyWidth * 6 / 10);
         mLabelTextSize = mKeyTextSize * 3 / 4;
         mLabelSizesValid = true;
+        if (latin != null && latin.isLettersFullOrCompact()) {
+            mLettersKeyTextSize = mKeyTextSize;
+            mLettersViewWidth = mViewWidth;
+        }
     }
 
     private Paint mShadowPaint;
