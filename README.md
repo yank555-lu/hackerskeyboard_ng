@@ -64,7 +64,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 
 - New emoji panel with all Unicode 17.0 emoji, sorted in categories.
 - Search by keyword, in English and the keyboard's language, using the normal keyboard with a search strip above it.
-- Recently used emoji (one page, 100 remembered); long-press one to remove it.
+- Recently used emoji (100 remembered, scrollable, always ending on a full row); long-press one to remove it.
 - One global skin tone setting instead of a popup per emoji.
 - Under the category tabs, a row of keys like the keyboard's: ABC (back to the keys), ◁, space, ▷, Del and backspace; the arrows, Del and backspace repeat while held.
 - Emoji the device's font can't draw are hidden.

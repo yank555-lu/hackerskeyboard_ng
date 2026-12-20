@@ -303,29 +303,26 @@ final class EmojiPanel extends LinearLayout {
         // Start the new category at the top: setting the adapter again resets the scroll
         // position (setSelection alone is ignored while the grid is still laid out).
         mGrid.setAdapter(mGridAdapter);
-        if (tab == TAB_RECENT) fitRecentsToPage(3);
+        if (tab == TAB_RECENT) fitRecentsToRows(3);
     }
 
     /**
-     * The Recent tab shows exactly one page, in whole rows: as many recents as there are
-     * cells that fit in the grid (columns x rows). Needs the grid's size, so it runs after
-     * layout; tries again a few times if the grid isn't laid out yet.
+     * The Recent tab scrolls, but once all remembered recents fill it, it ends on a full
+     * row: at most (remembered / columns) whole rows. Needs the grid's column count, so it
+     * runs after layout; tries again a few times if the grid isn't laid out yet.
      */
-    private void fitRecentsToPage(final int triesLeft) {
+    private void fitRecentsToRows(final int triesLeft) {
         mGrid.post(() -> {
             if (mCurrentTab != TAB_RECENT) return;
             int columns = mGrid.getNumColumns();
-            int height = mGrid.getHeight() - mGrid.getPaddingTop() - mGrid.getPaddingBottom();
-            if (columns <= 0 || height <= 0) {
-                if (triesLeft > 0) fitRecentsToPage(triesLeft - 1);
+            if (columns <= 0) {
+                if (triesLeft > 0) fitRecentsToRows(triesLeft - 1);
                 return;
             }
-            int spacing = mGrid.getVerticalSpacing();
-            int rows = Math.max(1, (height + spacing) / (dp(CELL_HEIGHT_DP) + spacing));
             List<EmojiData.Emoji> recents = mData.getRecents(mPrefs);
-            int page = columns * rows;
-            if (recents.size() > page) {
-                mGridAdapter.setEmoji(new ArrayList<>(recents.subList(0, page)));
+            int max = Math.max(columns, EmojiData.MAX_RECENTS / columns * columns);
+            if (recents.size() > max) {
+                mGridAdapter.setEmoji(new ArrayList<>(recents.subList(0, max)));
             }
         });
     }
