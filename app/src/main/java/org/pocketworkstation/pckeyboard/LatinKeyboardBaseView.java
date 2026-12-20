@@ -1413,8 +1413,8 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             return false;
         final int codeOnUp = longPressCodeOnUp(popupKey);
         if (codeOnUp != 0) {
-            // Acts only if the finger lifts without sliding away (see PointerTracker).
-            tracker.setCodeOnUp(codeOnUp);
+            // Acts only if the finger is lifted on this key (see PointerTracker).
+            tracker.setCodeOnUp(codeOnUp, popupKey.codes[0]);
             return false;
         }
         boolean result = onLongPress(popupKey);
@@ -1666,8 +1666,8 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     }
 
     /**
-     * Key code for a long press that should only act when the finger lifts without having
-     * slid to another key, or 0 for a normal long press.
+     * Key code for a long press that should only act when the finger is lifted on the same
+     * key, or 0 for a normal long press.
      */
     protected int longPressCodeOnUp(Key key) {
         return 0;

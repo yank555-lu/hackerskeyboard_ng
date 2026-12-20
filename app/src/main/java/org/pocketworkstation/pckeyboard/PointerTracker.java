@@ -71,9 +71,10 @@ public class PointerTracker {
 
     // true if this pointer is in sliding key input
     private boolean mIsInSlidingKeyInput;
-    // Key code sent when the finger lifts without having slid to another key (a long press
-    // that only counts if the finger stays put, see setCodeOnUp). 0 = none.
+    // Key code sent when the finger is lifted on the long-pressed key (see setCodeOnUp).
+    // 0 = none.
     private int mCodeOnUp;
+    private int mCodeOnUpKey;
 
     // For multi-tap
     private int mLastSentIndex;
@@ -270,9 +271,13 @@ public class PointerTracker {
         mKeyAlreadyProcessed = true;
     }
 
-    /** After a long press: send this code on lift, unless the finger slides to another key first. */
-    public void setCodeOnUp(int code) {
+    /**
+     * After a long press: when the finger is lifted, send this code if it is lifted on the
+     * long-pressed key (same key code); lifted on another key, that key is typed as usual.
+     */
+    public void setCodeOnUp(int code, int longPressedKeyCode) {
         mCodeOnUp = code;
+        mCodeOnUpKey = longPressedKeyCode;
     }
 
     public void onTouchEvent(int action, int x, int y, long eventTime) {
@@ -436,7 +441,6 @@ public class PointerTracker {
         mHandler.cancelKeyTimers();
         mHandler.cancelPopupPreview();
         showKeyPreviewAndUpdateKey(NOT_A_KEY);
-        final boolean slid = mIsInSlidingKeyInput;
         final int codeOnUp = mCodeOnUp;
         mCodeOnUp = 0;
         mIsInSlidingKeyInput = false;
@@ -450,10 +454,14 @@ public class PointerTracker {
             x = mKeyState.getKeyX();
             y = mKeyState.getKeyY();
         }
+        // Decide before sending the key: typing it can switch the keyboard (and mKeys).
+        final Key upKey = getKey(keyIndex);
+        final boolean sendCodeOnUp = codeOnUp != 0 && upKey != null && upKey.codes != null
+                && upKey.codes.length > 0 && upKey.codes[0] == mCodeOnUpKey;
         if (!mIsRepeatableKey) {
             detectAndSendKey(keyIndex, x, y, eventTime);
         }
-        if (codeOnUp != 0 && !slid && mListener != null) {
+        if (sendCodeOnUp && mListener != null) {
             mListener.onKey(codeOnUp, null, x, y);
         }
 
