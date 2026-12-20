@@ -48,7 +48,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 - All number pad keys are plain text, no pictures.
 - Setting "Fn key opens" (Gestures & keys): the Fn keys (default) or the number pad, with a long press doing the other (Fn shows a small 123 hint, or reads 123 with an Fn hint; on the Fn layer it reads ABC). So the number pad can be opened in any field; a long press on *#( or 123 on the number pad goes back to the letters (both show an ABC hint). On the 4-row layouts, a long press on ?123 (or ABC) opens the number pad too.
 - The smiley key and, optionally, the settings key open the emoji panel.
-- Long presses that switch panels (Fn, settings/emoji key, ?123 and the number pad's *#( / 123) act when you lift your finger on that key; slide off it first and nothing switches (holding ?123 and sliding to a symbol still types the symbol).
+- Long presses that switch panels (Fn, settings/emoji key, ?123 and the number pad's *#( / 123) act when you lift your finger on that key (once the delay has passed, a bubble shows what lifting will do: 123, ABC, Fn, settings or emoji); slide off it first and nothing switches (holding ?123 and sliding to a symbol still types the symbol).
 - The number pad always uses the normal long-press delay (the longer delay for sliding from ?123 stays on the 4-row layouts).
 - The settings key of the 4-row layouts follows "Settings key opens" too: it shows the settings or emoji icon and a long-press hint.
 

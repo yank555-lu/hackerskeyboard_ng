@@ -23,6 +23,7 @@ import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import org.pocketworkstation.pckeyboard.Keyboard.Key;
 
 import android.os.Build;
@@ -277,6 +278,45 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
         default:
             return 0;
         }
+    }
+
+    @Override
+    protected CharSequence longPressCodeOnUpLabel(int code) {
+        switch (code) {
+        case KEYCODE_NUMPAD_TOGGLE:
+            return getKeyboard() == mPhoneKeyboard ? "ABC" : "123";
+        case KEYCODE_FN_LONGPRESS:
+            if (!LatinIME.sKeyboardSettings.fnKeyOpensNumpad) return "123";
+            return ((LatinKeyboard) getKeyboard()).isFnLayer() ? "ABC" : "Fn";
+        default:
+            return null;
+        }
+    }
+
+    // Icons for the bubble of a long-pressed settings key, loaded once.
+    private Drawable mArmedSettingsIcon;
+    private Drawable mArmedEmojiIcon;
+
+    @Override
+    protected Drawable longPressCodeOnUpIcon(int code) {
+        if (code != KEYCODE_OPTIONS_LONGPRESS) return null;
+        // The long press does the other of settings / emoji (setting "Settings key opens").
+        if (LatinIME.sKeyboardSettings.settingsKeyOpensEmoji) {
+            if (mArmedSettingsIcon == null) {
+                mArmedSettingsIcon = withBounds(getResources().getDrawable(
+                        R.drawable.sym_keyboard_feedback_settings, null));
+            }
+            return mArmedSettingsIcon;
+        }
+        if (mArmedEmojiIcon == null) {
+            mArmedEmojiIcon = withBounds(getResources().getDrawable(R.drawable.sym_keyboard_emoji, null));
+        }
+        return mArmedEmojiIcon;
+    }
+
+    private static Drawable withBounds(Drawable d) {
+        d.setBounds(0, 0, d.getIntrinsicWidth(), d.getIntrinsicHeight());
+        return d;
     }
 
     private boolean invokeOnKey(int primaryCode) {
