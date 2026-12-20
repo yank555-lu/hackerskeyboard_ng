@@ -47,6 +47,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 - All number pad keys are plain text, no pictures.
 - Setting "Fn key opens" (Gestures & keys): the Fn keys (default) or the number pad, with a long press doing the other (Fn shows a small 123 hint, or reads 123 with an Fn hint; on the Fn layer it reads ABC). So the number pad can be opened in any field; a long press on *#( or 123 on the number pad goes back to the letters (both show an ABC hint).
 - The smiley key and, optionally, the settings key open the emoji panel.
+- A long press on *#( or 123 on the number pad uses the normal long-press delay setting.
 
 ### Typing and popups
 
@@ -62,6 +63,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 - Search by keyword, in English and the keyboard's language, using the normal keyboard with a search strip above it.
 - Recently used emoji (one page, 100 remembered); long-press one to remove it.
 - One global skin tone setting instead of a popup per emoji.
+- Under the category tabs, a row of keys like the keyboard's: ABC (back to the keys), ◁, space, ▷, Del and backspace; the arrows, Del and backspace repeat while held.
 - Emoji the device's font can't draw are hidden.
 
 ### Languages

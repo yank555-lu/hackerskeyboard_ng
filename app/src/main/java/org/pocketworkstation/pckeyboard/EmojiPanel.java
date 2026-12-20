@@ -25,11 +25,13 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.GridView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -41,9 +43,10 @@ import java.util.List;
 /**
  * The emoji keyboard: shown instead of the keys while picking emoji.
  *
- * A search bar on top, a scrollable grid of the current category, and a row with "ABC"
- * (back to the keys), the category tabs and backspace. Tapping the search bar switches to
- * the normal keys with an {@link EmojiSearchBar} above them.
+ * A search bar on top, a scrollable grid of the current category, a row of category tabs
+ * and a row of keys: "ABC" (back to the keys), cursor left, space, cursor right, Del and
+ * backspace. Tapping the search bar switches to the normal keys with an
+ * {@link EmojiSearchBar} above them.
  *
  * Everything is plain views without animations, so it also works well on e-ink screens.
  */
@@ -55,6 +58,8 @@ final class EmojiPanel extends LinearLayout {
         void onEmojiBackspace();
         void onEmojiClose();
         void onEmojiSearch();
+        /** Sends a key such as KeyEvent.KEYCODE_DPAD_LEFT or KEYCODE_FORWARD_DEL. */
+        void onEmojiKey(int keyEventCode);
     }
 
     // Tab icons: Recent, then the categories of emoji.txt in order.
@@ -84,16 +89,18 @@ final class EmojiPanel extends LinearLayout {
     private final TextView mSearchBar;
     private final LinearLayout mContent;
     private final LinearLayout mTabRow;
+    private final LinearLayout mKeyRow;
     private final List<TextView> mTabs = new ArrayList<>();
     private final GridView mGrid;
     private final EmojiAdapter mGridAdapter = new EmojiAdapter();
 
     private final int mHeight;
+    private final Drawable.ConstantState mKeyBackground;
     private int mCurrentTab;
     private android.widget.PopupWindow mRemovePopup;
 
     EmojiPanel(Context context, Listener listener, int height, Drawable background,
-            int textColor, int skinTone) {
+            Drawable.ConstantState keyBackground, int textColor, int skinTone) {
         super(context);
         mListener = listener;
         mData = EmojiData.get(context);
@@ -102,6 +109,7 @@ final class EmojiPanel extends LinearLayout {
         mSkinTone = skinTone;
         mEmojiSizePx = dp(30);
         mHeight = height;
+        mKeyBackground = keyBackground;
 
         setOrientation(VERTICAL);
         setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height));
@@ -139,19 +147,30 @@ final class EmojiPanel extends LinearLayout {
             return true;
         });
 
-        // Bottom row: ABC, tabs, backspace
+        // Category tabs (no frames), then a row of keys like the keyboard's
         mTabRow = new LinearLayout(context);
         mTabRow.setOrientation(HORIZONTAL);
-        mTabRow.addView(textButton("ABC", 15, v -> mListener.onEmojiClose()),
-                new LayoutParams(0, LayoutParams.MATCH_PARENT, 1.4f));
         for (int i = 0; i < TAB_ICONS.length; i++) {
             final int tab = i;
             TextView t = textButton(TAB_ICONS[i], 20, v -> selectTab(tab));
             mTabs.add(t);
             mTabRow.addView(t, new LayoutParams(0, LayoutParams.MATCH_PARENT, 1f));
         }
-        mTabRow.addView(backspaceButton(), new LayoutParams(0, LayoutParams.MATCH_PARENT, 1.4f));
-        addView(mTabRow, new LayoutParams(LayoutParams.MATCH_PARENT, dp(44)));
+        addView(mTabRow, new LayoutParams(LayoutParams.MATCH_PARENT, dp(40)));
+
+        mKeyRow = new LinearLayout(context);
+        mKeyRow.setOrientation(HORIZONTAL);
+        addKey(textButton("ABC", 15, v -> mListener.onEmojiClose()), 1.4f);
+        addKey(repeatButton(textButton("\u25C1", 20, null), // ◁
+                () -> mListener.onEmojiKey(KeyEvent.KEYCODE_DPAD_LEFT)), 1f);
+        addKey(iconButton(R.drawable.sym_keyboard_space, v -> mListener.onEmojiPicked(" ")), 3f);
+        addKey(repeatButton(textButton("\u25B7", 20, null), // ▷
+                () -> mListener.onEmojiKey(KeyEvent.KEYCODE_DPAD_RIGHT)), 1f);
+        addKey(repeatButton(textButton("Del", 15, null),
+                () -> mListener.onEmojiKey(KeyEvent.KEYCODE_FORWARD_DEL)), 1.2f);
+        addKey(repeatButton(iconButton(R.drawable.sym_keyboard_delete, null),
+                mListener::onEmojiBackspace), 1.4f);
+        addView(mKeyRow, new LayoutParams(LayoutParams.MATCH_PARENT, dp(44)));
 
         // Start on Recent if there are any, else on Smileys.
         showGrid();
@@ -204,37 +223,54 @@ final class EmojiPanel extends LinearLayout {
         return t;
     }
 
-    /** Backspace that repeats while held, like the normal keyboard. */
+    /** Adds a key to the bottom row, drawn with the keyboard's own key background. */
+    private void addKey(View key, float weight) {
+        if (mKeyBackground != null) key.setBackground(mKeyBackground.newDrawable(getResources()));
+        LayoutParams lp = new LayoutParams(0, LayoutParams.MATCH_PARENT, weight);
+        lp.setMargins(dp(1), dp(1), dp(1), dp(1));
+        mKeyRow.addView(key, lp);
+    }
+
+    /** A key showing one of the keyboard's icons, in the text color. */
+    private ImageView iconButton(int iconRes, OnClickListener click) {
+        ImageView v = new ImageView(getContext());
+        Drawable icon = getResources().getDrawable(iconRes, null).mutate();
+        icon.setTint(mTextColor);
+        v.setImageDrawable(icon);
+        v.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        v.setPadding(0, dp(11), 0, dp(11));
+        if (click != null) v.setOnClickListener(click);
+        return v;
+    }
+
+    /** Makes a key act on press and repeat while held, like the keyboard's backspace. */
     @SuppressLint("ClickableViewAccessibility")
-    private TextView backspaceButton() {
-        final TextView t = textButton("⌫", 20, null); // ⌫
+    private View repeatButton(final View key, final Runnable action) {
         final Handler handler = new Handler(Looper.getMainLooper());
         final Runnable repeat = new Runnable() {
             @Override
             public void run() {
-                backspace();
+                action.run();
                 handler.postDelayed(this, 60);
             }
         };
-        t.setOnTouchListener((v, event) -> {
+        key.setOnTouchListener((v, event) -> {
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
-                    backspace();
+                    v.setPressed(true);
+                    action.run();
                     handler.postDelayed(repeat, 400);
                     return true;
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_CANCEL:
+                    v.setPressed(false);
                     handler.removeCallbacks(repeat);
                     return true;
                 default:
                     return true;
             }
         });
-        return t;
-    }
-
-    private void backspace() {
-        mListener.onEmojiBackspace();
+        return key;
     }
 
     private void pick(EmojiData.Emoji e) {
