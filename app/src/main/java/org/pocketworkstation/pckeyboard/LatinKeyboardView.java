@@ -254,69 +254,46 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
     protected boolean onLongPress(Key key) {
         PointerTracker.clearSlideKeys();
 
+        // Long presses that switch panels open a one-key popup showing what it does; lift on
+        // it to switch, slide off and lift elsewhere to do nothing (like any long-press popup).
         int primaryCode = key.codes[0];
-        if (primaryCode == KEYCODE_DPAD_CENTER) {
+        if (primaryCode == KEYCODE_OPTIONS) {
+            // The other of settings / emoji panel (setting "Settings key opens").
+            return showActionPopup(key, KEYCODE_OPTIONS_LONGPRESS, null,
+                    LatinIME.sKeyboardSettings.settingsKeyOpensEmoji ? settingsIcon() : emojiIcon());
+        } else if (primaryCode == KEYCODE_DPAD_CENTER) {
             return invokeOnKey(KEYCODE_COMPOSE);
+        } else if (primaryCode == KEYCODE_FN) {
+            // Fn layer <-> number pad (setting "Fn key opens"); on the Fn layer, back to letters.
+            final String label = !LatinIME.sKeyboardSettings.fnKeyOpensNumpad ? "123"
+                    : ((LatinKeyboard) getKeyboard()).isFnLayer() ? "ABC" : "Fn";
+            return showActionPopup(key, KEYCODE_FN_LONGPRESS, label, null);
+        } else if (primaryCode == Keyboard.KEYCODE_MODE_CHANGE) {
+            // Mode keys only exist on the 4-row layouts and the number pad: ?123 / ABC opens
+            // the number pad, the pad's *#( / 123 goes back to the letters.
+            return showActionPopup(key, KEYCODE_NUMPAD_TOGGLE,
+                    getKeyboard() == mPhoneKeyboard ? "ABC" : "123", null);
         } else {
             return super.onLongPress(key);
         }
     }
 
-    @Override
-    protected int longPressCodeOnUp(Key key) {
-        // Long presses that switch panels act only when the finger is lifted on the same key;
-        // lifted elsewhere they do nothing (holding ?123 and sliding to a symbol still types it).
-        if (key.codes == null || key.codes.length == 0) return 0;
-        switch (key.codes[0]) {
-        case KEYCODE_OPTIONS:
-            return KEYCODE_OPTIONS_LONGPRESS; // settings <-> emoji panel
-        case KEYCODE_FN:
-            return KEYCODE_FN_LONGPRESS; // Fn layer <-> number pad
-        case Keyboard.KEYCODE_MODE_CHANGE:
-            // ?123 / ABC of the 4-row layouts: number pad; *#( / 123 on the pad: letters.
-            return KEYCODE_NUMPAD_TOGGLE;
-        default:
-            return 0;
+    // Icons for the settings key's popup, loaded once.
+    private Drawable mPopupSettingsIcon;
+    private Drawable mPopupEmojiIcon;
+
+    private Drawable settingsIcon() {
+        if (mPopupSettingsIcon == null) {
+            mPopupSettingsIcon = getResources().getDrawable(R.drawable.sym_keyboard_settings, null);
         }
+        return mPopupSettingsIcon;
     }
 
-    @Override
-    protected CharSequence longPressCodeOnUpLabel(int code) {
-        switch (code) {
-        case KEYCODE_NUMPAD_TOGGLE:
-            return getKeyboard() == mPhoneKeyboard ? "ABC" : "123";
-        case KEYCODE_FN_LONGPRESS:
-            if (!LatinIME.sKeyboardSettings.fnKeyOpensNumpad) return "123";
-            return ((LatinKeyboard) getKeyboard()).isFnLayer() ? "ABC" : "Fn";
-        default:
-            return null;
+    private Drawable emojiIcon() {
+        if (mPopupEmojiIcon == null) {
+            mPopupEmojiIcon = getResources().getDrawable(R.drawable.sym_keyboard_emoji, null);
         }
-    }
-
-    // Icons for the bubble of a long-pressed settings key, loaded once.
-    private Drawable mArmedSettingsIcon;
-    private Drawable mArmedEmojiIcon;
-
-    @Override
-    protected Drawable longPressCodeOnUpIcon(int code) {
-        if (code != KEYCODE_OPTIONS_LONGPRESS) return null;
-        // The long press does the other of settings / emoji (setting "Settings key opens").
-        if (LatinIME.sKeyboardSettings.settingsKeyOpensEmoji) {
-            if (mArmedSettingsIcon == null) {
-                mArmedSettingsIcon = withBounds(getResources().getDrawable(
-                        R.drawable.sym_keyboard_feedback_settings, null));
-            }
-            return mArmedSettingsIcon;
-        }
-        if (mArmedEmojiIcon == null) {
-            mArmedEmojiIcon = withBounds(getResources().getDrawable(R.drawable.sym_keyboard_emoji, null));
-        }
-        return mArmedEmojiIcon;
-    }
-
-    private static Drawable withBounds(Drawable d) {
-        d.setBounds(0, 0, d.getIntrinsicWidth(), d.getIntrinsicHeight());
-        return d;
+        return mPopupEmojiIcon;
     }
 
     private boolean invokeOnKey(int primaryCode) {
