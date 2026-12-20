@@ -208,8 +208,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     protected int mOldPreviewKeyIndex = NOT_A_KEY;
     protected int mPopupDuration;
     protected boolean mShowPreview = true;
-    // Key whose "lift to switch" bubble is showing (see openPopupIfRequired), or NOT_A_KEY.
-    private int mArmedPreviewKeyIndex = NOT_A_KEY;
     protected boolean mShowTouchPoints = true;
     protected int mPopupPreviewOffsetX;
     protected int mPopupPreviewOffsetY;
@@ -1269,13 +1267,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     }
 
     public void showPreview(int keyIndex, PointerTracker tracker) {
-        if (mArmedPreviewKeyIndex != NOT_A_KEY && keyIndex != mArmedPreviewKeyIndex) {
-            // The finger left the long-pressed key or was lifted: hide its bubble right away,
-            // also when key previews are off (e-ink, number pad).
-            mArmedPreviewKeyIndex = NOT_A_KEY;
-            mHandler.cancelPopupPreview();
-            mHandler.dismissPreview(0);
-        }
         int oldKeyIndex = mOldPreviewKeyIndex;
         mOldPreviewKeyIndex = keyIndex;
         final boolean isLanguageSwitchEnabled = (mKeyboard instanceof LatinKeyboard)
@@ -1306,25 +1297,13 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         // Should not draw hint icon in key preview
         Drawable icon = key.icon;
         if (icon != null && !shouldDrawLabelAndIcon(key)) {
-            showPreviewBubble(key, null, key.iconPreview != null ? key.iconPreview : icon,
-                    getLongPressKeyboard(key) != null);
-        } else {
-            showPreviewBubble(key, key.getCaseLabel(), null, getLongPressKeyboard(key) != null);
-        }
-    }
-
-    /**
-     * Shows the preview bubble above the key with a label or an icon. For a word label
-     * (several characters) the key text size is used, as on the key.
-     */
-    private void showPreviewBubble(Key key, CharSequence label, Drawable icon, boolean hasPopup) {
-        if (icon != null) {
-            mPreviewText.setCompoundDrawables(null, null, null, icon);
+            mPreviewText.setCompoundDrawables(null, null, null,
+                    key.iconPreview != null ? key.iconPreview : icon);
             mPreviewText.setText(null);
         } else {
             mPreviewText.setCompoundDrawables(null, null, null, null);
-            mPreviewText.setText(label);
-            if (label.length() > 1 && key.codes.length < 2) {
+            mPreviewText.setText(key.getCaseLabel());
+            if (key.label.length() > 1 && key.codes.length < 2) {
                 mPreviewText.setTextSize(TypedValue.COMPLEX_UNIT_PX, mKeyTextSize);
                 mPreviewText.setTypeface(Typeface.DEFAULT_BOLD);
             } else {
@@ -1356,7 +1335,9 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             getLocationOnScreen(windowLocation);
             mWindowY = windowLocation[1];
         }
-        // Set the preview background state (more-keys look if the key has a popup).
+        // Set the preview background state.
+        // Retrieve and cache the popup keyboard if any.
+        boolean hasPopup = (getLongPressKeyboard(key) != null);
         // Set background manually, the StateListDrawable doesn't work.
         mPreviewText.setBackground(getResources().getDrawable(hasPopup ? R.drawable.keyboard_key_feedback_more_background_light : R.drawable.keyboard_key_feedback_background_light, null));
         popupPreviewX += mOffsetInWindow[0];
@@ -1430,22 +1411,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             return false;
         if (tracker.isInSlidingKeyInput())
             return false;
-        final int codeOnUp = longPressCodeOnUp(popupKey);
-        if (codeOnUp != 0) {
-            // Acts only if the finger is lifted on this key (see PointerTracker). The bubble
-            // shows what lifting here will do; it goes away when the finger leaves the key.
-            tracker.setCodeOnUp(codeOnUp, popupKey.codes[0]);
-            if (mPreviewText != null) {
-                final Drawable icon = longPressCodeOnUpIcon(codeOnUp);
-                final CharSequence label = icon == null ? longPressCodeOnUpLabel(codeOnUp) : null;
-                if (icon != null || label != null) {
-                    mHandler.cancelPopupPreview();
-                    showPreviewBubble(popupKey, label, icon, false);
-                    mArmedPreviewKeyIndex = keyIndex;
-                }
-            }
-            return false;
-        }
         boolean result = onLongPress(popupKey);
         if (result) {
             dismissKeyPreview();
@@ -1554,7 +1519,20 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
 
         if (mPopupLayout == 0) return false; // No popups wanted
 
-        Keyboard kbd = getLongPressKeyboard(popupKey);
+        return showPopupKeyboard(popupKey, getLongPressKeyboard(popupKey));
+    }
+
+    /**
+     * Opens a one-key long-press popup whose key sends the given code, like any other
+     * long-press popup (slide off to unselect, lift outside to do nothing).
+     */
+    protected boolean showActionPopup(Key popupKey, int code, CharSequence label, Drawable icon) {
+        if (mPopupLayout == 0) return false;
+        return showPopupKeyboard(popupKey, popupKey.getActionPopupKeyboard(getContext(),
+                getPaddingLeft() + getPaddingRight(), code, label, icon));
+    }
+
+    private boolean showPopupKeyboard(Key popupKey, Keyboard kbd) {
         if (kbd == null) return false;
 
         if (mMiniKeyboardContainer == null) {
@@ -1692,24 +1670,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     private MotionEvent generateMiniKeyboardMotionEvent(int action, int x, int y, long eventTime) {
         return MotionEvent.obtain(mMiniKeyboardPopupTime, eventTime, action,
                     x - mMiniKeyboardOriginX, y - mMiniKeyboardOriginY, 0);
-    }
-
-    /**
-     * Key code for a long press that should only act when the finger is lifted on the same
-     * key, or 0 for a normal long press.
-     */
-    protected int longPressCodeOnUp(Key key) {
-        return 0;
-    }
-
-    /** Label for the bubble shown while a long press waits for the lift (see longPressCodeOnUp). */
-    protected CharSequence longPressCodeOnUpLabel(int code) {
-        return null;
-    }
-
-    /** Icon for that bubble, or null to use the label. */
-    protected Drawable longPressCodeOnUpIcon(int code) {
-        return null;
     }
 
     /*package*/ boolean enableSlideKeyHack() {

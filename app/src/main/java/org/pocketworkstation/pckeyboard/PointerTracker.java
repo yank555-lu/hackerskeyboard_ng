@@ -71,10 +71,6 @@ public class PointerTracker {
 
     // true if this pointer is in sliding key input
     private boolean mIsInSlidingKeyInput;
-    // Key code sent when the finger is lifted on the long-pressed key (see setCodeOnUp).
-    // 0 = none.
-    private int mCodeOnUp;
-    private int mCodeOnUpKey;
 
     // For multi-tap
     private int mLastSentIndex;
@@ -271,15 +267,6 @@ public class PointerTracker {
         mKeyAlreadyProcessed = true;
     }
 
-    /**
-     * After a long press: when the finger is lifted on the long-pressed key (same key code),
-     * send this code instead of the key's tap; lifted on another key, that key acts as usual.
-     */
-    public void setCodeOnUp(int code, int longPressedKeyCode) {
-        mCodeOnUp = code;
-        mCodeOnUpKey = longPressedKeyCode;
-    }
-
     public void onTouchEvent(int action, int x, int y, long eventTime) {
         switch (action) {
         case MotionEvent.ACTION_MOVE:
@@ -307,7 +294,6 @@ public class PointerTracker {
         mKeyAlreadyProcessed = false;
         mIsRepeatableKey = false;
         mIsInSlidingKeyInput = false;
-        mCodeOnUp = 0;
         checkMultiTap(eventTime, keyIndex);
         if (mListener != null) {
             if (isValidKeyIndex(keyIndex)) {
@@ -441,8 +427,6 @@ public class PointerTracker {
         mHandler.cancelKeyTimers();
         mHandler.cancelPopupPreview();
         showKeyPreviewAndUpdateKey(NOT_A_KEY);
-        final int codeOnUp = mCodeOnUp;
-        mCodeOnUp = 0;
         mIsInSlidingKeyInput = false;
         sendSlideKeys();
         if (mKeyAlreadyProcessed)
@@ -454,17 +438,7 @@ public class PointerTracker {
             x = mKeyState.getKeyX();
             y = mKeyState.getKeyY();
         }
-        // Decide before sending the key: typing it can switch the keyboard (and mKeys).
-        final Key upKey = getKey(keyIndex);
-        final boolean sendCodeOnUp = codeOnUp != 0 && upKey != null && upKey.codes != null
-                && upKey.codes.length > 0 && upKey.codes[0] == mCodeOnUpKey;
-        if (sendCodeOnUp) {
-            // The long press acts instead of the key's tap.
-            if (mListener != null) {
-                mListener.onRelease(upKey.codes[0]);
-                mListener.onKey(codeOnUp, null, x, y);
-            }
-        } else if (!mIsRepeatableKey) {
+        if (!mIsRepeatableKey) {
             detectAndSendKey(keyIndex, x, y, eventTime);
         }
 

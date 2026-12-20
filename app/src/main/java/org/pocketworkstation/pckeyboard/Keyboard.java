@@ -622,6 +622,21 @@ public class Keyboard {
             return popup.toString();
         }
 
+        /**
+         * A one-key long-press popup whose key sends the given code (for long presses that
+         * switch panels): shows a label, or an icon when the label is null.
+         */
+        public Keyboard getActionPopupKeyboard(Context context, int padding, int code,
+                CharSequence label, Drawable icon) {
+            Keyboard kbd = new Keyboard(context, keyboard.mDefaultHeight,
+                    R.xml.kbd_popup_template, "x", false, -1, padding);
+            Key key = kbd.getKeys().get(0);
+            key.codes = new int[] { code };
+            key.label = label;
+            key.icon = icon;
+            return kbd;
+        }
+
         public Keyboard getPopupKeyboard(Context context, int padding) {
             if (popupCharacters == null) {
                 if (popupResId != 0) {
