@@ -254,15 +254,8 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
         PointerTracker.clearSlideKeys();
 
         int primaryCode = key.codes[0];
-        if (primaryCode == KEYCODE_OPTIONS) {
-            return invokeOnKey(KEYCODE_OPTIONS_LONGPRESS);
-        } else if (primaryCode == KEYCODE_DPAD_CENTER) {
+        if (primaryCode == KEYCODE_DPAD_CENTER) {
             return invokeOnKey(KEYCODE_COMPOSE);
-        } else if (primaryCode == KEYCODE_FN) {
-            return invokeOnKey(KEYCODE_FN_LONGPRESS);
-        } else if (primaryCode == Keyboard.KEYCODE_MODE_CHANGE && getKeyboard() == mPhoneKeyboard) {
-            // Long press on *#( / 123 on the number pad: back to the letters.
-            return invokeOnKey(KEYCODE_NUMPAD_TOGGLE);
         } else {
             return super.onLongPress(key);
         }
@@ -270,14 +263,20 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
 
     @Override
     protected int longPressCodeOnUp(Key key) {
-        // Long press on ?123 / ABC of the 4-row layouts opens the number pad, but only when
-        // the finger is lifted on that key: holding it and then sliding to a symbol still
-        // types the symbol.
-        if (key.codes != null && key.codes.length > 0
-                && key.codes[0] == Keyboard.KEYCODE_MODE_CHANGE && getKeyboard() != mPhoneKeyboard) {
+        // Long presses that switch panels act only when the finger is lifted on the same key;
+        // lifted elsewhere they do nothing (holding ?123 and sliding to a symbol still types it).
+        if (key.codes == null || key.codes.length == 0) return 0;
+        switch (key.codes[0]) {
+        case KEYCODE_OPTIONS:
+            return KEYCODE_OPTIONS_LONGPRESS; // settings <-> emoji panel
+        case KEYCODE_FN:
+            return KEYCODE_FN_LONGPRESS; // Fn layer <-> number pad
+        case Keyboard.KEYCODE_MODE_CHANGE:
+            // ?123 / ABC of the 4-row layouts: number pad; *#( / 123 on the pad: letters.
             return KEYCODE_NUMPAD_TOGGLE;
+        default:
+            return 0;
         }
-        return 0;
     }
 
     private boolean invokeOnKey(int primaryCode) {
