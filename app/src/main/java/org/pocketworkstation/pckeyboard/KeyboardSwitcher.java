@@ -546,6 +546,11 @@ public class KeyboardSwitcher implements
         mAutoModeSwitchState = AUTO_MODE_SWITCH_STATE_MOMENTARY;
     }
 
+    /** Is the number pad (or its symbols page) showing? */
+    public boolean isNumberPad() {
+        return mMode == MODE_PHONE;
+    }
+
     public boolean isInMomentaryAutoModeSwitchState() {
         return mAutoModeSwitchState == AUTO_MODE_SWITCH_STATE_MOMENTARY;
     }
