@@ -248,7 +248,6 @@ public class LatinIME extends InputMethodService implements
     private ModifierKeyState mCtrlKeyState = new ModifierKeyState();
     private ModifierKeyState mAltKeyState = new ModifierKeyState();
     private ModifierKeyState mMetaKeyState = new ModifierKeyState();
-    private ModifierKeyState mFnKeyState = new ModifierKeyState();
 
     // Compose sequence handling
     private boolean mComposeMode = false;
@@ -2224,7 +2223,8 @@ public class LatinIME extends InputMethodService implements
                 } else {
                     toggleNumberPad();
                 }
-            } else if (!distinctMultiTouch) {
+            } else {
+                // Fn switches panels on a tap (when lifted), like ?123; it isn't held like Shift.
                 setModFn(!mModFn);
             }
             break;
@@ -2238,12 +2238,6 @@ public class LatinIME extends InputMethodService implements
             break;
         case LatinKeyboardView.KEYCODE_NUMPAD_TOGGLE:
             toggleNumberPad();
-            break;
-        case LatinKeyboardView.KEYCODE_FN_UNDO_PRESS:
-            // With "Fn key opens: Fn keys", pressing Fn toggled the Fn layer (onPress).
-            if (distinctMultiTouch && !sKeyboardSettings.fnKeyOpensNumpad) {
-                setModFn(!mModFn);
-            }
             break;
         case Keyboard.KEYCODE_CANCEL:
             if (!isShowingOptionDialog()) {
@@ -3365,17 +3359,12 @@ public class LatinIME extends InputMethodService implements
             setModMeta(!mModMeta);
             mMetaKeyState.onPress();
             sendMetaKey(ic, true, true);
-        } else if (distinctMultiTouch && !sKeyboardSettings.fnKeyOpensNumpad
-                && primaryCode == LatinKeyboardView.KEYCODE_FN) {
-            setModFn(!mModFn);
-            mFnKeyState.onPress();
         } else {
             mShiftKeyState.onOtherKeyPressed();
             mSymbolKeyState.onOtherKeyPressed();
             mCtrlKeyState.onOtherKeyPressed();
             mAltKeyState.onOtherKeyPressed();
             mMetaKeyState.onOtherKeyPressed();
-            mFnKeyState.onOtherKeyPressed();
         }
     }
 
@@ -3422,12 +3411,6 @@ public class LatinIME extends InputMethodService implements
             }
             sendMetaKey(ic, false, true);
             mMetaKeyState.onRelease();
-        } else if (distinctMultiTouch && !sKeyboardSettings.fnKeyOpensNumpad
-                && primaryCode == LatinKeyboardView.KEYCODE_FN) {
-            if (mFnKeyState.isChording()) {
-                setModFn(false);
-            }
-            mFnKeyState.onRelease();
         }
         // WARNING: Adding a chording modifier key? Make sure you also
         // edit PointerTracker.isModifierInternal(), otherwise it will

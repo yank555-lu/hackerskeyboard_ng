@@ -55,8 +55,6 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
     // Long press on Fn, and the switch between letters and number pad (3.4.4).
     static final int KEYCODE_FN_LONGPRESS = -107;
     static final int KEYCODE_NUMPAD_TOGGLE = -108;
-    // Long press on Fn: undo what pressing it did (the Fn layer toggle), before the popup.
-    static final int KEYCODE_FN_UNDO_PRESS = -109;
     static final int KEYCODE_COMPOSE = -10024;
     
 	// The following keycodes match (negative) KeyEvent keycodes.
@@ -266,9 +264,6 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
             return invokeOnKey(KEYCODE_COMPOSE);
         } else if (primaryCode == KEYCODE_FN) {
             // Fn layer <-> number pad (setting "Fn key opens"); on the Fn layer, back to letters.
-            // Pressing Fn may already have switched the Fn layer; a long press undoes that, so
-            // giving up on the popup leaves the keyboard as it was.
-            invokeOnKey(KEYCODE_FN_UNDO_PRESS);
             final String label = !LatinIME.sKeyboardSettings.fnKeyOpensNumpad ? "123"
                     : ((LatinKeyboard) getKeyboard()).isFnLayer() ? "ABC" : "Fn";
             return showActionPopup(key, KEYCODE_FN_LONGPRESS, label, null);
