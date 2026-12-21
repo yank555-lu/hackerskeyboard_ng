@@ -2239,6 +2239,12 @@ public class LatinIME extends InputMethodService implements
         case LatinKeyboardView.KEYCODE_NUMPAD_TOGGLE:
             toggleNumberPad();
             break;
+        case LatinKeyboardView.KEYCODE_FN_UNDO_PRESS:
+            // With "Fn key opens: Fn keys", pressing Fn toggled the Fn layer (onPress).
+            if (distinctMultiTouch && !sKeyboardSettings.fnKeyOpensNumpad) {
+                setModFn(!mModFn);
+            }
+            break;
         case Keyboard.KEYCODE_CANCEL:
             if (!isShowingOptionDialog()) {
                 handleClose();

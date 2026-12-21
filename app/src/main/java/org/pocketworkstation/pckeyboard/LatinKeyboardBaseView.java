@@ -1118,6 +1118,16 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 if (!hint.equals("") && !(key.isShifted() && key.shiftLabel != null && hint.charAt(0) == key.shiftLabel.charAt(0))) {
                     int hintTextSize = (int)(mKeyTextSize * hintScale * mLabelScale);
                     paintHint.setTextSize(hintTextSize);
+                    if (hint.length() > 1) {
+                        // Word hints (123, Fn, ABC) stay in the corner: at most 40% of the
+                        // key's inner width, so they don't run into the label.
+                        final float maxWidth = (key.width - padding.left - padding.right) * 0.4f;
+                        final float width = paintHint.measureText(hint);
+                        if (width > maxWidth) {
+                            hintTextSize = (int) (hintTextSize * maxWidth / width);
+                            paintHint.setTextSize(hintTextSize);
+                        }
+                    }
 
                     final int hintLabelHeight = getLabelHeight(paintHint, hintTextSize);
                     int x = key.width - padding.right;
