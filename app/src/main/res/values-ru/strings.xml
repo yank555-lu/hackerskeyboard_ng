@@ -22,8 +22,6 @@
     <string name="english_ime_name">Hacker\'s Keyboard</string>
     <!-- Title for Latin keyboard settings activity / dialog -->
     <string name="english_ime_settings">Настройки Hacker\'s Keyboard</string>
-    <!-- Title for Latin keyboard input options dialog -->
-    <string name="english_ime_input_options">Параметры ввода</string>
 
     <!-- Various configuration titles -->
     <string name="title_keyboard_height_portrait">Высота, портретный режим</string>
@@ -153,8 +151,6 @@
 
     <!-- Short message shown after the user finishes speaking. -->
 
-    <!-- Short message shown before the user should speak. -->
-    <string name="voice_initializing">Приготовьтесь говорить</string>
 
     <!-- Short message shown when a generic error occurs. -->
 
@@ -174,17 +170,9 @@
     <!-- Short message shown when the user initiates voice and voice
          search is not installed. -->
 
-    <!-- Short hint shown in candidate view to explain voice input. -->
-    <string name="voice_swipe_hint"><b>Совет:</b> Проведите пальцем по клавиатуре для голосового ввода</string>
 
-    <!-- Short hint shown in candidate view to explain that user can speak punctuation. -->
-    <string name="voice_punctuation_hint"><b>Совет:</b> В следующий раз проговаривайте знаки препинания, например \"точка\", \"запятая\", \"вопросительный знак\"</string>
 
-    <!-- Label on button to stop recognition. Must be short to fit on button. -->
-    <string name="cancel">Отмена</string>
 
-    <!-- Label on button when an error occurs -->
-    <string name="ok">ОК</string>
 
     <!-- Preferences item for enabling speech input -->
     <string name="voice_input">Голосовой ввод</string>
@@ -223,8 +211,6 @@
     <!-- popular web domains for the locale - item 4, displayed in the popup -->
     <string name="popular_domain_4">.org</string>
 
-    <!-- Menu item for launching Input method picker -->
-    <string name="selectInputMethod">Выбрать способ ввода</string>
 
     <!-- Title for input language selection screen -->
     <string name="language_selection_title">Языки ввода</string>
@@ -237,10 +223,6 @@
     <!-- Inform the user that a particular language has an available dictionary -->
     <string name="has_dictionary">Доступен словарь</string>
 
-    <!-- Preferences item for enabling to send user statistics to Google -->
-    <string name="prefs_enable_log">Отправлять статистику</string>
-    <!-- Description for enabling to send user statistics to Google -->
-    <string name="prefs_description_log">Помогите улучшить клавиатуру, отправляя статистику использования и отчеты о сбоях в Google.</string>
     <!-- Preferences item for enabling to correct suggestions by touching words you have typed -->
     <string name="prefs_enable_recorrection">Нажмите для исправления</string>
     <!-- The summary for the preferences item for enabling to correct suggestions by touching words you have typed -->
@@ -412,6 +394,8 @@
 
     <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
     <string name="title_popup_duration">Длительность показа подсказки</string>
+    <string name="notification_title">Показать Hacker\'s Keyboard</string>
+    <string name="notification_text">Нажмите, чтобы открыть клавиатуру. Можно отключить в настройках.</string>
     <string name="notification_action_settings">Настройки</string>
     <string name="title_app_language">Язык приложения</string>
     <string name="app_language_system">Язык системы</string>

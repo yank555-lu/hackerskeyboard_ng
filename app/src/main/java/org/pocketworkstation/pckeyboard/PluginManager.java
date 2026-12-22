@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class PluginManager extends BroadcastReceiver {
     private static String TAG = "PCKeyboard";
@@ -37,7 +38,7 @@ public class PluginManager extends BroadcastReceiver {
     }
 
     private static Map<String, DictPluginSpec> mPluginDicts =
-            new HashMap<String, DictPluginSpec>();
+            new ConcurrentHashMap<String, DictPluginSpec>();
 
     PluginManager(LatinIME ime) {
         super();

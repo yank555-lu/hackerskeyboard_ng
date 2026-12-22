@@ -108,8 +108,10 @@
             android:defaultValue="@string/suggested_punctuations"
             />
 
+        <!-- Hidden until dictionaries are bundled: correcting words needs their suggestions. -->
         <CheckBoxPreference
                 android:key="recorrection_enabled"
+                hk:isPreferenceVisible="false"
                 android:title="@string/prefs_enable_recorrection"
                 android:summary="@string/prefs_enable_recorrection_summary"
                 android:persistent="true"

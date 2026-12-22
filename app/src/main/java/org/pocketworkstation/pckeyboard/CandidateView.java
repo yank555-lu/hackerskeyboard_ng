@@ -24,7 +24,6 @@ import android.graphics.Paint.Align;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
 import android.util.AttributeSet;
 import android.view.GestureDetector;
 import android.view.Gravity;
@@ -46,7 +45,6 @@ public class CandidateView extends View {
 
     private LatinIME mService;
     private final ArrayList<CharSequence> mSuggestions = new ArrayList<CharSequence>();
-    private boolean mShowingCompletions;
     private CharSequence mSelectedString;
     private int mSelectedIndex;
     private int mTouchX = OUT_OF_BOUNDS_X_COORD;
@@ -375,7 +373,6 @@ public class CandidateView extends View {
                     break;
             }
         }
-        mShowingCompletions = completions;
         mTypedWordValid = typedWordValid;
         scrollTo(0, getScrollY());
         mTargetScrollX = 0;
@@ -404,13 +401,7 @@ public class CandidateView extends View {
         return true;
     }
 
-    /* package */ List<CharSequence> getSuggestions() {
-        return mSuggestions;
-    }
-
     public void clear() {
-        // Don't call mSuggestions.clear() because it's being used for logging
-        // in LatinIME.pickSuggestionManually().
         mSuggestions.clear();
         mTouchX = OUT_OF_BOUNDS_X_COORD;
         mSelectedString = null;
@@ -441,12 +432,6 @@ public class CandidateView extends View {
             if (y <= 0) {
                 // Fling up!?
                 if (mSelectedString != null) {
-                    // If there are completions from the application, we don't change the state to
-                    // STATE_PICKED_SUGGESTION
-                    if (!mShowingCompletions) {
-                        // This "acceptedSuggestion" will not be counted as a word because
-                        // it will be counted in pickSuggestion instead.
-                    }
                     mService.pickSuggestionManually(mSelectedIndex, mSelectedString);
                     mSelectedString = null;
                     mSelectedIndex = -1;
@@ -460,8 +445,6 @@ public class CandidateView extends View {
                         longPressFirstWord();
                         clear();
                     } else {
-                        if (!mShowingCompletions) {
-                        }
                         mService.pickSuggestionManually(mSelectedIndex, mSelectedString);
                     }
                 }

@@ -19,7 +19,6 @@ public class SeekBarPreferenceString extends SeekBarPreference {
 
     public SeekBarPreferenceString(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init(context, attrs);
     }
 
     // Some saved preferences from old versions have " ms" or "%" suffix, remove that.

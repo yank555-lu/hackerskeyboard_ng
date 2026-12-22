@@ -36,7 +36,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 - E-ink mode for e-paper screens: white keys, black labels, thin frames, no key preview, no animations, only changed keys redrawn. It switches on by itself on Onyx Boox.
 - On Onyx Boox the keyboard uses the fast refresh modes of the Onyx SDK (Normal, Fast or Fastest, set in Appearance), with an optional ghosting cleanup each time it opens.
 - New Plain Black theme: the e-ink look in black and dark grey, with normal animations.
-- Theme names are translated.
+- Theme names are translated, and so is the optional keyboard notification, which stays put once it's shown.
 - The keyboard is stretched evenly to the full screen width, with equal margins left and right.
 - The Fn layer uses the same label sizes as the letters, so keys both have (Esc, Ctrl, Alt, Del, ...) look the same.
 
@@ -58,6 +58,8 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 - While your finger stays in the pressed key's row, lifting it types the highlighted popup key. The range is measured in keys, so big tablets work as well as phones.
 - Popup speed and popup duration settings.
 - Slow swiping and AutoCaps fixes.
+- Swipes (or volume keys) set to change the keyboard height save the new height, and the settings show it.
+- Fewer questions to the app per typed letter (capitals, word before the cursor), which helps in slow apps and over remote connections.
 - Optional name suggestions from your contacts (Typing > Suggest names from contacts). The contacts permission is asked only when you switch it on.
 
 ### Emoji
@@ -87,6 +89,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 - The old main page, its "More" button and the dictionary-pack links (bundled dictionaries are planned instead).
 - Android versions older than 9.
 - The dialer keys N, Pause and Wait on the number pad.
+- The "Touch to correct words" setting is hidden: it needs dictionaries, so it returns with them.
 - Unused code, old icons and leftover strings.
 
 Versions are named `vX.Y.Z NG (Yank555.lu)`.

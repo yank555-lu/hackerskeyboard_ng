@@ -35,7 +35,6 @@
         latin:shadowColor="@color/latinkeyboard_key_color_white"
         latin:shadowRadius="0"
         latin:keyTextStyle="bold"
-        latin:symbolColorScheme="black"
         latin:invertSymbols="true"
         latin:popupLayout="@layout/input_stone_popup"
         />

@@ -23,7 +23,6 @@ import android.content.res.TypedArray;
 import android.graphics.Bitmap;
 import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
@@ -31,7 +30,6 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.Paint.Align;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
-import android.graphics.Region.Op;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.StateListDrawable;
@@ -53,13 +51,10 @@ import android.view.ViewGroup.LayoutParams;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
-import java.text.Normalizer;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Locale;
 import java.util.WeakHashMap;
 
 /**
@@ -79,7 +74,6 @@ import java.util.WeakHashMap;
  */
 public class LatinKeyboardBaseView extends View implements PointerTracker.UIProxy {
     private static final String TAG = "HK/LatinKbdBaseView";
-    private static final boolean DEBUG = false;
 
     public static final int NOT_A_TOUCH_COORDINATE = -1;
 
@@ -182,7 +176,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     private boolean mRecolorSymbols;
     private Typeface mKeyTextStyle = Typeface.DEFAULT;
     private float mLabelTextSize;
-    private int mSymbolColorScheme = 0;
     private int mShadowColor;
     private float mShadowRadius;
     private Drawable mKeyBackground;
@@ -203,12 +196,13 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     // Key preview popup
     protected TextView mPreviewText;
     protected PopupWindow mPreviewPopup;
+    private Drawable mPreviewBackground;
+    private Drawable mPreviewMoreBackground;
     protected int mPreviewTextSizeLarge;
     protected int[] mOffsetInWindow;
     protected int mOldPreviewKeyIndex = NOT_A_KEY;
     protected int mPopupDuration;
     protected boolean mShowPreview = true;
-    protected boolean mShowTouchPoints = true;
     protected int mPopupPreviewOffsetX;
     protected int mPopupPreviewOffsetY;
     protected int mWindowY;
@@ -255,17 +249,12 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     private final boolean mDisambiguateSwipe;
 
     // Drawing
-    /** Whether the keyboard bitmap needs to be redrawn before it's blitted. **/
-    private boolean mDrawPending;
-    /** The dirty region in the keyboard bitmap */
-    private final Rect mDirtyRect = new Rect();
     /** Notes if the keyboard just changed, so the key sizes are worked out again. */
     private boolean mKeyboardChanged;
-    private Key mInvalidatedKey;
     private final Paint mPaint;
     private final Paint mPaintHint;
     private final Rect mPadding;
-    private final Rect mClipRegion = new Rect(0, 0, 0, 0);
+    private final Rect mClipBounds = new Rect();
     private int mViewWidth;
     private int mSideInsetLeft = 0;
     // Key label text height in pixels, per font and text size (the label, small label and
@@ -535,10 +524,9 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                         mKeyTextStyle = Typeface.defaultFromStyle(textStyle);
                         break;
                 }
-            } else if (attr == R.styleable.LatinKeyboardBaseView_symbolColorScheme) {
-                mSymbolColorScheme = a.getInt(attr, 0);
             }
         }
+        a.recycle();
 
         final Resources res = getResources();
 
@@ -585,8 +573,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 int travelX = getWidth() / 3;
                 int travelY = getHeight() / 3;
                 int travelMin = Math.min(travelX, travelY);
-//                Log.i(TAG, "onFling vX=" + velocityX + " vY=" + velocityY + " threshold=" + mSwipeThreshold
-//                        + " dX=" + deltaX + " dy=" + deltaY + " min=" + travelMin);
                 if (velocityX > mSwipeThreshold && absY < absX && deltaX > travelMin) {
                     if (mDisambiguateSwipe && endingVelocityX >= velocityX / 4) {
                         if (swipeRight()) return true;
@@ -669,15 +655,11 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             tracker.setKeyboard(mKeys, mKeyHysteresisDistance);
         }
         mLabelScale = LatinIME.sKeyboardSettings.labelScalePref;
-        //if (keyboard.mLayoutRows >= 4) mLabelScale *= 5.0f / keyboard.mLayoutRows;
         requestLayout();
-        // Hint to reallocate the buffer if the size changed
         mKeyboardChanged = true;
         invalidateAllKeys();
         computeProximityThreshold(keyboard);
-        mMiniKeyboardCacheMain.clear();
-        mMiniKeyboardCacheShift.clear();
-        mMiniKeyboardCacheCaps.clear();
+        clearMiniKeyboardCaches();
         mLabelSizesValid = false;
         mIconShadows.clear();
         setRenderMode(LatinIME.sKeyboardSettings.renderMode);
@@ -806,7 +788,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
      * Enables or disables the key feedback popup. This is a popup that shows a magnified
      * version of the depressed key. By default the preview is enabled.
      * @param previewEnabled whether or not to enable the key feedback popup
-     * @see #isPreviewEnabled()
      */
     public void setPreviewEnabled(boolean previewEnabled) {
         mShowPreview = previewEnabled;
@@ -818,19 +799,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
      * @param popupDuration the duration in ms to show the key feedback popup
      */
     public void setPreviewDuration(int popupDuration) { mPopupDuration = popupDuration; }
-
-    /**
-     * Returns the enabled state of the key feedback popup.
-     * @return whether or not the key feedback popup is enabled
-     * @see #setPreviewEnabled(boolean)
-     */
-    public boolean isPreviewEnabled() {
-        return mShowPreview;
-    }
-
-    private boolean isBlackSym() {
-        return mSymbolColorScheme == 1;
-    }
 
     public void setPopupParent(View v) {
         mMiniKeyboardParent = v;
@@ -852,13 +820,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         mKeyDetector.setProximityCorrectionEnabled(enabled);
     }
 
-    /**
-     * Returns true if proximity correction is enabled.
-     */
-    public boolean isProximityCorrectionEnabled() {
-        return mKeyDetector.isProximityCorrectionEnabled();
-    }
-
     @Override
     public void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         // Round up a little
@@ -867,11 +828,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                     getPaddingLeft() + getPaddingRight(), getPaddingTop() + getPaddingBottom());
         } else {
             int width = mKeyboard.getMinWidth() + getPaddingLeft() + getPaddingRight();
-            if (MeasureSpec.getSize(widthMeasureSpec) < width + 10) {
-                int badWidth = MeasureSpec.getSize(widthMeasureSpec);
-                if (badWidth != width) Log.i(TAG, "ignoring unexpected width=" + badWidth);
-            }
-            Log.i(TAG, "onMeasure width=" + width);
             setMeasuredDimension(
                     width, mKeyboard.getHeight() + getPaddingTop() + getPaddingBottom());
         }
@@ -902,19 +858,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         super.onSizeChanged(w, h, oldw, oldh);
         mViewWidth = w;
         mLabelSizesValid = false;
-    }
-
-    @Override
-    public void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        onBufferDraw(canvas);
-    }
-    
-    private void drawDeadKeyLabel(Canvas canvas, String hint, int x, float baseline, Paint paint) {
-        char c = hint.charAt(0);
-        String accent = DeadAccentSequence.getSpacing(c);
-        canvas.drawText(Keyboard.DEAD_KEY_PLACEHOLDER_STRING, x, baseline, paint);
-        canvas.drawText(accent, x, baseline, paint);
     }
 
     private int getLabelHeight(Paint paint, int labelSize) {
@@ -985,291 +928,229 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         return shadow;
     }
 
-    private void onBufferDraw(Canvas canvas) {
+    @Override
+    public void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (mKeyboard == null) return;
         if (mKeyboardChanged) {
+            // No invalidate() here: a new keyboard is always drawn completely.
             mKeyboard.setKeyboardWidth(mViewWidth);
-            invalidateAllKeys();
             mKeyboardChanged = false;
             mLabelSizesValid = false;
             mIconShadows.clear();
         }
-        canvas.getClipBounds(mDirtyRect);
-
-        if (mKeyboard == null) return;
-
-        final Paint paint = mPaint;
-        final Paint paintHint = mPaintHint;
-        paintHint.setColor(mKeyHintColor);
-        final Drawable keyBackground = mKeyBackground;
-        final Rect clipRegion = mClipRegion;
-        final Rect padding = mPadding;
-        final int kbdPaddingLeft = getPaddingLeft();
-        final int kbdPaddingTop = getPaddingTop();
-        final Key[] keys = mKeys;
-        final Key invalidKey = mInvalidatedKey;
-
-        ColorFilter iconColorFilter = null;
-        ColorFilter shadowColorFilter = null;
-        if (mInvertSymbols) {
-            iconColorFilter = mInvertingColorFilter;
-        } else if (mRecolorSymbols) {
-            if (mIconColorFilter == null) {
-                mIconColorFilter = new PorterDuffColorFilter(mKeyTextColor, PorterDuff.Mode.SRC_ATOP);
-                mShadowColorFilter = new PorterDuffColorFilter(mShadowColor, PorterDuff.Mode.SRC_ATOP);
-            }
-            iconColorFilter = mIconColorFilter;
-            shadowColorFilter = mShadowColorFilter;
-        }
-
-        boolean drawSingleKey = false;
-        if (invalidKey != null && canvas.getClipBounds(clipRegion)) {
-            // TODO we should use Rect.inset and Rect.contains here.
-            // Is clipRegion completely contained within the invalidated key?
-            if (invalidKey.x + kbdPaddingLeft - 1 <= clipRegion.left &&
-                    invalidKey.y + kbdPaddingTop - 1 <= clipRegion.top &&
-                    invalidKey.x + invalidKey.width + kbdPaddingLeft + 1 >= clipRegion.right &&
-                    invalidKey.y + invalidKey.height + kbdPaddingTop + 1 >= clipRegion.bottom) {
-                drawSingleKey = true;
-            }
-        }
-        final int keyCount = keys.length;
-
         // Scale the key labels based on the median key size (worked out once per keyboard).
-        if (!mLabelSizesValid) computeLabelSizes(keys);
+        if (!mLabelSizesValid) computeLabelSizes(mKeys);
 
-        // Corner hints at 60% of the key text; smaller on the number pad pages, whose
-        // big keys make the main text (and so the hints) larger.
-        final float hintScale = alwaysShowHints() ? 0.4f : 0.6f;
-        int keysDrawn = 0;
-        for (int i = 0; i < keyCount; i++) {
-            final Key key = keys[i];
-            if (drawSingleKey && invalidKey != key) {
-                continue;
-            }
-            if (!mDirtyRect.intersects(
-                    key.x + kbdPaddingLeft,
-                    key.y + kbdPaddingTop,
-                    key.x + key.width + kbdPaddingLeft,
-                    key.y + key.height + kbdPaddingTop)) {
-                continue;
-            }
-            keysDrawn++;
-            paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);
-
-            int[] drawableState = key.getCurrentDrawableState();
-            keyBackground.setState(drawableState);
-
-            // Switch the character to uppercase if shift is pressed
-            String label = key.getCaseLabel();
-
-            float yscale = 1.0f;
-            final Rect bounds = keyBackground.getBounds();
-            if (key.width != bounds.right || key.height != bounds.bottom) {
-                int minHeight = keyBackground.getMinimumHeight();
-                if (minHeight > key.height) {
-                    yscale = (float) key.height / minHeight;
-                    keyBackground.setBounds(0, 0, key.width, minHeight);
-                } else {
-                    keyBackground.setBounds(0, 0, key.width, key.height);
-                }
-            }
-            canvas.translate(key.x + kbdPaddingLeft, key.y + kbdPaddingTop);
-            if (yscale != 1.0f) {
-                canvas.save();
-                canvas.scale(1.0f, yscale);
-            }
-            if (mBackgroundAlpha != 255) {
-                keyBackground.setAlpha(mBackgroundAlpha);
-            }
-            keyBackground.draw(canvas);
-            if (yscale != 1.0f)  canvas.restore();
-
-            boolean shouldDrawIcon = true;
-            if (label != null) {
-                // For characters, use large font. For labels like "Done", use small font.
-                int labelSize;
-                final boolean isWord = label.length() > 1 && key.codes.length < 2;
-                if (isWord) {
-                    labelSize = (int)(mLabelTextSize * mLabelScale);
-                    paint.setTypeface(Typeface.DEFAULT);
-                } else {
-                    labelSize = (int)(mKeyTextSize * mLabelScale);
-                    paint.setTypeface(mKeyTextStyle);
-                }
-                paint.setFakeBoldText(key.isCursor);
-                paint.setTextSize(labelSize);
-                if (isWord) {
-                    // Words (ABC, NumL, SyRq...) shrink to fit 3/4 of the key's width.
-                    final float maxWidth = (key.width - padding.left - padding.right) * 0.75f;
-                    final float width = paint.measureText(label);
-                    if (width > maxWidth) {
-                        labelSize = (int) (labelSize * maxWidth / width);
-                        paint.setTextSize(labelSize);
-                    }
-                }
-
-                final int labelHeight = getLabelHeight(paint, labelSize);
-
-                // Draw a drop shadow for the text
-                paint.setShadowLayer(mShadowRadius, 0, 0, mShadowColor);
-
-                // Draw hint label (if present) behind the main key
-                String hint = key.getHintLabel(showHints7Bit(), showHintsAll());
-                if (!hint.equals("") && !(key.isShifted() && key.shiftLabel != null && hint.charAt(0) == key.shiftLabel.charAt(0))) {
-                    int hintTextSize = (int)(mKeyTextSize * hintScale * mLabelScale);
-                    paintHint.setTextSize(hintTextSize);
-                    if (hint.length() > 1) {
-                        // Word hints (123, Fn, ABC) stay in the corner: at most 40% of the
-                        // key's inner width, so they don't run into the label.
-                        final float maxWidth = (key.width - padding.left - padding.right) * 0.4f;
-                        final float width = paintHint.measureText(hint);
-                        if (width > maxWidth) {
-                            hintTextSize = (int) (hintTextSize * maxWidth / width);
-                            paintHint.setTextSize(hintTextSize);
-                        }
-                    }
-
-                    final int hintLabelHeight = getLabelHeight(paintHint, hintTextSize);
-                    int x = key.width - padding.right;
-                    int baseline = padding.top + hintLabelHeight * 12/10;
-                    if (Character.getType(hint.charAt(0)) == Character.NON_SPACING_MARK) {
-                        drawDeadKeyLabel(canvas, hint, x, baseline, paintHint);
-                    } else {
-                        canvas.drawText(hint, x, baseline, paintHint);
-                    }
-                }
-
-                // Draw alternate hint label (if present) behind the main key
-                String altHint = key.getAltHintLabel(showHints7Bit(), showHintsAll());
-                if (!altHint.equals("") && !key.isShifted()) {
-                    int hintTextSize = (int)(mKeyTextSize * hintScale * mLabelScale);
-                    paintHint.setTextSize(hintTextSize);
-
-                    final int hintLabelHeight = getLabelHeight(paintHint, hintTextSize);
-                    int x = key.width - padding.right;
-                    int baseline = padding.top + hintLabelHeight * (hint.equals("") ? 12 : 26)/10;
-                    if (Character.getType(altHint.charAt(0)) == Character.NON_SPACING_MARK) {
-                        drawDeadKeyLabel(canvas, altHint, x, baseline, paintHint);
-                    } else {
-                        canvas.drawText(altHint, x, baseline, paintHint);
-                    }
-                }
-
-                // Draw main key label, centred. With a second (lower) hint the label only moves
-                // left as far as it must to clear the hints (narrow keys), never on wide keys.
-                int centerX = (key.width + padding.left - padding.right) / 2;
-                if (!altHint.equals("") && !key.isShifted()) {
-                    final float hintWidth = Math.max(paintHint.measureText(altHint),
-                            hint.equals("") ? 0f : paintHint.measureText(hint));
-                    final float room = key.width - padding.right - hintWidth - hintWidth / 2
-                            - paint.measureText(label) / 2;
-                    if (centerX > room) {
-                        centerX = Math.max(Math.round(room),
-                                Math.round(centerX * KEY_LABEL_ALTHINT_HORIZONTAL_ADJUSTMENT_FACTOR));
-                    }
-                }
-                final int centerY = (key.height + padding.top - padding.bottom) / 2;
-                final float baseline = centerY
-                        + labelHeight * KEY_LABEL_VERTICAL_ADJUSTMENT_FACTOR;
-                if (key.isDeadKey()) {
-                    drawDeadKeyLabel(canvas, label, centerX, baseline, paint);
-                } else {
-                    canvas.drawText(label, centerX, baseline, paint);
-                }
-                if (key.isCursor) {
-                    // poor man's bold - FIXME
-                    // Turn off drop shadow
-                    paint.setShadowLayer(0, 0, 0, 0);
-
-                    canvas.drawText(label, centerX+0.5f, baseline, paint);
-                    canvas.drawText(label, centerX-0.5f, baseline, paint);
-                    canvas.drawText(label, centerX, baseline+0.5f, paint);
-                    canvas.drawText(label, centerX, baseline-0.5f, paint);
-                }
-
-                // Turn off drop shadow
-                paint.setShadowLayer(0, 0, 0, 0);
-
-                // Usually don't draw icon if label is not null, but we draw icon for the number
-                // hint and popup hint.
-                shouldDrawIcon = shouldDrawLabelAndIcon(key);
-            }
-            Drawable icon = key.icon;
-            if (icon != null && shouldDrawIcon) {
-                // Special handing for the upper-right number hint icons
-                final int drawableWidth;
-                final int drawableHeight;
-                final int drawableX;
-                final int drawableY;
-                if (shouldDrawIconFully(key)) {
-                    drawableWidth = key.width;
-                    drawableHeight = key.height;
-                    drawableX = 0;
-                    drawableY = NUMBER_HINT_VERTICAL_ADJUSTMENT_PIXEL;
-                } else {
-                    drawableWidth = icon.getIntrinsicWidth();
-                    drawableHeight = icon.getIntrinsicHeight();
-                    drawableX = (key.width + padding.left - padding.right - drawableWidth) / 2;
-                    drawableY = (key.height + padding.top - padding.bottom - drawableHeight) / 2;
-                }
-                canvas.translate(drawableX, drawableY);
-                icon.setBounds(0, 0, drawableWidth, drawableHeight);
-
-                if (iconColorFilter != null) {
-                    // Re-color the icon to match the theme, and draw a shadow for it manually.
-                    //
-                    // This doesn't seem to look quite right, possibly a problem with using
-                    // premultiplied icon images?
-
-                    // Try EmbossMaskFilter, and/or offset? Configurable?
-                    if (shadowColorFilter != null && mShadowRadius > 0) {
-                        IconShadow shadow = iconShadow(icon, key.width, key.height);
-                        if (mShadowPaint == null) mShadowPaint = new Paint();
-                        mShadowPaint.setColorFilter(shadowColorFilter);
-                        canvas.drawBitmap(shadow.bitmap, shadow.offsetX, shadow.offsetY, mShadowPaint);
-                    }
-                    icon.setColorFilter(iconColorFilter);
-                    icon.draw(canvas);
-                    icon.setColorFilter(null);
-                } else {
-                    icon.draw(canvas);                    
-                }
-                canvas.translate(-drawableX, -drawableY);
-            }
-            canvas.translate(-key.x - kbdPaddingLeft, -key.y - kbdPaddingTop);
+        mPaintHint.setColor(mKeyHintColor);
+        if (mRecolorSymbols && !mInvertSymbols && mIconColorFilter == null) {
+            mIconColorFilter = new PorterDuffColorFilter(mKeyTextColor, PorterDuff.Mode.SRC_ATOP);
+            mShadowColorFilter = new PorterDuffColorFilter(mShadowColor, PorterDuff.Mode.SRC_ATOP);
         }
-        mInvalidatedKey = null;
+
+        final int paddingLeft = getPaddingLeft();
+        final int paddingTop = getPaddingTop();
+        // Hardware drawing: the whole view. Software drawing: the area that changed.
+        canvas.getClipBounds(mClipBounds);
+        for (Key key : mKeys) {
+            final int x = key.x + paddingLeft;
+            final int y = key.y + paddingTop;
+            if (!mClipBounds.intersects(x, y, x + key.width, y + key.height)) continue;
+            canvas.translate(x, y);
+            drawKey(canvas, key);
+            canvas.translate(-x, -y);
+        }
+
         // Overlay a dark rectangle to dim the keyboard (not in e-ink mode, where the dim
         // amount is 0)
         if (mMiniKeyboardVisible && mBackgroundDimAmount > 0f) {
-            paint.setColor((int) (mBackgroundDimAmount * 0xFF) << 24);
-            canvas.drawRect(0, 0, getWidth(), getHeight(), paint);
+            mPaint.setColor((int) (mBackgroundDimAmount * 0xFF) << 24);
+            canvas.drawRect(0, 0, getWidth(), getHeight(), mPaint);
         }
-
-        if (LatinIME.sKeyboardSettings.showTouchPos || DEBUG) {
-            if (LatinIME.sKeyboardSettings.showTouchPos || mShowTouchPoints) {
-                for (PointerTracker tracker : mPointerTrackers) {
-                    int startX = tracker.getStartX();
-                    int startY = tracker.getStartY();
-                    int lastX = tracker.getLastX();
-                    int lastY = tracker.getLastY();
-                    paint.setAlpha(128);
-                    paint.setColor(0xFFFF0000);
-                    canvas.drawCircle(startX, startY, 3, paint);
-                    canvas.drawLine(startX, startY, lastX, lastY, paint);
-                    paint.setColor(0xFF0000FF);
-                    canvas.drawCircle(lastX, lastY, 3, paint);
-                    paint.setColor(0xFF00FF00);
-                    canvas.drawCircle((startX + lastX) / 2, (startY + lastY) / 2, 2, paint);
-                }
-            }
-        }
-
-        mDrawPending = false;
-        mDirtyRect.setEmpty();
+        if (LatinIME.sKeyboardSettings.showTouchPos) drawTouchPoints(canvas);
     }
 
-    // TODO: clean up this method.
+    /** Draws one key; the canvas is already moved to its top left corner. */
+    private void drawKey(Canvas canvas, Key key) {
+        drawKeyBackground(canvas, key);
+        // The letter in upper case if Shift is on
+        final String label = key.getCaseLabel();
+        if (label != null) drawLabelAndHints(canvas, key, label);
+        // Usually there's no icon next to a label, except for number and popup hints.
+        if (key.icon != null && (label == null || shouldDrawLabelAndIcon(key))) {
+            drawIcon(canvas, key);
+        }
+    }
+
+    private void drawKeyBackground(Canvas canvas, Key key) {
+        final Drawable background = mKeyBackground;
+        background.setState(key.getCurrentDrawableState());
+        float yscale = 1.0f;
+        final Rect bounds = background.getBounds();
+        if (key.width != bounds.right || key.height != bounds.bottom) {
+            int minHeight = background.getMinimumHeight();
+            if (minHeight > key.height) {
+                yscale = (float) key.height / minHeight;
+                background.setBounds(0, 0, key.width, minHeight);
+            } else {
+                background.setBounds(0, 0, key.width, key.height);
+            }
+        }
+        if (mBackgroundAlpha != 255) background.setAlpha(mBackgroundAlpha);
+        if (yscale != 1.0f) {
+            canvas.save();
+            canvas.scale(1.0f, yscale);
+            background.draw(canvas);
+            canvas.restore();
+        } else {
+            background.draw(canvas);
+        }
+    }
+
+    private void drawLabelAndHints(Canvas canvas, Key key, String label) {
+        final Paint paint = mPaint;
+        final Rect padding = mPadding;
+        // For characters, use large font. For labels like "Done", use small font.
+        final boolean isWord = label.length() > 1 && key.codes.length < 2;
+        paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);
+        paint.setTypeface(isWord ? Typeface.DEFAULT : mKeyTextStyle);
+        paint.setFakeBoldText(key.isCursor);
+        int labelSize = (int) ((isWord ? mLabelTextSize : mKeyTextSize) * mLabelScale);
+        paint.setTextSize(labelSize);
+        // Words (ABC, NumL, SyRq...) shrink to fit 3/4 of the key's width.
+        if (isWord) labelSize = fitText(paint, label, labelSize, key, 0.75f);
+        final int labelHeight = getLabelHeight(paint, labelSize);
+
+        // The hints go behind the main label: the shifted character (or a word like 123) in
+        // the corner, and a second one below it.
+        String hint = key.getHintLabel(showHints7Bit(), showHintsAll());
+        final boolean showHint = !hint.isEmpty() && !(key.isShifted() && key.shiftLabel != null
+                && hint.charAt(0) == key.shiftLabel.charAt(0));
+        if (showHint) drawHint(canvas, key, hint, 12);
+        String altHint = key.getAltHintLabel(showHints7Bit(), showHintsAll());
+        final boolean showAltHint = !altHint.isEmpty() && !key.isShifted();
+        if (showAltHint) drawHint(canvas, key, altHint, hint.isEmpty() ? 12 : 26);
+
+        // Draw main key label, centred. With a second (lower) hint the label only moves
+        // left as far as it must to clear the hints (narrow keys), never on wide keys.
+        int centerX = (key.width + padding.left - padding.right) / 2;
+        if (showAltHint) {
+            final float hintWidth = Math.max(mPaintHint.measureText(altHint),
+                    hint.isEmpty() ? 0f : mPaintHint.measureText(hint));
+            final float room = key.width - padding.right - hintWidth - hintWidth / 2
+                    - paint.measureText(label) / 2;
+            if (centerX > room) {
+                centerX = Math.max(Math.round(room),
+                        Math.round(centerX * KEY_LABEL_ALTHINT_HORIZONTAL_ADJUSTMENT_FACTOR));
+            }
+        }
+        final int centerY = (key.height + padding.top - padding.bottom) / 2;
+        final float baseline = centerY + labelHeight * KEY_LABEL_VERTICAL_ADJUSTMENT_FACTOR;
+        paint.setShadowLayer(mShadowRadius, 0, 0, mShadowColor);
+        drawText(canvas, label, key.isDeadKey(), centerX, baseline, paint);
+        paint.setShadowLayer(0, 0, 0, 0);
+        if (key.isCursor) {
+            // poor man's bold
+            canvas.drawText(label, centerX + 0.5f, baseline, paint);
+            canvas.drawText(label, centerX - 0.5f, baseline, paint);
+            canvas.drawText(label, centerX, baseline + 0.5f, paint);
+            canvas.drawText(label, centerX, baseline - 0.5f, paint);
+        }
+    }
+
+    /** Draws a corner hint, its baseline at tenths/10 of its height from the top. */
+    private void drawHint(Canvas canvas, Key key, String hint, int tenths) {
+        final Paint paint = mPaintHint;
+        // 60% of the key text; smaller on the number pad pages, whose big keys make the main
+        // text (and so the hints) larger.
+        int textSize = (int) (mKeyTextSize * (alwaysShowHints() ? 0.4f : 0.6f) * mLabelScale);
+        paint.setTextSize(textSize);
+        // Word hints (123, Fn, ABC) stay in the corner: at most 40% of the key's inner width,
+        // so they don't run into the label.
+        if (hint.length() > 1) textSize = fitText(paint, hint, textSize, key, 0.4f);
+        final int baseline = mPadding.top + getLabelHeight(paint, textSize) * tenths / 10;
+        drawText(canvas, hint, Character.getType(hint.charAt(0)) == Character.NON_SPACING_MARK,
+                key.width - mPadding.right, baseline, paint);
+    }
+
+    /**
+     * Shrinks the paint's text size so the text takes at most this fraction of the key's
+     * inner width. Returns the size to use.
+     */
+    private int fitText(Paint paint, String text, int textSize, Key key, float fraction) {
+        final float maxWidth = (key.width - mPadding.left - mPadding.right) * fraction;
+        final float width = paint.measureText(text);
+        if (width <= maxWidth) return textSize;
+        final int fitted = (int) (textSize * maxWidth / width);
+        paint.setTextSize(fitted);
+        return fitted;
+    }
+
+    private static void drawText(Canvas canvas, String text, boolean isDeadKey, int x,
+            float baseline, Paint paint) {
+        if (isDeadKey) {
+            // The accent on a placeholder circle
+            canvas.drawText(Keyboard.DEAD_KEY_PLACEHOLDER_STRING, x, baseline, paint);
+            text = DeadAccentSequence.getSpacing(text.charAt(0));
+        }
+        canvas.drawText(text, x, baseline, paint);
+    }
+
+    private void drawIcon(Canvas canvas, Key key) {
+        final Drawable icon = key.icon;
+        final int width, height, x, y;
+        if (shouldDrawIconFully(key)) {
+            // Special handing for the upper-right number hint icons
+            width = key.width;
+            height = key.height;
+            x = 0;
+            y = NUMBER_HINT_VERTICAL_ADJUSTMENT_PIXEL;
+        } else {
+            width = icon.getIntrinsicWidth();
+            height = icon.getIntrinsicHeight();
+            x = (key.width + mPadding.left - mPadding.right - width) / 2;
+            y = (key.height + mPadding.top - mPadding.bottom - height) / 2;
+        }
+        canvas.translate(x, y);
+        icon.setBounds(0, 0, width, height);
+        final ColorFilter filter = mInvertSymbols ? mInvertingColorFilter
+                : mRecolorSymbols ? mIconColorFilter : null;
+        if (filter == null) {
+            icon.draw(canvas);
+        } else {
+            // Re-color the icon to match the theme, and draw a shadow for it manually.
+            if (filter == mIconColorFilter && mShadowRadius > 0) {
+                IconShadow shadow = iconShadow(icon, key.width, key.height);
+                if (mShadowPaint == null) mShadowPaint = new Paint();
+                mShadowPaint.setColorFilter(mShadowColorFilter);
+                canvas.drawBitmap(shadow.bitmap, shadow.offsetX, shadow.offsetY, mShadowPaint);
+            }
+            icon.setColorFilter(filter);
+            icon.draw(canvas);
+            icon.setColorFilter(null);
+        }
+        canvas.translate(-x, -y);
+    }
+
+    /** Debug setting "Show touch positions": where each finger started and is now. */
+    private void drawTouchPoints(Canvas canvas) {
+        final Paint paint = mPaint;
+        for (PointerTracker tracker : mPointerTrackers) {
+            int startX = tracker.getStartX();
+            int startY = tracker.getStartY();
+            int lastX = tracker.getLastX();
+            int lastY = tracker.getLastY();
+            paint.setAlpha(128);
+            paint.setColor(0xFFFF0000);
+            canvas.drawCircle(startX, startY, 3, paint);
+            canvas.drawLine(startX, startY, lastX, lastY, paint);
+            paint.setColor(0xFF0000FF);
+            canvas.drawCircle(lastX, lastY, 3, paint);
+            paint.setColor(0xFF00FF00);
+            canvas.drawCircle((startX + lastX) / 2, (startY + lastY) / 2, 2, paint);
+        }
+    }
+
     private void dismissKeyPreview() {
         for (PointerTracker tracker : mPointerTrackers)
             tracker.updateKey(NOT_A_KEY);
@@ -1349,7 +1230,13 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         // Retrieve and cache the popup keyboard if any.
         boolean hasPopup = (getLongPressKeyboard(key) != null);
         // Set background manually, the StateListDrawable doesn't work.
-        mPreviewText.setBackground(getResources().getDrawable(hasPopup ? R.drawable.keyboard_key_feedback_more_background_light : R.drawable.keyboard_key_feedback_background_light, null));
+        if (mPreviewBackground == null) {
+            mPreviewBackground = getResources().getDrawable(
+                    R.drawable.keyboard_key_feedback_background_light, null);
+            mPreviewMoreBackground = getResources().getDrawable(
+                    R.drawable.keyboard_key_feedback_more_background_light, null);
+        }
+        mPreviewText.setBackground(hasPopup ? mPreviewMoreBackground : mPreviewBackground);
         popupPreviewX += mOffsetInWindow[0];
         popupPreviewY += mOffsetInWindow[1];
 
@@ -1376,38 +1263,24 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         mPreviewText.setVisibility(VISIBLE);
     }
 
-    /**
-     * Requests a redraw of the entire keyboard. Calling {@link #invalidate} is not sufficient
-     * because the keyboard renders the keys to an off-screen buffer and an invalidate() only
-     * draws the cached buffer.
-     * @see #invalidateKey(Key)
-     */
+    /** Redraws the whole keyboard. */
     public void invalidateAllKeys() {
-        mDirtyRect.union(0, 0, getWidth(), getHeight());
-        mDrawPending = true;
         invalidate();
     }
 
     /**
-     * Invalidates a key so that it will be redrawn on the next repaint. Use this method if only
-     * one key is changing it's content. Any changes that affect the position or size of the key
-     * may not be honored.
-     * @param key key in the attached {@link Keyboard}.
-     * @see #invalidateAllKeys
+     * Redraws one key whose look changed (not its size or position). With hardware drawing the
+     * system repaints the view as a whole but only refreshes this area; with software drawing
+     * only the keys in this area are drawn.
      */
-    // invalidate(l, t, r, b) is deprecated because hardware rendering ignores the area.
-    // This keyboard renders in software (hardwareAccelerated="false"), where redrawing
-    // only the changed key still saves work, so it is kept.
+    // invalidate(l, t, r, b) is deprecated because hardware drawing may ignore the area.
     @SuppressWarnings("deprecation")
     public void invalidateKey(Key key) {
         if (key == null)
             return;
-        mInvalidatedKey = key;
-        // TODO we should clean up this and record key's region to use in onBufferDraw.
-        mDirtyRect.union(key.x + getPaddingLeft(), key.y + getPaddingTop(),
-                key.x + key.width + getPaddingLeft(), key.y + key.height + getPaddingTop());
-        invalidate(key.x + getPaddingLeft(), key.y + getPaddingTop(),
-                key.x + key.width + getPaddingLeft(), key.y + key.height + getPaddingTop());
+        final int left = key.x + getPaddingLeft();
+        final int top = key.y + getPaddingTop();
+        invalidate(left, top, left + key.width, top + key.height);
     }
 
     private boolean openPopupIfRequired(int keyIndex, PointerTracker tracker) {
@@ -1658,19 +1531,13 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     }
 
     /* package */ static boolean isNumberAtLeftmostPopupChar(Key key) {
-        if (key.popupCharacters != null && key.popupCharacters.length() > 0
-                && isAsciiDigit(key.popupCharacters.charAt(0))) {
-            return true;
-        }
-        return false;
+        return key.popupCharacters != null && key.popupCharacters.length() > 0
+                && isAsciiDigit(key.popupCharacters.charAt(0));
     }
 
     /* package */ static boolean isNumberAtRightmostPopupChar(Key key) {
-        if (key.popupCharacters != null && key.popupCharacters.length() > 0
-                && isAsciiDigit(key.popupCharacters.charAt(key.popupCharacters.length() - 1))) {
-            return true;
-        }
-        return false;
+        return key.popupCharacters != null && key.popupCharacters.length() > 0
+                && isAsciiDigit(key.popupCharacters.charAt(key.popupCharacters.length() - 1));
     }
 
     private static boolean isAsciiDigit(char c) {
@@ -1719,10 +1586,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
 
     @Override
     public boolean onTouchEvent(MotionEvent me) {
-        return onTouchEvent(me, false);
-    }
-
-    public boolean onTouchEvent(MotionEvent me, boolean continuing) {
         final int action = me.getActionMasked();
         final int pointerCount = me.getPointerCount();
         final int oldPointerCount = mOldPointerCount;
@@ -1801,8 +1664,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 Log.w(TAG, "Unknown touch panel behavior: pointer count is " + pointerCount
                         + " (old " + oldPointerCount + ")");
             }
-            if (continuing)
-                tracker.setSlidingKeyInputState(true);
             return true;
         }
 
@@ -1830,8 +1691,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 onCancelEvent(tracker, x, y, eventTime);
                 break;
             }
-            if (continuing)
-                tracker.setSlidingKeyInputState(true);
         }
 
         return true;
@@ -1887,18 +1746,14 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     }
 
     public void closing() {
-        Log.i(TAG, "closing " + this);
         if (mPreviewPopup != null) mPreviewPopup.dismiss();
         mHandler.cancelAllMessages();
 
         dismissPopupKeyboard();
-        //mMiniKeyboardContainer = null; // TODO: destroy/recycle the views?
+        clearMiniKeyboardCaches();
+    }
 
-        // TODO(klausw): use a global bitmap repository, keeping two bitmaps permanently -
-        // one for main and one for popup.
-        //
-        // Allow having the backup bitmap be bigger than the canvas needed, only shrinking in rare cases -
-        // for example if reducing the size of the main keyboard.
+    private void clearMiniKeyboardCaches() {
         mMiniKeyboardCacheMain.clear();
         mMiniKeyboardCacheShift.clear();
         mMiniKeyboardCacheCaps.clear();

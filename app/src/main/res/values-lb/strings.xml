@@ -71,7 +71,6 @@
 
     <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
     <string name="english_ime_settings">Astellungen vum Hacker\'s Keyboard</string>
-    <string name="english_ime_input_options">Agabeoptiounen</string>
     <string name="title_keyboard_height_portrait">Héicht vun der Tastatur, Héichformat</string>
     <string name="title_keyboard_height_landscape">Héicht vun der Tastatur, Queechformat</string>
     <string name="title_key_behavior_settings">Verhalen vun den Tasten</string>
@@ -101,9 +100,6 @@
     <string name="label_next_key">Weider</string>
     <string name="label_done_key">Fäerdeg</string>
     <string name="label_send_key">Schécken</string>
-    <string name="voice_swipe_hint"><b>Tipp:</b> Iwwer d\'Tastatur wëschen, fir ze schwätzen</string>
-    <string name="voice_punctuation_hint"><b>Tipp:</b> Probéier d\'nächst Kéier Satzzeechen ze soen, wéi \"Punkt\", \"Komma\" oder \"Froezeechen\".</string>
-    <string name="cancel">Ofbriechen</string>
     <string name="voice_input">Sproochagab</string>
     <string-array name="voice_input_modes">
         <item>Op der Haapttastatur</item>
@@ -115,13 +111,10 @@
         <item>Mikro op der Symboltastatur</item>
         <item>Sproochagab ass aus</item>
     </string-array>
-    <string name="selectInputMethod">Agabemethod wielen</string>
     <string name="language_selection_title">Agabesproochen</string>
     <string name="language_selection_summary">Mam Fanger iwwer d\'Leertast wëschen, fir d\'Sprooch ze wiesselen</string>
     <string name="hint_add_to_dictionary">← Nach eng Kéier drécken, fir ze späicheren</string>
     <string name="has_dictionary">Wierderbuch do</string>
-    <string name="prefs_enable_log">Réckmeldung vum Benotzer aschalten</string>
-    <string name="prefs_description_log">Hëllef dës Tastatur ze verbesseren, andeems Statistiken a Feelerberichter automatesch u Google geschéckt ginn.</string>
     <string name="prefs_enable_recorrection">Drécken, fir Wierder ze verbesseren</string>
     <string name="prefs_enable_recorrection_summary">Op agetippte Wierder drécken, fir se ze verbesseren</string>
     <string name="pref_screen_feedback_title">Réckmeldung vun den Tasten</string>
@@ -250,6 +243,8 @@
     </string-array>
     <string name="main_setup_configure_imes">Tastatur aschalten</string>
     <string name="main_setup_set_ime">Agabemethod wielen</string>
+    <string name="notification_title">Hacker\'s Keyboard weisen</string>
+    <string name="notification_text">Hei drécken, fir d\'Tastatur opzemaachen. An den Astellungen ofschaltbar.</string>
     <string name="notification_action_settings">Astellungen</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (hell Beschrëftung)</string>

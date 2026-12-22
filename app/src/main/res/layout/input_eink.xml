@@ -10,7 +10,6 @@
         android:layout_height="wrap_content"
         android:paddingBottom="@dimen/keyboard_bottom_padding"
         android:background="@color/eink_white"
-        latin:symbolColorScheme="black"
         latin:recolorSymbols="true"
         latin:shadowRadius="0"
         latin:shadowColor="@color/eink_white"

@@ -81,6 +81,24 @@ android {
         }
     }
 
+    androidResources {
+        // The languages with a keyboard layout or translated settings. The libraries' texts in
+        // other languages are left out. (Includes the regions: 'en' also covers en_GB.)
+        localeFilters += [
+                'ar', 'bg', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'fi', 'fr', 'he',
+                'hr', 'hu', 'hy', 'in', 'it', 'iw', 'ja', 'ko', 'lb', 'lo', 'lt', 'lv', 'nb',
+                'nl', 'pl', 'pt', 'rm', 'ro', 'ru', 'si', 'sk', 'sl', 'sr', 'sv', 'ta', 'th',
+                'tl', 'tr', 'uk', 'vi', 'zh'
+        ]
+    }
+
+    packaging {
+        dex {
+            // Compress the code in the APK: a smaller download, unpacked when installing.
+            useLegacyPackaging true
+        }
+    }
+
     lint {
         checkReleaseBuilds false
         abortOnError false

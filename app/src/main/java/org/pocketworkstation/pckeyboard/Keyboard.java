@@ -84,7 +84,6 @@ public class Keyboard {
     public static final int KEYCODE_SHIFT = -1;
     public static final int KEYCODE_MODE_CHANGE = -2;
     public static final int KEYCODE_CANCEL = -3;
-    public static final int KEYCODE_DONE = -4;
     public static final int KEYCODE_DELETE = -5;
     public static final int KEYCODE_ALT_SYM = -6;
 
@@ -143,9 +142,6 @@ public class Keyboard {
 
     /** List of keys in this keyboard */
     private List<Key> mKeys;
-
-    /** List of modifier keys such as Shift & Alt, if any */
-    private List<Key> mModifierKeys;
 
     /** Width of the screen available to fit the keyboard */
     private int mDisplayWidth;
@@ -501,9 +497,7 @@ public class Keyboard {
         }
 
         public boolean isShifted() {
-            boolean shifted = keyboard.isShifted(isSimpleUppercase);
-            //Log.i(TAG, "FIXME isShifted=" + shifted + " for " + this);
-            return shifted;
+            return keyboard.isShifted(isSimpleUppercase);
         }
 
         public int getPrimaryCode(boolean isShiftCaps, boolean isShifted) {
@@ -866,7 +860,6 @@ public class Keyboard {
         DisplayMetrics dm = context.getResources().getDisplayMetrics();
         mDisplayWidth = getUsableScreenWidth(context, dm);
         mDisplayHeight = dm.heightPixels;
-        Log.v(TAG, "keyboard's display metrics:" + dm + ", mDisplayWidth=" + mDisplayWidth);
 
         mDefaultHorizontalGap = 0;
         mDefaultWidth = mDisplayWidth / 10;
@@ -874,7 +867,6 @@ public class Keyboard {
         mDefaultHeight = defaultHeight; // may be zero, to be adjusted below
         mKeyboardHeight = Math.round(mDisplayHeight * kbHeightPercent / 100); 
         mKeys = new ArrayList<Key>();
-        mModifierKeys = new ArrayList<Key>();
         mKeyboardMode = modeId;
         mUseExtension = LatinIME.sKeyboardSettings.useExtension;
         loadKeyboard(context, context.getResources().getXml(xmlLayoutResId));
@@ -970,9 +962,6 @@ public class Keyboard {
         }
         // Fix up the last key
         if (prevKey != null) prevKey.edgeFlags |= Keyboard.EDGE_RIGHT;
-
-//        for (Key key : mKeys) {
-//        }
     }
 
     private void fixAltChars(Locale locale) {
@@ -1025,40 +1014,8 @@ public class Keyboard {
         return mKeys;
     }
 
-    public List<Key> getModifierKeys() {
-        return mModifierKeys;
-    }
-
-    protected int getHorizontalGap() {
-        return Math.round(mDefaultHorizontalGap);
-    }
-
-    protected void setHorizontalGap(int gap) {
-        mDefaultHorizontalGap = gap;
-    }
-
     protected int getVerticalGap() {
         return mDefaultVerticalGap;
-    }
-
-    protected void setVerticalGap(int gap) {
-        mDefaultVerticalGap = gap;
-    }
-
-    protected int getKeyHeight() {
-        return mDefaultHeight;
-    }
-
-    protected void setKeyHeight(int height) {
-        mDefaultHeight = height;
-    }
-
-    protected int getKeyWidth() {
-        return Math.round(mDefaultWidth);
-    }
-
-    protected void setKeyWidth(int width) {
-        mDefaultWidth = width;
     }
 
     /**
@@ -1152,7 +1109,6 @@ public class Keyboard {
                             		x > key.x + key.width ||
                             		y + mCellHeight - 1 < key.y ||
                             		y > key.y + key.height)) {
-                    	//if (isSpace) Log.i(TAG, "space at grid" + x + "," + y);
                         indices[count++] = i;
                     }
                 }
@@ -1240,9 +1196,6 @@ public class Keyboard {
                                   mShiftKey = key;
                                   mShiftKeyIndex = mKeys.size()-1;
                               }
-                              mModifierKeys.add(key);
-                          } else if (key.codes[0] == KEYCODE_ALT_SYM) {
-                              mModifierKeys.add(key);
                           } else if (key.codes[0] == LatinKeyboardView.KEYCODE_CTRL_LEFT) {
                               mCtrlKey = key;
                           } else if (key.codes[0] == LatinKeyboardView.KEYCODE_ALT_LEFT) {
@@ -1266,14 +1219,11 @@ public class Keyboard {
                         y += currentRow.verticalGap;
                         y += currentRow.defaultHeight;
                         mRowCount++;
-                    } else {
-                        // TODO: error or extend?
                     }
                 }
             }
         } catch (Exception e) {
-            Log.e(TAG, "Parse error:" + e);
-            e.printStackTrace();
+            Log.e(TAG, "Parse error", e);
         }
         mTotalHeight = y - mDefaultVerticalGap;
         stretchToScreenWidth();
@@ -1327,11 +1277,9 @@ public class Keyboard {
     }
 
     public void setKeyboardWidth(int newWidth) {
-        Log.i(TAG, "setKeyboardWidth newWidth=" + newWidth + ", mTotalWidth=" + mTotalWidth);
         if (newWidth <= 0) return;  // view not initialized?
         if (mTotalWidth <= newWidth) return;  // it already fits
         float scale = (float) newWidth / mDisplayWidth;
-        Log.i("PCKeyboard", "Rescaling keyboard: " + mTotalWidth + " => " + newWidth);
         for (Key key : mKeys) {
             key.x = Math.round(key.realX * scale);
         }

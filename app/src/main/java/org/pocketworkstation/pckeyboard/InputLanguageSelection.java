@@ -16,7 +16,6 @@
 
 package org.pocketworkstation.pckeyboard;
 
-import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -24,21 +23,22 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
-import android.content.res.Resources;
+import android.content.res.Configuration;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
-import android.util.Log;
 
 import androidx.fragment.app.Fragment;
 import androidx.preference.CheckBoxPreference;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceManager;
 
 public class InputLanguageSelection extends PrefActivityBase {
-    private static final String TAG = "PCKeyboardILS";
-
     @Override
     protected void onCreate(android.os.Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -137,27 +137,6 @@ public class InputLanguageSelection extends PrefActivityBase {
         }
     }
     
-    private static class Loc implements Comparable<Object> {
-        static Collator sCollator = Collator.getInstance();
-
-        String label;
-        Locale locale;
-
-        public Loc(String label, Locale locale) {
-            this.label = label;
-            this.locale = locale;
-        }
-
-        @Override
-        public String toString() {
-            return this.label;
-        }
-
-        public int compareTo(Object o) {
-            return sCollator.compare(this.label, ((Loc) o).label);
-        }
-    }
-
     @Override
     protected Fragment createFragment() {
         return new SettingsFragment();
@@ -165,7 +144,7 @@ public class InputLanguageSelection extends PrefActivityBase {
 
     /** Lists every keyboard language as a checkbox; the choice is saved when leaving. */
     public static class SettingsFragment extends PrefFragmentBase {
-        private ArrayList<Loc> mAvailableLanguages = new ArrayList<Loc>();
+        private List<Locale> mAvailableLanguages = new ArrayList<>();
 
         @Override
         protected int getPreferencesXml() {
@@ -178,22 +157,15 @@ public class InputLanguageSelection extends PrefActivityBase {
             // Get the settings preferences
             SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(requireContext());
             String selectedLanguagePref = sp.getString(LatinIME.PREF_SELECTED_LANGUAGES, "");
-            Log.i(TAG, "selected languages: " + selectedLanguagePref);
-            String[] languageList = selectedLanguagePref.split(",");
-        
-            mAvailableLanguages = getUniqueLocales();
+            mAvailableLanguages = getAvailableLanguages();
 
             // Compatibility hack for v1.22 and older - if a selected language 5-code isn't
             // found in the current list of available languages, try adding the 2-letter
             // language code. For example, "en_US" is no longer listed, so use "en" instead.
             Set<String> availableLanguages = new HashSet<String>();
-            for (int i = 0; i < mAvailableLanguages.size(); i++) {
-                Locale locale = mAvailableLanguages.get(i).locale;
-                availableLanguages.add(get5Code(locale));
-            }
+            for (Locale locale : mAvailableLanguages) availableLanguages.add(get5Code(locale));
             Set<String> languageSelections = new HashSet<String>();
-            for (int i = 0; i < languageList.length; ++i) {
-                String spec = languageList[i];
+            for (String spec : selectedLanguagePref.split(",")) {
                 if (availableLanguages.contains(spec)) {
                     languageSelections.add(spec);
                 } else if (spec.length() > 2) {
@@ -203,61 +175,64 @@ public class InputLanguageSelection extends PrefActivityBase {
             }
 
             PreferenceGroup parent = getPreferenceScreen();
-            for (int i = 0; i < mAvailableLanguages.size(); i++) {
+            List<CheckBoxPreference> prefs = new ArrayList<>(mAvailableLanguages.size());
+            for (Locale locale : mAvailableLanguages) {
                 CheckBoxPreference pref = new CheckBoxPreference(requireContext());
-                Locale locale = mAvailableLanguages.get(i).locale;
-                pref.setTitle(mAvailableLanguages.get(i).label +
-                		" [" + locale.toString() + "]");
+                pref.setTitle(getLocaleName(locale) + " [" + locale + "]");
                 String fivecode = get5Code(locale);
                 String language = locale.getLanguage();
-                boolean checked = languageSelections.contains(fivecode);
-                pref.setChecked(checked);
-                boolean has4Row = arrayContains(KBD_4_ROW, fivecode) || arrayContains(KBD_4_ROW, language);
-                boolean has5Row = arrayContains(KBD_5_ROW, fivecode) || arrayContains(KBD_5_ROW, language);
-                List<String> summaries = new ArrayList<String>(3);
-                if (has5Row) summaries.add("5-row");           
-                if (has4Row) summaries.add("4-row");           
-                if (hasDictionary(locale)) {
-                	summaries.add(getResources().getString(R.string.has_dictionary));
+                pref.setChecked(languageSelections.contains(fivecode));
+                if (arrayContains(KBD_5_ROW, fivecode) || arrayContains(KBD_5_ROW, language)) {
+                    addToSummary(pref, "5-row");
                 }
-                if (!summaries.isEmpty()) {
-                	StringBuilder summary = new StringBuilder();
-                	for (int j = 0; j < summaries.size(); ++j) {
-                		if (j > 0) summary.append(", ");
-                		summary.append(summaries.get(j));
-                	}
-                	pref.setSummary(summary.toString());
+                if (arrayContains(KBD_4_ROW, fivecode) || arrayContains(KBD_4_ROW, language)) {
+                    addToSummary(pref, "4-row");
                 }
                 pref.setIconSpaceReserved(false);
                 parent.addPreference(pref);
+                prefs.add(pref);
             }
+            markDictionaries(prefs);
         }
 
-        private boolean hasDictionary(Locale locale) {
-            Resources res = getResources();
-            android.os.LocaleList saveLocales =
-                    LocaleUtils.switchResources(res, locale, res.getDisplayMetrics());
-            boolean haveDictionary = false;
+        private static void addToSummary(Preference pref, String text) {
+            CharSequence summary = pref.getSummary();
+            pref.setSummary(TextUtils.isEmpty(summary) ? text : summary + ", " + text);
+        }
 
-            int[] dictionaries = LatinIME.getDictionary(res);
-            BinaryDictionary bd = new BinaryDictionary(requireContext(), dictionaries, Suggest.DIC_MAIN);
+        /**
+         * Adds "dictionary available" to the languages that have one. In the background,
+         * because it opens the dictionary of every language.
+         */
+        private void markDictionaries(final List<CheckBoxPreference> prefs) {
+            final Context app = requireContext().getApplicationContext();
+            final String text = getString(R.string.has_dictionary);
+            final List<Locale> locales = mAvailableLanguages;
+            final Handler main = new Handler(Looper.getMainLooper());
+            LatinIMEUtil.runInBackground(() -> {
+                for (int i = 0; i < locales.size(); i++) {
+                    if (!hasDictionary(app, locales.get(i))) continue;
+                    final Preference pref = prefs.get(i);
+                    main.post(() -> addToSummary(pref, text));
+                }
+            });
+        }
 
+        private static boolean hasDictionary(Context context, Locale locale) {
+            Configuration conf = new Configuration(context.getResources().getConfiguration());
+            conf.setLocale(locale);
+            Context localized = context.createConfigurationContext(conf);
+            BinaryDictionary dictionary = new BinaryDictionary(localized,
+                    LatinIME.getDictionary(localized.getResources()), Suggest.DIC_MAIN);
             // Is the dictionary larger than a placeholder? Arbitrarily chose a lower limit of
             // 4000-5000 words, whereas the LARGE_DICTIONARY is about 20000+ words.
-            if (bd.getSize() > Suggest.LARGE_DICTIONARY_THRESHOLD / 4) {
-                haveDictionary = true;
-            } else {
-                BinaryDictionary plug = PluginManager.getDictionary(requireContext().getApplicationContext(), locale.getLanguage());
-                if (plug != null) {
-                    bd.close();
-                    bd = plug;
-                    haveDictionary = true;
-                }
-            }
-
-            bd.close();
-            LocaleUtils.restoreResources(res, saveLocales, res.getDisplayMetrics());
-            return haveDictionary;
+            boolean found = dictionary.getSize() > Suggest.LARGE_DICTIONARY_THRESHOLD / 4;
+            dictionary.close();
+            if (found) return true;
+            BinaryDictionary plugin = PluginManager.getDictionary(context, locale.getLanguage());
+            if (plugin == null) return false;
+            plugin.close();
+            return true;
         }
 
         private static String get5Code(Locale locale) {
@@ -276,7 +251,7 @@ public class InputLanguageSelection extends PrefActivityBase {
             for (int i = 0; i < count; i++) {
                 CheckBoxPreference pref = (CheckBoxPreference) parent.getPreference(i);
                 if (pref.isChecked()) {
-                    Locale locale = mAvailableLanguages.get(i).locale;
+                    Locale locale = mAvailableLanguages.get(i);
                     checkedLanguages += get5Code(locale) + ",";
                 }
             }
@@ -288,111 +263,19 @@ public class InputLanguageSelection extends PrefActivityBase {
         }
     }
 
-    private static String asString(Set<String> set) {
-    	StringBuilder out = new StringBuilder();
-    	out.append("set(");
-    	String[] parts = new String[set.size()];
-    	parts = set.toArray(parts);
-        Arrays.sort(parts);
-        for (int i = 0; i < parts.length; ++i) {
-    		if (i > 0) out.append(", ");
-    		out.append(parts[i]);
-    	}
-    	out.append(")");
-    	return out.toString();
-    }
-    
-    static ArrayList<Loc> getUniqueLocales() {
-        Set<String> localeSet = new HashSet<String>();
-        Set<String> langSet = new HashSet<String>();
-        // Ignore the system (asset) locale list, it's inconsistent and incomplete
-//        String[] sysLocales = getAssets().getLocales();
-//        
-//        // First, add zz_ZZ style full language+country locales
-//        for (int i = 0; i < sysLocales.length; ++i) {
-//        	String sl = sysLocales[i];
-//        	if (sl.length() != 5) continue;
-//        	localeSet.add(sl);
-//        	langSet.add(sl.substring(0, 2));
-//        }
-//        
-//        // Add entries for system languages without country, but only if there's
-//        // no full locale for that language yet.
-//        for (int i = 0; i < sysLocales.length; ++i) {
-//        	String sl = sysLocales[i];
-//        	if (sl.length() != 2 || langSet.contains(sl)) continue;
-//        	localeSet.add(sl);
-//        }
-        
-        // Add entries for additional languages supported by the keyboard.
-        for (int i = 0; i < KBD_LOCALIZATIONS.length; ++i) {
-        	String kl = KBD_LOCALIZATIONS[i];
-        	if (kl.length() == 2 && langSet.contains(kl)) continue;
-        	// replace zz_rYY with zz_YY
-        	if (kl.length() == 6) kl = kl.substring(0, 2) + "_" + kl.substring(4, 6);
-        	localeSet.add(kl);
+    /** All keyboard languages, sorted by their code. */
+    private static List<Locale> getAvailableLanguages() {
+        String[] codes = KBD_LOCALIZATIONS.clone();
+        Arrays.sort(codes);
+        List<Locale> locales = new ArrayList<>(codes.length);
+        for (String code : codes) { // "zz" or "zz_YY"
+            String language = code.substring(0, 2);
+            // Exclude languages that are not relevant to LatinIME
+            if (arrayContains(BLACKLIST_LANGUAGES, language)) continue;
+            locales.add(code.length() > 2
+                    ? LocaleUtils.make(language, code.substring(3)) : LocaleUtils.make(language));
         }
-        Log.i(TAG, "localeSet=" + asString(localeSet));
-        Log.i(TAG, "langSet=" + asString(langSet));
-
-        // Now build the locale list for display
-        String[] locales = new String[localeSet.size()];
-        locales = localeSet.toArray(locales);
-        Arrays.sort(locales);
-        
-        ArrayList<Loc> uniqueLocales = new ArrayList<Loc>();
-
-        final int origSize = locales.length;
-        Loc[] preprocess = new Loc[origSize];
-        int finalSize = 0;
-        for (int i = 0 ; i < origSize; i++ ) {
-            String s = locales[i];
-            int len = s.length();
-            if (len == 2 || len == 5 || len == 6) {
-                String language = s.substring(0, 2);
-                Locale l;
-                if (len == 5) {
-                    // zz_YY
-                    String country = s.substring(3, 5);
-                    l = LocaleUtils.make(language, country);
-                } else if (len == 6) {
-                    // zz_rYY
-                    l = LocaleUtils.make(language, s.substring(4, 6));
-                } else {
-                    l = LocaleUtils.make(language);                	
-                }
-                
-                // Exclude languages that are not relevant to LatinIME
-                if (arrayContains(BLACKLIST_LANGUAGES, language)) continue;
-
-                if (finalSize == 0) {
-                    preprocess[finalSize++] =
-                            new Loc(LanguageSwitcher.toTitleCase(l.getDisplayName(l)), l);
-                } else {
-                    // check previous entry:
-                    //  same lang and a country -> upgrade to full name and
-                    //    insert ours with full name
-                    //  diff lang -> insert ours with lang-only name
-                    if (preprocess[finalSize-1].locale.getLanguage().equals(
-                            language)) {
-                        preprocess[finalSize-1].label = getLocaleName(preprocess[finalSize-1].locale);
-                        preprocess[finalSize++] =
-                                new Loc(getLocaleName(l), l);
-                    } else {
-                        String displayName;
-                        if (s.equals("zz_ZZ")) {
-                        } else {
-                            displayName = getLocaleName(l);
-                            preprocess[finalSize++] = new Loc(displayName, l);
-                        }
-                    }
-                }
-            }
-        }
-        for (int i = 0; i < finalSize ; i++) {
-            uniqueLocales.add(preprocess[i]);
-        }
-        return uniqueLocales;
+        return locales;
     }
 
     static boolean arrayContains(String[] array, String value) {

@@ -138,41 +138,8 @@ public class ExpandableDictionary extends Dictionary {
     }
 
     public void addWord(String word, int frequency) {
-        addWordRec(mRoots, word, 0, frequency, null);
-    }
-
-    private void addWordRec(NodeArray children, final String word, final int depth,
-            final int frequency, Node parentNode) {
-        final int wordLength = word.length();
-        final char c = word.charAt(depth);
-        // Does children have the current character?
-        final int childrenLength = children.length;
-        Node childNode = null;
-        boolean found = false;
-        for (int i = 0; i < childrenLength; i++) {
-            childNode = children.data[i];
-            if (childNode.code == c) {
-                found = true;
-                break;
-            }
-        }
-        if (!found) {
-            childNode = new Node();
-            childNode.code = c;
-            childNode.parent = parentNode;
-            children.add(childNode);
-        }
-        if (wordLength == depth + 1) {
-            // Terminate this word
-            childNode.terminal = true;
-            childNode.frequency = Math.max(frequency, childNode.frequency);
-            if (childNode.frequency > 255) childNode.frequency = 255;
-            return;
-        }
-        if (childNode.children == null) {
-            childNode.children = new NodeArray();
-        }
-        addWordRec(childNode.children, word, depth + 1, frequency, childNode);
+        Node node = searchWord(mRoots, word, 0, null);
+        node.frequency = Math.min(Math.max(frequency, node.frequency), 255);
     }
 
     @Override
@@ -365,26 +332,19 @@ public class ExpandableDictionary extends Dictionary {
      * @return Returns the terminal node of the word we are searching for.
      */
     private Node searchWord(NodeArray children, String word, int depth, Node parentNode) {
-        final int wordLength = word.length();
         final char c = word.charAt(depth);
         // Does children have the current character?
-        final int childrenLength = children.length;
         Node childNode = null;
-        boolean found = false;
-        for (int i = 0; i < childrenLength; i++) {
-            childNode = children.data[i];
-            if (childNode.code == c) {
-                found = true;
-                break;
-            }
+        for (int i = 0; i < children.length && childNode == null; i++) {
+            if (children.data[i].code == c) childNode = children.data[i];
         }
-        if (!found) {
+        if (childNode == null) {
             childNode = new Node();
             childNode.code = c;
             childNode.parent = parentNode;
             children.add(childNode);
         }
-        if (wordLength == depth + 1) {
+        if (word.length() == depth + 1) {
             // Terminate this word
             childNode.terminal = true;
             return childNode;
@@ -421,19 +381,6 @@ public class ExpandableDictionary extends Dictionary {
     }
 
     /**
-     * Used only for testing purposes
-     * This function will wait for loading from database to be done
-     */
-    void waitForDictionaryLoading() {
-        while (mUpdatingDictionary) {
-            try {
-                Thread.sleep(100);
-            } catch (InterruptedException e) {
-            }
-        }
-    }
-
-    /**
      * reverseLookUp retrieves the full word given a list of terminal nodes and adds those words
      * through callback.
      * @param terminalNodes list of terminal nodes we want to add
@@ -466,7 +413,6 @@ public class ExpandableDictionary extends Dictionary {
      */
     private Node searchNode(final NodeArray children, final CharSequence word, final int offset,
             final int length) {
-        // TODO Consider combining with addWordRec
         final int count = children.length;
         char currentChar = word.charAt(offset);
         for (int j = 0; j < count; j++) {

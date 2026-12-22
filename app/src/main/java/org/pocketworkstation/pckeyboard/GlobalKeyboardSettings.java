@@ -3,11 +3,13 @@ package org.pocketworkstation.pckeyboard;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.Consumer;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.content.res.Resources;
-import android.util.Log;
 
 /**
  * Global current settings for the keyboard.
@@ -30,8 +32,6 @@ import android.util.Log;
  * @author klaus.weidner@gmail.com
  */
 public final class GlobalKeyboardSettings {
-    protected static final String TAG = "HK/Globals";
-
     /* Simple prefs updated by this class */
     //
     // Read by Keyboard
@@ -123,9 +123,21 @@ public final class GlobalKeyboardSettings {
     // Used by Keyboard and KeyboardSwitcher
     public Locale inputLocale = Locale.getDefault();
 
-    // Auto pref implementation follows
-    private Map<String, BooleanPref> mBoolPrefs = new HashMap<String, BooleanPref>();
-    private Map<String, StringPref> mStringPrefs = new HashMap<String, StringPref>();
+    /** A setting that is read when the keyboard starts and followed when it changes. */
+    private static final class Pref<T> {
+        final T defaultValue;
+        final int flags;
+        final Consumer<T> setter;
+
+        Pref(T defaultValue, int flags, Consumer<T> setter) {
+            this.defaultValue = defaultValue;
+            this.flags = flags;
+            this.setter = setter;
+        }
+    }
+
+    private final Map<String, Pref<Boolean>> mBoolPrefs = new HashMap<>();
+    private final Map<String, Pref<String>> mStringPrefs = new HashMap<>();
     public static final int FLAG_PREF_NONE = 0;
     public static final int FLAG_PREF_NEED_RELOAD = 0x1;
     public static final int FLAG_PREF_NEW_PUNC_LIST = 0x2;
@@ -134,18 +146,6 @@ public final class GlobalKeyboardSettings {
     public static final int FLAG_PREF_RESET_MODE_OVERRIDE = 0x10;
     private int mCurrentFlags = 0;
     
-    private interface BooleanPref {
-        void set(boolean val);
-        boolean getDefault();
-        int getFlags();
-    }
-
-    private interface StringPref {
-        void set(String val);
-        String getDefault();
-        int getFlags();
-    }
-
     public static final String PREF_EINK_MODE = "pref_eink_mode";
 
     /** True on devices known to have an e-ink screen (Onyx Boox). */
@@ -165,248 +165,147 @@ public final class GlobalKeyboardSettings {
         }
     }
 
-    public void initPrefs(SharedPreferences prefs, Resources resources) {
-        final Resources res = resources;
+    public void initPrefs(SharedPreferences prefs, Resources res) {
+        final int modeFlags = FLAG_PREF_RESET_KEYBOARDS | FLAG_PREF_RESET_MODE_OVERRIDE;
+        final String heightPortraitDefault = res.getString(R.string.default_height_portrait);
+        final String heightLandscapeDefault = res.getString(R.string.default_height_landscape);
+        final String renderModeDefault = res.getString(R.string.default_render_mode);
+        final String longPressDefault = res.getString(R.string.default_long_press_duration);
+        final String vibrateDefault = res.getString(R.string.vibrate_duration_ms);
+        final String popupDurationDefault = res.getString(R.string.popup_duration_ms);
 
-        addStringPref("pref_keyboard_mode_portrait", new StringPref() {
-            public void set(String val) { keyboardModePortrait = Integer.valueOf(val); }
-            public String getDefault() { return res.getString(R.string.default_keyboard_mode_portrait); }
-            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS | FLAG_PREF_RESET_MODE_OVERRIDE; }
-        });
+        // Layout
+        addString("pref_keyboard_mode_portrait", res.getString(R.string.default_keyboard_mode_portrait),
+                modeFlags,
+                val -> keyboardModePortrait = Integer.parseInt(val));
+        addString("pref_keyboard_mode_landscape", res.getString(R.string.default_keyboard_mode_landscape),
+                modeFlags,
+                val -> keyboardModeLandscape = Integer.parseInt(val));
+        addString(LatinIME.PREF_HEIGHT_PORTRAIT, heightPortraitDefault, FLAG_PREF_NEED_RELOAD,
+                val -> heightPortrait = heightPercent(val, heightPortraitDefault));
+        addString(LatinIME.PREF_HEIGHT_LANDSCAPE, heightLandscapeDefault, FLAG_PREF_NEED_RELOAD,
+                val -> heightLandscape = heightPercent(val, heightLandscapeDefault));
+        addString("pref_top_row_scale", "1.0", FLAG_PREF_RESET_KEYBOARDS,
+                val -> topRowScale = Float.parseFloat(val));
+        addBoolean(LatinIME.PREF_FULLSCREEN_OVERRIDE, res.getBoolean(R.bool.default_fullscreen_override),
+                FLAG_PREF_NEED_RELOAD,
+                val -> fullscreenOverride = val);
+        addBoolean(LatinIME.PREF_FORCE_KEYBOARD_ON, res.getBoolean(R.bool.default_force_keyboard_on),
+                FLAG_PREF_NEED_RELOAD,
+                val -> forceKeyboardOn = val);
 
-        addStringPref("pref_keyboard_mode_landscape", new StringPref() {
-            public void set(String val) { keyboardModeLandscape = Integer.valueOf(val); }
-            public String getDefault() { return res.getString(R.string.default_keyboard_mode_landscape); }
-            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS | FLAG_PREF_RESET_MODE_OVERRIDE; }
-        });
+        // Look
+        addBoolean(PREF_EINK_MODE, isEinkDevice(), FLAG_PREF_RECREATE_INPUT_VIEW,
+                val -> einkMode = val);
+        addString("pref_label_scale_v2", "1.0", FLAG_PREF_RECREATE_INPUT_VIEW,
+                val -> labelScalePref = Float.parseFloat(val));
+        addString("pref_candidate_scale", "1.0", FLAG_PREF_RESET_KEYBOARDS,
+                val -> candidateScalePref = Float.parseFloat(val));
+        addString(LatinIME.PREF_HINT_MODE, res.getString(R.string.default_hint_mode),
+                FLAG_PREF_NEED_RELOAD,
+                val -> hintMode = getInt(val, 0));
+        addString(LatinIME.PREF_RENDER_MODE, renderModeDefault, FLAG_PREF_NEED_RELOAD,
+                val -> renderMode = intOr(val, renderModeDefault));
+        addBoolean("pref_touch_pos", false, FLAG_PREF_NONE,
+                val -> showTouchPos = val);
 
-        addStringPref("pref_slide_keys_int", new StringPref() {
-            public void set(String val) { sendSlideKeys = Integer.valueOf(val); }
-            public String getDefault() { return "0"; }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
+        // Keys
+        addString("pref_settings_key_action", "settings", FLAG_PREF_RESET_KEYBOARDS,
+                val -> settingsKeyOpensEmoji = "emoji".equals(val));
+        addString("pref_fn_key_action", "fn", FLAG_PREF_RESET_KEYBOARDS,
+                val -> fnKeyOpensNumpad = "numpad".equals(val));
+        addString("pref_emoji_skin_tone", "0", FLAG_PREF_NONE,
+                val -> emojiSkinTone = getInt(val, 0));
+        addString("pref_popup_content", res.getString(R.string.default_popup_content),
+                FLAG_PREF_RESET_KEYBOARDS,
+                val -> popupKeyboardFlags = Integer.parseInt(val));
+        addString("pref_suggested_punctuation", res.getString(R.string.suggested_punctuations_default),
+                FLAG_PREF_NEW_PUNC_LIST,
+                val -> suggestedPunctuation = val);
+        addString("pref_ctrl_a_override", res.getString(R.string.default_ctrl_a_override),
+                FLAG_PREF_RESET_KEYBOARDS,
+                val -> ctrlAOverride = Integer.parseInt(val));
+        addString("pref_chording_ctrl_key", res.getString(R.string.default_chording_ctrl_key),
+                FLAG_PREF_RESET_KEYBOARDS,
+                val -> chordingCtrlKey = Integer.parseInt(val));
+        addString("pref_chording_alt_key", res.getString(R.string.default_chording_alt_key),
+                FLAG_PREF_RESET_KEYBOARDS,
+                val -> chordingAltKey = Integer.parseInt(val));
+        addString("pref_chording_meta_key", res.getString(R.string.default_chording_meta_key),
+                FLAG_PREF_RESET_KEYBOARDS,
+                val -> chordingMetaKey = Integer.parseInt(val));
+        addBoolean("pref_caps_lock", res.getBoolean(R.bool.default_caps_lock), FLAG_PREF_NONE,
+                val -> capsLock = val);
+        addBoolean("pref_shift_lock_modifiers", res.getBoolean(R.bool.default_shift_lock_modifiers),
+                FLAG_PREF_NONE,
+                val -> shiftLockModifiers = val);
+        addBoolean(LatinIME.PREF_CONNECTBOT_TAB_HACK, res.getBoolean(R.bool.default_connectbot_tab_hack),
+                FLAG_PREF_NONE,
+                val -> connectbotTabHack = val);
 
-        addStringPref("pref_settings_key_action", new StringPref() {
-            public void set(String val) { settingsKeyOpensEmoji = "emoji".equals(val); }
-            public String getDefault() { return "settings"; }
-            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS; }
-        });
-        addStringPref("pref_fn_key_action", new StringPref() {
-            public void set(String val) { fnKeyOpensNumpad = "numpad".equals(val); }
-            public String getDefault() { return "fn"; }
-            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS; }
-        });
-        addStringPref("pref_emoji_skin_tone", new StringPref() {
-            public void set(String val) {
-                try {
-                    emojiSkinTone = Integer.parseInt(val);
-                } catch (NumberFormatException e) {
-                    emojiSkinTone = 0;
-                }
-            }
-            public String getDefault() { return "0"; }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
-        addBooleanPref(PREF_EINK_MODE, new BooleanPref() {
-            public void set(boolean val) { einkMode = val; }
-            public boolean getDefault() { return isEinkDevice(); }
-            public int getFlags() { return FLAG_PREF_RECREATE_INPUT_VIEW; }
-        });
-        addBooleanPref("pref_touch_pos", new BooleanPref() {
-            public void set(boolean val) { showTouchPos = val; }
-            public boolean getDefault() { return false; }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
+        // Gestures
+        addString("pref_slide_keys_int", "0", FLAG_PREF_NONE,
+                val -> sendSlideKeys = Integer.parseInt(val));
+        addString(LatinIME.PREF_LONGPRESS_TIMEOUT, longPressDefault, FLAG_PREF_NONE,
+                val -> longpressTimeout = intOr(val, longPressDefault));
+        addString(LatinIME.PREF_SWIPE_UP, res.getString(R.string.default_swipe_up), FLAG_PREF_NONE,
+                val -> swipeUpAction = val);
+        addString(LatinIME.PREF_SWIPE_DOWN, res.getString(R.string.default_swipe_down),
+                FLAG_PREF_NONE,
+                val -> swipeDownAction = val);
+        addString(LatinIME.PREF_SWIPE_LEFT, res.getString(R.string.default_swipe_left),
+                FLAG_PREF_NONE,
+                val -> swipeLeftAction = val);
+        addString(LatinIME.PREF_SWIPE_RIGHT, res.getString(R.string.default_swipe_right),
+                FLAG_PREF_NONE,
+                val -> swipeRightAction = val);
+        addString(LatinIME.PREF_VOL_UP, res.getString(R.string.default_vol_up), FLAG_PREF_NONE,
+                val -> volUpAction = val);
+        addString(LatinIME.PREF_VOL_DOWN, res.getString(R.string.default_vol_down), FLAG_PREF_NONE,
+                val -> volDownAction = val);
 
-        addStringPref("pref_popup_content", new StringPref() {
-            public void set(String val) { popupKeyboardFlags = Integer.valueOf(val); }
-            public String getDefault() { return res.getString(R.string.default_popup_content); }
-            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS; }
-        });
-
-        addStringPref("pref_suggested_punctuation", new StringPref() {
-            public void set(String val) { suggestedPunctuation = val; }
-            public String getDefault() { return res.getString(R.string.suggested_punctuations_default); }
-            public int getFlags() { return FLAG_PREF_NEW_PUNC_LIST; }
-        });
-
-        addStringPref("pref_label_scale_v2", new StringPref() {
-            public void set(String val) { labelScalePref = Float.valueOf(val); }
-            public String getDefault() { return "1.0"; }
-            public int getFlags() { return FLAG_PREF_RECREATE_INPUT_VIEW; }
-        });
-
-        addStringPref("pref_candidate_scale", new StringPref() {
-            public void set(String val) { candidateScalePref = Float.valueOf(val); }
-            public String getDefault() { return "1.0"; }
-            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS; }
-        });
-
-        addStringPref("pref_top_row_scale", new StringPref() {
-            public void set(String val) { topRowScale = Float.valueOf(val); }
-            public String getDefault() { return "1.0"; }
-            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS; }
-        });
-
-        addStringPref("pref_ctrl_a_override", new StringPref() {
-            public void set(String val) { ctrlAOverride = Integer.valueOf(val); }
-            public String getDefault() { return res.getString(R.string.default_ctrl_a_override); }
-            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS; }
-        });
-
-        addStringPref("pref_chording_ctrl_key", new StringPref() {
-            public void set(String val) { chordingCtrlKey = Integer.valueOf(val); }
-            public String getDefault() { return res.getString(R.string.default_chording_ctrl_key); }
-            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS; }
-        });
-
-        addStringPref("pref_chording_alt_key", new StringPref() {
-            public void set(String val) { chordingAltKey = Integer.valueOf(val); }
-            public String getDefault() { return res.getString(R.string.default_chording_alt_key); }
-            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS; }
-        });
-
-        addStringPref("pref_chording_meta_key", new StringPref() {
-            public void set(String val) { chordingMetaKey = Integer.valueOf(val); }
-            public String getDefault() { return res.getString(R.string.default_chording_meta_key); }
-            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS; }
-        });
-
-        addStringPref("pref_click_volume", new StringPref() {
-            public void set(String val) { keyClickVolume = Float.valueOf(val); }
-            public String getDefault() { return res.getString(R.string.default_click_volume); }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
-
-        addStringPref("pref_click_method", new StringPref() {
-            public void set(String val) { keyClickMethod = Integer.valueOf(val); }
-            public String getDefault() { return res.getString(R.string.default_click_method); }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
-
-        addBooleanPref("pref_caps_lock", new BooleanPref() {
-            public void set(boolean val) { capsLock = val; }
-            public boolean getDefault() { return res.getBoolean(R.bool.default_caps_lock); }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
-
-        addBooleanPref("pref_shift_lock_modifiers", new BooleanPref() {
-            public void set(boolean val) { shiftLockModifiers = val; }
-            public boolean getDefault() { return res.getBoolean(R.bool.default_shift_lock_modifiers); }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
-
-        // Settings LatinIME used to read itself.
-        addBooleanPref(LatinIME.PREF_CONNECTBOT_TAB_HACK, new BooleanPref() {
-            public void set(boolean val) { connectbotTabHack = val; }
-            public boolean getDefault() { return res.getBoolean(R.bool.default_connectbot_tab_hack); }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
-        addBooleanPref(LatinIME.PREF_FULLSCREEN_OVERRIDE, new BooleanPref() {
-            public void set(boolean val) { fullscreenOverride = val; }
-            public boolean getDefault() { return res.getBoolean(R.bool.default_fullscreen_override); }
-            public int getFlags() { return FLAG_PREF_NEED_RELOAD; }
-        });
-        addBooleanPref(LatinIME.PREF_FORCE_KEYBOARD_ON, new BooleanPref() {
-            public void set(boolean val) { forceKeyboardOn = val; }
-            public boolean getDefault() { return res.getBoolean(R.bool.default_force_keyboard_on); }
-            public int getFlags() { return FLAG_PREF_NEED_RELOAD; }
-        });
-        addStringPref(LatinIME.PREF_HEIGHT_PORTRAIT, new StringPref() {
-            public void set(String val) { heightPortrait = heightPercent(val, getDefault()); }
-            public String getDefault() { return res.getString(R.string.default_height_portrait); }
-            public int getFlags() { return FLAG_PREF_NEED_RELOAD; }
-        });
-        addStringPref(LatinIME.PREF_HEIGHT_LANDSCAPE, new StringPref() {
-            public void set(String val) { heightLandscape = heightPercent(val, getDefault()); }
-            public String getDefault() { return res.getString(R.string.default_height_landscape); }
-            public int getFlags() { return FLAG_PREF_NEED_RELOAD; }
-        });
-        addStringPref(LatinIME.PREF_HINT_MODE, new StringPref() {
-            public void set(String val) { hintMode = LatinIME.getIntFromString(val, 0); }
-            public String getDefault() { return res.getString(R.string.default_hint_mode); }
-            public int getFlags() { return FLAG_PREF_NEED_RELOAD; }
-        });
-        addStringPref(LatinIME.PREF_LONGPRESS_TIMEOUT, new StringPref() {
-            public void set(String val) { longpressTimeout = intOr(val, getDefault()); }
-            public String getDefault() { return res.getString(R.string.default_long_press_duration); }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
-        addStringPref(LatinIME.PREF_RENDER_MODE, new StringPref() {
-            public void set(String val) { renderMode = intOr(val, getDefault()); }
-            public String getDefault() { return res.getString(R.string.default_render_mode); }
-            public int getFlags() { return FLAG_PREF_NEED_RELOAD; }
-        });
-        addStringPref(LatinIME.PREF_SWIPE_UP, new StringPref() {
-            public void set(String val) { swipeUpAction = val; }
-            public String getDefault() { return res.getString(R.string.default_swipe_up); }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
-        addStringPref(LatinIME.PREF_SWIPE_DOWN, new StringPref() {
-            public void set(String val) { swipeDownAction = val; }
-            public String getDefault() { return res.getString(R.string.default_swipe_down); }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
-        addStringPref(LatinIME.PREF_SWIPE_LEFT, new StringPref() {
-            public void set(String val) { swipeLeftAction = val; }
-            public String getDefault() { return res.getString(R.string.default_swipe_left); }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
-        addStringPref(LatinIME.PREF_SWIPE_RIGHT, new StringPref() {
-            public void set(String val) { swipeRightAction = val; }
-            public String getDefault() { return res.getString(R.string.default_swipe_right); }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
-        addStringPref(LatinIME.PREF_VOL_UP, new StringPref() {
-            public void set(String val) { volUpAction = val; }
-            public String getDefault() { return res.getString(R.string.default_vol_up); }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
-        addStringPref(LatinIME.PREF_VOL_DOWN, new StringPref() {
-            public void set(String val) { volDownAction = val; }
-            public String getDefault() { return res.getString(R.string.default_vol_down); }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
-        addStringPref(LatinIME.PREF_VIBRATE_LEN, new StringPref() {
-            public void set(String val) { vibrateLen = intOr(val, getDefault()); }
-            public String getDefault() { return res.getString(R.string.vibrate_duration_ms); }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
-        addStringPref(LatinIME.PREF_POPUP_DURATION, new StringPref() {
-            public void set(String val) { popupDuration = intOr(val, getDefault()); }
-            public String getDefault() { return res.getString(R.string.popup_duration_ms); }
-            public int getFlags() { return FLAG_PREF_NONE; }
-        });
+        // Sound and vibration, key preview
+        addString("pref_click_volume", res.getString(R.string.default_click_volume), FLAG_PREF_NONE,
+                val -> keyClickVolume = Float.parseFloat(val));
+        addString("pref_click_method", res.getString(R.string.default_click_method), FLAG_PREF_NONE,
+                val -> keyClickMethod = Integer.parseInt(val));
+        addString(LatinIME.PREF_VIBRATE_LEN, vibrateDefault, FLAG_PREF_NONE,
+                val -> vibrateLen = intOr(val, vibrateDefault));
+        addString(LatinIME.PREF_POPUP_DURATION, popupDurationDefault, FLAG_PREF_NONE,
+                val -> popupDuration = intOr(val, popupDurationDefault));
 
         // Set initial values
-        for (String key : mBoolPrefs.keySet()) {
-            BooleanPref pref = mBoolPrefs.get(key);
-            pref.set(prefs.getBoolean(key, pref.getDefault()));
-        }
-        for (String key : mStringPrefs.keySet()) {
-            StringPref pref = mStringPrefs.get(key);
-            pref.set(prefs.getString(key, pref.getDefault()));
-        }
+        for (String key : mBoolPrefs.keySet()) load(prefs, key);
+        for (String key : mStringPrefs.keySet()) load(prefs, key);
     }
-    
+
+    private void addBoolean(String key, boolean defaultValue, int flags, Consumer<Boolean> setter) {
+        mBoolPrefs.put(key, new Pref<>(defaultValue, flags, setter));
+    }
+
+    private void addString(String key, String defaultValue, int flags, Consumer<String> setter) {
+        mStringPrefs.put(key, new Pref<>(defaultValue, flags, setter));
+    }
+
+    /** Reads one setting; returns the flags that say what to do after a change. */
+    private int load(SharedPreferences prefs, String key) {
+        final Pref<Boolean> bool = mBoolPrefs.get(key);
+        if (bool != null) {
+            bool.setter.accept(prefs.getBoolean(key, bool.defaultValue));
+            return bool.flags;
+        }
+        final Pref<String> string = mStringPrefs.get(key);
+        if (string != null) {
+            string.setter.accept(prefs.getString(key, string.defaultValue));
+            return string.flags;
+        }
+        return FLAG_PREF_NONE;
+    }
+
     public void sharedPreferenceChanged(SharedPreferences prefs, String key) {
-        boolean found = false;
-        mCurrentFlags = FLAG_PREF_NONE;
-        BooleanPref bPref = mBoolPrefs.get(key);
-        if (bPref != null) {
-            found = true;
-            bPref.set(prefs.getBoolean(key, bPref.getDefault()));
-            mCurrentFlags |= bPref.getFlags(); 
-        }
-        StringPref sPref = mStringPrefs.get(key);
-        if (sPref != null) {
-            found = true;
-            sPref.set(prefs.getString(key, sPref.getDefault()));
-            mCurrentFlags |= sPref.getFlags(); 
-        }
-        //if (!found) Log.i(TAG, "sharedPreferenceChanged: unhandled key=" + key);
+        mCurrentFlags = load(prefs, key);
     }
-    
+
     public boolean hasFlag(int flag) {
         if ((mCurrentFlags & flag) != 0) {
             mCurrentFlags &= ~flag;
@@ -419,21 +318,25 @@ public final class GlobalKeyboardSettings {
         return mCurrentFlags;
     }
 
+    private static final Pattern NUMBER_RE = Pattern.compile("(\\d+).*");
+
+    private static int getInt(String val, int defVal) {
+        Matcher num = NUMBER_RE.matcher(val);
+        return num.matches() ? Integer.parseInt(num.group(1)) : defVal;
+    }
+
     /** A whole number from a setting such as "400" or "35.0"; the default if it has none. */
     private static int intOr(String val, String def) {
-        return LatinIME.getIntFromString(val, LatinIME.getIntFromString(def, 0));
+        return getInt(val, getInt(def, 0));
     }
 
-    /** A keyboard height setting in percent, kept between 15 and 75. */
+    /** A keyboard height setting in percent of the screen. */
     private static int heightPercent(String val, String def) {
-        return Math.max(15, Math.min(75, intOr(val, def)));
+        return limitHeight(intOr(val, def));
     }
 
-    private void addBooleanPref(String key, BooleanPref setter) {
-        mBoolPrefs.put(key, setter);
-    }
-
-    private void addStringPref(String key, StringPref setter) {
-        mStringPrefs.put(key, setter);
+    /** Keeps a keyboard height between 15 and 75 percent, like its slider in the settings. */
+    static int limitHeight(int percent) {
+        return Math.max(15, Math.min(75, percent));
     }
 }

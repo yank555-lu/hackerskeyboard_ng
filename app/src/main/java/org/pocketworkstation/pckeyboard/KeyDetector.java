@@ -16,7 +16,6 @@
 
 package org.pocketworkstation.pckeyboard;
 
-import android.util.Log;
 
 import org.pocketworkstation.pckeyboard.Keyboard.Key;
 
@@ -37,7 +36,6 @@ abstract class KeyDetector {
     protected int mProximityThresholdSquare;
 
     public Key[] setKeyboard(Keyboard keyboard, float correctionX, float correctionY) {
-        Log.i("KeyDetector", "KeyDetector correctionX=" + correctionX + " correctionY=" + correctionY);
         if (keyboard == null)
             throw new NullPointerException();
         mCorrectionX = (int)correctionX;
@@ -66,10 +64,6 @@ abstract class KeyDetector {
 
     public void setProximityCorrectionEnabled(boolean enabled) {
         mProximityCorrectOn = enabled;
-    }
-
-    public boolean isProximityCorrectionEnabled() {
-        return mProximityCorrectOn;
     }
 
     public void setProximityThreshold(int threshold) {

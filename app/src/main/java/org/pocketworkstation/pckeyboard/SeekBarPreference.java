@@ -43,6 +43,7 @@ public class SeekBarPreference extends DialogPreference {
         mAsPercent = a.getBoolean(R.styleable.HKSeekBarPreference_asPercent, false);
         mLogScale = a.getBoolean(R.styleable.HKSeekBarPreference_logScale, false);
         mDisplayFormat = a.getString(R.styleable.HKSeekBarPreference_displayFormat);
+        a.recycle();
     }
 
     @Override

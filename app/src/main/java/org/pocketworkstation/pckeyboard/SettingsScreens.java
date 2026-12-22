@@ -21,7 +21,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.text.AutoText;
@@ -376,8 +375,6 @@ public final class SettingsScreens {
 
     /** Layout (res/xml/prefs_layout.xml): rows, extra keys, when the keyboard shows. */
     public static class Layout extends PrefFragmentBase {
-        private static final int REQUEST_NOTIFICATION_PERMISSION = 1;
-
         @Override
         protected int getPreferencesXml() {
             return R.xml.prefs_layout;
@@ -438,21 +435,12 @@ public final class SettingsScreens {
             }
         }
 
-        /**
-         * Android 13+ asks the user before an app may show notifications. If the keyboard
-         * notification is switched on but not allowed yet, ask for it.
-         */
+        /** If the keyboard notification is switched on but not allowed yet, ask for it. */
         private void requestNotificationPermissionIfNeeded() {
-            if (Build.VERSION.SDK_INT < 33) return;
-            SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
-            if (!prefs.getBoolean(LatinIME.PREF_KEYBOARD_NOTIFICATION, false)) return;
-            if (ContextCompat.checkSelfPermission(requireContext(),
-                    Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
-                return;
+            if (getPreferenceManager().getSharedPreferences()
+                    .getBoolean(LatinIME.PREF_KEYBOARD_NOTIFICATION, false)) {
+                requestNotificationPermission();
             }
-            requireActivity().requestPermissions(
-                    new String[] { Manifest.permission.POST_NOTIFICATIONS },
-                    REQUEST_NOTIFICATION_PERMISSION);
         }
     }
 
@@ -700,16 +688,9 @@ public final class SettingsScreens {
             if (releases != null) releases.setVisible(online);
         }
 
-        /** Android 13+: the daily check's notification needs the user's OK. */
+        /** The daily check's notification needs the user's OK. */
         private void requestNotificationPermissionIfNeeded() {
-            if (Build.VERSION.SDK_INT < 33) return;
-            if (!Updater.isAutoCheckOn(requireContext())) return;
-            if (ContextCompat.checkSelfPermission(requireContext(),
-                    Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
-                return;
-            }
-            requireActivity().requestPermissions(
-                    new String[] { Manifest.permission.POST_NOTIFICATIONS }, 2);
+            if (Updater.isAutoCheckOn(requireContext())) requestNotificationPermission();
         }
     }
 
