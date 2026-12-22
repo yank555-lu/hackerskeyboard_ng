@@ -58,7 +58,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 - While your finger stays in the pressed key's row, lifting it types the highlighted popup key. The range is measured in keys, so big tablets work as well as phones.
 - Popup speed and popup duration settings.
 - Slow swiping and AutoCaps fixes.
-- Swipes (or volume keys) set to change the keyboard height go up to 75%, like the setting. The change is temporary: the height in the settings stays your base size.
+- Swipes (or volume keys) set to change the keyboard height go up to 75%, like the setting. The change is temporary: once the keyboard has been closed for more than 30 seconds, it opens at the height from the settings again.
 - Fewer questions to the app per typed letter (capitals, word before the cursor), which helps in slow apps and over remote connections.
 - Optional name suggestions from your contacts (Typing > Suggest names from contacts). The contacts permission is asked only when you switch it on.
 

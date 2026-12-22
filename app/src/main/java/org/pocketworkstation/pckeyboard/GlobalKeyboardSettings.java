@@ -306,6 +306,12 @@ public final class GlobalKeyboardSettings {
         mCurrentFlags = load(prefs, key);
     }
 
+    /** Reads the keyboard heights again, undoing changes made with a swipe or a volume key. */
+    void loadHeights(SharedPreferences prefs) {
+        load(prefs, LatinIME.PREF_HEIGHT_PORTRAIT);
+        load(prefs, LatinIME.PREF_HEIGHT_LANDSCAPE);
+    }
+
     public boolean hasFlag(int flag) {
         if ((mCurrentFlags & flag) != 0) {
             mCurrentFlags &= ~flag;

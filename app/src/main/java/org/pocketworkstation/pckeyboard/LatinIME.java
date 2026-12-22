@@ -192,6 +192,13 @@ public class LatinIME extends InputMethodService implements
     // A setting has changed since loadSettings() read them.
     private boolean mSettingsChanged = true;
 
+    // Opened again later than this, the keyboard has the height from the settings again.
+    private static final long KEEP_HEIGHT_MS = 30_000;
+    // The height was changed with a swipe or a volume key.
+    private boolean mHeightChanged;
+    // When the keyboard was last closed (SystemClock.elapsedRealtime), 0 while it is open.
+    private long mClosedAt;
+
     // Input type is such that we should not auto-correct
     private boolean mInputTypeNoAutoCorrect;
 
@@ -728,6 +735,7 @@ public class LatinIME extends InputMethodService implements
             toggleLanguage(true, true);
         }
 
+        restoreHeightAfterPause();
         mKeyboardSwitcher.makeKeyboards(false);
 
         TextEntryState.reset();
@@ -844,6 +852,7 @@ public class LatinIME extends InputMethodService implements
     @Override
     public void onFinishInputView(boolean finishingInput) {
         super.onFinishInputView(finishingInput);
+        mClosedAt = SystemClock.elapsedRealtime();
         // Next time the keyboard opens, it starts with the keys again.
         hideEmojiPanel();
         // Remove penging messages related to update suggestions
@@ -2727,7 +2736,10 @@ public class LatinIME extends InputMethodService implements
         return true;
     }
 
-    /** Makes the keyboard higher or lower for now; the height in the settings stays as it is. */
+    /**
+     * Makes the keyboard higher or lower for now; the height in the settings stays as it is
+     * and comes back in restoreHeightAfterPause().
+     */
     private void changeHeight(int percent) {
         if (isPortrait()) {
             sKeyboardSettings.heightPortrait =
@@ -2736,8 +2748,20 @@ public class LatinIME extends InputMethodService implements
             sKeyboardSettings.heightLandscape =
                     GlobalKeyboardSettings.limitHeight(sKeyboardSettings.heightLandscape + percent);
         }
+        mHeightChanged = true;
         reloadKeyboards();
         updateShiftKeyState(getCurrentInputEditorInfo());
+    }
+
+    /** Goes back to the height from the settings if the keyboard was closed for a while. */
+    private void restoreHeightAfterPause() {
+        final long closedAt = mClosedAt;
+        mClosedAt = 0;
+        if (!mHeightChanged || closedAt == 0
+                || SystemClock.elapsedRealtime() - closedAt <= KEEP_HEIGHT_MS) return;
+        mHeightChanged = false;
+        sKeyboardSettings.loadHeights(PreferenceManager.getDefaultSharedPreferences(this));
+        remakeKeyboards();
     }
 
     public boolean swipeRight() {
