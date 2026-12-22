@@ -19,7 +19,6 @@
             latin:keyTextColor="@color/eink_black"
             latin:keyHintColor="@color/eink_black"
             latin:shadowRadius="0"
-            latin:symbolColorScheme="black"
             latin:recolorSymbols="true"
             latin:keyBackground="@drawable/btn_keyboard_key_popup_eink"
             latin:keyHysteresisDistance="0dip"

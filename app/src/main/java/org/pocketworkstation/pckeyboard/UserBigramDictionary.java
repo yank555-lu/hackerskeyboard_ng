@@ -18,7 +18,6 @@ package org.pocketworkstation.pckeyboard;
 
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 
 import android.content.ContentValues;
 import android.content.Context;
@@ -50,14 +49,14 @@ public class UserBigramDictionary extends ExpandableDictionary {
     protected static final int SUGGEST_THRESHOLD = 6 * FREQUENCY_FOR_TYPED;
 
     /** Maximum number of pairs. Pruning will start when databases goes above this number. */
-    private static int sMaxUserBigrams = 10000;
+    private static final int MAX_USER_BIGRAMS = 10000;
 
     /**
      * When it hits maximum bigram pair, it will delete until you are left with
-     * only (sMaxUserBigrams - sDeleteUserBigrams) pairs.
+     * only (MAX_USER_BIGRAMS - DELETE_USER_BIGRAMS) pairs.
      * Do not keep this number small to avoid deleting too often.
      */
-    private static int sDeleteUserBigrams = 1000;
+    private static final int DELETE_USER_BIGRAMS = 1000;
 
     /**
      * Database version should increase if the database structure changes
@@ -88,7 +87,6 @@ public class UserBigramDictionary extends ExpandableDictionary {
 
     private HashSet<Bigram> mPendingWrites = new HashSet<Bigram>();
     private final Object mPendingWritesLock = new Object();
-    private static volatile boolean sUpdatingDB = false;
 
     private final static HashMap<String, String> sDictProjectionMap;
 
@@ -127,14 +125,6 @@ public class UserBigramDictionary extends ExpandableDictionary {
         public int hashCode() {
             return (word1 + " " + word2).hashCode();
         }
-    }
-
-    public void setDatabaseMax(int maxUserBigram) {
-        sMaxUserBigrams = maxUserBigram;
-    }
-
-    public void setDatabaseDelete(int deleteUserBigram) {
-        sDeleteUserBigrams = deleteUserBigram;
     }
 
     public UserBigramDictionary(Context context, LatinIME ime, String locale, int dicTypeId) {
@@ -191,25 +181,10 @@ public class UserBigramDictionary extends ExpandableDictionary {
             // Nothing pending? Return
             if (mPendingWrites.isEmpty()) return;
             // Create a background thread to write the pending entries
-            // Mark the database as busy before the task starts (was AsyncTask.onPreExecute).
-            sUpdatingDB = true;
             LatinIMEUtil.runInBackground(
-                    new UpdateDbTask(getContext(), sOpenHelper, mPendingWrites, mLocale));
+                    new UpdateDbTask(sOpenHelper, mPendingWrites, mLocale));
             // Create a new map for writing new entries into while the old one is written to db
             mPendingWrites = new HashSet<Bigram>();
-        }
-    }
-
-    /** Used for testing purpose **/
-    void waitUntilUpdateDBDone() {
-        synchronized (mPendingWritesLock) {
-            while (sUpdatingDB) {
-                try {
-                    Thread.sleep(100);
-                } catch (InterruptedException e) {
-                }
-            }
-            return;
         }
     }
 
@@ -306,7 +281,7 @@ public class UserBigramDictionary extends ExpandableDictionary {
         private final DatabaseHelper mDbHelper;
         private final String mLocale;
 
-        public UpdateDbTask(Context context, DatabaseHelper openHelper,
+        public UpdateDbTask(DatabaseHelper openHelper,
                 HashSet<Bigram> pendingWrites, String locale) {
             mMap = pendingWrites;
             mLocale = locale;
@@ -315,14 +290,13 @@ public class UserBigramDictionary extends ExpandableDictionary {
 
         /** Prune any old data if the database is getting too big. */
         private void checkPruneData(SQLiteDatabase db) {
-            db.execSQL("PRAGMA foreign_keys = ON;");
             Cursor c = db.query(FREQ_TABLE_NAME, new String[] { FREQ_COLUMN_PAIR_ID },
                     null, null, null, null, null);
             try {
                 int totalRowCount = c.getCount();
                 // prune out old data if we have too much data
-                if (totalRowCount > sMaxUserBigrams) {
-                    int numDeleteRows = (totalRowCount - sMaxUserBigrams) + sDeleteUserBigrams;
+                if (totalRowCount > MAX_USER_BIGRAMS) {
+                    int numDeleteRows = (totalRowCount - MAX_USER_BIGRAMS) + DELETE_USER_BIGRAMS;
                     int pairIdColumnId = c.getColumnIndex(FREQ_COLUMN_PAIR_ID);
                     c.moveToFirst();
                     int count = 0;
@@ -345,36 +319,39 @@ public class UserBigramDictionary extends ExpandableDictionary {
         public void run() {
             SQLiteDatabase db = mDbHelper.getWritableDatabase();
             db.execSQL("PRAGMA foreign_keys = ON;");
-            // Write all the entries to the db
-            Iterator<Bigram> iterator = mMap.iterator();
-            while (iterator.hasNext()) {
-                Bigram bi = iterator.next();
+            // Write all the entries to the db in one go: a single write to the storage instead
+            // of two or three per pair. (Foreign keys can't be switched on inside this.)
+            db.beginTransaction();
+            try {
+                for (Bigram bi : mMap) {
+                    // find pair id
+                    Cursor c = db.query(MAIN_TABLE_NAME, new String[] { MAIN_COLUMN_ID },
+                            MAIN_COLUMN_WORD1 + "=? AND " + MAIN_COLUMN_WORD2 + "=? AND "
+                            + MAIN_COLUMN_LOCALE + "=?",
+                            new String[] { bi.word1, bi.word2, mLocale }, null, null, null);
 
-                // find pair id
-                Cursor c = db.query(MAIN_TABLE_NAME, new String[] { MAIN_COLUMN_ID },
-                        MAIN_COLUMN_WORD1 + "=? AND " + MAIN_COLUMN_WORD2 + "=? AND "
-                        + MAIN_COLUMN_LOCALE + "=?",
-                        new String[] { bi.word1, bi.word2, mLocale }, null, null, null);
+                    int pairId;
+                    if (c.moveToFirst()) {
+                        // existing pair
+                        pairId = c.getInt(c.getColumnIndex(MAIN_COLUMN_ID));
+                        db.delete(FREQ_TABLE_NAME, FREQ_COLUMN_PAIR_ID + "=?",
+                                new String[] { Integer.toString(pairId) });
+                    } else {
+                        // new pair
+                        Long pairIdLong = db.insert(MAIN_TABLE_NAME, null,
+                                getContentValues(bi.word1, bi.word2, mLocale));
+                        pairId = pairIdLong.intValue();
+                    }
+                    c.close();
 
-                int pairId;
-                if (c.moveToFirst()) {
-                    // existing pair
-                    pairId = c.getInt(c.getColumnIndex(MAIN_COLUMN_ID));
-                    db.delete(FREQ_TABLE_NAME, FREQ_COLUMN_PAIR_ID + "=?",
-                            new String[] { Integer.toString(pairId) });
-                } else {
-                    // new pair
-                    Long pairIdLong = db.insert(MAIN_TABLE_NAME, null,
-                            getContentValues(bi.word1, bi.word2, mLocale));
-                    pairId = pairIdLong.intValue();
+                    // insert new frequency
+                    db.insert(FREQ_TABLE_NAME, null, getFrequencyContentValues(pairId, bi.frequency));
                 }
-                c.close();
-
-                // insert new frequency
-                db.insert(FREQ_TABLE_NAME, null, getFrequencyContentValues(pairId, bi.frequency));
+                checkPruneData(db);
+                db.setTransactionSuccessful();
+            } finally {
+                db.endTransaction();
             }
-            checkPruneData(db);
-            sUpdatingDB = false;
         }
 
         private ContentValues getContentValues(String word1, String word2, String locale) {

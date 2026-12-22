@@ -16,109 +16,39 @@
 
 package org.pocketworkstation.pckeyboard;
 
-import android.view.inputmethod.InputMethodManager;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-import android.content.Context;
-import android.text.format.DateUtils;
-import android.util.Log;
-
+/** Small helpers shared by the keyboard and its settings. */
 public class LatinIMEUtil {
 
     // One background thread for dictionary loading and database writes. Tasks run one
     // after another, in the order they were started, like AsyncTask.execute() did.
-    private static final java.util.concurrent.ExecutorService sBackground =
-            java.util.concurrent.Executors.newSingleThreadExecutor();
+    private static final ExecutorService sBackground = Executors.newSingleThreadExecutor();
+
+    private LatinIMEUtil() {}
 
     /** Runs a task on the background thread (replaces the deprecated AsyncTask). */
     public static void runInBackground(Runnable task) {
         sBackground.execute(task);
     }
 
-    /* package */ static class RingCharBuffer {
-        private static RingCharBuffer sRingCharBuffer = new RingCharBuffer();
-        private static final char PLACEHOLDER_DELIMITER_CHAR = '\uFFFC';
-        private static final int INVALID_COORDINATE = -2;
-        /* package */ static final int BUFSIZE = 20;
-        private Context mContext;
-        private boolean mEnabled = false;
-        private int mEnd = 0;
-        /* package */ int mLength = 0;
-        private char[] mCharBuf = new char[BUFSIZE];
-        private int[] mXBuf = new int[BUFSIZE];
-        private int[] mYBuf = new int[BUFSIZE];
+    /** Copies everything from one stream to the other; closes neither. */
+    static void copy(InputStream in, OutputStream out) throws IOException {
+        byte[] buffer = new byte[64 * 1024];
+        int n;
+        while ((n = in.read(buffer)) > 0) out.write(buffer, 0, n);
+    }
 
-        private RingCharBuffer() {
-        }
-        public static RingCharBuffer getInstance() {
-            return sRingCharBuffer;
-        }
-        public static RingCharBuffer init(Context context, boolean enabled) {
-            sRingCharBuffer.mContext = context;
-            sRingCharBuffer.mEnabled = enabled;
-            return sRingCharBuffer;
-        }
-        private int normalize(int in) {
-            int ret = in % BUFSIZE;
-            return ret < 0 ? ret + BUFSIZE : ret;
-        }
-        public void push(char c, int x, int y) {
-            if (!mEnabled) return;
-            mCharBuf[mEnd] = c;
-            mXBuf[mEnd] = x;
-            mYBuf[mEnd] = y;
-            mEnd = normalize(mEnd + 1);
-            if (mLength < BUFSIZE) {
-                ++mLength;
-            }
-        }
-        public char pop() {
-            if (mLength < 1) {
-                return PLACEHOLDER_DELIMITER_CHAR;
-            } else {
-                mEnd = normalize(mEnd - 1);
-                --mLength;
-                return mCharBuf[mEnd];
-            }
-        }
-        public char getLastChar() {
-            if (mLength < 1) {
-                return PLACEHOLDER_DELIMITER_CHAR;
-            } else {
-                return mCharBuf[normalize(mEnd - 1)];
-            }
-        }
-        public int getPreviousX(char c, int back) {
-            int index = normalize(mEnd - 2 - back);
-            if (mLength <= back
-                    || Character.toLowerCase(c) != Character.toLowerCase(mCharBuf[index])) {
-                return INVALID_COORDINATE;
-            } else {
-                return mXBuf[index];
-            }
-        }
-        public int getPreviousY(char c, int back) {
-            int index = normalize(mEnd - 2 - back);
-            if (mLength <= back
-                    || Character.toLowerCase(c) != Character.toLowerCase(mCharBuf[index])) {
-                return INVALID_COORDINATE;
-            } else {
-                return mYBuf[index];
-            }
-        }
-        public String getLastString() {
-            StringBuffer sb = new StringBuffer();
-            for (int i = 0; i < mLength; ++i) {
-                char c = mCharBuf[normalize(mEnd - 1 - i)];
-                if (!((LatinIME)mContext).isWordSeparator(c)) {
-                    sb.append(c);
-                } else {
-                    break;
-                }
-            }
-            return sb.reverse().toString();
-        }
-        public void reset() {
-            mLength = 0;
-        }
+    /** Reads the whole stream as UTF-8 text; doesn't close it. */
+    static String readText(InputStream in) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        copy(in, out);
+        return out.toString(StandardCharsets.UTF_8.name());
     }
 }

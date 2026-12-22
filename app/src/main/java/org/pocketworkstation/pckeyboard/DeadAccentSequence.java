@@ -18,7 +18,6 @@ package org.pocketworkstation.pckeyboard;
 
 import java.text.Normalizer;
 
-import android.os.Build;
 import android.util.Log;
 
 public class DeadAccentSequence extends ComposeSequence {

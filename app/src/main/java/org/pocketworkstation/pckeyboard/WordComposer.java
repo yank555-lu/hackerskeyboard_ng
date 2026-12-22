@@ -27,11 +27,6 @@ public class WordComposer {
      */
     private final ArrayList<int[]> mCodes;
     
-    /**
-     * The word chosen from the candidate list, until it is committed.
-     */
-    private String mPreferredWord;
-    
     private final StringBuilder mTypedWord;
 
     private int mCapsCount;
@@ -48,22 +43,12 @@ public class WordComposer {
         mTypedWord = new StringBuilder(20);
     }
 
-    WordComposer(WordComposer copy) {
-        mCodes = new ArrayList<int[]>(copy.mCodes);
-        mPreferredWord = copy.mPreferredWord;
-        mTypedWord = new StringBuilder(copy.mTypedWord);
-        mCapsCount = copy.mCapsCount;
-        mAutoCapitalized = copy.mAutoCapitalized;
-        mIsFirstCharCapitalized = copy.mIsFirstCharCapitalized;
-    }
-
     /**
      * Clear out the keys registered so far.
      */
     public void reset() {
         mCodes.clear();
         mIsFirstCharCapitalized = false;
-        mPreferredWord = null;
         mTypedWord.setLength(0);
         mCapsCount = 0;
     }
@@ -165,22 +150,6 @@ public class WordComposer {
      */
     public boolean isAllUpperCase() {
         return (mCapsCount > 0) && (mCapsCount == size());
-    }
-
-    /**
-     * Stores the user's selected word, before it is actually committed to the text field.
-     * @param preferred
-     */
-    public void setPreferredWord(String preferred) {
-        mPreferredWord = preferred;
-    }
-    
-    /**
-     * Return the word chosen by the user, or the typed word if no other word was chosen.
-     * @return the preferred word
-     */
-    public CharSequence getPreferredWord() {
-        return mPreferredWord != null ? mPreferredWord : getTypedWord();
     }
 
     /**

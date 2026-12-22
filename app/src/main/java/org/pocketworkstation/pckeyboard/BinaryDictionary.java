@@ -92,27 +92,6 @@ public class BinaryDictionary extends Dictionary {
         mDicTypeId = dicTypeId;
     }
 
-    /**
-     * Create a dictionary from a byte buffer. This is used for testing.
-     * @param context application context for reading resources
-     * @param byteBuffer a ByteBuffer containing the binary dictionary
-     */
-    public BinaryDictionary(Context context, ByteBuffer byteBuffer, int dicTypeId) {
-        if (byteBuffer != null) {
-            if (byteBuffer.isDirect()) {
-                mNativeDictDirectBuffer = byteBuffer;
-            } else {
-                mNativeDictDirectBuffer = ByteBuffer.allocateDirect(byteBuffer.capacity());
-                byteBuffer.rewind();
-                mNativeDictDirectBuffer.put(byteBuffer);
-            }
-            mDictLength = byteBuffer.capacity();
-            mNativeDict = openNative(mNativeDictDirectBuffer,
-                    TYPED_LETTER_MULTIPLIER, FULL_WORD_FREQ_MULTIPLIER, mDictLength);
-        }
-        mDicTypeId = dicTypeId;
-    }
-
     private native long openNative(ByteBuffer bb, int typedLetterMultiplier,
             int fullWordMultiplier, int dictSize);
     private native void closeNative(long dict);
@@ -165,8 +144,7 @@ public class BinaryDictionary extends Dictionary {
     }
     
     private final void loadDictionary(Context context, int[] resId) {
-        InputStream[] is = null;
-        is = new InputStream[resId.length];
+        InputStream[] is = new InputStream[resId.length];
         for (int i = 0; i < resId.length; i++) {
             is[i] = context.getResources().openRawResource(resId[i]);
         }

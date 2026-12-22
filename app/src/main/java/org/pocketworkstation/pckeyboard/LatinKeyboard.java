@@ -26,12 +26,10 @@ import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Paint.Align;
 import android.graphics.PixelFormat;
-import android.graphics.PorterDuff;
 import android.graphics.Rect;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
-import android.util.Log;
 import android.view.ViewConfiguration;
 import android.view.inputmethod.EditorInfo;
 
@@ -40,26 +38,10 @@ import java.util.Locale;
 
 public class LatinKeyboard extends Keyboard {
 
-    private static final boolean DEBUG_PREFERRED_LETTER = true;
-    private static final String TAG = "PCKeyboardLK";
-    private static final int OPACITY_FULLY_OPAQUE = 255;
     private static final int SPACE_LED_LENGTH_PERCENT = 80;
 
-    private Drawable mShiftLockIcon;
-    private Drawable mShiftLockPreviewIcon;
     private Drawable mOldShiftIcon;
-    private Drawable mSpaceIcon;
-    private Drawable mSpaceAutoCompletionIndicator;
-    private Drawable mSpacePreviewIcon;
-    private Drawable mMicIcon;
-    private Drawable mMicPreviewIcon;
-    private Drawable mSettingsIcon;
-    private Drawable mEmojiIcon;
-    private Drawable mSettingsPreviewIcon;
-    private Drawable m123MicIcon;
-    private Drawable m123MicPreviewIcon;
-    private final Drawable mButtonArrowLeftIcon;
-    private final Drawable mButtonArrowRightIcon;
+    private final Drawable mSpaceIcon;
     private Key mShiftKey;
     private Key mEnterKey;
     private Key mF1Key;
@@ -91,14 +73,6 @@ public class LatinKeyboard extends Keyboard {
     private int mPrefLetterY;
     private int mPrefDistance;
 
-    private int mExtensionResId;
-
-    // TODO: remove this attribute when either Keyboard.mDefaultVerticalGap or Key.parent becomes
-    // non-private.
-    private final int mVerticalGap;
-
-    private LatinKeyboard mExtensionKeyboard;
-
     private static final float SPACEBAR_DRAG_THRESHOLD = 0.51f;
     private static final float OVERLAP_PERCENTAGE_LOW_PROB = 0.70f;
     private static final float OVERLAP_PERCENTAGE_HIGH_PROB = 0.85f;
@@ -114,35 +88,14 @@ public class LatinKeyboard extends Keyboard {
 
     private static int sSpacebarVerticalCorrection;
 
-    public LatinKeyboard(Context context, int xmlLayoutResId) {
-        this(context, xmlLayoutResId, 0, 0);
-    }
-
     public LatinKeyboard(Context context, int xmlLayoutResId, int mode, float kbHeightPercent) {
         super(context, 0, xmlLayoutResId, mode, kbHeightPercent);
         final Resources res = context.getResources();
-        //this.setKeyHeight(30); // is useless, see http://code.google.com/p/android/issues/detail?id=4532
         mContext = context;
         mMode = mode;
         mRes = res;
-        mShiftLockIcon = res.getDrawable(R.drawable.sym_keyboard_shift_locked, null);
-        mShiftLockPreviewIcon = res.getDrawable(R.drawable.sym_keyboard_feedback_shift_locked, null);
-        setDefaultBounds(mShiftLockPreviewIcon);
-        mSpaceIcon = res.getDrawable(R.drawable.sym_keyboard_space, null);
-        mSpaceAutoCompletionIndicator = res.getDrawable(R.drawable.sym_keyboard_space_led, null);
-        mSpacePreviewIcon = res.getDrawable(R.drawable.sym_keyboard_feedback_space, null);
-        mMicIcon = res.getDrawable(R.drawable.sym_keyboard_mic, null);
-        mMicPreviewIcon = res.getDrawable(R.drawable.sym_keyboard_feedback_mic, null);
-        mSettingsIcon = res.getDrawable(R.drawable.sym_keyboard_settings, null);
-        mEmojiIcon = res.getDrawable(R.drawable.sym_keyboard_emoji, null);
-        mSettingsPreviewIcon = res.getDrawable(R.drawable.sym_keyboard_feedback_settings, null);
-        setDefaultBounds(mMicPreviewIcon);
-        mButtonArrowLeftIcon = res.getDrawable(R.drawable.sym_keyboard_language_arrows_left, null);
-        mButtonArrowRightIcon = res.getDrawable(R.drawable.sym_keyboard_language_arrows_right, null);
-        m123MicIcon = res.getDrawable(R.drawable.sym_keyboard_123_mic, null);
-        m123MicPreviewIcon = res.getDrawable(R.drawable.sym_keyboard_feedback_123_mic, null);
-        mHintIcon = res.getDrawable(R.drawable.hint_popup, null);
-        setDefaultBounds(m123MicPreviewIcon);
+        mSpaceIcon = icon(R.drawable.sym_keyboard_space);
+        mHintIcon = icon(R.drawable.hint_popup);
         sSpacebarVerticalCorrection = res.getDimensionPixelOffset(
                 R.dimen.spacebar_vertical_correction);
         mIsAlphaKeyboard = xmlLayoutResId == R.xml.kbd_qwerty;
@@ -157,10 +110,7 @@ public class LatinKeyboard extends Keyboard {
             if (key.codes[0] == LatinKeyboardView.KEYCODE_OPTIONS && key != mF1Key) {
                 // The settings key of the 4-row layouts: show what a tap opens (settings or
                 // emoji, setting "Settings key opens"), with the long-press hint.
-                final boolean emoji = LatinIME.sKeyboardSettings.settingsKeyOpensEmoji;
-                key.icon = new BitmapDrawable(mRes, drawSynthesizedSettingsHintImage(
-                        key.width, key.height, emoji ? mEmojiIcon : mSettingsIcon, mHintIcon));
-                key.iconPreview = emoji ? null : mSettingsPreviewIcon;
+                showSettingsKeyIcon(key);
                 continue;
             }
             if (key.codes[0] != LatinKeyboardView.KEYCODE_FN) continue;
@@ -175,8 +125,19 @@ public class LatinKeyboard extends Keyboard {
         }
         // The index of space key is available only after Keyboard constructor has finished.
         mSpaceKeyIndexArray = new int[] { indexOf(LatinIME.ASCII_SPACE) };
-        // TODO remove this initialization after cleanup
-        mVerticalGap = super.getVerticalGap();
+    }
+
+    // Loaded when a key needs them: most keyboards show only a few of these icons, and the
+    // system keeps the loaded pictures, so asking again is cheap.
+    private Drawable icon(int id) {
+        return mRes.getDrawable(id, null);
+    }
+
+    /** A picture for the preview popup, which shows it at its own size. */
+    private Drawable previewIcon(int id) {
+        final Drawable icon = icon(id);
+        setDefaultBounds(icon);
+        return icon;
     }
 
     @Override
@@ -214,54 +175,48 @@ public class LatinKeyboard extends Keyboard {
         return key;
     }
 
-    void setImeOptions(Resources res, int mode, int options) {
+    void setImeOptions(int mode, int options) {
         mMode = mode;
-        // TODO should clean up this method
-        if (mEnterKey != null) {
-            // Reset some of the rarely used attributes.
-            mEnterKey.popupCharacters = null;
-            mEnterKey.popupResId = 0;
-            mEnterKey.text = null;
-            switch (options&(EditorInfo.IME_MASK_ACTION|EditorInfo.IME_FLAG_NO_ENTER_ACTION)) {
-                case EditorInfo.IME_ACTION_GO:
-                    mEnterKey.iconPreview = null;
-                    mEnterKey.icon = null;
-                    mEnterKey.label = res.getText(R.string.label_go_key);
-                    break;
-                case EditorInfo.IME_ACTION_NEXT:
-                    mEnterKey.iconPreview = null;
-                    mEnterKey.icon = null;
-                    mEnterKey.label = res.getText(R.string.label_next_key);
-                    break;
-                case EditorInfo.IME_ACTION_DONE:
-                    mEnterKey.iconPreview = null;
-                    mEnterKey.icon = null;
-                    mEnterKey.label = res.getText(R.string.label_done_key);
-                    break;
-                case EditorInfo.IME_ACTION_SEARCH:
-                    mEnterKey.iconPreview = res.getDrawable(
-                            R.drawable.sym_keyboard_feedback_search, null);
-                    mEnterKey.icon = res.getDrawable(R.drawable.sym_keyboard_search, null);
-                    mEnterKey.label = null;
-                    break;
-                case EditorInfo.IME_ACTION_SEND:
-                    mEnterKey.iconPreview = null;
-                    mEnterKey.icon = null;
-                    mEnterKey.label = res.getText(R.string.label_send_key);
-                    break;
-                default:
-                    // Keep Return key in IM mode, we have a dedicated smiley key.
-                    mEnterKey.iconPreview = res.getDrawable(
-                            R.drawable.sym_keyboard_feedback_return, null);
-                    mEnterKey.icon = res.getDrawable(R.drawable.sym_keyboard_return, null);
-                    mEnterKey.label = null;
-                    break;
-            }
-            // Set the initial size of the preview icon
-            if (mEnterKey.iconPreview != null) {
-                setDefaultBounds(mEnterKey.iconPreview);
-            }
+        if (mEnterKey == null) return;
+        // Reset some of the rarely used attributes.
+        mEnterKey.popupCharacters = null;
+        mEnterKey.popupResId = 0;
+        mEnterKey.text = null;
+        switch (options & (EditorInfo.IME_MASK_ACTION | EditorInfo.IME_FLAG_NO_ENTER_ACTION)) {
+            case EditorInfo.IME_ACTION_GO:
+                setEnterLabel(R.string.label_go_key);
+                break;
+            case EditorInfo.IME_ACTION_NEXT:
+                setEnterLabel(R.string.label_next_key);
+                break;
+            case EditorInfo.IME_ACTION_DONE:
+                setEnterLabel(R.string.label_done_key);
+                break;
+            case EditorInfo.IME_ACTION_SEND:
+                setEnterLabel(R.string.label_send_key);
+                break;
+            case EditorInfo.IME_ACTION_SEARCH:
+                setEnterIcon(R.drawable.sym_keyboard_search,
+                        R.drawable.sym_keyboard_feedback_search);
+                break;
+            default:
+                // Keep Return key in IM mode, we have a dedicated smiley key.
+                setEnterIcon(R.drawable.sym_keyboard_return,
+                        R.drawable.sym_keyboard_feedback_return);
+                break;
         }
+    }
+
+    private void setEnterLabel(int labelId) {
+        mEnterKey.label = mRes.getText(labelId);
+        mEnterKey.icon = null;
+        mEnterKey.iconPreview = null;
+    }
+
+    private void setEnterIcon(int iconId, int previewId) {
+        mEnterKey.label = null;
+        mEnterKey.icon = icon(iconId);
+        mEnterKey.iconPreview = previewIcon(previewId);
     }
 
     void enableShiftLock() {
@@ -279,23 +234,11 @@ public class LatinKeyboard extends Keyboard {
             mShiftKey.on = shiftState == SHIFT_ON || shiftState == SHIFT_LOCKED;
             mShiftKey.locked = shiftState == SHIFT_LOCKED || shiftState == SHIFT_CAPS_LOCKED;
             mShiftKey.icon = (shiftState == SHIFT_OFF || shiftState == SHIFT_ON || shiftState == SHIFT_LOCKED) ?
-                    mOldShiftIcon : mShiftLockIcon;
+                    mOldShiftIcon : icon(R.drawable.sym_keyboard_shift_locked);
             return super.setShiftState(shiftState, false);
         } else {
             return super.setShiftState(shiftState, true);
         }
-    }
-
-    /* package */ boolean isAlphaKeyboard() {
-        return mIsAlphaKeyboard;
-    }
-
-    public void setExtension(LatinKeyboard extKeyboard) {
-        mExtensionKeyboard = extKeyboard;
-    }
-
-    public LatinKeyboard getExtension() {
-        return mExtensionKeyboard;
     }
 
     public void updateSymbolIcons(boolean isAutoCompletion) {
@@ -307,10 +250,10 @@ public class LatinKeyboard extends Keyboard {
         drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
     }
 
+    /** The keys follow at the next updateSymbolIcons(). */
     public void setVoiceMode(boolean hasVoiceButton, boolean hasVoice) {
         mHasVoiceButton = hasVoiceButton;
         mVoiceEnabled = hasVoice;
-        updateDynamicKeys();
     }
 
     private void updateDynamicKeys() {
@@ -322,8 +265,8 @@ public class LatinKeyboard extends Keyboard {
         // Update KEYCODE_MODE_CHANGE key only on alphabet mode, not on symbol mode.
         if (m123Key != null && mIsAlphaKeyboard) {
             if (mVoiceEnabled && !mHasVoiceButton) {
-                m123Key.icon = m123MicIcon;
-                m123Key.iconPreview = m123MicPreviewIcon;
+                m123Key.icon = icon(R.drawable.sym_keyboard_123_mic);
+                m123Key.iconPreview = previewIcon(R.drawable.sym_keyboard_feedback_123_mic);
                 m123Key.label = null;
             } else {
                 m123Key.icon = null;
@@ -335,7 +278,19 @@ public class LatinKeyboard extends Keyboard {
 
     /** Icon of what a long press on the settings key opens: the other of settings / emoji. */
     Drawable settingsKeyLongPressIcon() {
-        return LatinIME.sKeyboardSettings.settingsKeyOpensEmoji ? mSettingsIcon : mEmojiIcon;
+        return settingsKeyIcon(!LatinIME.sKeyboardSettings.settingsKeyOpensEmoji);
+    }
+
+    private Drawable settingsKeyIcon(boolean emoji) {
+        return icon(emoji ? R.drawable.sym_keyboard_emoji : R.drawable.sym_keyboard_settings);
+    }
+
+    /** What a tap on the settings key opens (settings or emoji), with the long-press hint. */
+    private void showSettingsKeyIcon(Key key) {
+        final boolean emoji = LatinIME.sKeyboardSettings.settingsKeyOpensEmoji;
+        key.icon = iconWithHint(key, settingsKeyIcon(emoji));
+        key.iconPreview = emoji ? null
+                : previewIcon(R.drawable.sym_keyboard_feedback_settings);
     }
 
     /** The Fn layer of the full or compact layout (its labels use the letters' text size). */
@@ -353,40 +308,21 @@ public class LatinKeyboard extends Keyboard {
         if (mF1Key == null)
             return;
 
-        if (mIsAlphaKeyboard) {
-            if (mMode == KeyboardSwitcher.MODE_URL) {
-                setNonMicF1Key(mF1Key, "/", R.xml.popup_slash);
-            } else if (mMode == KeyboardSwitcher.MODE_EMAIL) {
-                setNonMicF1Key(mF1Key, "@", R.xml.popup_at);
-            } else {
-                if (mVoiceEnabled && mHasVoiceButton) {
-                    setMicF1Key(mF1Key);
-                } else {
-                    setNonMicF1Key(mF1Key, ",", R.xml.popup_comma);
-                }
-            }
+        final boolean voice = mVoiceEnabled && mHasVoiceButton;
+        if (mIsAlphaKeyboard && mMode == KeyboardSwitcher.MODE_URL) {
+            setNonMicF1Key(mF1Key, "/", R.xml.popup_slash);
+        } else if (mIsAlphaKeyboard && mMode == KeyboardSwitcher.MODE_EMAIL) {
+            setNonMicF1Key(mF1Key, "@", R.xml.popup_at);
+        } else if (voice || mIsFnFullKeyboard) {
+            setMicF1Key(mF1Key);
         } else if (mIsAlphaFullKeyboard) {
-        	if (mVoiceEnabled && mHasVoiceButton) {
-        		setMicF1Key(mF1Key);
-        	} else {
-        		setSettingsF1Key(mF1Key);
-        	}
-        } else if (mIsFnFullKeyboard) {
-    		setMicF1Key(mF1Key);        	
-        } else {  // Symbols keyboard
-            if (mVoiceEnabled && mHasVoiceButton) {
-                setMicF1Key(mF1Key);
-            } else {
-                setNonMicF1Key(mF1Key, ",", R.xml.popup_comma);
-            }
+            setSettingsF1Key(mF1Key);
+        } else {
+            setNonMicF1Key(mF1Key, ",", R.xml.popup_comma);
         }
     }
 
     private void setMicF1Key(Key key) {
-        // HACK: draw mMicIcon and mHintIcon at the same time
-        final Drawable micWithSettingsHintDrawable = new BitmapDrawable(mRes,
-                drawSynthesizedSettingsHintImage(key.width, key.height, mMicIcon, mHintIcon));
-
         if (key.popupResId == 0) {
             key.popupResId = R.xml.popup_mic;
         } else {
@@ -400,8 +336,8 @@ public class LatinKeyboard extends Keyboard {
         key.label = null;
         key.shiftLabel = null;
         key.codes = new int[] { LatinKeyboardView.KEYCODE_VOICE };
-        key.icon = micWithSettingsHintDrawable;
-        key.iconPreview = mMicPreviewIcon;
+        key.icon = iconWithHint(key, icon(R.drawable.sym_keyboard_mic));
+        key.iconPreview = previewIcon(R.drawable.sym_keyboard_feedback_mic);
     }
 
     private void setSettingsF1Key(Key key) {
@@ -409,18 +345,12 @@ public class LatinKeyboard extends Keyboard {
             key.codes = new int[] { key.label.charAt(0) };
             return; // leave key otherwise unmodified
         }
-        // With "Settings key opens: Emoji" the key shows a smiley; a long press opens settings.
-        final boolean emoji = LatinIME.sKeyboardSettings.settingsKeyOpensEmoji;
-        final Drawable settingsHintDrawable = new BitmapDrawable(mRes,
-                drawSynthesizedSettingsHintImage(key.width, key.height,
-                        emoji ? mEmojiIcon : mSettingsIcon, mHintIcon));
-    	key.label = null;
-    	key.icon = settingsHintDrawable;
-    	key.codes = new int[] { LatinKeyboardView.KEYCODE_OPTIONS };
-    	key.popupResId = R.xml.popup_mic;
-    	key.iconPreview = emoji ? null : mSettingsPreviewIcon;
+        key.label = null;
+        key.codes = new int[] { LatinKeyboardView.KEYCODE_OPTIONS };
+        key.popupResId = R.xml.popup_mic;
+        showSettingsKeyIcon(key);
     }
-    
+
     private void setNonMicF1Key(Key key, String label, int popupResId) {
         if (key.shiftLabel != null) {
             key.codes = new int[] { key.label.charAt(0) };
@@ -455,19 +385,10 @@ public class LatinKeyboard extends Keyboard {
 
     private void updateSpaceBarForLocale(boolean isAutoCompletion) {
         if (mSpaceKey == null) return;
-        // If application locales are explicitly selected.
-        if (mLocale != null) {
-            mSpaceKey.icon = new BitmapDrawable(mRes,
-                    drawSpaceBar(OPACITY_FULLY_OPAQUE, isAutoCompletion));
-        } else {
-            // sym_keyboard_space_led can be shared with Black and White symbol themes.
-            if (isAutoCompletion) {
-                mSpaceKey.icon = new BitmapDrawable(mRes,
-                        drawSpaceBar(OPACITY_FULLY_OPAQUE, isAutoCompletion));
-            } else {
-                mSpaceKey.icon = mRes.getDrawable(R.drawable.sym_keyboard_space, null);
-            }
-        }
+        // Drawn here to show the language, or the light for the auto-completed word.
+        mSpaceKey.icon = mLocale != null || isAutoCompletion
+                ? new BitmapDrawable(mRes, drawSpaceBar(isAutoCompletion))
+                : icon(R.drawable.sym_keyboard_space);
     }
 
     // Compute width of text with specified text size using paint.
@@ -477,16 +398,15 @@ public class LatinKeyboard extends Keyboard {
         return bounds.width();
     }
 
-    // Overlay two images: mainIcon and hintIcon.
-    private Bitmap drawSynthesizedSettingsHintImage(
-            int width, int height, Drawable mainIcon, Drawable hintIcon) {
-        if (mainIcon == null || hintIcon == null)
-            return null;
+    /** The icon in the middle of the key, with the hint mark (a long press does more). */
+    private Drawable iconWithHint(Key key, Drawable mainIcon) {
+        final int width = key.width;
+        final int height = key.height;
+        final Drawable hintIcon = mHintIcon;
         Rect hintIconPadding = new Rect(0, 0, 0, 0);
         hintIcon.getPadding(hintIconPadding);
         final Bitmap buffer = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         final Canvas canvas = new Canvas(buffer);
-        canvas.drawColor(mRes.getColor(R.color.latinkeyboard_transparent, null), PorterDuff.Mode.CLEAR);
 
         // Draw main icon at the center of the key visual
         // Assuming the hintIcon shares the same padding with the key's background drawable
@@ -502,13 +422,12 @@ public class LatinKeyboard extends Keyboard {
         // Draw hint icon fully in the key
         hintIcon.setBounds(0, 0, width, height);
         hintIcon.draw(canvas);
-        return buffer;
+        return new BitmapDrawable(mRes, buffer);
     }
 
     // Layout local language name and left and right arrow on space bar.
     private static String layoutSpaceBar(Paint paint, Locale locale, Drawable lArrow,
-            Drawable rArrow, int width, int height, float origTextSize,
-            boolean allowVariableTextSize) {
+            Drawable rArrow, int width, int height, float origTextSize) {
         final float arrowWidth = lArrow.getIntrinsicWidth();
         final float arrowHeight = lArrow.getIntrinsicHeight();
         final float maxTextWidth = width - (arrowWidth + arrowWidth);
@@ -520,16 +439,10 @@ public class LatinKeyboard extends Keyboard {
         // Assuming text width and text size are proportional to each other.
         float textSize = origTextSize * Math.min(maxTextWidth / textWidth, 1.0f);
 
-        final boolean useShortName;
-        if (allowVariableTextSize) {
-            textWidth = getTextWidth(paint, language, textSize, bounds);
-            // If text size goes too small or text does not fit, use short name
-            useShortName = textSize / origTextSize < MINIMUM_SCALE_OF_LANGUAGE_NAME
-                    || textWidth > maxTextWidth;
-        } else {
-            useShortName = textWidth > maxTextWidth;
-            textSize = origTextSize;
-        }
+        textWidth = getTextWidth(paint, language, textSize, bounds);
+        // If text size goes too small or text does not fit, use short name
+        final boolean useShortName = textSize / origTextSize < MINIMUM_SCALE_OF_LANGUAGE_NAME
+                || textWidth > maxTextWidth;
         if (useShortName) {
             language = LanguageSwitcher.toTitleCase(locale.getLanguage());
             textWidth = getTextWidth(paint, language, origTextSize, bounds);
@@ -548,26 +461,24 @@ public class LatinKeyboard extends Keyboard {
         return language;
     }
 
-    private Bitmap drawSpaceBar(int opacity, boolean isAutoCompletion) {
+    private Bitmap drawSpaceBar(boolean isAutoCompletion) {
         final int width = mSpaceKey.width;
         final int height = mSpaceIcon.getIntrinsicHeight();
         final Bitmap buffer = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         final Canvas canvas = new Canvas(buffer);
-        canvas.drawColor(mRes.getColor(R.color.latinkeyboard_transparent, null), PorterDuff.Mode.CLEAR);
 
         // If application locales are explicitly selected.
         if (mLocale != null) {
             final Paint paint = new Paint();
-            paint.setAlpha(opacity);
             paint.setAntiAlias(true);
             paint.setTextAlign(Align.CENTER);
 
-            final boolean allowVariableTextSize = true;
+            final Drawable leftArrow = icon(R.drawable.sym_keyboard_language_arrows_left);
+            final Drawable rightArrow = icon(R.drawable.sym_keyboard_language_arrows_right);
             Locale locale = mLanguageSwitcher.getInputLocale();
             final String language = layoutSpaceBar(paint, locale,
-                    mButtonArrowLeftIcon, mButtonArrowRightIcon, width, height,
-                    getTextSizeFromTheme(android.R.style.TextAppearance_Small, 14),
-                    allowVariableTextSize);
+                    leftArrow, rightArrow, width, height,
+                    getTextSizeFromTheme(android.R.style.TextAppearance_Small, 14));
 
             // Draw language text with shadow
             final int shadowColor = mRes.getColor(R.color.latinkeyboard_bar_language_shadow_white, null);
@@ -581,19 +492,20 @@ public class LatinKeyboard extends Keyboard {
 
             // Put arrows that are already layed out on either side of the text
             if (mLanguageSwitcher.getLocaleCount() > 1) {
-                mButtonArrowLeftIcon.draw(canvas);
-                mButtonArrowRightIcon.draw(canvas);
+                leftArrow.draw(canvas);
+                rightArrow.draw(canvas);
             }
         }
 
         // Draw the spacebar icon at the bottom
         if (isAutoCompletion) {
             final int iconWidth = width * SPACE_LED_LENGTH_PERCENT / 100;
-            final int iconHeight = mSpaceAutoCompletionIndicator.getIntrinsicHeight();
+            final Drawable light = icon(R.drawable.sym_keyboard_space_led);
+            final int iconHeight = light.getIntrinsicHeight();
             int x = (width - iconWidth) / 2;
             int y = height - iconHeight;
-            mSpaceAutoCompletionIndicator.setBounds(x, y, x + iconWidth, y + iconHeight);
-            mSpaceAutoCompletionIndicator.draw(canvas);
+            light.setBounds(x, y, x + iconWidth, y + iconHeight);
+            light.draw(canvas);
         } else {
             final int iconWidth = mSpaceIcon.getIntrinsicWidth();
             final int iconHeight = mSpaceIcon.getIntrinsicHeight();
@@ -606,27 +518,30 @@ public class LatinKeyboard extends Keyboard {
     }
 
     private int getSpacePreviewWidth() {
-        final int width = Math.min(
-        		Math.max(mSpaceKey.width, (int)(getMinWidth() * SPACEBAR_POPUP_MIN_RATIO)), 
-        		(int)(getScreenHeight() * SPACEBAR_POPUP_MAX_RATIO));
-        return width;
+        return Math.min(
+                Math.max(mSpaceKey.width, (int) (getMinWidth() * SPACEBAR_POPUP_MIN_RATIO)),
+                (int) (getScreenHeight() * SPACEBAR_POPUP_MAX_RATIO));
     }
-    
+
+    /** Shows the language popup on the space bar, moved sideways by the finger. */
     private void updateLocaleDrag(int diff) {
         if (mSlidingLocaleIcon == null) {
+            final Drawable space = previewIcon(R.drawable.sym_keyboard_feedback_space);
             final int width = getSpacePreviewWidth();
-            final int height = mSpacePreviewIcon.getIntrinsicHeight();
-            mSlidingLocaleIcon = new SlidingLocaleDrawable(mSpacePreviewIcon, width, height);
+            final int height = space.getIntrinsicHeight();
+            mSlidingLocaleIcon = new SlidingLocaleDrawable(space, width, height);
             mSlidingLocaleIcon.setBounds(0, 0, width, height);
-            mSpaceKey.iconPreview = mSlidingLocaleIcon;
         }
         mSlidingLocaleIcon.setDiff(diff);
-        if (Math.abs(diff) == Integer.MAX_VALUE) {
-            mSpaceKey.iconPreview = mSpacePreviewIcon;
-        } else {
-            mSpaceKey.iconPreview = mSlidingLocaleIcon;
+        mSpaceKey.iconPreview = mSlidingLocaleIcon;
+    }
+
+    /** Back to the plain space bar in the popup. */
+    private void endLocaleDrag() {
+        if (mSlidingLocaleIcon != null) mSlidingLocaleIcon.setDiff(Integer.MAX_VALUE);
+        if (mSpaceKey != null && mSpaceKey.iconPreview == mSlidingLocaleIcon) {
+            mSpaceKey.iconPreview = previewIcon(R.drawable.sym_keyboard_feedback_space);
         }
-        mSpaceKey.iconPreview.invalidateSelf();
     }
 
     public int getLanguageChangeDirection() {
@@ -651,10 +566,6 @@ public class LatinKeyboard extends Keyboard {
         updateSymbolIcons(isAutoCompletion);
     }
 
-    boolean isCurrentlyInSpace() {
-        return mCurrentlyInSpace;
-    }
-
     void setPreferredLetters(int[] frequencies) {
         mPrefLetterFrequencies = frequencies;
         mPrefLetter = 0;
@@ -667,9 +578,7 @@ public class LatinKeyboard extends Keyboard {
         mPrefLetterX = 0;
         mPrefLetterY = 0;
         mPrefDistance = Integer.MAX_VALUE;
-        if (mSpaceKey != null) {
-            updateLocaleDrag(Integer.MAX_VALUE);
-        }
+        endLocaleDrag();
     }
 
     /**
@@ -719,11 +628,6 @@ public class LatinKeyboard extends Keyboard {
             // Handle preferred next letter
             final int[] pref = mPrefLetterFrequencies;
             if (mPrefLetter > 0) {
-                if (DEBUG_PREFERRED_LETTER) {
-                    if (mPrefLetter == code && !key.isInsideSuper(x, y)) {
-                        Log.d(TAG, "CORRECTED !!!!!!");
-                    }
-                }
                 return mPrefLetter == code;
             } else {
                 final boolean inside = key.isInsideSuper(x, y);
@@ -744,9 +648,6 @@ public class LatinKeyboard extends Keyboard {
                                         (pref[k.codes[0]] > pref[mPrefLetter] * 3))  {
                                     mPrefLetter = k.codes[0];
                                     mPrefDistance = dist;
-                                    if (DEBUG_PREFERRED_LETTER) {
-                                        Log.d(TAG, "CORRECTED ALTHOUGH PREFERRED !!!!!!");
-                                    }
                                     break;
                                 }
                             }
@@ -827,28 +728,21 @@ public class LatinKeyboard extends Keyboard {
     private int getTextSizeFromTheme(int style, int defValue) {
         TypedArray array = mContext.getTheme().obtainStyledAttributes(
                 style, new int[] { android.R.attr.textSize });
-        int resId = array.getResourceId(0, 0);
-        if (resId >= array.length()) {
-            Log.i(TAG, "getTextSizeFromTheme error: resId " + resId + " > " + array.length());
-            return defValue;
-        }
-        int textSize = array.getDimensionPixelSize(resId, defValue);
+        int textSize = array.getDimensionPixelSize(0, defValue);
+        array.recycle();
         return textSize;
     }
 
-    // TODO LatinKey could be static class
+    // Drawable states of the functional keys (Ctrl, Esc...)
+    private static final int[] KEY_STATE_FUNCTIONAL_NORMAL = {
+            android.R.attr.state_single
+    };
+    private static final int[] KEY_STATE_FUNCTIONAL_PRESSED = {
+            android.R.attr.state_single,
+            android.R.attr.state_pressed
+    };
+
     class LatinKey extends Key {
-
-        // functional normal state (with properties)
-        private final int[] KEY_STATE_FUNCTIONAL_NORMAL = {
-                android.R.attr.state_single
-        };
-
-        // functional pressed state (with properties)
-        private final int[] KEY_STATE_FUNCTIONAL_PRESSED = {
-                android.R.attr.state_single,
-                android.R.attr.state_pressed
-        };
 
         public LatinKey(Resources res, Keyboard.Row parent, int x, int y,
                 XmlResourceParser parser) {
@@ -866,10 +760,7 @@ public class LatinKeyboard extends Keyboard {
          */
         @Override
         public boolean isInside(int x, int y) {
-            // TODO This should be done by parent.isInside(this, x, y)
-            // if Key.parent were protected.
-            boolean result = LatinKeyboard.this.isInside(this, x, y);
-            return result;
+            return LatinKeyboard.this.isInside(this, x, y);
         }
 
         boolean isInsideSuper(int x, int y) {
@@ -879,11 +770,7 @@ public class LatinKeyboard extends Keyboard {
         @Override
         public int[] getCurrentDrawableState() {
             if (isFunctionalKey()) {
-                if (pressed) {
-                    return KEY_STATE_FUNCTIONAL_PRESSED;
-                } else {
-                    return KEY_STATE_FUNCTIONAL_NORMAL;
-                }
+                return pressed ? KEY_STATE_FUNCTIONAL_PRESSED : KEY_STATE_FUNCTIONAL_NORMAL;
             }
             return super.getCurrentDrawableState();
         }
@@ -891,7 +778,7 @@ public class LatinKeyboard extends Keyboard {
         @Override
         public int squaredDistanceFrom(int x, int y) {
             // We should count vertical gap between rows to calculate the center of this Key.
-            final int verticalGap = LatinKeyboard.this.mVerticalGap;
+            final int verticalGap = getVerticalGap();
             final int xDist = this.x + width / 2 - x;
             final int yDist = this.y + (height + verticalGap) / 2 - y;
             return xDist * xDist + yDist * yDist;
@@ -921,14 +808,12 @@ public class LatinKeyboard extends Keyboard {
 
         public SlidingLocaleDrawable(Drawable background, int width, int height) {
             mBackground = background;
-            setDefaultBounds(mBackground);
             mWidth = width;
             mHeight = height;
             mTextPaint = new TextPaint();
             mTextPaint.setTextSize(getTextSizeFromTheme(android.R.style.TextAppearance_Medium, 18));
             mTextPaint.setColor(mRes.getColor(R.color.latinkeyboard_transparent, null));
             mTextPaint.setTextAlign(Align.CENTER);
-            mTextPaint.setAlpha(OPACITY_FULLY_OPAQUE);
             mTextPaint.setAntiAlias(true);
             mMiddleX = (mWidth - mBackground.getIntrinsicWidth()) / 2;
             mLeftDrawable =

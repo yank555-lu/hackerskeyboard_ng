@@ -17,12 +17,12 @@
 package org.pocketworkstation.pckeyboard;
 
 import java.util.Locale;
+import java.util.Set;
 
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
 import androidx.preference.PreferenceManager;
 import android.text.TextUtils;
-import android.util.Log;
 
 /**
  * Keeps track of list of selected input languages and the current
@@ -30,7 +30,6 @@ import android.util.Log;
  */
 public class LanguageSwitcher {
 
-    private static final String TAG = "HK/LanguageSwitcher";
     private Locale[] mLocales;
     private LatinIME mIme;
     private String[] mSelectedLanguageArray;
@@ -38,7 +37,6 @@ public class LanguageSwitcher {
     private int      mCurrentIndex = 0;
     private String   mDefaultInputLanguage;
     private Locale   mDefaultInputLocale;
-    private Locale   mSystemLocale;
 
     public LanguageSwitcher(LatinIME ime) {
         mIme = ime;
@@ -117,28 +115,21 @@ public class LanguageSwitcher {
     }
 
     public boolean allowAutoCap() {
-        String lang = getInputLanguage();
-        if (lang.length() > 2) lang = lang.substring(0, 2);
-        return !InputLanguageSelection.NOCAPS_LANGUAGES.contains(lang);
+        return !isInputLanguageIn(InputLanguageSelection.NOCAPS_LANGUAGES);
     }
-    
+
     public boolean allowDeadKeys() {
-        String lang = getInputLanguage();
-        if (lang.length() > 2) lang = lang.substring(0, 2);
-        return !InputLanguageSelection.NODEADKEY_LANGUAGES.contains(lang);        
+        return !isInputLanguageIn(InputLanguageSelection.NODEADKEY_LANGUAGES);
     }
-    
+
     public boolean allowAutoSpace() {
-        String lang = getInputLanguage();
-        if (lang.length() > 2) lang = lang.substring(0, 2);
-        return !InputLanguageSelection.NOAUTOSPACE_LANGUAGES.contains(lang);                
+        return !isInputLanguageIn(InputLanguageSelection.NOAUTOSPACE_LANGUAGES);
     }
-    
-    /**
-     * Returns the list of enabled language codes.
-     */
-    public String[] getEnabledLanguages() {
-        return mSelectedLanguageArray;
+
+    /** Is the input language, without its country, in the set? */
+    private boolean isInputLanguageIn(Set<String> languages) {
+        String lang = getInputLanguage();
+        return languages.contains(lang.length() > 2 ? lang.substring(0, 2) : lang);
     }
 
     /**
@@ -166,22 +157,6 @@ public class LanguageSwitcher {
         if (getLocaleCount() == 0) return mDefaultInputLocale;
 
         return mLocales[(mCurrentIndex + 1) % mLocales.length];
-    }
-
-    /**
-     * Sets the system locale (display UI) used for comparing with the input language.
-     * @param locale the locale of the system
-     */
-    public void setSystemLocale(Locale locale) {
-        mSystemLocale = locale;
-    }
-
-    /**
-     * Returns the system locale.
-     * @return the system locale
-     */
-    public Locale getSystemLocale() {
-        return mSystemLocale;
     }
 
     /**

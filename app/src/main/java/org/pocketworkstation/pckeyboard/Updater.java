@@ -40,7 +40,6 @@ import androidx.preference.PreferenceManager;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -48,7 +47,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -141,16 +139,6 @@ public final class Updater {
                 .getBoolean(PREF_AUTO_CHECK, true);
     }
 
-    /** The installed version name, e.g. "v3.2.4 NG (Yank555.lu)" or "v3.2.5-dev NG (Yank555.lu)". */
-    static String installedVersion(Context context) {
-        try {
-            return context.getPackageManager()
-                    .getPackageInfo(context.getPackageName(), 0).versionName;
-        } catch (Exception e) {
-            return "0";
-        }
-    }
-
     private static final Pattern VERSION = Pattern.compile("(\\d+(?:\\.\\d+)*)");
 
     /** The leading version numbers of a name or tag: "v3.2.4-ng" gives "3.2.4". */
@@ -195,12 +183,14 @@ public final class Updater {
             int code = conn.getResponseCode();
             Release latest = null;
             if (code == HttpURLConnection.HTTP_OK) {
-                latest = parse(readAll(conn.getInputStream()));
+                try (InputStream in = conn.getInputStream()) {
+                    latest = parse(LatinIMEUtil.readText(in));
+                }
             } else if (code != HttpURLConnection.HTTP_NOT_FOUND) { // 404: no releases yet
                 throw new IllegalStateException("GitHub answered " + code);
             }
             Release newer = latest != null
-                    && isNewer(latest.version, installedVersion(context)) ? latest : null;
+                    && isNewer(latest.version, SettingsBackup.appVersion(context)) ? latest : null;
             sRelease = newer;
             setStatus(newer != null ? Status.AVAILABLE : Status.UP_TO_DATE);
             return newer;
@@ -320,9 +310,7 @@ public final class Updater {
             try (PackageInstaller.Session session = installer.openSession(sessionId)) {
                 try (InputStream in = new FileInputStream(apk);
                      OutputStream out = session.openWrite("hackerskeyboard-ng.apk", 0, apk.length())) {
-                    byte[] buffer = new byte[64 * 1024];
-                    int n;
-                    while ((n = in.read(buffer)) > 0) out.write(buffer, 0, n);
+                    LatinIMEUtil.copy(in, out);
                     session.fsync(out);
                 }
                 // The system fills in the result, so this PendingIntent must be mutable.
@@ -359,16 +347,6 @@ public final class Updater {
         conn.setInstanceFollowRedirects(true);
         conn.setRequestProperty("User-Agent", "HackersKeyboardNG-Updater");
         return conn;
-    }
-
-    private static String readAll(InputStream in) throws Exception {
-        try (InputStream input = in) {
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            byte[] buffer = new byte[16 * 1024];
-            int n;
-            while ((n = input.read(buffer)) > 0) out.write(buffer, 0, n);
-            return out.toString(StandardCharsets.UTF_8.name());
-        }
     }
 
     /** Receives the installer's answer and shows Android's "Update this app?" screen. */

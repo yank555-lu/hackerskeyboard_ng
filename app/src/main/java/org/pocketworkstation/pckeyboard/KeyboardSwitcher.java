@@ -20,7 +20,6 @@ import android.content.SharedPreferences;
 import android.content.res.Resources;
 import androidx.preference.PreferenceManager;
 import android.util.Log;
-import android.view.InflateException;
 
 import java.lang.ref.SoftReference;
 import java.util.Arrays;
@@ -28,7 +27,7 @@ import java.util.HashMap;
 
 public class KeyboardSwitcher implements
         SharedPreferences.OnSharedPreferenceChangeListener {
-    private static String TAG = "PCKeyboardKbSw";
+    private static final String TAG = "PCKeyboardKbSw";
 
     public static final int MODE_NONE = 0;
     public static final int MODE_TEXT = 1;
@@ -83,14 +82,6 @@ public class KeyboardSwitcher implements
     private static final int KBD_COMPACT_FN = R.xml.kbd_compact_fn;
 
     private LatinKeyboardView mInputView;
-    private static final int[] ALPHABET_MODES = { KEYBOARDMODE_NORMAL,
-            KEYBOARDMODE_URL, KEYBOARDMODE_EMAIL, KEYBOARDMODE_IM,
-            KEYBOARDMODE_WEB, KEYBOARDMODE_NORMAL_WITH_SETTINGS_KEY,
-            KEYBOARDMODE_URL_WITH_SETTINGS_KEY,
-            KEYBOARDMODE_EMAIL_WITH_SETTINGS_KEY,
-            KEYBOARDMODE_IM_WITH_SETTINGS_KEY,
-            KEYBOARDMODE_WEB_WITH_SETTINGS_KEY };
-
     private LatinIME mInputMethodService;
 
     private KeyboardId mSymbolsId;
@@ -162,6 +153,12 @@ public class KeyboardSwitcher implements
         sInstance.mSymbolsShiftedId = sInstance.makeSymbolsShiftedId(false);
     }
 
+    /** The keyboard service stops: don't react to changed settings any more. */
+    static void destroy(LatinIME ims) {
+        PreferenceManager.getDefaultSharedPreferences(ims)
+                .unregisterOnSharedPreferenceChangeListener(sInstance);
+    }
+
     /**
      * Sets the input locale, when there are multiple locales for input. If no
      * locale switching is required, then the locale should be set to null.
@@ -181,17 +178,17 @@ public class KeyboardSwitcher implements
         } else if (mFullMode == 2) {
             return new KeyboardId(KBD_FULL_FN, KEYBOARDMODE_SYMBOLS, true, hasVoice);
         }
-        return new KeyboardId(KBD_SYMBOLS,
-                mHasSettingsKey ? KEYBOARDMODE_SYMBOLS_WITH_SETTINGS_KEY
-                        : KEYBOARDMODE_SYMBOLS, false, hasVoice);
+        return symbolsId(KBD_SYMBOLS, hasVoice);
     }
 
     private KeyboardId makeSymbolsShiftedId(boolean hasVoice) {
-        if (mFullMode > 0)
-            return null;
-        return new KeyboardId(KBD_SYMBOLS_SHIFT,
-                mHasSettingsKey ? KEYBOARDMODE_SYMBOLS_WITH_SETTINGS_KEY
-                        : KEYBOARDMODE_SYMBOLS, false, hasVoice);
+        return mFullMode > 0 ? null : symbolsId(KBD_SYMBOLS_SHIFT, hasVoice);
+    }
+
+    /** A symbols page of the 4-row layouts. */
+    private KeyboardId symbolsId(int xml, boolean hasVoice) {
+        return new KeyboardId(xml, mHasSettingsKey ? KEYBOARDMODE_SYMBOLS_WITH_SETTINGS_KEY
+                : KEYBOARDMODE_SYMBOLS, false, hasVoice);
     }
 
     public void makeKeyboards(boolean forceCreate) {
@@ -321,16 +318,15 @@ public class KeyboardSwitcher implements
         mMode = mode;
         mImeOptions = imeOptions;
         if (enableVoice != mHasVoice) {
-            // TODO clean up this unnecessary recursive call.
-            setVoiceMode(enableVoice, mVoiceOnPrimary);
+            mKeyboards.clear();
+            mHasVoice = enableVoice;
         }
         mIsSymbols = isSymbols;
 
         mInputView.setPreviewEnabled(mInputMethodService.getPopupOn());
 
-        KeyboardId id = getKeyboardId(mode, imeOptions, isSymbols);
-        LatinKeyboard keyboard = null;
-        keyboard = getKeyboard(id);
+        KeyboardId id = getKeyboardId(mode, isSymbols);
+        LatinKeyboard keyboard = getKeyboard(id);
 
         if (mode == MODE_PHONE) {
             mInputView.setPhoneKeyboard(keyboard);
@@ -339,8 +335,7 @@ public class KeyboardSwitcher implements
         mCurrentId = id;
         mInputView.setKeyboard(keyboard);
         keyboard.setShiftState(Keyboard.SHIFT_OFF);
-        keyboard.setImeOptions(mInputMethodService.getResources(), mMode,
-                imeOptions);
+        keyboard.setImeOptions(mMode, imeOptions);
         keyboard.updateSymbolIcons(mIsAutoCompletionActive);
     }
 
@@ -355,14 +350,6 @@ public class KeyboardSwitcher implements
                     id.mKeyboardMode, id.mKeyboardHeightPercent);
             keyboard.setVoiceMode(hasVoiceButton(id.mXml == R.xml.kbd_symbols), mHasVoice);
             keyboard.setLanguageSwitcher(mLanguageSwitcher, mIsAutoCompletionActive);
-//            if (isFullMode()) {
-//                keyboard.setExtension(new LatinKeyboard(mInputMethodService,
-//                        R.xml.kbd_extension_full, 0, id.mRowHeightPercent));
-//            } else if (isAlphabetMode()) { // TODO: not in full keyboard mode? Per-mode extension kbd?
-//                keyboard.setExtension(new LatinKeyboard(mInputMethodService,
-//                        R.xml.kbd_extension, 0, id.mRowHeightPercent));
-//            }
-
             if (id.mEnableShiftLock) {
                 keyboard.enableShiftLock();
             }
@@ -373,85 +360,44 @@ public class KeyboardSwitcher implements
         return keyboard;
     }
 
-    public boolean isFullMode() {
-        return mFullMode > 0;
+    private KeyboardId getKeyboardId(int mode, boolean isSymbols) {
+        final boolean hasVoice = hasVoiceButton(isSymbols);
+        if (mode == MODE_PHONE) {
+            return new KeyboardId(isSymbols ? KBD_PHONE_SYMBOLS : KBD_PHONE, 0, false, hasVoice);
+        }
+        if (mFullMode > 0) {
+            return new KeyboardId(mFullMode == 1 ? KBD_COMPACT : KBD_FULL,
+                    KEYBOARDMODE_NORMAL, true, hasVoice);
+        }
+        if (isSymbols) return symbolsId(KBD_SYMBOLS, hasVoice);
+        return new KeyboardId(KBD_QWERTY, lettersMode(mode), true, hasVoice);
     }
 
-    private KeyboardId getKeyboardId(int mode, int imeOptions, boolean isSymbols) {
-        boolean hasVoice = hasVoiceButton(isSymbols);
-        if (mFullMode > 0) {
-            switch (mode) {
-            case MODE_TEXT:
-            case MODE_URL:
-            case MODE_EMAIL:
-            case MODE_IM:
-            case MODE_WEB:
-                return new KeyboardId(mFullMode == 1 ? KBD_COMPACT : KBD_FULL,
-                        KEYBOARDMODE_NORMAL, true, hasVoice);
-            }
-        }
-        // TODO: generalize for any KeyboardId
-        int keyboardRowsResId = KBD_QWERTY;
-        if (isSymbols) {
-            if (mode == MODE_PHONE) {
-                return new KeyboardId(KBD_PHONE_SYMBOLS, 0, false, hasVoice);
-            } else {
-                return new KeyboardId(
-                        KBD_SYMBOLS,
-                        mHasSettingsKey ? KEYBOARDMODE_SYMBOLS_WITH_SETTINGS_KEY
-                                : KEYBOARDMODE_SYMBOLS, false, hasVoice);
-            }
-        }
+    /** The rows of the 4-row letters to use in this kind of field. */
+    private int lettersMode(int mode) {
         switch (mode) {
-        case MODE_NONE:
-            /* fall through */
-        case MODE_TEXT:
-            return new KeyboardId(keyboardRowsResId,
-                    mHasSettingsKey ? KEYBOARDMODE_NORMAL_WITH_SETTINGS_KEY
-                            : KEYBOARDMODE_NORMAL, true, hasVoice);
-        case MODE_SYMBOLS:
-            return new KeyboardId(KBD_SYMBOLS,
-                    mHasSettingsKey ? KEYBOARDMODE_SYMBOLS_WITH_SETTINGS_KEY
-                            : KEYBOARDMODE_SYMBOLS, false, hasVoice);
-        case MODE_PHONE:
-            return new KeyboardId(KBD_PHONE, 0, false, hasVoice);
         case MODE_URL:
-            return new KeyboardId(keyboardRowsResId,
-                    mHasSettingsKey ? KEYBOARDMODE_URL_WITH_SETTINGS_KEY
-                            : KEYBOARDMODE_URL, true, hasVoice);
+            return mHasSettingsKey ? KEYBOARDMODE_URL_WITH_SETTINGS_KEY : KEYBOARDMODE_URL;
         case MODE_EMAIL:
-            return new KeyboardId(keyboardRowsResId,
-                    mHasSettingsKey ? KEYBOARDMODE_EMAIL_WITH_SETTINGS_KEY
-                            : KEYBOARDMODE_EMAIL, true, hasVoice);
+            return mHasSettingsKey ? KEYBOARDMODE_EMAIL_WITH_SETTINGS_KEY : KEYBOARDMODE_EMAIL;
         case MODE_IM:
-            return new KeyboardId(keyboardRowsResId,
-                    mHasSettingsKey ? KEYBOARDMODE_IM_WITH_SETTINGS_KEY
-                            : KEYBOARDMODE_IM, true, hasVoice);
+            return mHasSettingsKey ? KEYBOARDMODE_IM_WITH_SETTINGS_KEY : KEYBOARDMODE_IM;
         case MODE_WEB:
-            return new KeyboardId(keyboardRowsResId,
-                    mHasSettingsKey ? KEYBOARDMODE_WEB_WITH_SETTINGS_KEY
-                            : KEYBOARDMODE_WEB, true, hasVoice);
+            return mHasSettingsKey ? KEYBOARDMODE_WEB_WITH_SETTINGS_KEY : KEYBOARDMODE_WEB;
+        default:
+            return mHasSettingsKey ? KEYBOARDMODE_NORMAL_WITH_SETTINGS_KEY : KEYBOARDMODE_NORMAL;
         }
-        return null;
     }
 
     public int getKeyboardMode() {
         return mMode;
     }
 
+    /** Are the letters showing (not symbols, the Fn layer or the number pad)? */
     public boolean isAlphabetMode() {
-        if (mCurrentId == null) {
-            return false;
-        }
-        int currentMode = mCurrentId.mKeyboardMode;
-        if (mFullMode > 0 && currentMode == KEYBOARDMODE_NORMAL)
-            return true;
-        for (Integer mode : ALPHABET_MODES) {
-            if (currentMode == mode) {
-                return true;
-            }
-        }
-        return false;
+        if (mCurrentId == null) return false;
+        final int xml = mCurrentId.mXml;
+        return xml == KBD_QWERTY || xml == KBD_FULL || xml == KBD_COMPACT;
     }
 
     public void setShiftState(int shiftState) {
@@ -499,26 +445,22 @@ public class KeyboardSwitcher implements
             mInputView.setShiftState(shifted ? Keyboard.SHIFT_OFF : Keyboard.SHIFT_ON);
             return;
         }
-        if (mCurrentId.equals(mSymbolsId)
-                || !mCurrentId.equals(mSymbolsShiftedId)) {
-            LatinKeyboard symbolsShiftedKeyboard = getKeyboard(mSymbolsShiftedId);
-            mCurrentId = mSymbolsShiftedId;
-            mInputView.setKeyboard(symbolsShiftedKeyboard);
-            // Symbol shifted keyboard has a ALT_SYM key that has a caps lock style indicator.
-            // To enable the indicator, we need to set the shift state appropriately.
-            symbolsShiftedKeyboard.enableShiftLock();
-            symbolsShiftedKeyboard.setShiftState(Keyboard.SHIFT_LOCKED);
-            symbolsShiftedKeyboard.setImeOptions(mInputMethodService
-                    .getResources(), mMode, mImeOptions);
+        // The shifted page has an ALT_SYM key with a caps lock style light, which follows the
+        // shift state.
+        if (mCurrentId.equals(mSymbolsShiftedId)) {
+            showSymbolsPage(mSymbolsId, Keyboard.SHIFT_OFF);
         } else {
-            LatinKeyboard symbolsKeyboard = getKeyboard(mSymbolsId);
-            mCurrentId = mSymbolsId;
-            mInputView.setKeyboard(symbolsKeyboard);
-            symbolsKeyboard.enableShiftLock();
-            symbolsKeyboard.setShiftState(Keyboard.SHIFT_OFF);
-            symbolsKeyboard.setImeOptions(mInputMethodService.getResources(),
-                    mMode, mImeOptions);
+            showSymbolsPage(mSymbolsShiftedId, Keyboard.SHIFT_LOCKED);
         }
+    }
+
+    private void showSymbolsPage(KeyboardId id, int shiftState) {
+        LatinKeyboard keyboard = getKeyboard(id);
+        mCurrentId = id;
+        mInputView.setKeyboard(keyboard);
+        keyboard.enableShiftLock();
+        keyboard.setShiftState(shiftState);
+        keyboard.setImeOptions(mMode, mImeOptions);
     }
 
     public void onCancelInput() {
@@ -632,7 +574,7 @@ public class KeyboardSwitcher implements
     }
 
     public void recreateInputView() {
-        changeLatinKeyboardView(mLayoutId, true);
+        changeLatinKeyboardView(mLayoutId);
     }
 
     /** The layout for a theme, or the black-and-white e-ink layout while e-ink mode is on. */
@@ -640,37 +582,25 @@ public class KeyboardSwitcher implements
         return LatinIME.sKeyboardSettings.einkMode ? R.layout.input_eink : THEMES[theme];
     }
 
-    private void changeLatinKeyboardView(int newLayout, boolean forceReset) {
-        if (mLayoutId != newLayout || mInputView == null || forceReset) {
-            if (mInputView != null) {
-                mInputView.closing();
-            }
-            if (THEMES.length <= newLayout) {
-                newLayout = Integer.valueOf(DEFAULT_LAYOUT_ID);
-            }
-
-            mInputView = (LatinKeyboardView) mInputMethodService
-                    .getLayoutInflater().inflate(themeLayout(newLayout), null);
-            mInputView.setExtensionLayoutResId(themeLayout(newLayout));
-            mInputView.setOnKeyboardActionListener(mInputMethodService);
-            mInputView.setPadding(0, 0, 0, 0);
-            mLayoutId = newLayout;
-        }
-        mInputMethodService.mHandler.post(new Runnable() {
-            public void run() {
-                if (mInputView != null) {
-                    mInputMethodService.setInputView(mInputView);
-                }
-                mInputMethodService.updateInputViewShown();
-            }
+    private void changeLatinKeyboardView(int theme) {
+        if (mInputView != null) mInputView.closing();
+        if (theme >= THEMES.length) theme = Integer.parseInt(DEFAULT_LAYOUT_ID);
+        mInputView = (LatinKeyboardView) mInputMethodService.getLayoutInflater()
+                .inflate(themeLayout(theme), null);
+        mInputView.setOnKeyboardActionListener(mInputMethodService);
+        mInputView.setPadding(0, 0, 0, 0);
+        mLayoutId = theme;
+        mInputMethodService.mHandler.post(() -> {
+            if (mInputView != null) mInputMethodService.setInputView(mInputView);
+            mInputMethodService.updateInputViewShown();
         });
     }
 
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences,
             String key) {
         if (PREF_KEYBOARD_LAYOUT.equals(key)) {
-            changeLatinKeyboardView(Integer.valueOf(sharedPreferences
-                    .getString(key, DEFAULT_LAYOUT_ID)), true);
+            changeLatinKeyboardView(Integer.parseInt(sharedPreferences
+                    .getString(key, DEFAULT_LAYOUT_ID)));
         } else if (LatinIMESettings.PREF_SETTINGS_KEY.equals(key)) {
             updateSettingsKeyState(sharedPreferences);
             recreateInputView();
@@ -692,16 +622,8 @@ public class KeyboardSwitcher implements
         final String settingsKeyMode = prefs.getString(
                 LatinIMESettings.PREF_SETTINGS_KEY, resources
                         .getString(DEFAULT_SETTINGS_KEY_MODE));
-        // We show the settings key when 1) SETTINGS_KEY_MODE_ALWAYS_SHOW or
-        // 2) SETTINGS_KEY_MODE_AUTO and there are two or more enabled IMEs on
-        // the system
-        if (settingsKeyMode.equals(resources
-                .getString(SETTINGS_KEY_MODE_ALWAYS_SHOW))
-                || (settingsKeyMode.equals(resources
-                        .getString(SETTINGS_KEY_MODE_AUTO)))) {
-            mHasSettingsKey = true;
-        } else {
-            mHasSettingsKey = false;
-        }
+        // "Automatic" shows it too, only "Always hide" doesn't.
+        mHasSettingsKey = settingsKeyMode.equals(resources.getString(SETTINGS_KEY_MODE_ALWAYS_SHOW))
+                || settingsKeyMode.equals(resources.getString(SETTINGS_KEY_MODE_AUTO));
     }
 }

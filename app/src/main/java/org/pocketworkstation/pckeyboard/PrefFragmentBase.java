@@ -16,11 +16,15 @@
 
 package org.pocketworkstation.pckeyboard;
 
+import android.Manifest;
 import android.app.backup.BackupManager;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
@@ -79,6 +83,16 @@ public abstract class PrefFragmentBase extends PreferenceFragmentCompat
         new BackupManager(requireContext()).dataChanged();
         SettingsBackup.onSettingChanged(requireContext(), key);
         if (AppLanguage.PREF.equals(key) && getActivity() != null) getActivity().recreate();
+    }
+
+    /** Android 13+ asks the user before an app may show notifications. */
+    protected void requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(requireContext(),
+                Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        requireActivity().requestPermissions(
+                new String[] { Manifest.permission.POST_NOTIFICATIONS }, 1);
     }
 
     @Override

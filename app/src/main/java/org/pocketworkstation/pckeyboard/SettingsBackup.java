@@ -33,7 +33,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -49,6 +48,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Consumer;
 
 /**
  * Backs up all keyboard settings (and the recent emoji) to a JSON file in a folder the
@@ -336,6 +336,15 @@ final class SettingsBackup {
         return result;
     }
 
+    /** {@link #listBackups} without holding up the main thread; answers on the main thread. */
+    static void listInBackground(Context context, final Consumer<List<BackupFile>> callback) {
+        final Context app = context.getApplicationContext();
+        sExecutor.execute(() -> {
+            final List<BackupFile> backups = listBackups(app);
+            sHandler.post(() -> callback.accept(backups));
+        });
+    }
+
     /**
      * Replaces all settings with the ones in the backup. The backup folder itself is kept.
      * The file is read in the background; the settings are applied on the main thread, so
@@ -378,11 +387,7 @@ final class SettingsBackup {
         Uri file = DocumentsContract.buildDocumentUriUsingTree(tree, backup.documentId);
         try (InputStream in = context.getContentResolver().openInputStream(file)) {
             if (in == null) throw new IOException("Could not read " + backup.name);
-            ByteArrayOutputStream buf = new ByteArrayOutputStream();
-            byte[] chunk = new byte[8192];
-            int n;
-            while ((n = in.read(chunk)) > 0) buf.write(chunk, 0, n);
-            return new JSONObject(buf.toString("UTF-8")).getJSONObject("settings");
+            return new JSONObject(LatinIMEUtil.readText(in)).getJSONObject("settings");
         }
     }
 

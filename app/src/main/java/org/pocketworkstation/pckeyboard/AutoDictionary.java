@@ -17,7 +17,6 @@
 package org.pocketworkstation.pckeyboard;
 
 import java.util.HashMap;
-import java.util.Set;
 import java.util.Map.Entry;
 
 import android.content.ContentValues;
@@ -169,7 +168,7 @@ public class AutoDictionary extends ExpandableDictionary {
             if (mPendingWrites.isEmpty()) return;
             // Create a background thread to write the pending entries
             LatinIMEUtil.runInBackground(
-                    new UpdateDbTask(getContext(), sOpenHelper, mPendingWrites, mLocale));
+                    new UpdateDbTask(sOpenHelper, mPendingWrites, mLocale));
             // Create a new map for writing new entries into while the old one is written to db
             mPendingWrites = new HashMap<String, Integer>();
         }
@@ -224,7 +223,7 @@ public class AutoDictionary extends ExpandableDictionary {
         private final DatabaseHelper mDbHelper;
         private final String mLocale;
 
-        public UpdateDbTask(Context context, DatabaseHelper openHelper,
+        public UpdateDbTask(DatabaseHelper openHelper,
                 HashMap<String, Integer> pendingWrites, String locale) {
             mMap = pendingWrites;
             mLocale = locale;
@@ -234,16 +233,21 @@ public class AutoDictionary extends ExpandableDictionary {
         @Override
         public void run() {
             SQLiteDatabase db = mDbHelper.getWritableDatabase();
-            // Write all the entries to the db
-            Set<Entry<String,Integer>> mEntries = mMap.entrySet();
-            for (Entry<String,Integer> entry : mEntries) {
-                Integer freq = entry.getValue();
-                db.delete(AUTODICT_TABLE_NAME, COLUMN_WORD + "=? AND " + COLUMN_LOCALE + "=?",
-                        new String[] { entry.getKey(), mLocale });
-                if (freq != null) {
-                    db.insert(AUTODICT_TABLE_NAME, null,
-                            getContentValues(entry.getKey(), freq, mLocale));
+            // Write all the entries to the db in one go: a single write to the storage instead of two per word
+            db.beginTransaction();
+            try {
+                for (Entry<String, Integer> entry : mMap.entrySet()) {
+                    Integer freq = entry.getValue();
+                    db.delete(AUTODICT_TABLE_NAME, COLUMN_WORD + "=? AND " + COLUMN_LOCALE + "=?",
+                            new String[] { entry.getKey(), mLocale });
+                    if (freq != null) {
+                        db.insert(AUTODICT_TABLE_NAME, null,
+                                getContentValues(entry.getKey(), freq, mLocale));
+                    }
                 }
+                db.setTransactionSuccessful();
+            } finally {
+                db.endTransaction();
             }
         }
 

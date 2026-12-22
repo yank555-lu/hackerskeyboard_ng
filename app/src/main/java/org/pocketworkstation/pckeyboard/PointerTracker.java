@@ -24,13 +24,9 @@ import org.pocketworkstation.pckeyboard.LatinKeyboardBaseView.UIHandler;
 
 import android.content.res.Resources;
 import org.pocketworkstation.pckeyboard.Keyboard.Key;
-import android.util.Log;
 import android.view.MotionEvent;
 
 public class PointerTracker {
-    private static final String TAG = "PointerTracker";
-    private static final boolean DEBUG = false;
-    private static final boolean DEBUG_MOVE = false;
 
     public interface UIProxy {
         public void invalidateKey(Key key);
@@ -77,7 +73,6 @@ public class PointerTracker {
     private int mTapCount;
     private long mLastTapTime;
     private boolean mInMultiTap;
-    private final StringBuilder mPreviewLabel = new StringBuilder(1);
 
     // pressed key
     private int mPreviousKey = NOT_A_KEY;
@@ -204,10 +199,6 @@ public class PointerTracker {
         return mIsInSlidingKeyInput;
     }
 
-    public void setSlidingKeyInputState(boolean state) {
-        mIsInSlidingKeyInput = state;
-    }
-
     private boolean isValidKeyIndex(int keyIndex) {
         return keyIndex >= 0 && keyIndex < mKeys.length;
     }
@@ -287,27 +278,13 @@ public class PointerTracker {
     }
 
     public void onDownEvent(int x, int y, long eventTime) {
-        if (DEBUG)
-            debugLog("onDownEvent:", x, y);
         int keyIndex = mKeyState.onDownKey(x, y, eventTime);
         mKeyboardLayoutHasBeenChanged = false;
         mKeyAlreadyProcessed = false;
         mIsRepeatableKey = false;
         mIsInSlidingKeyInput = false;
         checkMultiTap(eventTime, keyIndex);
-        if (mListener != null) {
-            if (isValidKeyIndex(keyIndex)) {
-                Key key = mKeys[keyIndex];
-                if (key.codes != null) mListener.onPress(key.getPrimaryCode());
-                // This onPress call may have changed keyboard layout. Those cases are detected at
-                // {@link #setKeyboard}. In those cases, we should update keyIndex according to the
-                // new keyboard layout.
-                if (mKeyboardLayoutHasBeenChanged) {
-                    mKeyboardLayoutHasBeenChanged = false;
-                    keyIndex = mKeyState.onDownKey(x, y, eventTime);
-                }
-            }
-        }
+        keyIndex = mKeyState.onMoveToNewKey(pressKey(keyIndex, x, y), x, y);
         if (isValidKeyIndex(keyIndex)) {
             if (mKeys[keyIndex].repeatable) {
                 repeatKey(keyIndex);
@@ -317,6 +294,27 @@ public class PointerTracker {
             startLongPressTimer(keyIndex);
         }
         showKeyPreviewAndUpdateKey(keyIndex);
+    }
+
+    /**
+     * Tells the listener that a key is being pressed. That may change the keyboard layout
+     * (detected in {@link #setKeyboard}).
+     * @return the index of the key at this position in the layout that shows now
+     */
+    private int pressKey(int keyIndex, int x, int y) {
+        final Key key = getKey(keyIndex);
+        if (mListener == null || key == null) return keyIndex;
+        if (key.codes != null) mListener.onPress(key.getPrimaryCode());
+        if (!mKeyboardLayoutHasBeenChanged) return keyIndex;
+        mKeyboardLayoutHasBeenChanged = false;
+        return mKeyState.onMoveKey(x, y);
+    }
+
+    /** The finger slides away from a key: tells the listener that it's released. */
+    private void slideOutOf(Key key) {
+        mIsInSlidingKeyInput = true;
+        if (mListener != null && key.codes != null) mListener.onRelease(key.getPrimaryCode());
+        resetMultiTap();
     }
 
     private static void addSlideKey(Key key) {
@@ -357,63 +355,27 @@ public class PointerTracker {
     }
     
     public void onMoveEvent(int x, int y, long eventTime) {
-        if (DEBUG_MOVE)
-            debugLog("onMoveEvent:", x, y);
         if (mKeyAlreadyProcessed)
             return;
         final KeyState keyState = mKeyState;
         int keyIndex = keyState.onMoveKey(x, y);
         final Key oldKey = getKey(keyState.getKeyIndex());
         if (isValidKeyIndex(keyIndex)) {
-            boolean isMinorMoveBounce = isMinorMoveBounce(x, y, keyIndex);
-            if (DEBUG_MOVE) Log.i(TAG, "isMinorMoveBounce=" +isMinorMoveBounce + " oldKey=" + (oldKey== null ? "null" : oldKey));
-            if (oldKey == null) {
-                // The pointer has been slid in to the new key, but the finger was not on any keys.
-                // In this case, we must call onPress() to notify that the new key is being pressed.
-                if (mListener != null) {
-                    Key key = getKey(keyIndex);
-                    if (key.codes != null) mListener.onPress(key.getPrimaryCode());
-                    // This onPress call may have changed keyboard layout. Those cases are detected
-                    // at {@link #setKeyboard}. In those cases, we should update keyIndex according
-                    // to the new keyboard layout.
-                    if (mKeyboardLayoutHasBeenChanged) {
-                        mKeyboardLayoutHasBeenChanged = false;
-                        keyIndex = keyState.onMoveKey(x, y);
-                    }
-                }
-                keyState.onMoveToNewKey(keyIndex, x, y);
-                startLongPressTimer(keyIndex);
-            } else if (!isMinorMoveBounce) {
-                // The pointer has been slid in to the new key from the previous key, we must call
-                // onRelease() first to notify that the previous key has been released, then call
-                // onPress() to notify that the new key is being pressed.
-                mIsInSlidingKeyInput = true;
-                if (mListener != null && oldKey.codes != null)
-                    mListener.onRelease(oldKey.getPrimaryCode());
-                resetMultiTap();
-                if (mListener != null) {
-                    Key key = getKey(keyIndex);
-                    if (key.codes != null) mListener.onPress(key.getPrimaryCode());
-                    // This onPress call may have changed keyboard layout. Those cases are detected
-                    // at {@link #setKeyboard}. In those cases, we should update keyIndex according
-                    // to the new keyboard layout.
-                    if (mKeyboardLayoutHasBeenChanged) {
-                        mKeyboardLayoutHasBeenChanged = false;
-                        keyIndex = keyState.onMoveKey(x, y);
-                    }
+            if (oldKey == null || !isMinorMoveBounce(x, y, keyIndex)) {
+                // The pointer has been slid in to a new key. If it comes from another key, we must
+                // first notify that the previous key has been released.
+                if (oldKey != null) {
+                    slideOutOf(oldKey);
                     addSlideKey(oldKey);
                 }
+                keyIndex = pressKey(keyIndex, x, y);
                 keyState.onMoveToNewKey(keyIndex, x, y);
                 startLongPressTimer(keyIndex);
             }
         } else {
             if (oldKey != null && !isMinorMoveBounce(x, y, keyIndex)) {
-                // The pointer has been slid out from the previous key, we must call onRelease() to
-                // notify that the previous key has been released.
-                mIsInSlidingKeyInput = true;
-                if (mListener != null && oldKey.codes != null)
-                    mListener.onRelease(oldKey.getPrimaryCode());
-                resetMultiTap();
+                // The pointer has been slid out from the previous key.
+                slideOutOf(oldKey);
                 keyState.onMoveToNewKey(keyIndex, x ,y);
                 mHandler.cancelLongPressTimer();
             }
@@ -422,8 +384,6 @@ public class PointerTracker {
     }
 
     public void onUpEvent(int x, int y, long eventTime) {
-        if (DEBUG)
-            debugLog("onUpEvent  :", x, y);
         mHandler.cancelKeyTimers();
         mHandler.cancelPopupPreview();
         showKeyPreviewAndUpdateKey(NOT_A_KEY);
@@ -447,8 +407,6 @@ public class PointerTracker {
     }
 
     public void onCancelEvent(int x, int y, long eventTime) {
-        if (DEBUG)
-            debugLog("onCancelEvt:", x, y);
         mHandler.cancelKeyTimers();
         mHandler.cancelPopupPreview();
         showKeyPreviewAndUpdateKey(NOT_A_KEY);
@@ -479,7 +437,6 @@ public class PointerTracker {
         return mKeyState.getDownTime();
     }
 
-    // These package scope methods are only for debugging purpose.
     /* package */ int getStartX() {
         return mKeyState.getStartX();
     }
@@ -587,24 +544,6 @@ public class PointerTracker {
         }
     }
 
-    /**
-     * Handle multi-tap keys by producing the key label for the current multi-tap state.
-     */
-    public CharSequence getPreviewText(Key key) {
-        if (mInMultiTap) {
-            // Multi-tap
-            mPreviewLabel.setLength(0);
-            mPreviewLabel.append((char) key.codes[mTapCount < 0 ? 0 : mTapCount]);
-            return mPreviewLabel;
-        } else {
-        	if (key.isDeadKey()) {
-        		return DeadAccentSequence.normalize(" " + key.label);
-        	} else {
-        		return key.label;
-        	}
-        }
-    }
-
     private void resetMultiTap() {
         mLastSentIndex = NOT_A_KEY;
         mTapCount = 0;
@@ -634,18 +573,4 @@ public class PointerTracker {
         }
     }
 
-    private void debugLog(String title, int x, int y) {
-        int keyIndex = mKeyDetector.getKeyIndexAndNearbyCodes(x, y, null);
-        Key key = getKey(keyIndex);
-        final String code;
-        if (key == null || key.codes == null) {
-            code = "----";
-        } else {
-            int primaryCode = key.codes[0];
-            code = String.format((primaryCode < 0) ? "%4d" : "0x%02x", primaryCode);
-        }
-        Log.d(TAG, String.format("%s%s[%d] %3d,%3d %3d(%s) %s", title,
-                (mKeyAlreadyProcessed ? "-" : " "), mPointerId, x, y, keyIndex, code,
-                (isModifier() ? "modifier" : "")));
-    }
 }

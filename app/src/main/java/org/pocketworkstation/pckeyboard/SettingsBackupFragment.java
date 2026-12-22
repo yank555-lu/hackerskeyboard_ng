@@ -153,13 +153,18 @@ public class SettingsBackupFragment extends PrefFragmentBase {
         }
         updateState();
         // After a reinstall: offer the newest backup found in the folder.
-        List<SettingsBackup.BackupFile> backups = SettingsBackup.listBackups(requireContext());
-        if (!backups.isEmpty()) confirmRestore(backups.get(0), true);
+        SettingsBackup.listInBackground(requireContext(), backups -> {
+            if (isAdded() && !backups.isEmpty()) confirmRestore(backups.get(0), true);
+        });
     }
 
     private void chooseBackupToRestore() {
-        final List<SettingsBackup.BackupFile> backups =
-                SettingsBackup.listBackups(requireContext());
+        SettingsBackup.listInBackground(requireContext(), backups -> {
+            if (isAdded()) chooseBackupToRestore(backups);
+        });
+    }
+
+    private void chooseBackupToRestore(final List<SettingsBackup.BackupFile> backups) {
         if (backups.isEmpty()) {
             toast(R.string.backup_none_found);
             return;

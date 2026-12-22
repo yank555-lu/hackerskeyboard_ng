@@ -27,7 +27,6 @@
         android:layout_height="wrap_content"
         android:paddingBottom="@dimen/keyboard_bottom_padding"
         android:background="@drawable/keyboard_background_material_light"
-		latin:symbolColorScheme="black"
         latin:invertSymbols="true"
 	    latin:shadowRadius="0"
 	    latin:shadowColor="#ff777777"
