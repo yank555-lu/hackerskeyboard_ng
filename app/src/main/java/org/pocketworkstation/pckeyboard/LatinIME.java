@@ -2727,16 +2727,15 @@ public class LatinIME extends InputMethodService implements
         return true;
     }
 
-    /** Makes the keyboard higher or lower and saves that in the settings. */
+    /** Makes the keyboard higher or lower for now; the height in the settings stays as it is. */
     private void changeHeight(int percent) {
-        final String key = isPortrait() ? PREF_HEIGHT_PORTRAIT : PREF_HEIGHT_LANDSCAPE;
-        final int old = isPortrait()
-                ? sKeyboardSettings.heightPortrait : sKeyboardSettings.heightLandscape;
-        final int height = GlobalKeyboardSettings.limitHeight(old + percent);
-        if (height == old) return;
-        // onSharedPreferenceChanged puts it in sKeyboardSettings.
-        PreferenceManager.getDefaultSharedPreferences(this).edit()
-                .putString(key, Integer.toString(height)).apply();
+        if (isPortrait()) {
+            sKeyboardSettings.heightPortrait =
+                    GlobalKeyboardSettings.limitHeight(sKeyboardSettings.heightPortrait + percent);
+        } else {
+            sKeyboardSettings.heightLandscape =
+                    GlobalKeyboardSettings.limitHeight(sKeyboardSettings.heightLandscape + percent);
+        }
         reloadKeyboards();
         updateShiftKeyState(getCurrentInputEditorInfo());
     }
