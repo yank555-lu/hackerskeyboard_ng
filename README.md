@@ -21,7 +21,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 - Modern build: Gradle wrapper, Android Gradle Plugin 9, AndroidX, NDK with 16 KB memory page support.
 - Drawing on the GPU by default, with less work per key press. On e-ink only the keys that change are redrawn. Appearance > Drawing method can switch back to software drawing.
 - Emoji and their search words load in the background when the keyboard first shows, so the emoji panel opens without a pause.
-- Download is about 3 MB, thanks to R8 code shrinking, vector key icons, ARM-only builds and compactly stored emoji search words.
+- Download is about 3.5 MB, thanks to R8 code shrinking, vector key icons, ARM-only builds and compactly stored emoji search words.
 
 ### Settings app
 
