@@ -271,7 +271,7 @@
     <string name="layout_trans_neon">透明（試験的）</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Hacker\'s Keyboard NG について</string>
-    <string name="about_ng_text">これは Klaus Weidner による Hacker\'s Keyboard の個人的な最新化版で、Jean-Pierre がメンテナンスしています。オリジナルは 2019 年以降更新されていません。NG は現在の Android でキーボードが動くように保ち、新機能を追加しています:\n\n• Android 9〜17 で動作、描画が高速、わずか 3 MB\n• セットアップ、テスト入力欄、現在の状態の概要がある設定アプリ\n• Onyx Boox で高速リフレッシュする E-ink モード、「シンプルブラック」テーマ\n• Del・Tab・カーソルキー付きのテンキー（Fn キーで開くことも可）\n• タブレットでも使いやすくなった長押しポップアップ\n• 検索・最近使った絵文字・共通の肌の色を備えた絵文字パネル\n• 28 言語の設定、バックアップと復元\n• アプリ内アップデート（任意）。許可したときだけオンライン</string>
+    <string name="about_ng_text">これは Klaus Weidner による Hacker\'s Keyboard の個人的な最新化版で、Jean-Pierre がメンテナンスしています。オリジナルは 2019 年以降更新されていません。NG は現在の Android でキーボードが動くように保ち、新機能を追加しています:\n\n• Android 9〜17 で動作、描画が高速、わずか 6 MB\n• セットアップ、テスト入力欄、現在の状態の概要がある設定アプリ\n• Onyx Boox で高速リフレッシュする E-ink モード、「シンプルブラック」テーマ\n• Del・Tab・カーソルキー付きのテンキー（Fn キーで開くことも可）\n• タブレットでも使いやすくなった長押しポップアップ\n• ルクセンブルク語、フランス語、ドイツ語、英語の単語候補を同時に表示\n• 検索・最近使った絵文字・共通の肌の色を備えた絵文字パネル\n• 28 言語の設定、バックアップと復元\n• アプリ内アップデート（任意）。許可したときだけオンライン</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">セットアップ</string>
     <string name="setup_status_ready">有効で使用中</string>
@@ -313,6 +313,9 @@
     <string name="summary_onyx_clean">キーボードが表示されるたびに短く黒く点滅します</string>
     <string name="contacts_suggestions">連絡先の名前を候補に表示</string>
     <string name="contacts_suggestions_summary">連絡先の名前も候補に表示します（連絡先へのアクセスを求めます）</string>
+    <string name="dictionaries_title">辞書</string>
+    <string name="dictionary_follow_layout">レイアウトの言語のみ</string>
+    <string name="dictionary_follow_layout_summary">選択したすべての言語ではなく、現在のレイアウトの言語の単語だけを候補に表示します</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">アップデート</string>
     <string name="title_update_auto">アップデートを自動で確認</string>

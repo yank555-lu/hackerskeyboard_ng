@@ -271,7 +271,7 @@
     <string name="layout_trans_neon">透明（实验性）</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">关于 Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">这是 Klaus Weidner 的 Hacker\'s Keyboard 的个人现代化版本，由 Jean-Pierre 维护。原版自 2019 年起已不再更新；NG 让键盘在当前 Android 版本上继续运行，并加入了新功能：\n\n• 支持 Android 9 至 17，绘制更快，仅 3 MB\n• 设置应用：设置向导、测试输入框和实时摘要\n• E-ink 模式，在 Onyx Boox 上快速刷新；“纯黑”主题\n• 带 Del、Tab 和方向键的数字键盘；Fn 键也可打开\n• 长按弹出窗口在平板上也更好用\n• 表情面板：搜索、最近使用、统一肤色\n• 28 种语言的设置，备份与恢复\n• 可选的应用内更新；仅在你允许时联网</string>
+    <string name="about_ng_text">这是 Klaus Weidner 的 Hacker\'s Keyboard 的个人现代化版本，由 Jean-Pierre 维护。原版自 2019 年起已不再更新；NG 让键盘在当前 Android 版本上继续运行，并加入了新功能：\n\n• 支持 Android 9 至 17，绘制更快，仅 6 MB\n• 设置应用：设置向导、测试输入框和实时摘要\n• E-ink 模式，在 Onyx Boox 上快速刷新；“纯黑”主题\n• 带 Del、Tab 和方向键的数字键盘；Fn 键也可打开\n• 长按弹出窗口在平板上也更好用\n• 同时提供卢森堡语、法语、德语和英语的单词建议\n• 表情面板：搜索、最近使用、统一肤色\n• 28 种语言的设置，备份与恢复\n• 可选的应用内更新；仅在你允许时联网</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">设置向导</string>
     <string name="setup_status_ready">已启用并正在使用</string>
@@ -313,6 +313,9 @@
     <string name="summary_onyx_clean">每次键盘出现时短暂黑闪一次</string>
     <string name="contacts_suggestions">建议联系人姓名</string>
     <string name="contacts_suggestions_summary">同时建议您联系人的姓名（需要访问联系人）</string>
+    <string name="dictionaries_title">词典</string>
+    <string name="dictionary_follow_layout">仅限布局的语言</string>
+    <string name="dictionary_follow_layout_summary">仅以当前布局的语言提供单词建议，而不是所有已选语言</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">更新</string>
     <string name="title_update_auto">自动检查更新</string>

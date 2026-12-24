@@ -43,6 +43,17 @@ public class WordComposer {
         mTypedWord = new StringBuilder(20);
     }
 
+    /** The same word without its first letters, e.g. "Haus" of "d'Haus". */
+    WordComposer(WordComposer word, int from) {
+        mCodes = new ArrayList<int[]>(word.mCodes.subList(from, word.mCodes.size()));
+        mTypedWord = new StringBuilder(word.mTypedWord.substring(from));
+        for (int i = 0; i < mTypedWord.length(); i++) {
+            if (Character.isUpperCase(mTypedWord.charAt(i))) mCapsCount++;
+        }
+        mIsFirstCharCapitalized = mTypedWord.length() > 0
+                && Character.isUpperCase(mTypedWord.charAt(0));
+    }
+
     /**
      * Clear out the keys registered so far.
      */

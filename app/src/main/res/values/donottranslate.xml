@@ -33,4 +33,17 @@
     <string name="settings_key_mode_always_show" translatable="false">1</string>
     <!-- Always hide the settings key -->
     <string name="settings_key_mode_always_hide" translatable="false">2</string>
+    <!-- The bundled dictionaries (assets/dict), each in its own language. -->
+    <string-array name="dictionary_entries">
+        <item>Lëtzebuergesch</item>
+        <item>Français</item>
+        <item>Deutsch</item>
+        <item>English</item>
+    </string-array>
+    <string-array name="dictionary_values">
+        <item>lb</item>
+        <item>fr</item>
+        <item>de</item>
+        <item>en</item>
+    </string-array>
 </resources>

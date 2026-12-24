@@ -271,7 +271,7 @@
     <string name="layout_trans_neon">Transparant (experimenteel)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Over Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dit is een persoonlijke, gemoderniseerde versie van Hacker\'s Keyboard van Klaus Weidner, onderhouden door Jean-Pierre. Het origineel wordt sinds 2019 niet meer bijgewerkt; NG houdt het toetsenbord werkend op huidige Android-versies en voegt nieuwe functies toe:\n\n• Werkt op Android 9 tot 17, sneller tekenen, 3 MB download\n• Instellingen-app met Instellen, testvelden en actuele samenvattingen\n• E-inkmodus met snelle verversing op Onyx Boox, thema ‘Eenvoudig zwart’\n• Numeriek toetsenblok met Del, Tab en pijltjestoetsen; de Fn-toets kan het openen\n• Lang-druk-pop-ups die ook op tablets beter werken\n• Emojipaneel met zoeken, recente emoji en één huidskleur\n• Instellingen in 28 talen, back-up en herstel\n• Optionele updates in de app; alleen online als u dat toestaat</string>
+    <string name="about_ng_text">Dit is een persoonlijke, gemoderniseerde versie van Hacker\'s Keyboard van Klaus Weidner, onderhouden door Jean-Pierre. Het origineel wordt sinds 2019 niet meer bijgewerkt; NG houdt het toetsenbord werkend op huidige Android-versies en voegt nieuwe functies toe:\n\n• Werkt op Android 9 tot 17, sneller tekenen, 6 MB download\n• Instellingen-app met Instellen, testvelden en actuele samenvattingen\n• E-inkmodus met snelle verversing op Onyx Boox, thema ‘Eenvoudig zwart’\n• Numeriek toetsenblok met Del, Tab en pijltjestoetsen; de Fn-toets kan het openen\n• Lang-druk-pop-ups die ook op tablets beter werken\n• Woordsuggesties in het Luxemburgs, Frans, Duits en Engels, allemaal tegelijk\n• Emojipaneel met zoeken, recente emoji en één huidskleur\n• Instellingen in 28 talen, back-up en herstel\n• Optionele updates in de app; alleen online als u dat toestaat</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Instellen</string>
     <string name="setup_status_ready">Ingeschakeld en in gebruik</string>
@@ -313,6 +313,9 @@
     <string name="summary_onyx_clean">Een korte zwarte flits telkens als het toetsenbord verschijnt</string>
     <string name="contacts_suggestions">Namen uit contacten voorstellen</string>
     <string name="contacts_suggestions_summary">Stelt ook de namen van je contacten voor (vraagt toegang tot contacten)</string>
+    <string name="dictionaries_title">Woordenboeken</string>
+    <string name="dictionary_follow_layout">Alleen de taal van de indeling</string>
+    <string name="dictionary_follow_layout_summary">Alleen woorden voorstellen in de taal van de huidige indeling, niet in alle gekozen talen</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Updates</string>
     <string name="title_update_auto">Automatisch naar updates zoeken</string>

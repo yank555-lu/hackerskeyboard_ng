@@ -21,9 +21,9 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
 import java.util.Arrays;
 
-import android.content.Context;
 import android.util.Log;
 
 /**
@@ -69,23 +69,10 @@ public class BinaryDictionary extends Dictionary {
     }
 
     /**
-     * Create a dictionary from a raw resource file
-     * @param context application context for reading resources
-     * @param resId the resource containing the raw binary dictionary
-     */
-    public BinaryDictionary(Context context, int[] resId, int dicTypeId) {
-        if (resId != null && resId.length > 0 && resId[0] != 0) {
-            loadDictionary(context, resId);
-        }
-        mDicTypeId = dicTypeId;
-    }
-
-    /**
      * Create a dictionary from input streams
-     * @param context application context for reading resources
      * @param streams the resource streams containing the raw binary dictionary
      */
-    public BinaryDictionary(Context context, InputStream[] streams, int dicTypeId) {
+    public BinaryDictionary(InputStream[] streams, int dicTypeId) {
         if (streams != null && streams.length > 0) {
             loadDictionary(streams);
         }
@@ -116,7 +103,12 @@ public class BinaryDictionary extends Dictionary {
                 ByteBuffer.allocateDirect(total).order(ByteOrder.nativeOrder());
             int got = 0;
             for (int i = 0; i < is.length; i++) {
-                got += Channels.newChannel(is[i]).read(mNativeDictDirectBuffer);
+                ReadableByteChannel channel = Channels.newChannel(is[i]);
+                int n;
+                while (mNativeDictDirectBuffer.hasRemaining()
+                        && (n = channel.read(mNativeDictDirectBuffer)) >= 0) {
+                    got += n;
+                }
             }
             if (got != total) {
                 Log.e(TAG, "Read " + got + " bytes, expected " + total);
@@ -143,15 +135,6 @@ public class BinaryDictionary extends Dictionary {
         }
     }
     
-    private final void loadDictionary(Context context, int[] resId) {
-        InputStream[] is = new InputStream[resId.length];
-        for (int i = 0; i < resId.length; i++) {
-            is[i] = context.getResources().openRawResource(resId[i]);
-        }
-        loadDictionary(is);
-    }
-
-
     @Override
     public void getBigrams(final WordComposer codes, final CharSequence previousWord,
             final WordCallback callback, int[] nextLettersFrequencies) {

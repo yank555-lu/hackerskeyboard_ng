@@ -18,10 +18,11 @@ package org.pocketworkstation.pckeyboard;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-import android.content.Context;
 import android.text.AutoText;
 import android.text.TextUtils;
 import android.util.Log;
@@ -61,9 +62,26 @@ public class Suggest implements Dictionary.WordCallback {
     public static final int DIC_AUTO = 3;
     public static final int DIC_CONTACTS = 4;
 
-    static final int LARGE_DICTIONARY_THRESHOLD = 200 * 1000;
+    /**
+     * A short beginning that is written together with the next word: "d'Haus", "l'eau",
+     * "qu'elle". The dictionaries hold the words without it.
+     */
+    private static final Pattern ELISION =
+            Pattern.compile("(?:[cdjlmnstz]|(?:jus|lors|puis|quoi)?qu)['’]",
+                    Pattern.CASE_INSENSITIVE);
 
-    private BinaryDictionary mMainDict;
+    // How strongly the languages of the last words are preferred, and how fast that changes.
+    private static final float LANGUAGE_BONUS = 0.6f;
+    private static final float LANGUAGE_MEMORY = 0.75f;
+
+    /** The word lists of all languages in use; empty until they are loaded. */
+    private List<BinaryDictionary> mMainDicts = Collections.emptyList();
+
+    /** For each of them, how much of the last few words it knew (0 to 1). */
+    private float[] mLanguageUse = new float[0];
+
+    /** For the words that the dictionary being searched adds, see addWord(). */
+    private float mWeight = 1;
 
     private Dictionary mUserDictionary;
 
@@ -94,6 +112,9 @@ public class Suggest implements Dictionary.WordCallback {
     private boolean mHaveCorrection;
     private CharSequence mOriginalWord;
     private String mLowerOriginalWord;
+    // The beginning that isn't searched, like "d'", and the rest in lower case.
+    private String mPrefix = "";
+    private String mLowerSearchedWord = "";
 
     // TODO: Remove these member variables by passing more context to addWord() callback method
     private boolean mIsFirstCharCapitalized;
@@ -101,17 +122,14 @@ public class Suggest implements Dictionary.WordCallback {
 
     private int mCorrectionMode = CORRECTION_BASIC;
 
-    public Suggest(Context context, int[] dictionaryResId) {
-        mMainDict = new BinaryDictionary(context, dictionaryResId, DIC_MAIN);
-        if (!hasMainDictionary()) {
-            Locale locale = LocaleUtils.getLocale(context.getResources().getConfiguration());
-            BinaryDictionary plug = PluginManager.getDictionary(context, locale.getLanguage());
-            if (plug != null) {
-                mMainDict.close();
-                mMainDict = plug;
-            }
-        }
+    public Suggest() {
         initPool();
+    }
+
+    /** Sets the word lists to search, one for each language. They aren't closed here. */
+    void setMainDictionaries(List<BinaryDictionary> dictionaries) {
+        mMainDicts = dictionaries;
+        mLanguageUse = new float[dictionaries.size()];
     }
 
     private void initPool() {
@@ -130,7 +148,7 @@ public class Suggest implements Dictionary.WordCallback {
     }
 
     public boolean hasMainDictionary() {
-        return mMainDict.getSize() > LARGE_DICTIONARY_THRESHOLD;
+        return !mMainDicts.isEmpty();
     }
 
     public int getApproxMaxWordLength() {
@@ -158,6 +176,39 @@ public class Suggest implements Dictionary.WordCallback {
 
     public void setUserBigramDictionary(Dictionary userBigramDictionary) {
         mUserBigramDictionary = userBigramDictionary;
+    }
+
+    /** Notes which languages know the word just written: they come first for the next words. */
+    void wordWritten(CharSequence word) {
+        if (mMainDicts.size() < 2 || TextUtils.isEmpty(word)) return;
+        final String text = word.toString();
+        final String lower = text.toLowerCase();
+        for (int i = 0; i < mLanguageUse.length; i++) {
+            final BinaryDictionary dictionary = mMainDicts.get(i);
+            final boolean known = isInDictionary(dictionary, text)
+                    || isInDictionary(dictionary, lower);
+            mLanguageUse[i] = mLanguageUse[i] * LANGUAGE_MEMORY + (known ? 1 - LANGUAGE_MEMORY : 0);
+        }
+    }
+
+    /** The length of a beginning like "d'" that other letters follow, 0 if there is none. */
+    private static int elisionLength(CharSequence word) {
+        if (word == null) return 0;
+        final Matcher matcher = ELISION.matcher(word);
+        return matcher.lookingAt() && matcher.end() < word.length() ? matcher.end() : 0;
+    }
+
+    private static boolean isInDictionary(Dictionary dictionary, CharSequence word) {
+        if (dictionary.isValidWord(word)) return true;
+        final int start = elisionLength(word);
+        return start > 0 && dictionary.isValidWord(word.subSequence(start, word.length()));
+    }
+
+    private boolean isMainWord(CharSequence word) {
+        for (BinaryDictionary dictionary : mMainDicts) {
+            if (isInDictionary(dictionary, word)) return true;
+        }
+        return false;
     }
 
     private boolean haveSufficientCommonality(String original, CharSequence suggestion) {
@@ -198,8 +249,14 @@ public class Suggest implements Dictionary.WordCallback {
     public List<CharSequence> getSuggestions(View view, WordComposer wordComposer, 
             boolean includeTypedWordIfValid, CharSequence prevWordForBigram) {
         mHaveCorrection = false;
-        mIsFirstCharCapitalized = wordComposer.isFirstCharCapitalized();
-        mIsAllUpperCase = wordComposer.isAllUpperCase();
+        // Search "Haus" for "d'Haus" and put the "d'" back in front of what is found.
+        final int elision = elisionLength(wordComposer.getTypedWord());
+        final WordComposer searched =
+                elision > 0 ? new WordComposer(wordComposer, elision) : wordComposer;
+        mPrefix = elision > 0 ? wordComposer.getTypedWord().subSequence(0, elision).toString() : "";
+        mIsFirstCharCapitalized = searched.isFirstCharCapitalized();
+        mIsAllUpperCase = searched.isAllUpperCase() && (elision == 0 || searched.size() > 1);
+        mWeight = 1;
         collectGarbage(mSuggestions, mPrefMaxSuggestions);
         Arrays.fill(mPriorities, 0);
         Arrays.fill(mNextLettersFrequencies, 0);
@@ -213,6 +270,7 @@ public class Suggest implements Dictionary.WordCallback {
         } else {
             mLowerOriginalWord = "";
         }
+        mLowerSearchedWord = mLowerOriginalWord.substring(elision);
 
         if (wordComposer.size() == 1 && (mCorrectionMode == CORRECTION_FULL_BIGRAM
                 || mCorrectionMode == CORRECTION_BASIC)) {
@@ -222,7 +280,7 @@ public class Suggest implements Dictionary.WordCallback {
 
             if (!TextUtils.isEmpty(prevWordForBigram)) {
                 CharSequence lowerPrevWord = prevWordForBigram.toString().toLowerCase();
-                if (mMainDict.isValidWord(lowerPrevWord)) {
+                if (isMainWord(lowerPrevWord)) {
                     prevWordForBigram = lowerPrevWord;
                 }
                 if (mUserBigramDictionary != null) {
@@ -233,8 +291,8 @@ public class Suggest implements Dictionary.WordCallback {
                     mContactsDictionary.getBigrams(wordComposer, prevWordForBigram, this,
                             mNextLettersFrequencies);
                 }
-                if (mMainDict != null) {
-                    mMainDict.getBigrams(wordComposer, prevWordForBigram, this,
+                for (BinaryDictionary dictionary : mMainDicts) {
+                    dictionary.getBigrams(wordComposer, prevWordForBigram, this,
                             mNextLettersFrequencies);
                 }
                 char currentChar = wordComposer.getTypedWord().charAt(0);
@@ -260,10 +318,10 @@ public class Suggest implements Dictionary.WordCallback {
             // At second character typed, search the unigrams (scores being affected by bigrams)
             if (mUserDictionary != null || mContactsDictionary != null) {
                 if (mUserDictionary != null) {
-                    mUserDictionary.getWords(wordComposer, this, mNextLettersFrequencies);
+                    mUserDictionary.getWords(searched, this, mNextLettersFrequencies);
                 }
                 if (mContactsDictionary != null) {
-                    mContactsDictionary.getWords(wordComposer, this, mNextLettersFrequencies);
+                    mContactsDictionary.getWords(searched, this, mNextLettersFrequencies);
                 }
 
                 if (mSuggestions.size() > 0 && isValidWord(mOriginalWord)
@@ -272,7 +330,11 @@ public class Suggest implements Dictionary.WordCallback {
                     mHaveCorrection = true;
                 }
             }
-            mMainDict.getWords(wordComposer, this, mNextLettersFrequencies);
+            for (int i = 0; i < mLanguageUse.length; i++) {
+                mWeight = 1 + LANGUAGE_BONUS * mLanguageUse[i];
+                mMainDicts.get(i).getWords(searched, this, mNextLettersFrequencies);
+            }
+            mWeight = 1;
             if ((mCorrectionMode == CORRECTION_FULL || mCorrectionMode == CORRECTION_FULL_BIGRAM)
                     && mSuggestions.size() > 0) {
                 mHaveCorrection = true;
@@ -291,7 +353,8 @@ public class Suggest implements Dictionary.WordCallback {
             }
         }
         if (mAutoTextEnabled) {
-            int i = 0;
+            // The fixes are made for one language: leave words alone that exist in another.
+            int i = isMainWord(mOriginalWord) ? 1 : 0;
             int max = 6;
             // Don't autotext the suggestions from the dictionaries
             if (mCorrectionMode == CORRECTION_BASIC) max = 1;
@@ -383,10 +446,26 @@ public class Suggest implements Dictionary.WordCallback {
             prefMaxSuggestions = mPrefMaxSuggestions;
         }
 
+        if (dicTypeId == DIC_MAIN) freq = (int) (freq * mWeight);
+
+        // Two languages can have the same word: keep the better one.
+        final StringBuilder text = writeWord(word, offset, length, dataType);
+        final int same = indexOf(suggestions, text);
+        if (same >= 0) {
+            if (priorities[same] >= freq) {
+                mStringPool.add(text);
+                return true;
+            }
+            mStringPool.add(suggestions.remove(same));
+            System.arraycopy(priorities, same + 1, priorities, same,
+                    prefMaxSuggestions - same - 1);
+            priorities[prefMaxSuggestions - 1] = 0;
+        }
+
         int pos = 0;
 
         // Check if it's the same word, only caps are different
-        if (compareCaseInsensitive(mLowerOriginalWord, word, offset, length)) {
+        if (compareCaseInsensitive(mLowerSearchedWord, word, offset, length)) {
             pos = 0;
         } else {
             if (dataType == Dictionary.DataType.UNIGRAM) {
@@ -403,7 +482,10 @@ public class Suggest implements Dictionary.WordCallback {
             }
 
             // Check the last one's priority and bail
-            if (priorities[prefMaxSuggestions - 1] >= freq) return true;
+            if (priorities[prefMaxSuggestions - 1] >= freq) {
+                mStringPool.add(text);
+                return true;
+            }
             while (pos < prefMaxSuggestions) {
                 if (priorities[pos] < freq
                         || (priorities[pos] == freq && length < suggestions.get(pos).length())) {
@@ -413,27 +495,14 @@ public class Suggest implements Dictionary.WordCallback {
             }
         }
         if (pos >= prefMaxSuggestions) {
+            mStringPool.add(text);
             return true;
         }
 
         System.arraycopy(priorities, pos, priorities, pos + 1,
                 prefMaxSuggestions - pos - 1);
         priorities[pos] = freq;
-        int poolSize = mStringPool.size();
-        StringBuilder sb = poolSize > 0 ? (StringBuilder) mStringPool.remove(poolSize - 1) 
-                : new StringBuilder(getApproxMaxWordLength());
-        sb.setLength(0);
-        if (mIsAllUpperCase) {
-            sb.append(new String(word, offset, length).toUpperCase());
-        } else if (mIsFirstCharCapitalized) {
-            sb.append(Character.toUpperCase(word[offset]));
-            if (length > 1) {
-                sb.append(word, offset + 1, length - 1);
-            }
-        } else {
-            sb.append(word, offset, length);
-        }
-        suggestions.add(pos, sb);
+        suggestions.add(pos, text);
         if (suggestions.size() > prefMaxSuggestions) {
             CharSequence garbage = suggestions.remove(prefMaxSuggestions);
             if (garbage instanceof StringBuilder) {
@@ -441,6 +510,34 @@ public class Suggest implements Dictionary.WordCallback {
             }
         }
         return true;
+    }
+
+    /** The word as it would be suggested: with the capitals typed and a beginning like "d'". */
+    private StringBuilder writeWord(char[] word, int offset, int length,
+            Dictionary.DataType dataType) {
+        final int poolSize = mStringPool.size();
+        final StringBuilder sb = poolSize > 0
+                ? (StringBuilder) mStringPool.remove(poolSize - 1)
+                : new StringBuilder(getApproxMaxWordLength());
+        sb.setLength(0);
+        if (dataType == Dictionary.DataType.UNIGRAM) sb.append(mPrefix);
+        if (mIsAllUpperCase) {
+            sb.append(new String(word, offset, length).toUpperCase());
+        } else {
+            sb.append(word, offset, length);
+            if (mIsFirstCharCapitalized) {
+                final int first = sb.length() - length;
+                sb.setCharAt(first, Character.toUpperCase(sb.charAt(first)));
+            }
+        }
+        return sb;
+    }
+
+    private static int indexOf(List<CharSequence> suggestions, CharSequence word) {
+        for (int i = 0; i < suggestions.size(); i++) {
+            if (TextUtils.equals(suggestions.get(i), word)) return i;
+        }
+        return -1;
     }
 
     private int searchBigramSuggestion(final char[] word, final int offset, final int length) {
@@ -467,7 +564,7 @@ public class Suggest implements Dictionary.WordCallback {
         if (word == null || word.length() == 0) {
             return false;
         }
-        return mMainDict.isValidWord(word)
+        return isMainWord(word)
                 || (mUserDictionary != null && mUserDictionary.isValidWord(word))
                 || (mAutoDictionary != null && mAutoDictionary.isValidWord(word))
                 || (mContactsDictionary != null && mContactsDictionary.isValidWord(word));
@@ -488,11 +585,5 @@ public class Suggest implements Dictionary.WordCallback {
             Log.w("Suggest", "String pool got too big: " + poolSize);
         }
         suggestions.clear();
-    }
-
-    public void close() {
-        if (mMainDict != null) {
-            mMainDict.close();
-        }
     }
 }

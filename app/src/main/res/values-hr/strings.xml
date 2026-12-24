@@ -271,7 +271,7 @@
     <string name="layout_trans_neon">Prozirna (eksperimentalno)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O aplikaciji Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Ovo je osobna, modernizirana verzija aplikacije Hacker\'s Keyboard Klausa Weidnera koju održava Jean-Pierre. Izvornik se ne ažurira od 2019.; NG održava tipkovnicu funkcionalnom na trenutnim verzijama Androida i dodaje nove značajke:\n\n• Radi na Androidu 9 do 17, brže crtanje, samo 3 MB\n• Aplikacija postavki s dijelom Postavljanje, testnim poljima i trenutačnim sažecima\n• E-ink način s brzim osvježavanjem na Onyx Booxu, tema „Obična crna”\n• Numerička tipkovnica s Del, Tab i strelicama; tipka Fn može je otvoriti\n• Skočni prozori dugog pritiska rade bolje i na tabletima\n• Ploča emojija s pretraživanjem, nedavnima i jednom bojom kože\n• Postavke na 28 jezika, sigurnosna kopija i vraćanje\n• Neobavezna ažuriranja u aplikaciji; na mreži samo uz vaše dopuštenje</string>
+    <string name="about_ng_text">Ovo je osobna, modernizirana verzija aplikacije Hacker\'s Keyboard Klausa Weidnera koju održava Jean-Pierre. Izvornik se ne ažurira od 2019.; NG održava tipkovnicu funkcionalnom na trenutnim verzijama Androida i dodaje nove značajke:\n\n• Radi na Androidu 9 do 17, brže crtanje, samo 6 MB\n• Aplikacija postavki s dijelom Postavljanje, testnim poljima i trenutačnim sažecima\n• E-ink način s brzim osvježavanjem na Onyx Booxu, tema „Obična crna”\n• Numerička tipkovnica s Del, Tab i strelicama; tipka Fn može je otvoriti\n• Skočni prozori dugog pritiska rade bolje i na tabletima\n• Prijedlozi riječi na luksemburškom, francuskom, njemačkom i engleskom, svi istodobno\n• Ploča emojija s pretraživanjem, nedavnima i jednom bojom kože\n• Postavke na 28 jezika, sigurnosna kopija i vraćanje\n• Neobavezna ažuriranja u aplikaciji; na mreži samo uz vaše dopuštenje</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Postavljanje</string>
     <string name="setup_status_ready">Uključena i u upotrebi</string>
@@ -313,6 +313,9 @@
     <string name="summary_onyx_clean">Kratki crni bljesak svaki put kad se pojavi tipkovnica</string>
     <string name="contacts_suggestions">Predlaži imena iz kontakata</string>
     <string name="contacts_suggestions_summary">Predlaže i imena vaših kontakata (traži pristup kontaktima)</string>
+    <string name="dictionaries_title">Rječnici</string>
+    <string name="dictionary_follow_layout">Samo jezik rasporeda</string>
+    <string name="dictionary_follow_layout_summary">Predlaži riječi samo na jeziku trenutačnog rasporeda, a ne na svim odabranim jezicima</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Ažuriranja</string>
     <string name="title_update_auto">Automatski traži ažuriranja</string>

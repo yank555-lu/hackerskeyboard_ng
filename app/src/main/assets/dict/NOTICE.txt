@@ -1,0 +1,22 @@
+Word lists of Hacker's Keyboard NG
+
+These files are not under the app's Apache License. They were made by
+tools/dictionaries/generate.py, which picks the words, sets how common they are
+and stores them in the keyboard's format.
+
+fr.dict, de.dict, en.dict
+  Words and frequencies from wordfreq 3.1.1 by Robyn Speer
+  (https://github.com/rspeer/wordfreq), data under CC BY-SA 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/).
+  Capitals from Wikipedia, see below. These lists are shared under CC BY-SA 4.0.
+
+lb.dict
+  Words from the Luxembourgish spelling dictionary of spellchecker.lu by
+  Michel Weimerskirch and Sandra Souza Morais (npm package dictionary-lb 4.0.0),
+  under the European Union Public Licence 1.1 (https://eupl.eu/1.1/en/).
+  Frequencies counted in the Luxembourgish Wikipedia, see below.
+
+Wikipedia
+  Texts by the Wikipedia authors (https://www.wikipedia.org), state of
+  1 December 2020, under CC BY-SA 3.0
+  (https://creativecommons.org/licenses/by-sa/3.0/).

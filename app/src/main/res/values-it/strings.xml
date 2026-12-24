@@ -271,7 +271,7 @@
     <string name="layout_trans_neon">Trasparente (sperimentale)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Informazioni su Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Questa è una versione personale e modernizzata di Hacker\'s Keyboard di Klaus Weidner, curata da Jean-Pierre. L\'originale non viene più aggiornato dal 2019; NG mantiene la tastiera funzionante sulle versioni attuali di Android e aggiunge nuove funzioni:\n\n• Funziona da Android 9 a 17, disegno più veloce, 3 MB da scaricare\n• App delle impostazioni con Configurazione, campi di prova e riepiloghi aggiornati\n• Modalità e-ink con aggiornamento rapido su Onyx Boox, tema «Nero semplice»\n• Tastierino numerico con Del, Tab e frecce; il tasto Fn può aprirlo\n• Popup a pressione lunga che funzionano meglio anche sui tablet\n• Pannello emoji con ricerca, recenti e un solo tono della pelle\n• Impostazioni in 28 lingue, backup e ripristino\n• Aggiornamenti facoltativi nell\'app; online solo se lo consenti</string>
+    <string name="about_ng_text">Questa è una versione personale e modernizzata di Hacker\'s Keyboard di Klaus Weidner, curata da Jean-Pierre. L\'originale non viene più aggiornato dal 2019; NG mantiene la tastiera funzionante sulle versioni attuali di Android e aggiunge nuove funzioni:\n\n• Funziona da Android 9 a 17, disegno più veloce, 6 MB da scaricare\n• App delle impostazioni con Configurazione, campi di prova e riepiloghi aggiornati\n• Modalità e-ink con aggiornamento rapido su Onyx Boox, tema «Nero semplice»\n• Tastierino numerico con Del, Tab e frecce; il tasto Fn può aprirlo\n• Popup a pressione lunga che funzionano meglio anche sui tablet\n• Suggerimenti di parole in lussemburghese, francese, tedesco e inglese, tutti insieme\n• Pannello emoji con ricerca, recenti e un solo tono della pelle\n• Impostazioni in 28 lingue, backup e ripristino\n• Aggiornamenti facoltativi nell\'app; online solo se lo consenti</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configurazione</string>
     <string name="setup_status_ready">Attivata e in uso</string>
@@ -313,6 +313,9 @@
     <string name="summary_onyx_clean">Un breve lampo nero ogni volta che appare la tastiera</string>
     <string name="contacts_suggestions">Suggerisci i nomi dei contatti</string>
     <string name="contacts_suggestions_summary">Suggerisce anche i nomi dei tuoi contatti (chiede l\'accesso ai contatti)</string>
+    <string name="dictionaries_title">Dizionari</string>
+    <string name="dictionary_follow_layout">Solo la lingua del layout</string>
+    <string name="dictionary_follow_layout_summary">Suggerisci parole solo nella lingua del layout attuale, non in tutte le lingue scelte</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Aggiornamenti</string>
     <string name="title_update_auto">Cerca aggiornamenti automaticamente</string>

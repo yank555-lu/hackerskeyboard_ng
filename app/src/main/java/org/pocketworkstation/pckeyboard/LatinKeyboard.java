@@ -33,6 +33,8 @@ import android.text.TextPaint;
 import android.view.ViewConfiguration;
 import android.view.inputmethod.EditorInfo;
 
+import java.text.Normalizer;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -703,6 +705,35 @@ public class LatinKeyboard extends Keyboard {
         } else {
             return Integer.MAX_VALUE;
         }
+    }
+
+    /**
+     * What a letter could have been meant as: itself, without its accent, and the keys around
+     * it. For words that weren't typed just now, so there is no touch point.
+     */
+    int[] codesNear(char letter) {
+        final char lower = Character.toLowerCase(letter);
+        final char base = Normalizer.normalize(String.valueOf(lower), Normalizer.Form.NFD).charAt(0);
+        final List<Integer> codes = new ArrayList<>();
+        codes.add((int) lower);
+        if (base != lower) codes.add((int) base);
+        for (Key key : getKeys()) {
+            if (key.codes == null || key.codes.length == 0 || key.codes[0] != base) continue;
+            for (Key other : getKeys()) {
+                if (other.codes == null || other.codes.length == 0) continue;
+                final int code = other.codes[0];
+                if (code <= 0 || !Character.isLetter(code) || codes.contains(code)) continue;
+                final double dx = (other.x + other.width / 2.0) - (key.x + key.width / 2.0);
+                final double dy = other.y - key.y;
+                if (Math.abs(dx) < 1.2 * key.width && Math.abs(dy) < 1.2 * key.height) {
+                    codes.add(code);
+                }
+            }
+            break;
+        }
+        final int[] result = new int[codes.size()];
+        for (int i = 0; i < result.length; i++) result[i] = codes.get(i);
+        return result;
     }
 
     @Override
