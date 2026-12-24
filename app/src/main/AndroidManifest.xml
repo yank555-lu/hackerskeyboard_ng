@@ -28,18 +28,18 @@
     <uses-feature android:name="android.hardware.faketouch" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
-    <application android:name="HKApplication"
+    <application android:name=".HKApplication"
             tools:replace="android:label,android:icon,android:allowBackup"
             tools:remove="android:theme,android:roundIcon"
             android:label="@string/english_ime_name"
             android:allowBackup="true"
-            android:backupAgent="LatinIMEBackupAgent"
+            android:backupAgent=".LatinIMEBackupAgent"
             android:restoreAnyVersion="true"
             android:hardwareAccelerated="true"
             android:killAfterRestore="false"
             android:icon="@drawable/icon">
 
-        <service android:name="LatinIME"
+        <service android:name=".LatinIME"
                 android:exported="true"
                 android:label="@string/english_ime_name"
                 android:permission="android.permission.BIND_INPUT_METHOD">
@@ -50,20 +50,18 @@
         </service>
 
         <!-- The app is the settings: the launcher icon opens them (from 3.0.0 on). -->
-        <activity android:name="LatinIMESettings"
+        <activity android:name=".LatinIMESettings"
                 android:theme="@style/SettingsTheme" android:label="@string/english_ime_settings"
                 android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
-                <action android:name="org.pocketworkstation.pckeyboard.SETTINGS"/>
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <!-- Launcher entry. It keeps the old name "Main" (the former main page), so home
-             screen shortcuts made with earlier versions still work. -->
-        <activity-alias android:name="Main"
-                android:targetActivity="LatinIMESettings"
+        <!-- Launcher entry. It keeps its name "Main", so home screen shortcuts keep working. -->
+        <activity-alias android:name=".Main"
+                android:targetActivity=".LatinIMESettings"
                 android:label="Hacker's Keyboard"
                 android:exported="true">
             <intent-filter>
@@ -72,15 +70,10 @@
             </intent-filter>
         </activity-alias>
 
-        <activity android:name="InputLanguageSelection"
+        <activity android:name=".InputLanguageSelection"
                 android:theme="@style/SettingsTheme"
                 android:exported="false"
                 android:label="@string/language_selection_title">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <action android:name="org.pocketworkstation.pckeyboard.INPUT_LANGUAGE_SELECTION"/>
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
         </activity>
         <!-- Gets Android's answer when an update is handed to the installer. -->
         <receiver android:name=".Updater$InstallReceiver" android:exported="false" />

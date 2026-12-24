@@ -3,12 +3,15 @@ plugins {
 }
 
 android {
-    // The Java package of the code (used to be the "package" attribute in AndroidManifest.xml).
+    // The Java package of the code. It keeps the name of the original project; the app itself
+    // has its own name on the device, see applicationId.
     namespace 'org.pocketworkstation.pckeyboard'
     compileSdk 37
 
     defaultConfig {
-        applicationId 'org.pocketworkstation.pckeyboard'
+        // Up to 3.4.13 this was org.pocketworkstation.pckeyboard, the name of the original app.
+        // Also used in res/xml/prefs_languages.xml.
+        applicationId 'lu.yank555.hackerskeyboard'
         // Android 9 and newer (covers the Galaxy Tab S5e and the Onyx Note Air3).
         minSdk 28
         // Built for the latest Android: the app follows its newest rules.
