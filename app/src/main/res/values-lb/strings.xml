@@ -114,7 +114,7 @@
     <string name="language_selection_title">Agabesproochen</string>
     <string name="language_selection_summary">Mam Fanger iwwer d\'Leertast wëschen, fir d\'Sprooch ze wiesselen</string>
     <string name="hint_add_to_dictionary">← Nach eng Kéier drécken, fir ze späicheren</string>
-    <string name="has_dictionary">Wierderbuch do</string>
+    <string name="has_dictionary">Dictionaire do</string>
     <string name="prefs_enable_recorrection">Drécken, fir Wierder ze verbesseren</string>
     <string name="prefs_enable_recorrection_summary">Op agetippte Wierder drécken, fir se ze verbesseren</string>
     <string name="pref_screen_feedback_title">Réckmeldung vun den Tasten</string>
@@ -257,7 +257,7 @@
     <string name="layout_trans_neon">Transparent (experimentell)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Iwwer Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen:\n\n• Leeft op Android 9 bis 17, zeechent méi séier, nëmmen 3 MB grouss\n• Astellungen als App, mat Ariichten, Testfelder an Iwwersiicht vum aktuellen Zoustand\n• E-Ink-Modus mat schneller Bildopfrëschung op Onyx Boox, Design „Slicht schwaarz“\n• Zifferenblock mat Del-, Tab- a Feiltasten; mat der Fn-Tast kann se opgemaach ginn\n• Popupen beim laangen Drécken, déi och op Tabletten besser funktionéieren\n• Emoji-Panel mat Sich, rezent Emoji an enger Hautfaarf fir all\n• Astellungen an 28 Sproochen, Sécherung &amp; Restauratioun\n• Optional Updates an der App; geet just online, wann Dir et erlaabt</string>
+    <string name="about_ng_text">Dëst ass eng perséinlech, moderniséiert Versioun vum Hacker\'s Keyboard vum Klaus Weidner, déi vum Jean-Pierre ënnerhalen gëtt. D\'Original gëtt zënter 2019 net méi weiderentwéckelt; NG hält d\'Tastatur op aktuellen Android-Versiounen um Lafen a bréngt nei Funktiounen:\n\n• Leeft op Android 9 bis 17, zeechent méi séier, nëmmen 6 MB grouss\n• Astellungen als App, mat Ariichten, Testfelder an Iwwersiicht vum aktuellen Zoustand\n• E-Ink-Modus mat schneller Bildopfrëschung op Onyx Boox, Design „Slicht schwaarz“\n• Zifferenblock mat Del-, Tab- a Feiltasten; mat der Fn-Tast kann se opgemaach ginn\n• Popupen beim laangen Drécken, déi och op Tabletten besser funktionéieren\n• Wierder-Virschléi op Lëtzebuergesch, Franséisch, Däitsch an Englesch, och all zur selwechter Zäit\n• Emoji-Panel mat Sich, rezent Emoji an enger Hautfaarf fir all\n• Astellungen an 28 Sproochen, Sécherung &amp; Restauratioun\n• Optional Updates an der App; geet just online, wann Dir et erlaabt</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Ariichten</string>
     <string name="setup_status_ready">Ageschalt an a Gebrauch</string>
@@ -299,6 +299,9 @@
     <string name="summary_onyx_clean">E kuerze schwaarze Blëtz, all Kéier wann d\'Tastatur erschéngt</string>
     <string name="contacts_suggestions">Nimm aus de Kontakter virschloen</string>
     <string name="contacts_suggestions_summary">Schléit och d\'Nimm vun Äre Kontakter vir (freet no Zougrëff op d\'Kontakter)</string>
+    <string name="dictionaries_title">Dictionairen</string>
+    <string name="dictionary_follow_layout">Nëmmen d\'Sprooch vum Layout</string>
+    <string name="dictionary_follow_layout_summary">Wierder nëmmen an der Sprooch vum aktuelle Layout virschloen, net an alle gewielte Sproochen</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Updates</string>
     <string name="title_update_auto">Automatesch no Updates kucken</string>

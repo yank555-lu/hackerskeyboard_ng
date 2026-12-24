@@ -31,6 +31,7 @@
 #define DICTIONARY_VERSION_MIN 200
 #define DICTIONARY_HEADER_SIZE 2
 #define NOT_VALID_WORD -99
+#define MIN_LENGTH_FOR_SWAPS 3
 
 namespace latinime {
 
@@ -68,6 +69,15 @@ int Dictionary::getSuggestions(int *codes, int codesSize, unsigned short *outWor
         getWordsRec(DICTIONARY_HEADER_SIZE, 0, mInputLength * 3, false, 1, 0, 0);
     } else {
         getWordsRec(0, 0, mInputLength * 3, false, 1, 0, 0);
+    }
+
+    if (mSkipPos < 0 && mInputLength >= MIN_LENGTH_FOR_SWAPS) {
+        // Two letters typed in the wrong order: "thnak" for "thank".
+        for (int i = 0; i + 1 < mInputLength; i++) {
+            if (codes[i * maxAlternatives] == codes[(i + 1) * maxAlternatives]) continue;
+            mSwapPos = i;
+            getSwappedWordsRec(checkIfDictVersionIsLatest() ? DICTIONARY_HEADER_SIZE : 0, 0, 0, 1);
+        }
     }
 
     // Get the word count
@@ -362,6 +372,40 @@ Dictionary::getWordsRec(int pos, int depth, int maxDepth, bool completion, int s
                 j++;
                 if (mSkipPos >= 0) break;
             }
+        }
+    }
+}
+
+// Finds whole words with the typed letters, those at mSwapPos and mSwapPos + 1 swapped. No
+// neighbouring keys and no longer words, so each search follows little more than one path.
+void
+Dictionary::getSwappedWordsRec(int pos, int depth, int inputIndex, int snr)
+{
+    int typedIndex = inputIndex;
+    if (inputIndex == mSwapPos) typedIndex++;
+    else if (inputIndex == mSwapPos + 1) typedIndex--;
+    const int typed = mInputCodes[typedIndex * mMaxAlternatives];
+
+    int count = getCount(&pos);
+    for (int i = 0; i < count; i++) {
+        unsigned short c = getChar(&pos);
+        bool terminal = getTerminal(&pos);
+        int childrenAddress = getAddress(&pos);
+        int freq = terminal ? getFreq(&pos) : 0;
+
+        mWord[depth] = c;
+        if (typed == c || typed == toLowerCase(c)) {
+            if (inputIndex + 1 < mInputLength) {
+                if (childrenAddress != 0) {
+                    getSwappedWordsRec(childrenAddress, depth + 1, inputIndex + 1,
+                            snr * mTypedLetterMultiplier);
+                }
+            } else if (terminal) {
+                // Without the full word's bonus: ranks like one wrong letter, after exact matches.
+                addWord(mWord, depth + 1, freq * snr * mTypedLetterMultiplier);
+            }
+        } else if (c == QUOTE && childrenAddress != 0) {
+            getSwappedWordsRec(childrenAddress, depth + 1, inputIndex, snr);
         }
     }
 }

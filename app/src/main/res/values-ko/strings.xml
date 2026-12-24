@@ -271,7 +271,7 @@
     <string name="layout_trans_neon">투명 (실험적)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Hacker\'s Keyboard NG 정보</string>
-    <string name="about_ng_text">이 앱은 Klaus Weidner의 Hacker\'s Keyboard를 Jean-Pierre가 개인적으로 현대화해 관리하는 버전입니다. 원본은 2019년 이후 업데이트되지 않았습니다. NG는 최신 Android에서 키보드가 작동하도록 유지하고 새 기능을 더합니다:\n\n• Android 9~17에서 작동, 더 빠른 그리기, 3MB 크기\n• 설정하기, 테스트 입력란, 현재 상태 요약이 있는 설정 앱\n• Onyx Boox에서 빠르게 새로 고치는 E-ink 모드, ‘심플 블랙’ 테마\n• Del, Tab, 화살표 키가 있는 숫자 키패드(Fn 키로도 열기)\n• 태블릿에서도 더 잘 작동하는 길게 누르기 팝업\n• 검색, 최근 사용, 하나의 피부색을 갖춘 이모지 패널\n• 28개 언어 설정, 백업 및 복원\n• 선택 사항인 앱 내 업데이트, 허용할 때만 온라인</string>
+    <string name="about_ng_text">이 앱은 Klaus Weidner의 Hacker\'s Keyboard를 Jean-Pierre가 개인적으로 현대화해 관리하는 버전입니다. 원본은 2019년 이후 업데이트되지 않았습니다. NG는 최신 Android에서 키보드가 작동하도록 유지하고 새 기능을 더합니다:\n\n• Android 9~17에서 작동, 더 빠른 그리기, 6MB 크기\n• 설정하기, 테스트 입력란, 현재 상태 요약이 있는 설정 앱\n• Onyx Boox에서 빠르게 새로 고치는 E-ink 모드, ‘심플 블랙’ 테마\n• Del, Tab, 화살표 키가 있는 숫자 키패드(Fn 키로도 열기)\n• 태블릿에서도 더 잘 작동하는 길게 누르기 팝업\n• 룩셈부르크어, 프랑스어, 독일어, 영어 단어 추천, 동시 사용도 가능\n• 검색, 최근 사용, 하나의 피부색을 갖춘 이모지 패널\n• 28개 언어 설정, 백업 및 복원\n• 선택 사항인 앱 내 업데이트, 허용할 때만 온라인</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">설정하기</string>
     <string name="setup_status_ready">사용 설정됨, 사용 중</string>
@@ -313,6 +313,9 @@
     <string name="summary_onyx_clean">키보드가 나타날 때마다 잠깐 검게 깜박입니다</string>
     <string name="contacts_suggestions">연락처 이름 추천</string>
     <string name="contacts_suggestions_summary">연락처의 이름도 추천합니다 (연락처 접근 권한을 요청합니다)</string>
+    <string name="dictionaries_title">사전</string>
+    <string name="dictionary_follow_layout">레이아웃 언어만</string>
+    <string name="dictionary_follow_layout_summary">선택한 모든 언어가 아니라 현재 레이아웃의 언어로만 단어를 추천합니다</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">업데이트</string>
     <string name="title_update_auto">업데이트 자동 확인</string>

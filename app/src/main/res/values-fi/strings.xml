@@ -271,7 +271,7 @@
     <string name="layout_trans_neon">Läpinäkyvä (kokeellinen)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Tietoja Hacker\'s Keyboard NG:stä</string>
-    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre. Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia:\n\n• Toimii Android 9–17:ssä, nopeampi piirto, 3 Mt ladattavaa\n• Asetussovellus: Käyttöönotto, testikentät ja ajantasaiset yhteenvedot\n• E-ink-tila nopealla päivityksellä Onyx Booxissa, teema ”Pelkkä musta”\n• Numeronäppäimistö, jossa Del, Tab ja nuolinäppäimet; Fn-näppäin voi avata sen\n• Pitkän painalluksen ponnahdukset toimivat paremmin myös tableteilla\n• Emojipaneeli haulla, viimeisimmillä ja yhdellä ihonsävyllä\n• Asetukset 28 kielellä, varmuuskopiointi ja palautus\n• Valinnaiset päivitykset sovelluksessa; verkkoon vain luvallasi</string>
+    <string name="about_ng_text">Tämä on Klaus Weidnerin Hacker\'s Keyboardin henkilökohtainen, nykyaikaistettu versio, jota ylläpitää Jean-Pierre. Alkuperäistä ei ole päivitetty vuoden 2019 jälkeen; NG pitää näppäimistön toimivana nykyisissä Android-versioissa ja tuo uusia ominaisuuksia:\n\n• Toimii Android 9–17:ssä, nopeampi piirto, 6 Mt ladattavaa\n• Asetussovellus: Käyttöönotto, testikentät ja ajantasaiset yhteenvedot\n• E-ink-tila nopealla päivityksellä Onyx Booxissa, teema ”Pelkkä musta”\n• Numeronäppäimistö, jossa Del, Tab ja nuolinäppäimet; Fn-näppäin voi avata sen\n• Pitkän painalluksen ponnahdukset toimivat paremmin myös tableteilla\n• Sanaehdotukset luxemburgiksi, ranskaksi, saksaksi ja englanniksi, vaikka kaikki yhtä aikaa\n• Emojipaneeli haulla, viimeisimmillä ja yhdellä ihonsävyllä\n• Asetukset 28 kielellä, varmuuskopiointi ja palautus\n• Valinnaiset päivitykset sovelluksessa; verkkoon vain luvallasi</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Käyttöönotto</string>
     <string name="setup_status_ready">Käytössä ja valittuna</string>
@@ -313,6 +313,9 @@
     <string name="summary_onyx_clean">Lyhyt musta välähdys aina, kun näppäimistö tulee näkyviin</string>
     <string name="contacts_suggestions">Ehdota nimiä yhteystiedoista</string>
     <string name="contacts_suggestions_summary">Ehdottaa myös yhteystietojesi nimiä (pyytää pääsyä yhteystietoihin)</string>
+    <string name="dictionaries_title">Sanakirjat</string>
+    <string name="dictionary_follow_layout">Vain asettelun kieli</string>
+    <string name="dictionary_follow_layout_summary">Ehdota sanoja vain nykyisen asettelun kielellä, ei kaikilla valituilla kielillä</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Päivitykset</string>
     <string name="title_update_auto">Etsi päivityksiä automaattisesti</string>

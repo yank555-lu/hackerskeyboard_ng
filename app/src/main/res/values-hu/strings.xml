@@ -271,7 +271,7 @@
     <string name="layout_trans_neon">Átlátszó (kísérleti)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">A Hacker\'s Keyboard NG-ről</string>
-    <string name="about_ng_text">Ez Klaus Weidner Hacker\'s Keyboard billentyűzetének személyes, modernizált változata, amelyet Jean-Pierre tart karban. Az eredetit 2019 óta nem frissítik; az NG működőképesen tartja a billentyűzetet a mai Android-verziókon, és új funkciókat ad hozzá:\n\n• Android 9–17 rendszeren fut, gyorsabb rajzolás, csak 3 MB\n• Beállítások alkalmazás: Beállítás, tesztmezők és élő összefoglalók\n• E-ink mód gyors frissítéssel Onyx Booxon, „Egyszerű fekete” téma\n• Számbillentyűzet Del, Tab és nyílbillentyűkkel; az Fn billentyű is megnyithatja\n• A hosszú nyomásos felugró ablakok táblagépen is jobban működnek\n• Emojipanel kereséssel, legutóbbiakkal és egy bőrszínnel\n• Beállítások 28 nyelven, mentés és visszaállítás\n• Választható frissítések az alkalmazásban; csak engedéllyel megy online</string>
+    <string name="about_ng_text">Ez Klaus Weidner Hacker\'s Keyboard billentyűzetének személyes, modernizált változata, amelyet Jean-Pierre tart karban. Az eredetit 2019 óta nem frissítik; az NG működőképesen tartja a billentyűzetet a mai Android-verziókon, és új funkciókat ad hozzá:\n\n• Android 9–17 rendszeren fut, gyorsabb rajzolás, csak 6 MB\n• Beállítások alkalmazás: Beállítás, tesztmezők és élő összefoglalók\n• E-ink mód gyors frissítéssel Onyx Booxon, „Egyszerű fekete” téma\n• Számbillentyűzet Del, Tab és nyílbillentyűkkel; az Fn billentyű is megnyithatja\n• A hosszú nyomásos felugró ablakok táblagépen is jobban működnek\n• Szójavaslatok luxemburgi, francia, német és angol nyelven, akár egyszerre mind\n• Emojipanel kereséssel, legutóbbiakkal és egy bőrszínnel\n• Beállítások 28 nyelven, mentés és visszaállítás\n• Választható frissítések az alkalmazásban; csak engedéllyel megy online</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Beállítás</string>
     <string name="setup_status_ready">Bekapcsolva és használatban</string>
@@ -313,6 +313,9 @@
     <string name="summary_onyx_clean">Rövid fekete villanás, valahányszor megjelenik a billentyűzet</string>
     <string name="contacts_suggestions">Nevek javaslata a névjegyekből</string>
     <string name="contacts_suggestions_summary">A névjegyeid neveit is javasolja (hozzáférést kér a névjegyekhez)</string>
+    <string name="dictionaries_title">Szótárak</string>
+    <string name="dictionary_follow_layout">Csak a kiosztás nyelve</string>
+    <string name="dictionary_follow_layout_summary">Szavak javaslása csak az aktuális kiosztás nyelvén, nem az összes kiválasztott nyelven</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Frissítések</string>
     <string name="title_update_auto">Frissítések automatikus keresése</string>

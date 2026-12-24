@@ -19,7 +19,6 @@ package org.pocketworkstation.pckeyboard;
 
 import com.google.android.voiceime.VoiceRecognitionTrigger;
 
-import org.xmlpull.v1.XmlPullParserException;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -32,7 +31,6 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
-import android.content.res.XmlResourceParser;
 import android.inputmethodservice.InputMethodService;
 import android.media.AudioManager;
 import android.os.Build;
@@ -65,7 +63,6 @@ import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import java.io.FileDescriptor;
-import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
@@ -102,6 +99,7 @@ public class LatinIME extends InputMethodService implements
     static final String PREF_KEYBOARD_NOTIFICATION = "keyboard_notification";
     static final String PREF_CONNECTBOT_TAB_HACK = "connectbot_tab_hack";
     static final String PREF_SUGGESTIONS_IN_LANDSCAPE = "suggestions_in_landscape";
+    private static final String PREF_TOUCH_TO_CORRECT = "recorrection_enabled";
     static final String PREF_HEIGHT_PORTRAIT = "settings_height_portrait";
     static final String PREF_HEIGHT_LANDSCAPE = "settings_height_landscape";
     static final String PREF_HINT_MODE = "pref_hint_mode";
@@ -115,6 +113,7 @@ public class LatinIME extends InputMethodService implements
     static final String PREF_VOL_DOWN = "pref_vol_down";
 
     private static final int MSG_UPDATE_SUGGESTIONS = 0;
+    private static final int MSG_TOUCHED_WORD = 1;
 
     // How many continuous deletes at which to start deleting at a higher speed.
     private static final int DELETE_ACCELERATE_AT = 20;
@@ -196,6 +195,11 @@ public class LatinIME extends InputMethodService implements
     private static final long KEEP_HEIGHT_MS = 30_000;
     // The height was changed with a swipe or a volume key.
     private boolean mHeightChanged;
+    // "Touch to correct words", and the word whose suggestions are shown because the cursor
+    // is in it (null: none).
+    private static final int TOUCHED_WORD_DELAY_MS = 200;
+    private boolean mTouchToCorrect;
+    private String mTouchedWord;
     // When the keyboard was last closed (SystemClock.elapsedRealtime), 0 while it is open.
     private long mClosedAt;
 
@@ -249,6 +253,7 @@ public class LatinIME extends InputMethodService implements
         @Override
         public void handleMessage(Message msg) {
             if (msg.what == MSG_UPDATE_SUGGESTIONS) updateSuggestions();
+            if (msg.what == MSG_TOUCHED_WORD) showTouchedWord();
         }
     };
 
@@ -419,48 +424,6 @@ public class LatinIME extends InputMethodService implements
         return !(mSuggestionsInLandscape || isPortrait());
     }
 
-    /**
-     * Loads a dictionary or multiple separated dictionary
-     *
-     * @return returns array of dictionary resource ids
-     */
-    /* package */static int[] getDictionary(Resources res) {
-        String packageName = res.getResourcePackageName(R.xml.dictionary);
-        XmlResourceParser xrp = res.getXml(R.xml.dictionary);
-        ArrayList<Integer> dictionaries = new ArrayList<Integer>();
-
-        try {
-            int current = xrp.getEventType();
-            while (current != XmlResourceParser.END_DOCUMENT) {
-                if (current == XmlResourceParser.START_TAG) {
-                    String tag = xrp.getName();
-                    if (tag != null) {
-                        if (tag.equals("part")) {
-                            String dictFileName = xrp.getAttributeValue(null,
-                                    "name");
-                            dictionaries.add(res.getIdentifier(dictFileName,
-                                    "raw", packageName));
-                        }
-                    }
-                }
-                xrp.next();
-                current = xrp.getEventType();
-            }
-        } catch (XmlPullParserException e) {
-            Log.e(TAG, "Dictionary XML parsing failure");
-        } catch (IOException e) {
-            Log.e(TAG, "Dictionary XML IOException");
-        }
-
-        int count = dictionaries.size();
-        int[] dict = new int[count];
-        for (int i = 0; i < count; i++) {
-            dict[i] = dictionaries.get(i);
-        }
-
-        return dict;
-    }
-
     private void initSuggest(String locale) {
         mInputLocale = locale;
 
@@ -468,16 +431,13 @@ public class LatinIME extends InputMethodService implements
         Locale saveLocale = LocaleUtils.getLocale(orig.getConfiguration());
         android.os.LocaleList saveLocales = LocaleUtils.switchResources(
                 orig, LocaleUtils.make(locale), orig.getDisplayMetrics());
-        if (mSuggest != null) {
-            mSuggest.close();
-        }
         SharedPreferences sp = PreferenceManager
                 .getDefaultSharedPreferences(this);
         mQuickFixes = sp.getBoolean(PREF_QUICK_FIXES, getResources()
                 .getBoolean(R.bool.default_quick_fixes));
 
-        int[] dictionaries = getDictionary(orig);
-        mSuggest = new Suggest(this, dictionaries);
+        mSuggest = new Suggest();
+        loadDictionaries();
         updateAutoTextEnabled(saveLocale);
         if (mUserDictionary != null)
             mUserDictionary.close();
@@ -503,6 +463,21 @@ public class LatinIME extends InputMethodService implements
         initSuggestPuncList();
 
         LocaleUtils.restoreResources(orig, saveLocales, orig.getDisplayMetrics());
+    }
+
+    /** Opens the word lists chosen in the settings; suggestions start once they are read. */
+    private void loadDictionaries() {
+        final Context app = getApplicationContext();
+        final Suggest suggest = mSuggest;
+        final List<String> languages = Dictionaries.languagesFor(
+                PreferenceManager.getDefaultSharedPreferences(this), mInputLocale.substring(0, 2));
+        LatinIMEUtil.runInBackground(() -> {
+            final List<BinaryDictionary> dictionaries = Dictionaries.load(app, languages);
+            mHandler.post(() -> {
+                suggest.setMainDictionaries(dictionaries);
+                if (suggest == mSuggest) updateCorrectionMode();
+            });
+        });
     }
 
     /**
@@ -532,8 +507,7 @@ public class LatinIME extends InputMethodService implements
         PreferenceManager.getDefaultSharedPreferences(this)
                 .unregisterOnSharedPreferenceChangeListener(this);
         KeyboardSwitcher.destroy(this);
-        mHandler.removeMessages(MSG_UPDATE_SUGGESTIONS);
-        if (mSuggest != null) mSuggest.close();
+        mHandler.removeCallbacksAndMessages(null);
         if (mUserDictionary != null) mUserDictionary.close();
         if (mAutoDictionary != null) mAutoDictionary.close();
         if (mUserBigramDictionary != null) mUserBigramDictionary.close();
@@ -857,6 +831,8 @@ public class LatinIME extends InputMethodService implements
         hideEmojiPanel();
         // Remove penging messages related to update suggestions
         mHandler.removeMessages(MSG_UPDATE_SUGGESTIONS);
+        mHandler.removeMessages(MSG_TOUCHED_WORD);
+        mTouchedWord = null;
     }
 
     @Override
@@ -889,6 +865,11 @@ public class LatinIME extends InputMethodService implements
             }
         }
         mJustAccepted = false;
+        if (mTouchToCorrect && !mPredicting && newSelStart != oldSelStart
+                && newSelStart == newSelEnd && isPredictionOn()) {
+            mHandler.removeMessages(MSG_TOUCHED_WORD);
+            mHandler.sendEmptyMessageDelayed(MSG_TOUCHED_WORD, TOUCHED_WORD_DELAY_MS);
+        }
         // This is needed to have AutoCaps work properly for cursor, home, end ... keys
         final boolean pastTypedLetter = mShiftStateKnown
                 && newSelStart == oldSelStart + 1 && newSelEnd == newSelStart;
@@ -1106,6 +1087,7 @@ public class LatinIME extends InputMethodService implements
                     inputConnection.commitText(mComposing, 1);
                 }
                 mCommittedLength = mComposing.length();
+                mSuggest.wordWritten(mComposing);
                 if (manual) {
                     TextEntryState.reset();
                 } else {
@@ -2334,7 +2316,66 @@ public class LatinIME extends InputMethodService implements
         showSuggestions(mWord);
     }
 
+    /** "Touch to correct words": suggestions for the finished word the cursor is in. */
+    private void showTouchedWord() {
+        if (mPredicting || !isPredictionOn()) return;
+        final LatinKeyboardView inputView = mKeyboardSwitcher.getInputView();
+        if (inputView == null || mSuggest == null) return;
+        final String[] parts = wordAroundCursor();
+        final String word = parts == null ? "" : parts[0] + parts[1];
+        if (word.length() < 2 || !Character.isLetter(word.charAt(0))) {
+            // The cursor left the word: back to the punctuation.
+            if (mTouchedWord != null) setNextSuggestions();
+            return;
+        }
+        final LatinKeyboard keyboard = (LatinKeyboard) inputView.getKeyboard();
+        final WordComposer composer = new WordComposer();
+        for (int i = 0; i < word.length(); i++) {
+            composer.add(word.charAt(i), keyboard.codesNear(word.charAt(i)));
+        }
+        composer.setFirstCharCapitalized(Character.isUpperCase(word.charAt(0)));
+        setSuggestions(mSuggest.getSuggestions(inputView, composer, false, null),
+                false, isKnownWord(word), false);
+        setCandidatesViewShown(true);
+        mTouchedWord = word;
+    }
+
+    /** Puts the picked suggestion in the place of the touched word. */
+    private void replaceTouchedWord(CharSequence suggestion) {
+        final InputConnection ic = getCurrentInputConnection();
+        final String[] parts = wordAroundCursor();
+        final boolean unchanged = parts != null && (parts[0] + parts[1]).equals(mTouchedWord);
+        mTouchedWord = null;
+        if (unchanged) {
+            ic.beginBatchEdit();
+            ic.deleteSurroundingText(parts[0].length(), parts[1].length());
+            ic.commitText(suggestion, 1);
+            ic.endBatchEdit();
+            mSuggest.wordWritten(suggestion);
+        }
+        setNextSuggestions();
+        updateShiftKeyState(getCurrentInputEditorInfo());
+    }
+
+    /** The parts of the word before and after the cursor; null if there is none to look at. */
+    private String[] wordAroundCursor() {
+        final InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return null;
+        final int max = BinaryDictionary.MAX_WORD_LENGTH;
+        final CharSequence before = ic.getTextBeforeCursor(max, 0);
+        final CharSequence after = ic.getTextAfterCursor(max, 0);
+        if (before == null || after == null) return null;
+        int start = before.length();
+        while (start > 0 && isWordCharacter(before.charAt(start - 1))) start--;
+        int end = 0;
+        while (end < after.length() && isWordCharacter(after.charAt(end))) end++;
+        if (before.length() - start + end >= max) return null; // not a normal word
+        return new String[] { before.subSequence(start, before.length()).toString(),
+                after.subSequence(0, end).toString() };
+    }
+
     private void showSuggestions(WordComposer word) {
+        mTouchedWord = null;
         // Suggest looks at the previous word for the first letter only, so ask the app only then.
         CharSequence prevWord = word.size() != 1 ? null : EditingUtil.getPreviousWord(
                 getCurrentInputConnection(), mWordSeparators);
@@ -2419,6 +2460,12 @@ public class LatinIME extends InputMethodService implements
             return;
         }
 
+        if (mTouchedWord != null) {
+            replaceTouchedWord(suggestion);
+            if (ic != null) ic.endBatchEdit();
+            return;
+        }
+
         // If this is a punctuation, apply it through the normal key press
         if (suggestion.length() == 1
                 && (isWordSeparator(suggestion.charAt(0)) || isSuggestedPunctuation(suggestion
@@ -2470,6 +2517,7 @@ public class LatinIME extends InputMethodService implements
      */
     private void pickSuggestion(CharSequence suggestion) {
         LatinKeyboardView inputView = mKeyboardSwitcher.getInputView();
+        mSuggest.wordWritten(suggestion);
         int shiftState = getShiftState();
         if (shiftState == Keyboard.SHIFT_LOCKED || shiftState == Keyboard.SHIFT_CAPS_LOCKED) {
             suggestion = suggestion.toString().toUpperCase(); // all UPPERCASE
@@ -2493,6 +2541,7 @@ public class LatinIME extends InputMethodService implements
     }
 
     private void setNextSuggestions() {
+        mTouchedWord = null;
         setSuggestions(mSuggestPuncList, false, false, false);
     }
 
@@ -2543,8 +2592,11 @@ public class LatinIME extends InputMethodService implements
     }
 
     private boolean isWordCharacter(CharSequence one) {
-        return !TextUtils.isEmpty(one) && !isWordSeparator(one.charAt(0))
-                && !isSuggestedPunctuation(one.charAt(0));
+        return !TextUtils.isEmpty(one) && isWordCharacter(one.charAt(0));
+    }
+
+    private boolean isWordCharacter(char c) {
+        return !isWordSeparator(c) && !isSuggestedPunctuation(c);
     }
 
     private boolean sameAsTextBeforeCursor(InputConnection ic, CharSequence text) {
@@ -2650,6 +2702,9 @@ public class LatinIME extends InputMethodService implements
 
         if (PREF_CONTACTS_SUGGESTIONS.equals(key)) {
             updateContactsDictionary();
+        } else if (Dictionaries.PREF_LANGUAGES.equals(key)
+                || Dictionaries.PREF_FOLLOW_LAYOUT.equals(key)) {
+            loadDictionaries();
         } else if (PREF_SELECTED_LANGUAGES.equals(key)) {
             mLanguageSwitcher.loadLocales(sharedPreferences);
             mRefreshKeyboardRequired = true;
@@ -2994,6 +3049,8 @@ public class LatinIME extends InputMethodService implements
         mAutoCapPref = sp.getBoolean(PREF_AUTO_CAP, getResources().getBoolean(
                 R.bool.default_auto_cap));
         mQuickFixes = sp.getBoolean(PREF_QUICK_FIXES, true);
+        mTouchToCorrect = sp.getBoolean(PREF_TOUCH_TO_CORRECT,
+                getResources().getBoolean(R.bool.default_recorrection_enabled));
 
         mShowSuggestions = sp.getBoolean(PREF_SHOW_SUGGESTIONS, mResources
                 .getBoolean(R.bool.default_suggestions));

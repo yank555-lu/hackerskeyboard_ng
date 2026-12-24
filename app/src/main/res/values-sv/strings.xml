@@ -271,7 +271,7 @@
     <string name="layout_trans_neon">Transparent (experimentellt)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Om Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Det här är en personlig, moderniserad version av Hacker\'s Keyboard av Klaus Weidner, som underhålls av Jean-Pierre. Originalet har inte uppdaterats sedan 2019; NG håller tangentbordet fungerande på aktuella Android-versioner och lägger till nya funktioner:\n\n• Körs på Android 9 till 17, snabbare ritning, 3 MB att ladda ner\n• Inställningsapp med Konfiguration, testfält och aktuella sammanfattningar\n• E-ink-läge med snabb uppdatering på Onyx Boox, temat ”Enkelt svart”\n• Numeriskt tangentbord med Del, Tab och piltangenter; Fn-tangenten kan öppna det\n• Långtryckspopuper som fungerar bättre även på surfplattor\n• Emojipanel med sökning, senaste och en hudton\n• Inställningar på 28 språk, säkerhetskopiering och återställning\n• Valfria uppdateringar i appen; går bara online om du tillåter det</string>
+    <string name="about_ng_text">Det här är en personlig, moderniserad version av Hacker\'s Keyboard av Klaus Weidner, som underhålls av Jean-Pierre. Originalet har inte uppdaterats sedan 2019; NG håller tangentbordet fungerande på aktuella Android-versioner och lägger till nya funktioner:\n\n• Körs på Android 9 till 17, snabbare ritning, 6 MB att ladda ner\n• Inställningsapp med Konfiguration, testfält och aktuella sammanfattningar\n• E-ink-läge med snabb uppdatering på Onyx Boox, temat ”Enkelt svart”\n• Numeriskt tangentbord med Del, Tab och piltangenter; Fn-tangenten kan öppna det\n• Långtryckspopuper som fungerar bättre även på surfplattor\n• Ordförslag på luxemburgiska, franska, tyska och engelska, även alla samtidigt\n• Emojipanel med sökning, senaste och en hudton\n• Inställningar på 28 språk, säkerhetskopiering och återställning\n• Valfria uppdateringar i appen; går bara online om du tillåter det</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Konfiguration</string>
     <string name="setup_status_ready">Aktiverat och används</string>
@@ -313,6 +313,9 @@
     <string name="summary_onyx_clean">En kort svart blinkning varje gång tangentbordet visas</string>
     <string name="contacts_suggestions">Föreslå namn från kontakter</string>
     <string name="contacts_suggestions_summary">Föreslår även namnen på dina kontakter (ber om åtkomst till kontakter)</string>
+    <string name="dictionaries_title">Ordlistor</string>
+    <string name="dictionary_follow_layout">Bara layoutens språk</string>
+    <string name="dictionary_follow_layout_summary">Föreslå ord bara på den aktuella layoutens språk, inte på alla valda språk</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Uppdateringar</string>
     <string name="title_update_auto">Sök efter uppdateringar automatiskt</string>
