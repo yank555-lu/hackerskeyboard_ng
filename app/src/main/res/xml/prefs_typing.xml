@@ -93,6 +93,27 @@
             android:dependency="show_suggestions"
             />
 
+        <MultiSelectListPreference
+            android:key="pref_dictionaries"
+            android:title="@string/dictionaries_title"
+            android:dialogTitle="@string/dictionaries_title"
+            android:entries="@array/dictionary_entries"
+            android:entryValues="@array/dictionary_values"
+            android:defaultValue="@array/dictionary_values"
+            android:persistent="true"
+            android:dependency="pref_dictionary_follow_layout"
+            />
+
+        <CheckBoxPreference
+            android:key="pref_dictionary_follow_layout"
+            android:title="@string/dictionary_follow_layout"
+            android:summary="@string/dictionary_follow_layout_summary"
+            android:persistent="true"
+            android:defaultValue="false"
+            android:disableDependentsState="true"
+            android:dependency="show_suggestions"
+            />
+
         <CheckBoxPreference
             android:key="pref_contacts_suggestions"
             android:title="@string/contacts_suggestions"
@@ -108,14 +129,13 @@
             android:defaultValue="@string/suggested_punctuations"
             />
 
-        <!-- Hidden until dictionaries are bundled: correcting words needs their suggestions. -->
         <CheckBoxPreference
-                android:key="recorrection_enabled"
-                hk:isPreferenceVisible="false"
-                android:title="@string/prefs_enable_recorrection"
-                android:summary="@string/prefs_enable_recorrection_summary"
-                android:persistent="true"
-                android:defaultValue="@bool/default_recorrection_enabled"
-                />
+            android:key="recorrection_enabled"
+            android:title="@string/prefs_enable_recorrection"
+            android:summary="@string/prefs_enable_recorrection_summary"
+            android:persistent="true"
+            android:defaultValue="@bool/default_recorrection_enabled"
+            android:dependency="show_suggestions"
+            />
     </PreferenceCategory>
 </PreferenceScreen>

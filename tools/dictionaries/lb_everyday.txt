@@ -1,0 +1,22 @@
+# Everyday Luxembourgish words that are rare in Wikipedia articles (messages, first and second
+# person). generate.py ranks them as common words. One or more words per line; add more here.
+ech du mir dir iech dech mech eis onst onsen eisen däin däi deng dengem denger dengen mäin mäi meng
+mengem menger mengen äert ären ärem ärer är
+bass sidd hues hutt hat has hate war waars waart wier wiers wieren gëss ginn gitt gees geet gitt
+géif géifs géifen hätt hätten kéint kéints kéinten kéinte misst missten sollt sollten wéilt wëll wëlls wëllt wëllen
+kann kanns kënnt kënnen muss musst mussen soll solls sollen däerf däerfs däerfen maachen maache mécht méchs maacht
+gemaach soen so sees seet sot gesot gesinn gesäis gesäit gesitt kommen komm kënns komme kommt fueren fiers fiert gefuer
+ruffen ruff ugeruff schreiwen schreif geschriwwen schécken schécks schéckt schéck geschéckt kréien kritt kriss kréie krut
+denken denk denks geduecht mengen mengs mengt gemengt wëssen weess wousst gewosst fannen fannt fonnt sichen siche gesicht
+huelen huel hëls hëlt geholl brauchen brauch brauchs braucht gebraucht iessen giess drénken gedronk schlofen geschlof
+schaffen schaff schaffs geschafft kucken kuck kucks kuckt gekuckt waarden waart gewaart léieren hëllefen hëllef gehollef
+froen fro gefrot verstoen verstinn verstanen vergiessen vergiess lauschteren spillen kafen kaf kaaft akafen bezuelen
+Moien Äddi Merci Pardon Salut wgl gell gelift jo neen nee keng keen kee näischt eppes een iergendeppes
+ok super flott gutt schlecht schéin léif séier lues midd krank frou traureg prett fäerdeg kapott richteg falsch
+haut muer gëschter iwwermuer elo dann duerno nach ëmmer ni nëmmen just och awer mee well wann ob wéi wou wat firwat
+wéini wéi wéi vläicht bestëmmt sécher natierlech wierklech eigentlech iwwerhaapt genee ongeféier bal scho schonn
+hei do dohinner heihinner doheem heem hannen vir uewen ënnen dobaussen bannen lénks riets
+Mëtteg Moien Owend Nuecht Méindeg Dënschdeg Mëttwoch Donneschdeg Freideg Samschdeg Sonndeg Weekend Woch Deeg Dag Stonn Minutt Auer
+Mamm Papp Mamma Pappa Bomi Bopa Kand Kanner Brudder Schwëster Frënd Frënn Frëndin Fra Mann Famill Meedchen Jong
+Haus Doheem Aarbecht Büro Schoul Auto Zuch Bus Geschäft Dokter Telefon Handy Mail Message Foto
+Kaffi Waasser Brout Kéis Fleesch Geméis Uebst Mëttegiessen Nuechtiessen Kachen Gedrénks Béier Wäin

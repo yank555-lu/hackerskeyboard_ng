@@ -190,8 +190,7 @@ public class PluginManager extends BroadcastReceiver {
 
             InputStream[] dicts = getStreams(res);
             if (dicts == null) return null;
-            BinaryDictionary dict = new BinaryDictionary(
-                    context, dicts, Suggest.DIC_MAIN);
+            BinaryDictionary dict = new BinaryDictionary(dicts, Suggest.DIC_MAIN);
             if (dict.getSize() == 0) return null;
             //Log.i(TAG, "dict size=" + dict.getSize());
             return dict;
@@ -275,6 +274,10 @@ public class PluginManager extends BroadcastReceiver {
         PackageManager packageManager = context.getPackageManager();
         getSoftKeyboardDictionaries(packageManager);
         getHKDictionaries(packageManager);
+    }
+
+    static boolean hasDictionary(String language) {
+        return mPluginDicts.containsKey(language);
     }
 
     static BinaryDictionary getDictionary(Context context, String lang) {

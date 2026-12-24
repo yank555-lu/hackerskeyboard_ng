@@ -23,13 +23,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
-import android.content.res.Configuration;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.text.TextUtils;
 
 import androidx.fragment.app.Fragment;
@@ -175,7 +171,6 @@ public class InputLanguageSelection extends PrefActivityBase {
             }
 
             PreferenceGroup parent = getPreferenceScreen();
-            List<CheckBoxPreference> prefs = new ArrayList<>(mAvailableLanguages.size());
             for (Locale locale : mAvailableLanguages) {
                 CheckBoxPreference pref = new CheckBoxPreference(requireContext());
                 pref.setTitle(getLocaleName(locale) + " [" + locale + "]");
@@ -188,51 +183,17 @@ public class InputLanguageSelection extends PrefActivityBase {
                 if (arrayContains(KBD_4_ROW, fivecode) || arrayContains(KBD_4_ROW, language)) {
                     addToSummary(pref, "4-row");
                 }
+                if (Dictionaries.isAvailable(language)) {
+                    addToSummary(pref, getString(R.string.has_dictionary));
+                }
                 pref.setIconSpaceReserved(false);
                 parent.addPreference(pref);
-                prefs.add(pref);
             }
-            markDictionaries(prefs);
         }
 
         private static void addToSummary(Preference pref, String text) {
             CharSequence summary = pref.getSummary();
             pref.setSummary(TextUtils.isEmpty(summary) ? text : summary + ", " + text);
-        }
-
-        /**
-         * Adds "dictionary available" to the languages that have one. In the background,
-         * because it opens the dictionary of every language.
-         */
-        private void markDictionaries(final List<CheckBoxPreference> prefs) {
-            final Context app = requireContext().getApplicationContext();
-            final String text = getString(R.string.has_dictionary);
-            final List<Locale> locales = mAvailableLanguages;
-            final Handler main = new Handler(Looper.getMainLooper());
-            LatinIMEUtil.runInBackground(() -> {
-                for (int i = 0; i < locales.size(); i++) {
-                    if (!hasDictionary(app, locales.get(i))) continue;
-                    final Preference pref = prefs.get(i);
-                    main.post(() -> addToSummary(pref, text));
-                }
-            });
-        }
-
-        private static boolean hasDictionary(Context context, Locale locale) {
-            Configuration conf = new Configuration(context.getResources().getConfiguration());
-            conf.setLocale(locale);
-            Context localized = context.createConfigurationContext(conf);
-            BinaryDictionary dictionary = new BinaryDictionary(localized,
-                    LatinIME.getDictionary(localized.getResources()), Suggest.DIC_MAIN);
-            // Is the dictionary larger than a placeholder? Arbitrarily chose a lower limit of
-            // 4000-5000 words, whereas the LARGE_DICTIONARY is about 20000+ words.
-            boolean found = dictionary.getSize() > Suggest.LARGE_DICTIONARY_THRESHOLD / 4;
-            dictionary.close();
-            if (found) return true;
-            BinaryDictionary plugin = PluginManager.getDictionary(context, locale.getLanguage());
-            if (plugin == null) return false;
-            plugin.close();
-            return true;
         }
 
         private static String get5Code(Locale locale) {

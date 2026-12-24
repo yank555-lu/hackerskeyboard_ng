@@ -21,7 +21,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 - Modern build: Gradle wrapper, Android Gradle Plugin 9, AndroidX, NDK with 16 KB memory page support.
 - Drawing on the GPU by default, with less work per key press. On e-ink only the keys that change are redrawn. Appearance > Drawing method can switch back to software drawing.
 - Emoji and their search words load in the background when the keyboard first shows, so the emoji panel opens without a pause.
-- Download is about 3.5 MB, thanks to R8 code shrinking, vector key icons, ARM-only builds and compactly stored emoji search words.
+- Download is about 6 MB, 2 MB of it dictionaries, thanks to R8 code shrinking, vector key icons, ARM-only builds and compactly stored emoji search words.
 
 ### Settings app
 
@@ -51,6 +51,14 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 - Long presses that switch panels (Fn, settings/emoji key, ?123 and the number pad's *#( / 123) open a small popup showing what they do (123, ABC, Fn, settings or emoji). It works like any long-press popup: lift on it to switch, slide off and lift elsewhere to do nothing. Fn is a panel switch too: a tap switches to the Fn layer (and ABC back); it is no longer held like Shift.
 - The number pad always uses the normal long-press delay (the longer delay for sliding from ?123 stays on the 4-row layouts).
 - The settings key of the 4-row layouts follows "Settings key opens" too: it shows the settings or emoji icon and a long-press hint.
+
+### Dictionaries and suggestions
+
+- Dictionaries for Luxembourgish, French, German and English are included; the original needed extra apps for them. All of them suggest words at the same time, whatever the keyboard layout, and the languages of your last words come first.
+- Typing > Dictionaries chooses which ones to use. "Only the layout's language" ties the suggestions to the current layout instead.
+- Accents and capitals don't have to be typed: "ecole" suggests "école". Words after a short beginning like d', l' or qu' are found too.
+- "Touch to correct words" (Typing, off by default) shows suggestions for a finished word when you put the cursor in it; picking one replaces the word.
+- The add-on dictionary apps still work for other languages' layouts.
 
 ### Typing and popups
 
@@ -86,10 +94,9 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 
 ### Removed
 
-- The old main page, its "More" button and the dictionary-pack links (bundled dictionaries are planned instead).
+- The old main page, its "More" button and the dictionary-pack links (dictionaries are included now).
 - Android versions older than 9.
 - The dialer keys N, Pause and Wait on the number pad.
-- The "Touch to correct words" setting is hidden: it needs dictionaries, so it returns with them.
 - Unused code, old icons and leftover strings.
 
 Versions are named `vX.Y.Z NG (Yank555.lu)`.
@@ -114,6 +121,10 @@ Repository secrets used by the workflows:
 
 To build locally anyway: JDK 17 or newer and the Android SDK (with NDK and CMake), then `./gradlew assembleDebug`.
 
+## Dictionaries
+
+The word lists in `app/src/main/assets/dict` are made by [`tools/dictionaries/generate.py`](tools/dictionaries/generate.py), which describes the steps. Everyday Luxembourgish words that are missing or come too late can be added to [`lb_everyday.txt`](tools/dictionaries/lb_everyday.txt) before running it again. The sources and their licences are listed in [`NOTICE.txt`](app/src/main/assets/dict/NOTICE.txt), which is also in the app.
+
 ## Branches
 
 - `master-ng`: development branch (default). All work goes here through pull requests.
@@ -122,7 +133,7 @@ To build locally anyway: JDK 17 or newer and the Android SDK (with NDK and CMake
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE). Based on the AOSP Gingerbread keyboard and Hacker's Keyboard ([original project](https://github.com/klausw/hackerskeyboard)).
+Apache License 2.0, see [LICENSE](LICENSE), except for the word lists, see [NOTICE.txt](app/src/main/assets/dict/NOTICE.txt). Based on the AOSP Gingerbread keyboard and Hacker's Keyboard ([original project](https://github.com/klausw/hackerskeyboard)).
 
 ---
 
