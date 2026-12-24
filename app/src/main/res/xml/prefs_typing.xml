@@ -109,7 +109,7 @@
             android:title="@string/dictionary_follow_layout"
             android:summary="@string/dictionary_follow_layout_summary"
             android:persistent="true"
-            android:defaultValue="false"
+            android:defaultValue="true"
             android:disableDependentsState="true"
             android:dependency="show_suggestions"
             />
