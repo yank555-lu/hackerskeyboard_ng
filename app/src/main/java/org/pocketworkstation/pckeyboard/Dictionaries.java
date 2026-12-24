@@ -25,7 +25,7 @@ final class Dictionaries {
 
     /** The ticked languages, a set of codes. */
     static final String PREF_LANGUAGES = "pref_dictionaries";
-    /** Only use the language of the current keyboard layout. */
+    /** Only use the language of the current keyboard layout (on by default). */
     static final String PREF_FOLLOW_LAYOUT = "pref_dictionary_follow_layout";
 
     /** The languages that come with the app; the same as in R.array.dictionary_values. */
@@ -44,7 +44,7 @@ final class Dictionaries {
     /** The languages to suggest words in while this layout language is in use. */
     static List<String> languagesFor(SharedPreferences prefs, String layoutLanguage) {
         List<String> result = new ArrayList<>();
-        if (!prefs.getBoolean(PREF_FOLLOW_LAYOUT, false)) {
+        if (!prefs.getBoolean(PREF_FOLLOW_LAYOUT, true)) {
             Set<String> ticked = prefs.getStringSet(PREF_LANGUAGES, new HashSet<>(BUNDLED));
             for (String language : BUNDLED) {
                 if (ticked.contains(language)) result.add(language);

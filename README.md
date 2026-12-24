@@ -54,8 +54,8 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 
 ### Dictionaries and suggestions
 
-- Dictionaries for Luxembourgish, French, German and English are included; the original needed extra apps for them. All of them suggest words at the same time, whatever the keyboard layout, and the languages of your last words come first.
-- Typing > Dictionaries chooses which ones to use. "Only the layout's language" ties the suggestions to the current layout instead.
+- Dictionaries for Luxembourgish, French, German and English are included; the original needed extra apps for them. By default, words are suggested in the language of the current layout.
+- Switch off Typing > "Only the layout's language" to get suggestions in several languages at the same time, whatever the layout. Typing > Dictionaries chooses which ones, and the languages of your last words come first.
 - Accents and capitals don't have to be typed: "ecole" suggests "école". Words after a short beginning like d', l' or qu' are found too.
 - Two neighbouring letters typed in the wrong order are corrected too: "thnak" suggests "thank", "Hasu" suggests "Haus".
 - "Touch to correct words" (Typing, off by default) shows suggestions for a finished word when you put the cursor in it; picking one replaces the word.
