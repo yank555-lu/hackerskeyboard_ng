@@ -50,8 +50,9 @@ public class LatinIMESettings extends PrefActivityBase
         FragmentManager fm = getSupportFragmentManager();
         fm.addOnBackStackChangedListener(this::updateBackArrow);
         if (savedInstanceState == null) {
-            if (getIntent().getBooleanExtra(Updater.EXTRA_OPEN_UPDATES, false)) {
-                openScreen(new SettingsScreens.Updates()); // from the update notification
+            Fragment screen = notificationScreen(getIntent());
+            if (screen != null) {
+                openScreen(screen);
             } else if (!SettingsScreens.Setup.isReady(this)) {
                 openScreen(new SettingsScreens.Setup());
             }
@@ -62,13 +63,23 @@ public class LatinIMESettings extends PrefActivityBase
         updateBackArrow();
     }
 
-    /** The update notification was tapped while the settings were already open. */
+    /** The screen a tapped notification asks for, or null. */
+    private static Fragment notificationScreen(android.content.Intent intent) {
+        if (intent.getBooleanExtra(Updater.EXTRA_OPEN_UPDATES, false)) {
+            return new SettingsScreens.Updates();
+        }
+        if (intent.getBooleanExtra(BackupAlert.EXTRA_OPEN_BACKUP, false)) {
+            return new SettingsBackupFragment();
+        }
+        return null;
+    }
+
+    /** A notification was tapped while the settings were already open. */
     @Override
     public void onNewIntent(@NonNull android.content.Intent intent) {
         super.onNewIntent(intent);
-        if (intent.getBooleanExtra(Updater.EXTRA_OPEN_UPDATES, false)) {
-            openScreen(new SettingsScreens.Updates());
-        }
+        Fragment screen = notificationScreen(intent);
+        if (screen != null) openScreen(screen);
     }
 
     /** A top-level entry was tapped: show its screen on top. */

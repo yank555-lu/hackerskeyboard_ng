@@ -25,6 +25,7 @@ import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.DocumentsContract;
+import android.text.format.DateFormat;
 import android.util.Log;
 
 import androidx.preference.PreferenceManager;
@@ -74,6 +75,8 @@ final class SettingsBackup {
     static final String PREF_DAILY = "backup_daily";
     static final String PREF_TIME = "backup_time";
     static final String PREF_LAST = "backup_last_time";
+    /** Set while the last automatic backup failed. */
+    static final String PREF_FAILED = "backup_last_failed";
     static final String PREF_ENCRYPT = "backup_encrypt";
     static final String DEFAULT_KEEP = "10";
     static final String DEFAULT_KEEP_AUTO = "5";
@@ -82,7 +85,7 @@ final class SettingsBackup {
 
     /** Not written to the file: the folder access is lost on uninstall anyway. */
     private static final Set<String> NOT_BACKED_UP = new HashSet<>(
-            Arrays.asList(PREF_FOLDER, PREF_LAST));
+            Arrays.asList(PREF_FOLDER, PREF_LAST, PREF_FAILED));
 
     /**
      * Things the keyboard saves by itself while typing. They are in every backup, but
@@ -193,6 +196,45 @@ final class SettingsBackup {
         return id.replaceFirst("^primary:", "Internal storage/").replace("//", "/");
     }
 
+    /** A folder was picked, even if Android doesn't let us use it anymore. */
+    static boolean isFolderPicked(Context context) {
+        return prefs(context).contains(PREF_FOLDER);
+    }
+
+    // ---- State, for the settings and the notification ----
+
+    static void setFailed(Context context) {
+        prefs(context).edit().putBoolean(PREF_FAILED, true).apply();
+    }
+
+    /** What the user has to fix before backups can work, or null. */
+    static String problem(Context context) {
+        if (getFolder(context) == null) return context.getString(R.string.backup_folder_none);
+        if (prefs(context).getBoolean(PREF_ENCRYPT, false)
+                && BackupPassword.get(context).isEmpty()) {
+            return context.getString(R.string.backup_password_missing);
+        }
+        return null;
+    }
+
+    /** "Last backup: ...", or null if there was none. */
+    static String lastBackup(Context context) {
+        long time = prefs(context).getLong(PREF_LAST, 0);
+        if (time == 0) return null;
+        Date date = new Date(time);
+        return context.getString(R.string.backup_last,
+                DateFormat.getDateFormat(context).format(date) + " "
+                        + DateFormat.getTimeFormat(context).format(date));
+    }
+
+    /** {@link #lastBackup}, after "Backup failed" if the last automatic one did. */
+    static String status(Context context) {
+        String last = lastBackup(context);
+        if (!prefs(context).getBoolean(PREF_FAILED, false)) return last;
+        String failed = context.getString(R.string.backup_failed);
+        return last == null ? failed : failed + " \u00b7 " + last;
+    }
+
     // ---- Back up ----
 
     /**
@@ -242,7 +284,9 @@ final class SettingsBackup {
             }
             throw e;
         }
-        prefs(app).edit().putLong(PREF_LAST, System.currentTimeMillis()).apply();
+        prefs(app).edit().putLong(PREF_LAST, System.currentTimeMillis())
+                .remove(PREF_FAILED).apply();
+        BackupAlert.clear(app);
         deleteOldBackups(app, tree, kind == Kind.AUTO);
     }
 

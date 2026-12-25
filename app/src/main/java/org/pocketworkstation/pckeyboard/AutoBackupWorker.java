@@ -46,11 +46,13 @@ public class AutoBackupWorker extends Worker {
     @Override
     public Result doWork() {
         Context app = getApplicationContext();
-        if (SettingsBackup.getFolder(app) == null) return Result.success();
+        if (!SettingsBackup.isFolderPicked(app)) return Result.success();
         try {
             SettingsBackup.backupNow(app, SettingsBackup.Kind.AUTO);
         } catch (Exception e) {
             Log.w(TAG, "Auto-backup failed", e);
+            if (getRunAttemptCount() < 3) return Result.retry();
+            BackupAlert.show(app);
         }
         return Result.success();
     }
