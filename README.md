@@ -127,7 +127,8 @@ Builds run on GitHub Actions; no local Android Studio setup is needed.
 
 Repository secrets used by the workflows:
 
-- `SIGNING_KEYSTORE_B64`: the signing keystore, base64 encoded. Without it, builds fall back to a throwaway debug key (Release refuses to run).
+- `SIGNING_NEW_KEYSTORE_B64`: the signing keystore (PKCS12, key alias `hackerskeyboard-ng`), base64 encoded. Without it, builds fall back to a throwaway debug key (Release refuses to run).
+- `SIGNING_NEW_PASSWORD`: the keystore's password.
 - `RELEASES_TOKEN`: a fine-grained token with "Contents: read and write" on `hackerskeyboard_ng-releases` only.
 
 To build locally anyway: JDK 17 or newer and the Android SDK (with NDK and CMake), then `./gradlew assembleDebug`.

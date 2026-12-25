@@ -36,13 +36,13 @@ jobs:
       # Releases must be signed with the permanent key, or they wouldn't install as updates.
       - name: Set up signing key
         env:
-          SIGNING_KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+          SIGNING_NEW_KEYSTORE_B64: ${{ secrets.SIGNING_NEW_KEYSTORE_B64 }}
         run: |
-          if [ -z "$SIGNING_KEYSTORE_B64" ]; then
-            echo "::error::The SIGNING_KEYSTORE_B64 secret is missing."
+          if [ -z "$SIGNING_NEW_KEYSTORE_B64" ]; then
+            echo "::error::The SIGNING_NEW_KEYSTORE_B64 secret is missing."
             exit 1
           fi
-          echo "$SIGNING_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/app.keystore"
+          echo "$SIGNING_NEW_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/app.keystore"
           echo "SIGNING_KEYSTORE_FILE=$RUNNER_TEMP/app.keystore" >> "$GITHUB_ENV"
 
       - name: Work out the version and tag this commit
@@ -66,6 +66,8 @@ jobs:
           echo "TAG=$tag" >> "$GITHUB_ENV"
 
       - name: Build release APK
+        env:
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_NEW_PASSWORD }}
         run: |
           ./gradlew --stacktrace assembleRelease
           cp app/build/outputs/apk/release/*.apk "hackerskeyboard-ng-$APP_VERSION.apk"
