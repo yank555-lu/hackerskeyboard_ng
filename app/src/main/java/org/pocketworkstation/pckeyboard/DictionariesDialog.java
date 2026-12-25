@@ -79,7 +79,14 @@ public class DictionariesDialog extends DialogFragment {
                 .inflate(R.layout.dictionaries_dialog, null, false);
         mHint = content.findViewById(R.id.dictionaries_hint);
         mOwnList = content.findViewById(R.id.dictionaries_own);
-        mOwnList.setLayoutManager(new LinearLayoutManager(context));
+        mOwnList.setLayoutManager(new LinearLayoutManager(context) {
+            @Override
+            public boolean isAutoMeasureEnabled() {
+                // The height is set in showOwn(). Measuring the rows early could leave them
+                // as narrow as their text, with the handles right behind it.
+                return false;
+            }
+        });
         mOwnList.setAdapter(new Adapter(mOwn, true));
         mDragging = new ItemTouchHelper(new Dragging());
         mDragging.attachToRecyclerView(mOwnList);
