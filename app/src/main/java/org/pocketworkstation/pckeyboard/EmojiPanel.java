@@ -282,7 +282,8 @@ final class EmojiPanel extends LinearLayout {
     // ---- Normal mode ----
 
     private void showGrid() {
-        mSearchBar.setText("🔍  " + getContext().getString(R.string.emoji_search_hint));
+        mSearchBar.setText("🔍  "
+                + AppLanguage.texts(getContext()).getString(R.string.emoji_search_hint));
         mSearchBar.setAlpha(0.7f);
         mContent.removeAllViews();
         mContent.addView(mGrid, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
@@ -331,7 +332,8 @@ final class EmojiPanel extends LinearLayout {
     private void offerRemoveRecent(View anchor, final EmojiData.Emoji e) {
         if (e == null) return;
         if (mRemovePopup != null) mRemovePopup.dismiss();
-        TextView remove = textButton(getContext().getString(R.string.emoji_remove_recent), 15, null);
+        TextView remove = textButton(
+                AppLanguage.texts(getContext()).getString(R.string.emoji_remove_recent), 15, null);
         remove.setPadding(dp(16), dp(8), dp(16), dp(8));
         Drawable bg = getBackground() == null ? null
                 : getBackground().getConstantState().newDrawable(getResources());

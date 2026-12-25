@@ -346,8 +346,9 @@ public class LatinIME extends InputMethodService implements
     }
 
     private void createNotificationChannel() {
-        CharSequence name = getString(R.string.notification_channel_name);
-        String description = getString(R.string.notification_channel_description);
+        final Context texts = AppLanguage.texts(this);
+        CharSequence name = texts.getString(R.string.notification_channel_name);
+        String description = texts.getString(R.string.notification_channel_description);
         NotificationChannel channel = new NotificationChannel(NOTIFICATION_CHANNEL_ID, name,
                 NotificationManager.IMPORTANCE_LOW);
         channel.setDescription(description);
@@ -393,18 +394,19 @@ public class LatinIME extends InputMethodService implements
         PendingIntent openSettings = PendingIntent.getActivity(this, 2, settingsIntent(),
                 PendingIntent.FLAG_IMMUTABLE);
 
-        final String title = getString(R.string.notification_title);
+        final Context texts = AppLanguage.texts(this);
+        final String title = texts.getString(R.string.notification_title);
         notifications.notify(NOTIFICATION_ONGOING_ID,
                 new NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
                         .setSmallIcon(R.drawable.icon_hk_notification)
                         .setColor(0xff220044)
                         .setTicker(title)
                         .setContentTitle(title)
-                        .setContentText(getString(R.string.notification_text))
+                        .setContentText(texts.getString(R.string.notification_text))
                         .setContentIntent(showKeyboard)
                         .setOngoing(true)
                         .addAction(R.drawable.icon_hk_notification,
-                                getString(R.string.notification_action_settings), openSettings)
+                                texts.getString(R.string.notification_action_settings), openSettings)
                         .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                         .build());
     }
@@ -1770,7 +1772,7 @@ public class LatinIME extends InputMethodService implements
                             if (isChordingAlt) mAlt.set(true);
                         } else {
                             Toast.makeText(getApplicationContext(),
-                                getResources()
+                                AppLanguage.texts(this)
                                 .getString(R.string.toast_ctrl_a_override_info), Toast.LENGTH_LONG)
                                 .show();
                             // Clear the Ctrl modifier (and others)
@@ -2729,6 +2731,9 @@ public class LatinIME extends InputMethodService implements
                     PREF_KEYBOARD_NOTIFICATION, res
                             .getBoolean(R.bool.default_keyboard_notification));
             setNotification(mKeyboardNotification);
+        } else if (AppLanguage.PREF.equals(key) && mNotificationReceiver != null) {
+            setNotification(false); // show it again in the new language
+            setNotification(true);
         } else if (PREF_SUGGESTIONS_IN_LANDSCAPE.equals(key)) {
             mSuggestionsInLandscape = sharedPreferences.getBoolean(
                     PREF_SUGGESTIONS_IN_LANDSCAPE, res

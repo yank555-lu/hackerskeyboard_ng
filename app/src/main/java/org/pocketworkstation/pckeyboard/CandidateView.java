@@ -78,7 +78,6 @@ public class CandidateView extends View {
     private final int mDescent;
     private boolean mScrolled;
     private boolean mShowingAddToDictionary;
-    private CharSequence mAddToDictionaryHint;
 
     private int mTargetScrollX;
 
@@ -116,7 +115,6 @@ public class CandidateView extends View {
         mColorOther = res.getColor(R.color.candidate_other, null);
         mColorEink = res.getColor(R.color.eink_black, null);
         mDivider = res.getDrawable(R.drawable.keyboard_suggest_strip_divider, null);
-        mAddToDictionaryHint = res.getString(R.string.hint_add_to_dictionary);
 
         mPaint = new Paint();
         mPaint.setColor(mColorNormal);
@@ -390,7 +388,8 @@ public class CandidateView extends View {
     public void showAddToDictionaryHint(CharSequence word) {
         ArrayList<CharSequence> suggestions = new ArrayList<CharSequence>();
         suggestions.add(word);
-        suggestions.add(mAddToDictionaryHint);
+        suggestions.add(AppLanguage.texts(getContext())
+                .getString(R.string.hint_add_to_dictionary));
         setSuggestions(suggestions, false, false, false);
         mShowingAddToDictionary = true;
     }
@@ -507,7 +506,7 @@ public class CandidateView extends View {
         CharSequence word = mSuggestions.get(0);
         if (word.length() < 2) return;
         if (mService.addWordToDictionary(word.toString())) {
-            showPreview(0, getContext().getResources().getString(R.string.added_word, word));
+            showPreview(0, AppLanguage.texts(getContext()).getString(R.string.added_word, word));
         }
     }
     
