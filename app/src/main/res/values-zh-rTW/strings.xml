@@ -287,7 +287,7 @@
     <string name="layout_trans_neon">透明（實驗性）</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">關於 Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">這是 Klaus Weidner 的 Hacker\'s Keyboard 的個人現代化版本，由 Jean-Pierre 維護。原版自 2019 年起已不再更新；NG 讓鍵盤能在目前的 Android 版本上繼續運作，並加入新功能：\n\n• 支援 Android 9 至 17，繪製更快，僅 14 MB\n• 設定應用程式：設定精靈、測試輸入欄和即時摘要\n• E-ink 模式，在 Onyx Boox 上快速重新整理；「純黑」主題\n• 附 Del、Tab 和方向鍵的數字鍵盤；Fn 鍵也可開啟\n• 長按彈出視窗在平板上也更好用\n• 提供 35 種語言的字詞建議，可同時使用多種\n• 表情符號面板：搜尋、最近使用、統一膚色\n• 28 種語言的設定，備份與還原\n• 可選的應用程式內更新；僅在您允許時連網</string>
+    <string name="about_ng_text">這是 Klaus Weidner 的 Hacker\'s Keyboard 的個人現代化版本，由 Jean-Pierre 維護。原版自 2019 年起已不再更新；NG 讓鍵盤能在目前的 Android 版本上繼續運作，並加入新功能：\n\n• 支援 Android 9 至 17，繪製更快，僅 14 MB\n• 設定應用程式：設定精靈、測試輸入欄和即時摘要\n• E-ink 模式，在 Onyx Boox 上快速重新整理；「純黑」主題\n• 附 Del、Tab 和方向鍵的數字鍵盤；Fn 鍵也可開啟\n• 長按彈出視窗在平板上也更好用\n• 提供 35 種語言的字詞建議，可同時使用多種\n• 表情符號面板：搜尋、最近使用、統一膚色\n• 28 種語言的設定，包含您的字詞的加密備份\n• 可選的應用程式內更新；僅在您允許時連網</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">設定精靈</string>
     <string name="setup_status_ready">已啟用並正在使用</string>
