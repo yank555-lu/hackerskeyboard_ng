@@ -87,6 +87,7 @@ public class DictionariesDialog extends DialogFragment {
                 return false;
             }
         });
+        mOwnList.setHasFixedSize(true); // goes with it, or added and removed rows aren't drawn
         mOwnList.setAdapter(new Adapter(mOwn, true));
         mDragging = new ItemTouchHelper(new Dragging());
         mDragging.attachToRecyclerView(mOwnList);
