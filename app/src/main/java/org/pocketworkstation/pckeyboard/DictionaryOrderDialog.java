@@ -112,8 +112,8 @@ final class DictionaryOrderDialog {
         @Override
         public boolean onMove(@NonNull RecyclerView list, @NonNull RecyclerView.ViewHolder from,
                 @NonNull RecyclerView.ViewHolder to) {
-            final int start = from.getBindingAdapterPosition();
-            final int end = to.getBindingAdapterPosition();
+            final int start = from.getAdapterPosition();
+            final int end = to.getAdapterPosition();
             if (start < 0 || end < 0 || list.getAdapter() == null) return false;
             Collections.rotate(mLanguages.subList(Math.min(start, end), Math.max(start, end) + 1),
                     start < end ? -1 : 1);
