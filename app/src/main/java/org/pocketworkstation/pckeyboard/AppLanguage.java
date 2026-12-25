@@ -28,7 +28,8 @@ import java.util.Locale;
  * The "App language" setting: shows the main page and the settings screens in a chosen
  * language instead of the system language. Each of those activities wraps its context
  * with {@link #wrap} and recreates itself when the setting changes.
- * The keyboard itself (emoji panel, notification) keeps following the system language.
+ * The backup and update notifications use it too. The keyboard itself (emoji panel, permanent
+ * notification) keeps following the system language.
  */
 final class AppLanguage {
     /** "" = system language, else a language tag such as "lb". */

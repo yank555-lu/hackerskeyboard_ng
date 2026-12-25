@@ -43,8 +43,9 @@ final class BackupAlert {
     private BackupAlert() {}
 
     @SuppressLint("MissingPermission") // checked: areNotificationsEnabled()
-    static void show(Context context) {
-        SettingsBackup.setFailed(context);
+    static void show(Context app) {
+        SettingsBackup.setFailed(app);
+        Context context = AppLanguage.wrap(app);
         NotificationManagerCompat nm = NotificationManagerCompat.from(context);
         if (!nm.areNotificationsEnabled()) return;
         context.getSystemService(NotificationManager.class).createNotificationChannel(
