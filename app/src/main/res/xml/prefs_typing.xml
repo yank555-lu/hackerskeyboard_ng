@@ -110,6 +110,13 @@
             android:dependency="show_suggestions"
             />
 
+        <Preference
+            android:key="learned_words"
+            android:title="@string/learned_words_title"
+            android:persistent="false"
+            android:dependency="show_suggestions"
+            />
+
         <CheckBoxPreference
             android:key="pref_contacts_suggestions"
             android:title="@string/contacts_suggestions"

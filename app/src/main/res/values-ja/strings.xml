@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">レイアウトの言語のみ</string>
     <string name="save_words_title">単語の保存先</string>
     <string name="save_words_all">すべての言語</string>
+    <string name="learned_words_title">学習した単語</string>
+    <string name="learned_words_hint">入力した新しい単語です。約12回使うと、Android の単語リストに移ります。</string>
+    <string name="learned_words_none">まだありません。「%s」がオンのときだけ単語を学習します。</string>
+    <string name="personal_dictionary">単語リスト</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">アップデート</string>
     <string name="title_update_auto">アップデートを自動で確認</string>

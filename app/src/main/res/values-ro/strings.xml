@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">Doar limba aspectului</string>
     <string name="save_words_title">Salvează cuvintele pentru</string>
     <string name="save_words_all">Toate limbile</string>
+    <string name="learned_words_title">Cuvinte învățate</string>
+    <string name="learned_words_hint">Cuvinte noi pe care le-ați scris. După circa 12 utilizări trec în dicționarul personal Android.</string>
+    <string name="learned_words_none">Încă niciunul. Tastatura învață cuvinte doar când „%s” este activat.</string>
+    <string name="personal_dictionary">Dicționar personal</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Actualizări</string>
     <string name="title_update_auto">Caută actualizări automat</string>

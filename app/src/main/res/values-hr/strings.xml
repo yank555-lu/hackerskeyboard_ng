@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">Samo jezik rasporeda</string>
     <string name="save_words_title">Spremi riječi za</string>
     <string name="save_words_all">Svi jezici</string>
+    <string name="learned_words_title">Naučene riječi</string>
+    <string name="learned_words_hint">Nove riječi koje ste upisali. Nakon otprilike 12 puta prelaze u Androidov osobni rječnik.</string>
+    <string name="learned_words_none">Još nijedna. Tipkovnica uči riječi samo dok je uključeno „%s”.</string>
+    <string name="personal_dictionary">Osobni rječnik</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Ažuriranja</string>
     <string name="title_update_auto">Automatski traži ažuriranja</string>

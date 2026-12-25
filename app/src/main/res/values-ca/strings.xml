@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">Només l\'idioma de la disposició</string>
     <string name="save_words_title">Desa les paraules per a</string>
     <string name="save_words_all">Tots els idiomes</string>
+    <string name="learned_words_title">Paraules apreses</string>
+    <string name="learned_words_hint">Paraules noves que heu escrit. Després d’unes 12 vegades passen al diccionari personal d’Android.</string>
+    <string name="learned_words_none">Encara no n’hi ha cap. El teclat només aprèn paraules amb «%s» activat.</string>
+    <string name="personal_dictionary">Diccionari personal</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Actualitzacions</string>
     <string name="title_update_auto">Cerca actualitzacions automàticament</string>

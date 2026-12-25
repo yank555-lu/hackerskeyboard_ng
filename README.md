@@ -60,6 +60,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 - Two neighbouring letters typed in the wrong order are corrected too: "thnak" suggests "thank", "Hasu" suggests "Haus".
 - "Touch to correct words" (Typing, off by default) shows suggestions for a finished word when you put the cursor in it; picking one replaces the word.
 - Words you save (long-press the first word of the suggestion row) and words the keyboard has learned go into Android's personal dictionary for all languages, so they are suggested with every layout. Typing > Save words for can limit them to the current layout's language.
+- Typing > Learned words lists the words the keyboard is still learning, with their language, and can delete wrong ones. A button there opens Android's personal dictionary, where words go once you have used them about 12 times.
 - The add-on dictionary apps still work for the layouts without an included dictionary (Armenian, Georgian, Lao, Romansh, Sinhala, Thai).
 
 ### Typing and popups

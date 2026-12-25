@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">Len jazyk rozloženia</string>
     <string name="save_words_title">Ukladať slová pre</string>
     <string name="save_words_all">Všetky jazyky</string>
+    <string name="learned_words_title">Naučené slová</string>
+    <string name="learned_words_hint">Nové slová, ktoré ste napísali. Asi po 12 použitiach sa presunú do osobného slovníka Androidu.</string>
+    <string name="learned_words_none">Zatiaľ žiadne. Klávesnica sa učí slová, len keď je zapnuté „%s“.</string>
+    <string name="personal_dictionary">Osobný slovník</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Aktualizácie</string>
     <string name="title_update_auto">Automaticky hľadať aktualizácie</string>

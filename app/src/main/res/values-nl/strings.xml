@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">Alleen de taal van de indeling</string>
     <string name="save_words_title">Woorden opslaan voor</string>
     <string name="save_words_all">Alle talen</string>
+    <string name="learned_words_title">Geleerde woorden</string>
+    <string name="learned_words_hint">Nieuwe woorden die je hebt getypt. Na ongeveer 12 keer gaan ze naar het persoonlijke woordenboek van Android.</string>
+    <string name="learned_words_none">Nog geen. Het toetsenbord leert alleen woorden als ‘%s’ aanstaat.</string>
+    <string name="personal_dictionary">Persoonlijk woordenboek</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Updates</string>
     <string name="title_update_auto">Automatisch naar updates zoeken</string>

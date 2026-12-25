@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">Лише мова розкладки</string>
     <string name="save_words_title">Для яких мов зберігати слова</string>
     <string name="save_words_all">Усі мови</string>
+    <string name="learned_words_title">Вивчені слова</string>
+    <string name="learned_words_hint">Нові слова, які ви вводили. Приблизно після 12 разів вони переходять до особистого словника Android.</string>
+    <string name="learned_words_none">Поки немає. Клавіатура запам’ятовує слова, лише коли ввімкнено «%s».</string>
+    <string name="personal_dictionary">Особистий словник</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Оновлення</string>
     <string name="title_update_auto">Перевіряти оновлення автоматично</string>

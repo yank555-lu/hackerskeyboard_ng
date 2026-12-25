@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">Μόνο η γλώσσα της διάταξης</string>
     <string name="save_words_title">Αποθήκευση λέξεων για</string>
     <string name="save_words_all">Όλες οι γλώσσες</string>
+    <string name="learned_words_title">Λέξεις που έμαθε</string>
+    <string name="learned_words_hint">Νέες λέξεις που πληκτρολογήσατε. Μετά από περίπου 12 φορές μεταφέρονται στο προσωπικό λεξικό του Android.</string>
+    <string name="learned_words_none">Καμία ακόμη. Το πληκτρολόγιο μαθαίνει λέξεις μόνο όταν είναι ενεργό το «%s».</string>
+    <string name="personal_dictionary">Προσωπικό λεξικό</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Ενημερώσεις</string>
     <string name="title_update_auto">Αυτόματος έλεγχος για ενημερώσεις</string>

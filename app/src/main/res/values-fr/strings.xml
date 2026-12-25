@@ -336,6 +336,10 @@
     <string name="dictionary_follow_layout">Seulement la langue de la disposition</string>
     <string name="save_words_title">Enregistrer les mots pour</string>
     <string name="save_words_all">Toutes les langues</string>
+    <string name="learned_words_title">Mots appris</string>
+    <string name="learned_words_hint">Nouveaux mots que vous avez tapés. Après environ 12 fois, ils passent dans le dictionnaire personnel d’Android.</string>
+    <string name="learned_words_none">Aucun pour l’instant. Le clavier n’apprend des mots que si « %s » est activé.</string>
+    <string name="personal_dictionary">Dictionnaire personnel</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Mises à jour</string>
     <string name="title_update_auto">Rechercher automatiquement les mises à jour</string>

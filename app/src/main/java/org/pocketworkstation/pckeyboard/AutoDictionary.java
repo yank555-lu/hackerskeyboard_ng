@@ -19,7 +19,9 @@ package org.pocketworkstation.pckeyboard;
 import org.json.JSONArray;
 import org.json.JSONException;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map.Entry;
 
 import android.content.ContentValues;
@@ -104,6 +106,32 @@ public class AutoDictionary extends ExpandableDictionary {
             }
         }
         return rows;
+    }
+
+    /** The words being learned, in all languages. */
+    static List<LearnedWord> words(Context context) {
+        final List<LearnedWord> words = new ArrayList<>();
+        try (Cursor c = openHelper(context).getReadableDatabase().query(AUTODICT_TABLE_NAME,
+                new String[] { COLUMN_WORD, COLUMN_LOCALE },
+                COLUMN_LOCALE + " IS NOT NULL", null, null, null, null)) {
+            while (c.moveToNext()) words.add(new LearnedWord(c.getString(0), c.getString(1)));
+        }
+        return words;
+    }
+
+    /** Forgets these words. */
+    static void remove(Context context, List<LearnedWord> words) {
+        final SQLiteDatabase db = openHelper(context).getWritableDatabase();
+        db.beginTransaction();
+        try {
+            for (LearnedWord word : words) {
+                db.delete(AUTODICT_TABLE_NAME, COLUMN_WORD + "=? AND " + COLUMN_LOCALE + "=?",
+                        new String[] { word.word, word.locale });
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
     }
 
     /** Adds the words of a backup; for words that are here too, the higher frequency counts. */

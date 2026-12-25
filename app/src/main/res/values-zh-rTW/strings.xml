@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">僅限版面配置的語言</string>
     <string name="save_words_title">儲存字詞的語言</string>
     <string name="save_words_all">所有語言</string>
+    <string name="learned_words_title">已學習的字詞</string>
+    <string name="learned_words_hint">您輸入過的新字詞。使用約 12 次後，會移到 Android 的個人字典。</string>
+    <string name="learned_words_none">尚無。只有開啟「%s」時，鍵盤才會學習字詞。</string>
+    <string name="personal_dictionary">個人字典</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">更新</string>
     <string name="title_update_auto">自動檢查更新</string>
