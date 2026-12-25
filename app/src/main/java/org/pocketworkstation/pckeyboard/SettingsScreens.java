@@ -476,6 +476,15 @@ public final class SettingsScreens {
                 });
                 showDictionaries();
             }
+            Preference learned = findPreference("learned_words");
+            if (learned != null) {
+                learned.setOnPreferenceClickListener(pref -> {
+                    if (getParentFragmentManager().findFragmentByTag(DIALOG_TAG) == null) {
+                        new LearnedWordsDialog().show(getParentFragmentManager(), DIALOG_TAG);
+                    }
+                    return true;
+                });
+            }
             Preference contacts = findPreference(LatinIME.PREF_CONTACTS_SUGGESTIONS);
             if (contacts != null) {
                 contacts.setOnPreferenceChangeListener((pref, newValue) -> {

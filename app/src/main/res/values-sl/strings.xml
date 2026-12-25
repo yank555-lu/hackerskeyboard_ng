@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">Samo jezik razporeditve</string>
     <string name="save_words_title">Shrani besede za</string>
     <string name="save_words_all">Vsi jeziki</string>
+    <string name="learned_words_title">Naučene besede</string>
+    <string name="learned_words_hint">Nove besede, ki ste jih vnesli. Po približno 12 uporabah se premaknejo v osebni slovar sistema Android.</string>
+    <string name="learned_words_none">Še nobene. Tipkovnica se uči besed le, ko je vklopljeno »%s«.</string>
+    <string name="personal_dictionary">Osebni slovar</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Posodobitve</string>
     <string name="title_update_auto">Samodejno preverjaj posodobitve</string>

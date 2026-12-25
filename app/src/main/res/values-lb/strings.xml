@@ -320,6 +320,10 @@
     <string name="dictionary_follow_layout">Nëmmen d\'Sprooch vum Layout</string>
     <string name="save_words_title">Wierder späicheren fir</string>
     <string name="save_words_all">All Sproochen</string>
+    <string name="learned_words_title">Geléiert Wierder</string>
+    <string name="learned_words_hint">Nei Wierder, déi Dir getippt hutt. No ronn 12 Mol kommen se an de perséinlechen Dictionaire vun Android.</string>
+    <string name="learned_words_none">Nach keng. D’Tastatur léiert nëmmen Wierder, wann „%s“ un ass.</string>
+    <string name="personal_dictionary">Perséinlechen Dictionaire</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Updates</string>
     <string name="title_update_auto">Automatesch no Updates kucken</string>

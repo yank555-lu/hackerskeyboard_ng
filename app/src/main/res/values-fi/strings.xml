@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">Vain asettelun kieli</string>
     <string name="save_words_title">Sanojen tallennus</string>
     <string name="save_words_all">Kaikki kielet</string>
+    <string name="learned_words_title">Opitut sanat</string>
+    <string name="learned_words_hint">Kirjoittamasi uudet sanat. Noin 12 kerran jälkeen ne siirtyvät Androidin omaan sanakirjaan.</string>
+    <string name="learned_words_none">Ei vielä yhtään. Näppäimistö oppii sanoja vain, kun ”%s” on käytössä.</string>
+    <string name="personal_dictionary">Oma sanakirja</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Päivitykset</string>
     <string name="title_update_auto">Etsi päivityksiä automaattisesti</string>

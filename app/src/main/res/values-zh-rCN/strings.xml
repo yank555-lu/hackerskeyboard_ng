@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">仅限布局的语言</string>
     <string name="save_words_title">保存单词的语言</string>
     <string name="save_words_all">所有语言</string>
+    <string name="learned_words_title">已学习的单词</string>
+    <string name="learned_words_hint">您输入过的新单词。使用约 12 次后，会移到 Android 的个人词典。</string>
+    <string name="learned_words_none">暂无。只有开启“%s”时，键盘才会学习单词。</string>
+    <string name="personal_dictionary">个人词典</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">更新</string>
     <string name="title_update_auto">自动检查更新</string>

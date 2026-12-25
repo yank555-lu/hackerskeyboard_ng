@@ -336,6 +336,10 @@
     <string name="dictionary_follow_layout">Kun layoutets sprog</string>
     <string name="save_words_title">Gem ord for</string>
     <string name="save_words_all">Alle sprog</string>
+    <string name="learned_words_title">Lærte ord</string>
+    <string name="learned_words_hint">Nye ord, du har skrevet. Efter ca. 12 gange flyttes de til Androids personlige ordbog.</string>
+    <string name="learned_words_none">Ingen endnu. Tastaturet lærer kun ord, når “%s” er slået til.</string>
+    <string name="personal_dictionary">Personlig ordbog</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Opdateringer</string>
     <string name="title_update_auto">Søg automatisk efter opdateringer</string>

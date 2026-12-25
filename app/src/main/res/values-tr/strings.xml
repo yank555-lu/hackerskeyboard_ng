@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">Yalnızca düzenin dili</string>
     <string name="save_words_title">Kelimelerin kaydedileceği diller</string>
     <string name="save_words_all">Tüm diller</string>
+    <string name="learned_words_title">Öğrenilen kelimeler</string>
+    <string name="learned_words_hint">Yazdığınız yeni kelimeler. Yaklaşık 12 kullanımdan sonra Android’in kişisel sözlüğüne geçer.</string>
+    <string name="learned_words_none">Henüz yok. Klavye yalnızca “%s” açıkken kelime öğrenir.</string>
+    <string name="personal_dictionary">Kişisel sözlük</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Güncellemeler</string>
     <string name="title_update_auto">Güncellemeleri otomatik denetle</string>

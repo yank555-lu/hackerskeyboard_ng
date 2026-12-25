@@ -21,6 +21,7 @@ import org.json.JSONException;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 
 import android.content.ContentValues;
@@ -126,6 +127,23 @@ public class UserBigramDictionary extends ExpandableDictionary {
             }
         }
         return rows;
+    }
+
+    /** Forgets all pairs with these words. */
+    static void remove(Context context, List<LearnedWord> words) {
+        final SQLiteDatabase db = openHelper(context).getWritableDatabase();
+        db.execSQL("PRAGMA foreign_keys = ON;"); // deletes the frequencies along with the pairs
+        db.beginTransaction();
+        try {
+            for (LearnedWord word : words) {
+                db.delete(MAIN_TABLE_NAME, "(" + MAIN_COLUMN_WORD1 + "=? OR " + MAIN_COLUMN_WORD2
+                        + "=?) AND " + MAIN_COLUMN_LOCALE + "=?",
+                        new String[] { word.word, word.word, word.locale });
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
     }
 
     /** Adds the pairs of a backup; for pairs that are here too, the higher frequency counts. */

@@ -336,6 +336,10 @@
     <string name="dictionary_follow_layout">Nur die Sprache des Layouts</string>
     <string name="save_words_title">Wörter speichern für</string>
     <string name="save_words_all">Alle Sprachen</string>
+    <string name="learned_words_title">Gelernte Wörter</string>
+    <string name="learned_words_hint">Neue Wörter, die Sie getippt haben. Nach etwa 12 Mal kommen sie ins persönliche Wörterbuch von Android.</string>
+    <string name="learned_words_none">Noch keine. Die Tastatur lernt nur Wörter, solange „%s“ eingeschaltet ist.</string>
+    <string name="personal_dictionary">Persönliches Wörterbuch</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Updates</string>
     <string name="title_update_auto">Automatisch nach Updates suchen</string>

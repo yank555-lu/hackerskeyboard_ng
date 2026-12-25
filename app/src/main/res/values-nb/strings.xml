@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">Bare språket til tastaturoppsettet</string>
     <string name="save_words_title">Lagre ord for</string>
     <string name="save_words_all">Alle språk</string>
+    <string name="learned_words_title">Lærte ord</string>
+    <string name="learned_words_hint">Nye ord du har skrevet. Etter omtrent 12 ganger flyttes de til Androids personlige ordliste.</string>
+    <string name="learned_words_none">Ingen ennå. Tastaturet lærer bare ord når «%s» er på.</string>
+    <string name="personal_dictionary">Personlig ordliste</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Oppdateringer</string>
     <string name="title_update_auto">Se etter oppdateringer automatisk</string>

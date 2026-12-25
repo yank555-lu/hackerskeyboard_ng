@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">Solo el idioma de la distribución</string>
     <string name="save_words_title">Guardar palabras para</string>
     <string name="save_words_all">Todos los idiomas</string>
+    <string name="learned_words_title">Palabras aprendidas</string>
+    <string name="learned_words_hint">Palabras nuevas que has escrito. Tras unas 12 veces pasan al diccionario personal de Android.</string>
+    <string name="learned_words_none">Todavía ninguna. El teclado solo aprende palabras con «%s» activado.</string>
+    <string name="personal_dictionary">Diccionario personal</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Actualizaciones</string>
     <string name="title_update_auto">Buscar actualizaciones automáticamente</string>

@@ -521,6 +521,10 @@
     <string name="dictionary_follow_layout">Только язык раскладки</string>
     <string name="save_words_title">Для каких языков сохранять слова</string>
     <string name="save_words_all">Все языки</string>
+    <string name="learned_words_title">Выученные слова</string>
+    <string name="learned_words_hint">Новые слова, которые вы вводили. Примерно после 12 раз они переходят в личный словарь Android.</string>
+    <string name="learned_words_none">Пока нет. Клавиатура запоминает слова, только когда включено «%s».</string>
+    <string name="personal_dictionary">Личный словарь</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Обновления</string>
     <string name="title_update_auto">Проверять обновления автоматически</string>

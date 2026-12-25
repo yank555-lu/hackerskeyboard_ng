@@ -627,6 +627,11 @@
         <item>all</item>
         <item>layout</item>
     </string-array>
+    <!-- Dialog with the words the keyboard is learning; %s: the title of auto_complete -->
+    <string name="learned_words_title">Learned words</string>
+    <string name="learned_words_hint">New words you typed. After about 12 times they move to Android’s personal dictionary.</string>
+    <string name="learned_words_none">None yet. The keyboard only learns words while “%s” is on.</string>
+    <string name="personal_dictionary">Personal dictionary</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Updates</string>
     <string name="title_update_auto">Check for updates automatically</string>

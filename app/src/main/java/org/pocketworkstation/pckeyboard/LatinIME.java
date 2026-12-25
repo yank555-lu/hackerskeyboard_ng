@@ -426,7 +426,7 @@ public class LatinIME extends InputMethodService implements
         return !(mSuggestionsInLandscape || isPortrait());
     }
 
-    /** Words were added to the databases (restored from a backup): read them again. */
+    /** The words in the databases changed (backup restored, words deleted): read them again. */
     static void reloadWords() {
         if (sInstance != null) sInstance.initSuggest(sInstance.mInputLocale);
     }
@@ -921,7 +921,10 @@ public class LatinIME extends InputMethodService implements
     private void setCandidatesViewShownInternal(boolean shown,
             boolean needsInputViewShown) {
         // TODO: Remove this if we support candidates with hard keyboard
+        // The emoji panel and its search take the strip's place. The app can start the input again
+        // while they are open, e.g. after sending a message.
         boolean visible = shown
+        && mEmojiPanel == null && mEmojiSearchFrame == null
         && onEvaluateInputViewShown()
         && mKeyboardSwitcher.getInputView() != null
         && isPredictionOn()

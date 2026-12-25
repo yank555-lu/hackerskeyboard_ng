@@ -334,6 +334,10 @@
     <string name="dictionary_follow_layout">Bara layoutens språk</string>
     <string name="save_words_title">Spara ord för</string>
     <string name="save_words_all">Alla språk</string>
+    <string name="learned_words_title">Inlärda ord</string>
+    <string name="learned_words_hint">Nya ord som du har skrivit. Efter ungefär 12 gånger flyttas de till Androids personliga ordlista.</string>
+    <string name="learned_words_none">Inga ännu. Tangentbordet lär sig bara ord när ”%s” är på.</string>
+    <string name="personal_dictionary">Personlig ordlista</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Uppdateringar</string>
     <string name="title_update_auto">Sök efter uppdateringar automatiskt</string>
