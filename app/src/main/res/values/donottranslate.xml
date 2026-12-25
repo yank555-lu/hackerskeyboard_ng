@@ -33,22 +33,22 @@
     <string name="settings_key_mode_always_show" translatable="false">1</string>
     <!-- Always hide the settings key -->
     <string name="settings_key_mode_always_hide" translatable="false">2</string>
-    <!-- The bundled dictionaries (assets/dict), each in its own language; the codes are the
-         same as in Dictionaries.java. -->
+    <!-- The bundled dictionaries (assets/dict), each in its own language and in
+         alphabetical order; the codes are the same as in Dictionaries.java. -->
     <string-array name="dictionary_entries">
-        <item>Lëtzebuergesch</item>
-        <item>Français</item>
-        <item>Deutsch</item>
-        <item>English</item>
         <item>Bahasa Indonesia</item>
         <item>Català</item>
         <item>Čeština</item>
         <item>Dansk</item>
+        <item>Deutsch</item>
+        <item>English</item>
         <item>Español</item>
         <item>Filipino</item>
+        <item>Français</item>
         <item>Hrvatski</item>
         <item>Italiano</item>
         <item>Latviešu</item>
+        <item>Lëtzebuergesch</item>
         <item>Lietuvių</item>
         <item>Magyar</item>
         <item>Nederlands</item>
@@ -73,19 +73,19 @@
         <item>தமிழ்</item>
     </string-array>
     <string-array name="dictionary_values">
-        <item>lb</item>
-        <item>fr</item>
-        <item>de</item>
-        <item>en</item>
         <item>id</item>
         <item>ca</item>
         <item>cs</item>
         <item>da</item>
+        <item>de</item>
+        <item>en</item>
         <item>es</item>
         <item>tl</item>
+        <item>fr</item>
         <item>hr</item>
         <item>it</item>
         <item>lv</item>
+        <item>lb</item>
         <item>lt</item>
         <item>hu</item>
         <item>nl</item>
