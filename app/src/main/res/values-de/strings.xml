@@ -109,6 +109,7 @@
     <string name="backup_kind_auto">Auto</string>
     <string name="title_backup_now">Jetzt sichern</string>
     <string name="backup_last">Letzte Sicherung: %s</string>
+    <string name="backup_checked">geprüft ✓</string>
     <string name="title_backup_restore">Wiederherstellen</string>
     <string name="summary_backup_restore">Eine Sicherung wählen und ihre Einstellungen wiederherstellen</string>
     <string name="backup_restore_choose">Sicherung wählen</string>

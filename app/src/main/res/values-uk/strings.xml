@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">авто</string>
     <string name="title_backup_now">Створити копію зараз</string>
     <string name="backup_last">Остання копія: %s</string>
+    <string name="backup_checked">перевірена ✓</string>
     <string name="title_backup_restore">Відновити</string>
     <string name="summary_backup_restore">Вибрати копію та відновити її налаштування</string>
     <string name="backup_restore_choose">Виберіть копію</string>

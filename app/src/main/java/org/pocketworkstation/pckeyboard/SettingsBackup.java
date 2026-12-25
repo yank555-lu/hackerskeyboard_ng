@@ -75,6 +75,8 @@ final class SettingsBackup {
     static final String PREF_DAILY = "backup_daily";
     static final String PREF_TIME = "backup_time";
     static final String PREF_LAST = "backup_last_time";
+    /** Set if the last backup was read back and is good (older versions didn't check). */
+    static final String PREF_CHECKED = "backup_last_checked";
     /** Set while the last automatic backup failed. */
     static final String PREF_FAILED = "backup_last_failed";
     static final String PREF_ENCRYPT = "backup_encrypt";
@@ -85,7 +87,7 @@ final class SettingsBackup {
 
     /** Not written to the file: the folder access is lost on uninstall anyway. */
     private static final Set<String> NOT_BACKED_UP = new HashSet<>(
-            Arrays.asList(PREF_FOLDER, PREF_LAST, PREF_FAILED));
+            Arrays.asList(PREF_FOLDER, PREF_LAST, PREF_CHECKED, PREF_FAILED));
 
     /**
      * Things the keyboard saves by itself while typing. They are in every backup, but
@@ -217,14 +219,16 @@ final class SettingsBackup {
         return null;
     }
 
-    /** "Last backup: ...", or null if there was none. */
+    /** "Last backup: ... · checked ✓", or null if there was none. */
     static String lastBackup(Context context) {
         long time = prefs(context).getLong(PREF_LAST, 0);
         if (time == 0) return null;
         Date date = new Date(time);
-        return context.getString(R.string.backup_last,
+        String last = context.getString(R.string.backup_last,
                 DateFormat.getDateFormat(context).format(date) + " "
                         + DateFormat.getTimeFormat(context).format(date));
+        return prefs(context).getBoolean(PREF_CHECKED, false)
+                ? last + " \u00b7 " + context.getString(R.string.backup_checked) : last;
     }
 
     /** {@link #lastBackup}, after "Backup failed" if the last automatic one did. */
@@ -285,7 +289,7 @@ final class SettingsBackup {
             throw e;
         }
         prefs(app).edit().putLong(PREF_LAST, System.currentTimeMillis())
-                .remove(PREF_FAILED).apply();
+                .putBoolean(PREF_CHECKED, true).remove(PREF_FAILED).apply();
         BackupAlert.clear(app);
         deleteOldBackups(app, tree, kind == Kind.AUTO);
     }

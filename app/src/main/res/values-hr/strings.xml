@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Napravi kopiju sada</string>
     <string name="backup_last">Zadnja kopija: %s</string>
+    <string name="backup_checked">provjerena ✓</string>
     <string name="title_backup_restore">Vrati</string>
     <string name="summary_backup_restore">Odaberite kopiju i vratite njezine postavke</string>
     <string name="backup_restore_choose">Odaberite kopiju</string>

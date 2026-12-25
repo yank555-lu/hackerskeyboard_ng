@@ -536,6 +536,7 @@
     <string name="backup_kind_auto">Auto</string>
     <string name="title_backup_now">Back up now</string>
     <string name="backup_last">Last backup: %s</string>
+    <string name="backup_checked">checked ✓</string>
     <string name="title_backup_restore">Restore</string>
     <string name="summary_backup_restore">Choose a backup and restore its settings</string>
     <string name="backup_restore_choose">Choose a backup</string>

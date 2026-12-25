@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Fă backup acum</string>
     <string name="backup_last">Ultimul backup: %s</string>
+    <string name="backup_checked">verificat ✓</string>
     <string name="title_backup_restore">Restabilește</string>
     <string name="summary_backup_restore">Alegeți un backup și restabiliți setările lui</string>
     <string name="backup_restore_choose">Alegeți un backup</string>
