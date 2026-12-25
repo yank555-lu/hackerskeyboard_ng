@@ -104,6 +104,13 @@
             android:dependency="pref_dictionary_follow_layout"
             />
 
+        <Preference
+            android:key="pref_dictionary_order"
+            android:title="@string/dictionary_order"
+            android:persistent="false"
+            android:dependency="pref_dictionary_follow_layout"
+            />
+
         <CheckBoxPreference
             android:key="pref_dictionary_follow_layout"
             android:title="@string/dictionary_follow_layout"

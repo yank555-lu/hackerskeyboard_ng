@@ -24,6 +24,7 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.text.AutoText;
+import android.text.TextUtils;
 import android.text.format.DateFormat;
 import android.view.View;
 import android.view.ViewTreeObserver;
@@ -41,6 +42,7 @@ import androidx.preference.PreferenceManager;
 
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -479,6 +481,14 @@ public final class SettingsScreens {
             if (dictionaries != null) {
                 dictionaries.setSummaryProvider(pref -> chosenEntries(dictionaries));
             }
+            Preference order = findPreference(Dictionaries.PREF_ORDER);
+            if (order != null) {
+                order.setOnPreferenceClickListener(pref -> {
+                    DictionaryOrderDialog.show(requireContext());
+                    return true;
+                });
+                updateDictionaryOrder();
+            }
             Preference contacts = findPreference(LatinIME.PREF_CONTACTS_SUGGESTIONS);
             if (contacts != null) {
                 contacts.setOnPreferenceChangeListener((pref, newValue) -> {
@@ -489,6 +499,25 @@ public final class SettingsScreens {
                     return true;
                 });
             }
+        }
+
+        @Override
+        public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
+            super.onSharedPreferenceChanged(prefs, key);
+            if (Dictionaries.PREF_LANGUAGES.equals(key) || Dictionaries.PREF_ORDER.equals(key)) {
+                updateDictionaryOrder();
+            }
+        }
+
+        /** Shows the languages in their order; there is nothing to sort with only one. */
+        private void updateDictionaryOrder() {
+            Preference order = findPreference(Dictionaries.PREF_ORDER);
+            if (order == null) return;
+            List<String> languages = Dictionaries.chosen(
+                    PreferenceManager.getDefaultSharedPreferences(requireContext()));
+            order.setVisible(languages.size() > 1);
+            order.setSummary(TextUtils.join(", ",
+                    DictionaryOrderDialog.names(requireContext(), languages)));
         }
 
         /** The ticked entries in the order of the list, or a dash. */

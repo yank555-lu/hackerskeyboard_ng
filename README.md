@@ -55,7 +55,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 ### Dictionaries and suggestions
 
 - Dictionaries for 35 languages are included; the original needed extra apps for them: Luxembourgish, French, German, English, Arabic, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, Filipino, Finnish, Greek, Hebrew, Hungarian, Indonesian, Italian, Latvian, Lithuanian, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Tamil, Turkish, Ukrainian and Vietnamese. By default, words are suggested in the language of the current layout.
-- Switch off Typing > "Only the layout's language" to get suggestions in several languages at the same time, whatever the layout. Typing > Dictionaries chooses which ones (at first Luxembourgish, French, German and English), and the languages of your last words come first.
+- Switch off Typing > "Only the layout's language" to get suggestions in several languages at the same time, whatever the layout. Typing > Dictionaries chooses which ones (at first Luxembourgish, French, German and English), and the languages of your last words come first. "Order of the languages" puts your preferred ones on top by dragging: their words come first when several fit about equally well.
 - Accents and capitals don't have to be typed: "ecole" suggests "école", "strasse" suggests "Straße". Words after a short beginning like d', l', qu' or dell' are found too.
 - Two neighbouring letters typed in the wrong order are corrected too: "thnak" suggests "thank", "Hasu" suggests "Haus".
 - "Touch to correct words" (Typing, off by default) shows suggestions for a finished word when you put the cursor in it; picking one replaces the word.

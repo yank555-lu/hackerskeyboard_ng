@@ -314,6 +314,8 @@
     <string name="contacts_suggestions">Namen uit contacten voorstellen</string>
     <string name="contacts_suggestions_summary">Stelt ook de namen van je contacten voor (vraagt toegang tot contacten)</string>
     <string name="dictionaries_title">Woordenboeken</string>
+    <string name="dictionary_order">Volgorde van de talen</string>
+    <string name="dictionary_order_hint">Sleep je voorkeurstalen naar boven. Als woorden uit meerdere talen ongeveer even goed passen, komen die van hen eerst.</string>
     <string name="dictionary_follow_layout">Alleen de taal van de indeling</string>
     <string name="dictionary_follow_layout_summary">Alleen woorden voorstellen in de taal van de huidige indeling, niet in alle gekozen talen</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->

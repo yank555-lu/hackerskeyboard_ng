@@ -314,6 +314,8 @@
     <string name="contacts_suggestions">Navrhovat jména z kontaktů</string>
     <string name="contacts_suggestions_summary">Navrhuje také jména vašich kontaktů (požádá o přístup ke kontaktům)</string>
     <string name="dictionaries_title">Slovníky</string>
+    <string name="dictionary_order">Pořadí jazyků</string>
+    <string name="dictionary_order_hint">Přetáhněte upřednostňované jazyky nahoru. Když se slova z více jazyků hodí zhruba stejně, zobrazí se jejich slova jako první.</string>
     <string name="dictionary_follow_layout">Jen jazyk rozložení</string>
     <string name="dictionary_follow_layout_summary">Navrhovat slova jen v jazyce aktuálního rozložení, ne ve všech zvolených jazycích</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->

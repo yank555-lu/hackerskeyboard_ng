@@ -314,6 +314,8 @@
     <string name="contacts_suggestions">연락처 이름 추천</string>
     <string name="contacts_suggestions_summary">연락처의 이름도 추천합니다 (연락처 접근 권한을 요청합니다)</string>
     <string name="dictionaries_title">사전</string>
+    <string name="dictionary_order">언어 순서</string>
+    <string name="dictionary_order_hint">선호하는 언어를 위로 드래그하세요. 여러 언어의 단어가 비슷하게 맞으면 위에 있는 언어의 단어가 먼저 표시됩니다.</string>
     <string name="dictionary_follow_layout">레이아웃 언어만</string>
     <string name="dictionary_follow_layout_summary">선택한 모든 언어가 아니라 현재 레이아웃의 언어로만 단어를 추천합니다</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->

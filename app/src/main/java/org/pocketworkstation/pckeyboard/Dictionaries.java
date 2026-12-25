@@ -11,6 +11,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -25,6 +26,8 @@ final class Dictionaries {
 
     /** The ticked languages, a set of codes. */
     static final String PREF_LANGUAGES = "pref_dictionaries";
+    /** The ticked languages in the user's order, the preferred first: "lb,fr,de,en". */
+    static final String PREF_ORDER = "pref_dictionary_order";
     /** Only use the language of the current keyboard layout (on by default). */
     static final String PREF_FOLLOW_LAYOUT = "pref_dictionary_follow_layout";
 
@@ -51,14 +54,22 @@ final class Dictionaries {
         return BUNDLED.contains(newCode(language)) || PluginManager.hasDictionary(language);
     }
 
+    /** The ticked languages, the preferred first; newly ticked ones come last. */
+    static List<String> chosen(SharedPreferences prefs) {
+        Set<String> ticked = prefs.getStringSet(PREF_LANGUAGES, new HashSet<>(TICKED));
+        Set<String> result = new LinkedHashSet<>(
+                Arrays.asList(prefs.getString(PREF_ORDER, "").split(",")));
+        result.addAll(BUNDLED);
+        result.retainAll(ticked);
+        result.retainAll(BUNDLED);
+        return new ArrayList<>(result);
+    }
+
     /** The languages to suggest words in while this layout language is in use. */
     static List<String> languagesFor(SharedPreferences prefs, String layoutLanguage) {
         List<String> result = new ArrayList<>();
         if (!prefs.getBoolean(PREF_FOLLOW_LAYOUT, true)) {
-            Set<String> ticked = prefs.getStringSet(PREF_LANGUAGES, new HashSet<>(TICKED));
-            for (String language : BUNDLED) {
-                if (ticked.contains(language)) result.add(language);
-            }
+            result.addAll(chosen(prefs));
             // The bundled ones are chosen in the settings, add-on apps by installing them.
             if (BUNDLED.contains(newCode(layoutLanguage))) return result;
         }
