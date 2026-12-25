@@ -314,9 +314,8 @@
     <string name="contacts_suggestions">Suggereix noms dels contactes</string>
     <string name="contacts_suggestions_summary">També suggereix els noms dels teus contactes (demana accés als contactes)</string>
     <string name="dictionaries_title">Diccionaris</string>
-    <string name="dictionaries_hint">Arrossegueu els vostres idiomes preferits cap amunt. Quan paraules de diversos idiomes encaixen més o menys igual, les seves surten primer.</string>
+    <string name="dictionaries_hint">Afegiu amb + els idiomes en què escriviu. Si no n\'hi ha cap, s\'utilitza l\'idioma de la disposició. Arrossegueu els vostres idiomes preferits cap amunt. Quan paraules de diversos idiomes encaixen més o menys igual, les seves surten primer.</string>
     <string name="dictionary_follow_layout">Només l\'idioma de la disposició</string>
-    <string name="dictionary_follow_layout_summary">Suggereix paraules només en l\'idioma de la disposició actual, no en tots els idiomes triats</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Actualitzacions</string>
     <string name="title_update_auto">Cerca actualitzacions automàticament</string>

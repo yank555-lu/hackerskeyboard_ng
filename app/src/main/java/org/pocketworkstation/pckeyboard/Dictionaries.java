@@ -11,10 +11,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * The word lists for the suggestions. Most languages come with the app (assets/dict, made by
@@ -24,20 +22,22 @@ import java.util.Set;
 final class Dictionaries {
     private static final String TAG = "HK/Dictionaries";
 
-    /** The ticked languages, a set of codes. */
-    static final String PREF_LANGUAGES = "pref_dictionaries";
-    /** The ticked languages in the user's order, the preferred first: "lb,fr,de,en". */
-    static final String PREF_ORDER = "pref_dictionary_order";
-    /** Only use the language of the current keyboard layout (on by default). */
-    static final String PREF_FOLLOW_LAYOUT = "pref_dictionary_follow_layout";
+    /**
+     * The user's own languages, the preferred first: "lb,fr,de,en". Empty (the default) uses
+     * the language of the current keyboard layout.
+     */
+    static final String PREF_LANGUAGES = "pref_dictionary_order";
+    // Up to 3.6.1: a set of languages, used when the switch to follow the layout was off.
+    private static final String OLD_PREF_LANGUAGES = "pref_dictionaries";
+    private static final String OLD_PREF_FOLLOW_LAYOUT = "pref_dictionary_follow_layout";
 
     /** The languages that come with the app; the same as in R.array.dictionary_values. */
     private static final List<String> BUNDLED = Arrays.asList(
             "lb", "fr", "de", "en", "ar", "bg", "ca", "cs", "da", "el", "es", "fa", "fi", "he",
             "hr", "hu", "id", "it", "lt", "lv", "nb", "nl", "pl", "pt", "ro", "ru", "sk", "sl",
             "sr", "sv", "ta", "tl", "tr", "uk", "vi");
-    /** Ticked until the user changes it. */
-    private static final List<String> TICKED = Arrays.asList("lb", "fr", "de", "en");
+    /** The old set until the user changed it. */
+    private static final List<String> OLD_LANGUAGES = Arrays.asList("lb", "fr", "de", "en");
 
     // Kept once loaded (about 0.5 to 1 MB each), so switching layouts doesn't read them again.
     private static final Map<String, BinaryDictionary> sLoaded = new HashMap<>();
@@ -54,33 +54,30 @@ final class Dictionaries {
         return BUNDLED.contains(newCode(language)) || PluginManager.hasDictionary(language);
     }
 
-    /** The ticked languages, the preferred first; newly ticked ones come last. */
+    /** The user's own languages, the preferred first; none to follow the keyboard layout. */
     static List<String> chosen(SharedPreferences prefs) {
-        Set<String> ticked = prefs.getStringSet(PREF_LANGUAGES, new HashSet<>(TICKED));
-        Set<String> result = new LinkedHashSet<>(
-                Arrays.asList(prefs.getString(PREF_ORDER, "").split(",")));
-        result.addAll(BUNDLED);
-        result.retainAll(ticked);
-        result.retainAll(BUNDLED);
-        return new ArrayList<>(result);
+        List<String> result = new ArrayList<>();
+        String languages = prefs.getString(PREF_LANGUAGES, null);
+        if (languages != null) {
+            Collections.addAll(result, languages.split(","));
+            result.retainAll(BUNDLED);
+        } else if (!prefs.getBoolean(OLD_PREF_FOLLOW_LAYOUT, true)) {
+            result.addAll(BUNDLED);
+            result.retainAll(prefs.getStringSet(OLD_PREF_LANGUAGES, new HashSet<>(OLD_LANGUAGES)));
+        }
+        return result;
     }
 
-    /** Saves the ticked languages, the preferred first. */
+    /** Saves the user's own languages, the preferred first. */
     static void setChosen(SharedPreferences prefs, List<String> languages) {
-        prefs.edit()
-                .putStringSet(PREF_LANGUAGES, new HashSet<>(languages))
-                .putString(PREF_ORDER, String.join(",", languages))
-                .apply();
+        prefs.edit().putString(PREF_LANGUAGES, String.join(",", languages)).apply();
     }
 
     /** The languages to suggest words in while this layout language is in use. */
     static List<String> languagesFor(SharedPreferences prefs, String layoutLanguage) {
-        List<String> result = new ArrayList<>();
-        if (!prefs.getBoolean(PREF_FOLLOW_LAYOUT, true)) {
-            result.addAll(chosen(prefs));
-            // The bundled ones are chosen in the settings, add-on apps by installing them.
-            if (BUNDLED.contains(newCode(layoutLanguage))) return result;
-        }
+        List<String> result = chosen(prefs);
+        // The bundled ones are chosen in the settings, add-on apps by installing them.
+        if (!result.isEmpty() && BUNDLED.contains(newCode(layoutLanguage))) return result;
         if (isAvailable(layoutLanguage)) result.add(layoutLanguage);
         return result;
     }
