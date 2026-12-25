@@ -300,9 +300,8 @@
     <string name="contacts_suggestions">Nimm aus de Kontakter virschloen</string>
     <string name="contacts_suggestions_summary">Schléit och d\'Nimm vun Äre Kontakter vir (freet no Zougrëff op d\'Kontakter)</string>
     <string name="dictionaries_title">Dictionairen</string>
-    <string name="dictionaries_hint">Zitt déi Sproochen no uewen, déi Dir am léifsten hutt. Wann Wierder aus méi Sproochen ongeféier gläich gutt passen, kommen hir als éischt.</string>
+    <string name="dictionaries_hint">Setzt d\'Sproochen, an deenen Dir schreift, mat + derbäi. Ouni gëtt d\'Sprooch vum Layout geholl. Zitt déi Sproochen no uewen, déi Dir am léifsten hutt. Wann Wierder aus méi Sproochen ongeféier gläich gutt passen, kommen hir als éischt.</string>
     <string name="dictionary_follow_layout">Nëmmen d\'Sprooch vum Layout</string>
-    <string name="dictionary_follow_layout_summary">Wierder nëmmen an der Sprooch vum aktuelle Layout virschloen, net an alle gewielte Sproochen</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Updates</string>
     <string name="title_update_auto">Automatesch no Updates kucken</string>

@@ -499,12 +499,10 @@ public final class SettingsScreens {
         @Override
         public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
             super.onSharedPreferenceChanged(prefs, key);
-            if (Dictionaries.PREF_LANGUAGES.equals(key) || Dictionaries.PREF_ORDER.equals(key)) {
-                showDictionaries();
-            }
+            if (Dictionaries.PREF_LANGUAGES.equals(key)) showDictionaries();
         }
 
-        /** Shows the ticked languages in the user's order under "Dictionaries". */
+        /** Shows the user's own languages under "Dictionaries". */
         private void showDictionaries() {
             Preference dictionaries = findPreference(Dictionaries.PREF_LANGUAGES);
             if (dictionaries == null) return;

@@ -10,7 +10,8 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.CheckBox;
+import android.widget.ImageButton;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
@@ -26,24 +27,26 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Chooses the dictionaries (Typing settings): the ticked languages on top, in the user's
- * order by dragging, and the others below in alphabetical order.
+ * Chooses the dictionaries (Typing settings): the user's own languages on top, sorted by
+ * dragging, and the others below in alphabetical order. A button adds or removes a language.
+ * Without any, the language of the keyboard layout is used.
  */
 public class DictionariesDialog extends DialogFragment {
     private static final String STATE_LANGUAGES = "languages";
-    private static final String STATE_TICKED = "ticked";
+    private static final String STATE_OWN = "own";
 
     /** All language codes in the order of the rows. */
     private ArrayList<String> mLanguages;
-    /** How many of them are ticked; those are the first ones. */
-    private int mTicked;
+    /** How many of them are the user's own; those are the first ones. */
+    private int mOwn;
     /** The codes in alphabetical order of the names, and the names. */
     private List<String> mCodes;
     private String[] mNames;
     private ItemTouchHelper mDragging;
 
-    /** What the languages are called in the settings, or a dash without any. */
+    /** What the languages are called in the settings; without any, what is used then. */
     static String names(Context context, List<String> languages) {
+        if (languages.isEmpty()) return context.getString(R.string.dictionary_follow_layout);
         final String[] names = context.getResources().getStringArray(R.array.dictionary_entries);
         final List<String> codes = codes(context);
         final StringBuilder text = new StringBuilder();
@@ -51,7 +54,7 @@ public class DictionariesDialog extends DialogFragment {
             if (text.length() > 0) text.append(", ");
             text.append(names[codes.indexOf(language)]);
         }
-        return text.length() > 0 ? text.toString() : "\u2013";
+        return text.toString();
     }
 
     private static List<String> codes(Context context) {
@@ -66,11 +69,11 @@ public class DictionariesDialog extends DialogFragment {
         mNames = context.getResources().getStringArray(R.array.dictionary_entries);
         if (state != null) {
             mLanguages = state.getStringArrayList(STATE_LANGUAGES);
-            mTicked = state.getInt(STATE_TICKED);
+            mOwn = state.getInt(STATE_OWN);
         } else {
             mLanguages = new ArrayList<>(Dictionaries.chosen(
                     PreferenceManager.getDefaultSharedPreferences(context)));
-            mTicked = mLanguages.size();
+            mOwn = mLanguages.size();
             for (String language : mCodes) {
                 if (!mLanguages.contains(language)) mLanguages.add(language);
             }
@@ -89,7 +92,7 @@ public class DictionariesDialog extends DialogFragment {
                 .setView(content)
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> Dictionaries.setChosen(
                         PreferenceManager.getDefaultSharedPreferences(context),
-                        mLanguages.subList(0, mTicked)))
+                        mLanguages.subList(0, mOwn)))
                 .setNegativeButton(android.R.string.cancel, null)
                 .create();
     }
@@ -98,17 +101,17 @@ public class DictionariesDialog extends DialogFragment {
     public void onSaveInstanceState(@NonNull Bundle state) {
         super.onSaveInstanceState(state);
         state.putStringArrayList(STATE_LANGUAGES, mLanguages);
-        state.putInt(STATE_TICKED, mTicked);
+        state.putInt(STATE_OWN, mOwn);
     }
 
-    /** Ticks or unticks the language of a row and returns the row's new position. */
+    /** Adds or removes the language of a row and returns the row's new position. */
     private int toggle(int position) {
-        final boolean ticked = position < mTicked;
+        final boolean remove = position < mOwn;
         final String language = mLanguages.remove(position);
-        mTicked += ticked ? -1 : 1;
-        // A ticked one goes to the end of the ticked ones, another one to its alphabetical place.
-        int target = ticked ? mTicked : mTicked - 1;
-        if (ticked) {
+        mOwn += remove ? -1 : 1;
+        // An added one goes to the end of the own ones, a removed one to its alphabetical place.
+        int target = remove ? mOwn : mOwn - 1;
+        if (remove) {
             final int place = mCodes.indexOf(language);
             while (target < mLanguages.size()
                     && mCodes.indexOf(mLanguages.get(target)) < place) target++;
@@ -118,16 +121,18 @@ public class DictionariesDialog extends DialogFragment {
     }
 
     private static final class Row extends RecyclerView.ViewHolder {
-        final CheckBox name = itemView.findViewById(R.id.dictionary_name);
+        final TextView name = itemView.findViewById(R.id.dictionary_name);
+        final ImageButton button = itemView.findViewById(R.id.dictionary_button);
         final View handle = itemView.findViewById(R.id.dictionary_handle);
 
         Row(View view) {
             super(view);
         }
 
-        void setTicked(boolean ticked) {
-            name.setChecked(ticked);
-            handle.setVisibility(ticked ? View.VISIBLE : View.INVISIBLE);
+        void setOwn(boolean own) {
+            button.setImageResource(own ? R.drawable.ic_remove : R.drawable.ic_add);
+            button.setContentDescription((own ? "\u2212 " : "+ ") + name.getText());
+            handle.setVisibility(own ? View.VISIBLE : View.INVISIBLE);
         }
     }
 
@@ -138,11 +143,11 @@ public class DictionariesDialog extends DialogFragment {
         public Row onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             final Row row = new Row(LayoutInflater.from(parent.getContext())
                     .inflate(R.layout.dictionary_row, parent, false));
-            row.name.setOnClickListener(v -> {
+            row.button.setOnClickListener(v -> {
                 final int position = row.getAdapterPosition();
                 if (position < 0) return;
                 final int target = toggle(position);
-                row.setTicked(target < mTicked);
+                row.setOwn(target < mOwn);
                 notifyItemMoved(position, target);
             });
             // At once on the handle; elsewhere in the row with a long press.
@@ -156,7 +161,7 @@ public class DictionariesDialog extends DialogFragment {
         @Override
         public void onBindViewHolder(@NonNull Row row, int position) {
             row.name.setText(mNames[mCodes.indexOf(mLanguages.get(position))]);
-            row.setTicked(position < mTicked);
+            row.setOwn(position < mOwn);
         }
 
         @Override
@@ -165,26 +170,26 @@ public class DictionariesDialog extends DialogFragment {
         }
     }
 
-    /** Drags the ticked rows, among themselves. */
+    /** Drags the rows of the user's own languages, among themselves. */
     private final class Dragging extends ItemTouchHelper.SimpleCallback {
         Dragging() {
             super(ItemTouchHelper.UP | ItemTouchHelper.DOWN, 0);
         }
 
-        private boolean isTicked(RecyclerView.ViewHolder row) {
+        private boolean isOwn(RecyclerView.ViewHolder row) {
             final int position = row.getAdapterPosition();
-            return position >= 0 && position < mTicked;
+            return position >= 0 && position < mOwn;
         }
 
         @Override
         public int getDragDirs(@NonNull RecyclerView list, @NonNull RecyclerView.ViewHolder row) {
-            return isTicked(row) ? super.getDragDirs(list, row) : 0;
+            return isOwn(row) ? super.getDragDirs(list, row) : 0;
         }
 
         @Override
         public boolean onMove(@NonNull RecyclerView list, @NonNull RecyclerView.ViewHolder from,
                 @NonNull RecyclerView.ViewHolder to) {
-            if (list.getAdapter() == null || !isTicked(from) || !isTicked(to)) return false;
+            if (list.getAdapter() == null || !isOwn(from) || !isOwn(to)) return false;
             final int start = from.getAdapterPosition();
             final int end = to.getAdapterPosition();
             Collections.rotate(mLanguages.subList(Math.min(start, end), Math.max(start, end) + 1),
@@ -197,7 +202,7 @@ public class DictionariesDialog extends DialogFragment {
         public void onSwiped(@NonNull RecyclerView.ViewHolder row, int direction) {}
     }
 
-    /** A line between the ticked languages and the others. */
+    /** A line between the user's own languages and the others. */
     private final class Divider extends RecyclerView.ItemDecoration {
         private final Drawable mLine;
 
@@ -211,8 +216,8 @@ public class DictionariesDialog extends DialogFragment {
         @Override
         public void onDraw(@NonNull Canvas canvas, @NonNull RecyclerView list,
                 @NonNull RecyclerView.State state) {
-            if (mLine == null || mTicked == 0) return;
-            final RecyclerView.ViewHolder first = list.findViewHolderForAdapterPosition(mTicked);
+            if (mLine == null || mOwn == 0) return;
+            final RecyclerView.ViewHolder first = list.findViewHolderForAdapterPosition(mOwn);
             if (first == null) return;
             final int top = first.itemView.getTop() + Math.round(first.itemView.getTranslationY());
             mLine.setBounds(0, top, list.getWidth(), top + Math.max(1, mLine.getIntrinsicHeight()));

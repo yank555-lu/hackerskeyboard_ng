@@ -316,9 +316,8 @@
     <string name="contacts_suggestions">Suggérer les noms des contacts</string>
     <string name="contacts_suggestions_summary">Propose aussi les noms de vos contacts (demande l\'accès aux contacts)</string>
     <string name="dictionaries_title">Dictionnaires</string>
-    <string name="dictionaries_hint">Faites glisser vos langues préférées vers le haut. Si des mots de plusieurs langues conviennent à peu près aussi bien, les leurs viennent en premier.</string>
+    <string name="dictionaries_hint">Ajoutez avec + les langues dans lesquelles vous écrivez. Sans aucune, c\'est la langue de la disposition qui est utilisée. Faites glisser vos langues préférées vers le haut. Si des mots de plusieurs langues conviennent à peu près aussi bien, les leurs viennent en premier.</string>
     <string name="dictionary_follow_layout">Seulement la langue de la disposition</string>
-    <string name="dictionary_follow_layout_summary">Suggérer des mots seulement dans la langue de la disposition actuelle, pas dans toutes les langues choisies</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Mises à jour</string>
     <string name="title_update_auto">Rechercher automatiquement les mises à jour</string>
