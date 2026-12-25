@@ -314,8 +314,7 @@
     <string name="contacts_suggestions">建议联系人姓名</string>
     <string name="contacts_suggestions_summary">同时建议您联系人的姓名（需要访问联系人）</string>
     <string name="dictionaries_title">词典</string>
-    <string name="dictionary_order">语言顺序</string>
-    <string name="dictionary_order_hint">将首选语言拖到顶部。当多种语言的单词匹配程度相近时，排在前面的语言的单词优先显示。</string>
+    <string name="dictionaries_hint">将首选语言拖到顶部。当多种语言的单词匹配程度相近时，排在前面的语言的单词优先显示。</string>
     <string name="dictionary_follow_layout">仅限布局的语言</string>
     <string name="dictionary_follow_layout_summary">仅以当前布局的语言提供单词建议，而不是所有已选语言</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->

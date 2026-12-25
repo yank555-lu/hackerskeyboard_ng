@@ -24,7 +24,6 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.text.AutoText;
-import android.text.TextUtils;
 import android.text.format.DateFormat;
 import android.view.View;
 import android.view.ViewTreeObserver;
@@ -35,14 +34,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.preference.ListPreference;
-import androidx.preference.MultiSelectListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceManager;
 
 import java.util.Calendar;
 import java.util.Date;
-import java.util.List;
 import java.util.Locale;
 
 /**
@@ -477,17 +474,15 @@ public final class SettingsScreens {
                 PreferenceGroup prediction = findPreference("prediction_settings");
                 if (prediction != null) prediction.removePreference(quickFixes);
             }
-            MultiSelectListPreference dictionaries = findPreference(Dictionaries.PREF_LANGUAGES);
+            Preference dictionaries = findPreference(Dictionaries.PREF_LANGUAGES);
             if (dictionaries != null) {
-                dictionaries.setSummaryProvider(pref -> chosenEntries(dictionaries));
-            }
-            Preference order = findPreference(Dictionaries.PREF_ORDER);
-            if (order != null) {
-                order.setOnPreferenceClickListener(pref -> {
-                    DictionaryOrderDialog.show(requireContext());
+                dictionaries.setOnPreferenceClickListener(pref -> {
+                    if (getParentFragmentManager().findFragmentByTag(DIALOG_TAG) == null) {
+                        new DictionariesDialog().show(getParentFragmentManager(), DIALOG_TAG);
+                    }
                     return true;
                 });
-                updateDictionaryOrder();
+                showDictionaries();
             }
             Preference contacts = findPreference(LatinIME.PREF_CONTACTS_SUGGESTIONS);
             if (contacts != null) {
@@ -505,31 +500,16 @@ public final class SettingsScreens {
         public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
             super.onSharedPreferenceChanged(prefs, key);
             if (Dictionaries.PREF_LANGUAGES.equals(key) || Dictionaries.PREF_ORDER.equals(key)) {
-                updateDictionaryOrder();
+                showDictionaries();
             }
         }
 
-        /** Shows the languages in their order; there is nothing to sort with only one. */
-        private void updateDictionaryOrder() {
-            Preference order = findPreference(Dictionaries.PREF_ORDER);
-            if (order == null) return;
-            List<String> languages = Dictionaries.chosen(
-                    PreferenceManager.getDefaultSharedPreferences(requireContext()));
-            order.setVisible(languages.size() > 1);
-            order.setSummary(TextUtils.join(", ",
-                    DictionaryOrderDialog.names(requireContext(), languages)));
-        }
-
-        /** The ticked entries in the order of the list, or a dash. */
-        private static String chosenEntries(MultiSelectListPreference pref) {
-            StringBuilder text = new StringBuilder();
-            CharSequence[] values = pref.getEntryValues();
-            for (int i = 0; i < values.length; i++) {
-                if (!pref.getValues().contains(values[i].toString())) continue;
-                if (text.length() > 0) text.append(", ");
-                text.append(pref.getEntries()[i]);
-            }
-            return text.length() > 0 ? text.toString() : "\u2013";
+        /** Shows the ticked languages in the user's order under "Dictionaries". */
+        private void showDictionaries() {
+            Preference dictionaries = findPreference(Dictionaries.PREF_LANGUAGES);
+            if (dictionaries == null) return;
+            dictionaries.setSummary(DictionariesDialog.names(requireContext(), Dictionaries.chosen(
+                    PreferenceManager.getDefaultSharedPreferences(requireContext()))));
         }
 
         private boolean hasContactsPermission() {

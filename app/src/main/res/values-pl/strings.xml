@@ -314,8 +314,7 @@
     <string name="contacts_suggestions">Podpowiadaj nazwy kontaktów</string>
     <string name="contacts_suggestions_summary">Podpowiada też nazwy Twoich kontaktów (prosi o dostęp do kontaktów)</string>
     <string name="dictionaries_title">Słowniki</string>
-    <string name="dictionary_order">Kolejność języków</string>
-    <string name="dictionary_order_hint">Przeciągnij preferowane języki na górę. Gdy słowa z kilku języków pasują mniej więcej tak samo, ich słowa pojawiają się pierwsze.</string>
+    <string name="dictionaries_hint">Przeciągnij preferowane języki na górę. Gdy słowa z kilku języków pasują mniej więcej tak samo, ich słowa pojawiają się pierwsze.</string>
     <string name="dictionary_follow_layout">Tylko język układu</string>
     <string name="dictionary_follow_layout_summary">Podpowiadaj słowa tylko w języku bieżącego układu, a nie we wszystkich wybranych językach</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->

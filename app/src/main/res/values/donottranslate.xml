@@ -109,10 +109,4 @@
         <item>fa</item>
         <item>ta</item>
     </string-array>
-    <string-array name="dictionary_defaults">
-        <item>lb</item>
-        <item>fr</item>
-        <item>de</item>
-        <item>en</item>
-    </string-array>
 </resources>

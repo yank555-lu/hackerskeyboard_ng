@@ -314,8 +314,7 @@
     <string name="contacts_suggestions">Ehdota nimiä yhteystiedoista</string>
     <string name="contacts_suggestions_summary">Ehdottaa myös yhteystietojesi nimiä (pyytää pääsyä yhteystietoihin)</string>
     <string name="dictionaries_title">Sanakirjat</string>
-    <string name="dictionary_order">Kielten järjestys</string>
-    <string name="dictionary_order_hint">Vedä ensisijaiset kielet ylimmäksi. Kun usean kielen sanat sopivat suunnilleen yhtä hyvin, niiden sanat näytetään ensin.</string>
+    <string name="dictionaries_hint">Vedä ensisijaiset kielet ylimmäksi. Kun usean kielen sanat sopivat suunnilleen yhtä hyvin, niiden sanat näytetään ensin.</string>
     <string name="dictionary_follow_layout">Vain asettelun kieli</string>
     <string name="dictionary_follow_layout_summary">Ehdota sanoja vain nykyisen asettelun kielellä, ei kaikilla valituilla kielillä</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
