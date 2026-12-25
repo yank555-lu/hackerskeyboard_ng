@@ -2,9 +2,6 @@ package org.pocketworkstation.pckeyboard;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -27,21 +24,26 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Chooses the dictionaries (Typing settings): the user's own languages on top, sorted by
- * dragging, and the others below in alphabetical order. A button adds or removes a language.
- * Without any, the language of the keyboard layout is used.
+ * Chooses the dictionaries (Typing settings): the user's own languages stay on top, sorted by
+ * dragging, and the others scroll below in alphabetical order. A button adds or removes a
+ * language. Without any, the language of the keyboard layout is used.
  */
 public class DictionariesDialog extends DialogFragment {
-    private static final String STATE_LANGUAGES = "languages";
     private static final String STATE_OWN = "own";
+    private static final int ROW_HEIGHT_DP = 48; // as in dictionary_row.xml
+    /** About what the title, the hint, the buttons and the margins of the dialog need. */
+    private static final int DIALOG_FRAME_DP = 250;
 
-    /** All language codes in the order of the rows. */
-    private ArrayList<String> mLanguages;
-    /** How many of them are the user's own; those are the first ones. */
-    private int mOwn;
-    /** The codes in alphabetical order of the names, and the names. */
+    /** The codes of the user's own languages, the preferred first. */
+    private ArrayList<String> mOwn;
+    /** The codes of the other ones, in alphabetical order of the names. */
+    private final List<String> mOthers = new ArrayList<>();
+    /** All codes in alphabetical order of the names, and the names. */
     private List<String> mCodes;
     private String[] mNames;
+    private TextView mHint;
+    private RecyclerView mOwnList;
+    private RecyclerView mOthersList;
     private ItemTouchHelper mDragging;
 
     /** What the languages are called in the settings; without any, what is used then. */
@@ -67,32 +69,29 @@ public class DictionariesDialog extends DialogFragment {
         final Context context = requireContext();
         mCodes = codes(context);
         mNames = context.getResources().getStringArray(R.array.dictionary_entries);
-        if (state != null) {
-            mLanguages = state.getStringArrayList(STATE_LANGUAGES);
-            mOwn = state.getInt(STATE_OWN);
-        } else {
-            mLanguages = new ArrayList<>(Dictionaries.chosen(
-                    PreferenceManager.getDefaultSharedPreferences(context)));
-            mOwn = mLanguages.size();
-            for (String language : mCodes) {
-                if (!mLanguages.contains(language)) mLanguages.add(language);
-            }
-        }
+        mOwn = state != null ? state.getStringArrayList(STATE_OWN)
+                : new ArrayList<>(Dictionaries.chosen(
+                        PreferenceManager.getDefaultSharedPreferences(context)));
+        mOthers.addAll(mCodes);
+        mOthers.removeAll(mOwn);
 
         final View content = LayoutInflater.from(context)
                 .inflate(R.layout.dictionaries_dialog, null, false);
-        final RecyclerView list = content.findViewById(R.id.dictionaries_list);
-        list.setLayoutManager(new LinearLayoutManager(context));
-        list.setAdapter(new Adapter());
-        list.addItemDecoration(new Divider(context));
+        mHint = content.findViewById(R.id.dictionaries_hint);
+        mOwnList = content.findViewById(R.id.dictionaries_own);
+        mOwnList.setLayoutManager(new LinearLayoutManager(context));
+        mOwnList.setAdapter(new Adapter(mOwn, true));
         mDragging = new ItemTouchHelper(new Dragging());
-        mDragging.attachToRecyclerView(list);
+        mDragging.attachToRecyclerView(mOwnList);
+        mOthersList = content.findViewById(R.id.dictionaries_others);
+        mOthersList.setLayoutManager(new LinearLayoutManager(context));
+        mOthersList.setAdapter(new Adapter(mOthers, false));
+        showOwn();
         return new AlertDialog.Builder(context)
                 .setTitle(R.string.dictionaries_title)
                 .setView(content)
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> Dictionaries.setChosen(
-                        PreferenceManager.getDefaultSharedPreferences(context),
-                        mLanguages.subList(0, mOwn)))
+                        PreferenceManager.getDefaultSharedPreferences(context), mOwn))
                 .setNegativeButton(android.R.string.cancel, null)
                 .create();
     }
@@ -100,24 +99,41 @@ public class DictionariesDialog extends DialogFragment {
     @Override
     public void onSaveInstanceState(@NonNull Bundle state) {
         super.onSaveInstanceState(state);
-        state.putStringArrayList(STATE_LANGUAGES, mLanguages);
-        state.putInt(STATE_OWN, mOwn);
+        state.putStringArrayList(STATE_OWN, mOwn);
     }
 
-    /** Adds or removes the language of a row and returns the row's new position. */
-    private int toggle(int position) {
-        final boolean remove = position < mOwn;
-        final String language = mLanguages.remove(position);
-        mOwn += remove ? -1 : 1;
-        // An added one goes to the end of the own ones, a removed one to its alphabetical place.
-        int target = remove ? mOwn : mOwn - 1;
-        if (remove) {
-            final int place = mCodes.indexOf(language);
-            while (target < mLanguages.size()
-                    && mCodes.indexOf(mLanguages.get(target)) < place) target++;
-        }
-        mLanguages.add(target, language);
-        return target;
+    /** Fits the hint and the height of the upper list to the number of own languages. */
+    private void showOwn() {
+        mHint.setText(mOwn.isEmpty()
+                ? R.string.dictionary_follow_layout : R.string.dictionaries_hint);
+        // At most half of the room, so the others stay in reach; with more, it scrolls too.
+        final int room = getResources().getConfiguration().screenHeightDp - DIALOG_FRAME_DP;
+        final int rows = Math.min(mOwn.size(), Math.max(1, room / 2 / ROW_HEIGHT_DP));
+        final ViewGroup.LayoutParams params = mOwnList.getLayoutParams();
+        params.height = Math.round(
+                rows * ROW_HEIGHT_DP * getResources().getDisplayMetrics().density);
+        mOwnList.setLayoutParams(params);
+    }
+
+    /** Puts a language at the end of the own ones. */
+    private void add(int position) {
+        mOwn.add(mOthers.remove(position));
+        mOthersList.getAdapter().notifyItemRemoved(position);
+        mOwnList.getAdapter().notifyItemInserted(mOwn.size() - 1);
+        mOwnList.scrollToPosition(mOwn.size() - 1);
+        showOwn();
+    }
+
+    /** Puts an own language back to its alphabetical place among the others. */
+    private void remove(int position) {
+        final String language = mOwn.remove(position);
+        final int place = mCodes.indexOf(language);
+        int target = 0;
+        while (target < mOthers.size() && mCodes.indexOf(mOthers.get(target)) < place) target++;
+        mOthers.add(target, language);
+        mOwnList.getAdapter().notifyItemRemoved(position);
+        mOthersList.getAdapter().notifyItemInserted(target);
+        showOwn();
     }
 
     private static final class Row extends RecyclerView.ViewHolder {
@@ -128,40 +144,47 @@ public class DictionariesDialog extends DialogFragment {
         Row(View view) {
             super(view);
         }
-
-        void setOwn(boolean own) {
-            button.setImageResource(own ? R.drawable.ic_remove : R.drawable.ic_add);
-            button.setContentDescription((own ? "\u2212 " : "+ ") + name.getText());
-            handle.setVisibility(own ? View.VISIBLE : View.INVISIBLE);
-        }
     }
 
+    /** The rows of one of the two lists. */
     private final class Adapter extends RecyclerView.Adapter<Row> {
+        private final List<String> mLanguages;
+        private final boolean mIsOwn;
+
+        Adapter(List<String> languages, boolean isOwn) {
+            mLanguages = languages;
+            mIsOwn = isOwn;
+        }
+
         @NonNull
         @Override
         @SuppressWarnings("ClickableViewAccessibility") // the handle only starts the dragging
         public Row onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             final Row row = new Row(LayoutInflater.from(parent.getContext())
                     .inflate(R.layout.dictionary_row, parent, false));
+            row.button.setImageResource(mIsOwn ? R.drawable.ic_remove : R.drawable.ic_add);
             row.button.setOnClickListener(v -> {
                 final int position = row.getAdapterPosition();
-                if (position < 0) return;
-                final int target = toggle(position);
-                row.setOwn(target < mOwn);
-                notifyItemMoved(position, target);
+                if (position < 0) return; // on its way out
+                if (mIsOwn) remove(position); else add(position);
             });
-            // At once on the handle; elsewhere in the row with a long press.
-            row.handle.setOnTouchListener((v, event) -> {
-                if (event.getActionMasked() == MotionEvent.ACTION_DOWN) mDragging.startDrag(row);
-                return false;
-            });
+            if (mIsOwn) {
+                // At once on the handle; elsewhere in the row with a long press.
+                row.handle.setOnTouchListener((v, event) -> {
+                    if (event.getActionMasked() == MotionEvent.ACTION_DOWN) mDragging.startDrag(row);
+                    return false;
+                });
+            } else {
+                row.handle.setVisibility(View.GONE);
+            }
             return row;
         }
 
         @Override
         public void onBindViewHolder(@NonNull Row row, int position) {
-            row.name.setText(mNames[mCodes.indexOf(mLanguages.get(position))]);
-            row.setOwn(position < mOwn);
+            final String name = mNames[mCodes.indexOf(mLanguages.get(position))];
+            row.name.setText(name);
+            row.button.setContentDescription((mIsOwn ? "\u2212 " : "+ ") + name);
         }
 
         @Override
@@ -170,58 +193,25 @@ public class DictionariesDialog extends DialogFragment {
         }
     }
 
-    /** Drags the rows of the user's own languages, among themselves. */
+    /** Sorts the user's own languages. */
     private final class Dragging extends ItemTouchHelper.SimpleCallback {
         Dragging() {
             super(ItemTouchHelper.UP | ItemTouchHelper.DOWN, 0);
         }
 
-        private boolean isOwn(RecyclerView.ViewHolder row) {
-            final int position = row.getAdapterPosition();
-            return position >= 0 && position < mOwn;
-        }
-
-        @Override
-        public int getDragDirs(@NonNull RecyclerView list, @NonNull RecyclerView.ViewHolder row) {
-            return isOwn(row) ? super.getDragDirs(list, row) : 0;
-        }
-
         @Override
         public boolean onMove(@NonNull RecyclerView list, @NonNull RecyclerView.ViewHolder from,
                 @NonNull RecyclerView.ViewHolder to) {
-            if (list.getAdapter() == null || !isOwn(from) || !isOwn(to)) return false;
             final int start = from.getAdapterPosition();
             final int end = to.getAdapterPosition();
-            Collections.rotate(mLanguages.subList(Math.min(start, end), Math.max(start, end) + 1),
+            if (start < 0 || end < 0) return false;
+            Collections.rotate(mOwn.subList(Math.min(start, end), Math.max(start, end) + 1),
                     start < end ? -1 : 1);
-            list.getAdapter().notifyItemMoved(start, end);
+            mOwnList.getAdapter().notifyItemMoved(start, end);
             return true;
         }
 
         @Override
         public void onSwiped(@NonNull RecyclerView.ViewHolder row, int direction) {}
-    }
-
-    /** A line between the user's own languages and the others. */
-    private final class Divider extends RecyclerView.ItemDecoration {
-        private final Drawable mLine;
-
-        Divider(Context context) {
-            final TypedArray a = context.obtainStyledAttributes(
-                    new int[] {android.R.attr.listDivider});
-            mLine = a.getDrawable(0);
-            a.recycle();
-        }
-
-        @Override
-        public void onDraw(@NonNull Canvas canvas, @NonNull RecyclerView list,
-                @NonNull RecyclerView.State state) {
-            if (mLine == null || mOwn == 0) return;
-            final RecyclerView.ViewHolder first = list.findViewHolderForAdapterPosition(mOwn);
-            if (first == null) return;
-            final int top = first.itemView.getTop() + Math.round(first.itemView.getTranslationY());
-            mLine.setBounds(0, top, list.getWidth(), top + Math.max(1, mLine.getIntrinsicHeight()));
-            mLine.draw(canvas);
-        }
     }
 }

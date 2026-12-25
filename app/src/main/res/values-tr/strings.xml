@@ -314,7 +314,7 @@
     <string name="contacts_suggestions">Kişilerden ad öner</string>
     <string name="contacts_suggestions_summary">Kişilerinizin adlarını da önerir (kişilere erişim ister)</string>
     <string name="dictionaries_title">Sözlükler</string>
-    <string name="dictionaries_hint">Yazdığınız dilleri + ile ekleyin. Hiçbiri yoksa düzenin dili kullanılır. Tercih ettiğiniz dilleri yukarı sürükleyin. Birkaç dilden kelimeler aşağı yukarı aynı ölçüde uyuyorsa onların kelimeleri önce gelir.</string>
+    <string name="dictionaries_hint">Tercih ettiğiniz dilleri yukarı sürükleyin.</string>
     <string name="dictionary_follow_layout">Yalnızca düzenin dili</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Güncellemeler</string>

@@ -4,19 +4,31 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingTop="8dp">
+    android:paddingTop="4dp">
 
     <TextView
+        android:id="@+id/dictionaries_hint"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
-        android:paddingBottom="8dp"
-        android:text="@string/dictionaries_hint"
+        android:paddingBottom="4dp"
         android:textAppearance="?android:attr/textAppearanceSmall" />
 
+    <!-- The height follows the number of languages. -->
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/dictionaries_list"
+        android:id="@+id/dictionaries_own"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:scrollbars="vertical" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?android:attr/listDivider" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/dictionaries_others"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"

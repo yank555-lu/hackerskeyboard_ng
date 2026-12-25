@@ -314,7 +314,7 @@
     <string name="contacts_suggestions">Predlaži imena iz kontakata</string>
     <string name="contacts_suggestions_summary">Predlaže i imena vaših kontakata (traži pristup kontaktima)</string>
     <string name="dictionaries_title">Rječnici</string>
-    <string name="dictionaries_hint">Dodajte jezike na kojima pišete pomoću +. Bez njih se koristi jezik rasporeda. Povucite željene jezike prema gore. Kad riječi iz više jezika odgovaraju podjednako dobro, njihove se prikazuju prve.</string>
+    <string name="dictionaries_hint">Povucite željene jezike prema gore.</string>
     <string name="dictionary_follow_layout">Samo jezik rasporeda</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Ažuriranja</string>
