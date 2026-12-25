@@ -260,6 +260,21 @@
     <string name="backup_restore_failed">Restabilirea a eșuat</string>
     <string name="backup_none_found">Niciun backup în acest dosar</string>
     <string name="backup_no_picker">Niciun selector de dosare pe acest dispozitiv</string>
+    <string name="backup_encrypt">Criptează backupurile</string>
+    <string name="backup_encrypt_on">Backupurile se deschid doar cu parola. Conțin și cuvintele dvs.: cele adăugate și cele învățate de tastatură</string>
+    <string name="backup_encrypt_off">Oricine obține un fișier de backup îl poate citi. Cuvintele dvs. sunt incluse doar în backupurile criptate</string>
+    <string name="backup_password_set">Setează parola backupurilor</string>
+    <string name="backup_password_change">Schimbă parola backupurilor</string>
+    <string name="backup_password_warning">Notați această parolă într-un loc sigur. Fără ea nimeni nu vă poate deschide backupurile, nici măcar dvs. Backupurile mai vechi păstrează parola cu care au fost făcute.</string>
+    <string name="backup_password">Parolă</string>
+    <string name="backup_password_again">Parola din nou</string>
+    <string name="backup_password_different">Cele două parole sunt diferite</string>
+    <string name="backup_password_short">Număr minim de caractere: %1$d</string>
+    <string name="backup_password_missing">Încă nu există backupuri: setați mai întâi o parolă</string>
+    <string name="backup_password_show">Arată parola</string>
+    <string name="backup_locked">Acest backup este criptat. Introduceți parola cu care a fost făcut.</string>
+    <string name="backup_password_wrong">Parolă greșită</string>
+    <string name="backup_words_missing">Setări restabilite, dar nu și cuvintele adăugate. Activați mai întâi tastatura în Android, apoi restabiliți din nou.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (etichete deschise)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (etichete închise)</string>

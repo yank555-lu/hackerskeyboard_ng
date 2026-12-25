@@ -16,6 +16,9 @@
 
 package org.pocketworkstation.pckeyboard;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+
 import java.util.HashMap;
 import java.util.Map.Entry;
 
@@ -83,13 +86,46 @@ public class AutoDictionary extends ExpandableDictionary {
 
     private static DatabaseHelper sOpenHelper = null;
 
+    private static synchronized DatabaseHelper openHelper(Context context) {
+        if (sOpenHelper == null) {
+            sOpenHelper = new DatabaseHelper(context.getApplicationContext());
+        }
+        return sOpenHelper;
+    }
+
+    /** For a backup: all learned words as [word, frequency, locale]. */
+    static JSONArray toJson(Context context) {
+        final JSONArray rows = new JSONArray();
+        try (Cursor c = openHelper(context).getReadableDatabase().query(AUTODICT_TABLE_NAME,
+                new String[] { COLUMN_WORD, COLUMN_FREQUENCY, COLUMN_LOCALE },
+                COLUMN_LOCALE + " IS NOT NULL", null, null, null, null)) {
+            while (c.moveToNext()) {
+                rows.put(new JSONArray().put(c.getString(0)).put(c.getInt(1)).put(c.getString(2)));
+            }
+        }
+        return rows;
+    }
+
+    /** Adds the words of a backup; for words that are here too, the higher frequency counts. */
+    static void addFrom(Context context, JSONArray rows) throws JSONException {
+        final HashMap<String, HashMap<String, Integer>> byLocale = new HashMap<>();
+        for (JSONArray all : new JSONArray[] { rows, toJson(context) }) {
+            for (int i = 0; i < all.length(); i++) {
+                final JSONArray row = all.getJSONArray(i);
+                byLocale.computeIfAbsent(row.getString(2), k -> new HashMap<>())
+                        .merge(row.getString(0), row.getInt(1), Math::max);
+            }
+        }
+        for (Entry<String, HashMap<String, Integer>> words : byLocale.entrySet()) {
+            new UpdateDbTask(openHelper(context), words.getValue(), words.getKey()).run();
+        }
+    }
+
     public AutoDictionary(Context context, LatinIME ime, String locale, int dicTypeId) {
         super(context, dicTypeId);
         mIme = ime;
         mLocale = locale;
-        if (sOpenHelper == null) {
-            sOpenHelper = new DatabaseHelper(getContext());
-        }
+        openHelper(context);
         if (mLocale != null && mLocale.length() > 1) {
             loadDictionary();
         }

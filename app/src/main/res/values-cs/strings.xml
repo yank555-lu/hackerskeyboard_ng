@@ -260,6 +260,21 @@
     <string name="backup_restore_failed">Obnovení se nezdařilo</string>
     <string name="backup_none_found">V této složce nejsou žádné zálohy</string>
     <string name="backup_no_picker">Na tomto zařízení není výběr složek</string>
+    <string name="backup_encrypt">Šifrovat zálohy</string>
+    <string name="backup_encrypt_on">Zálohy lze otevřít jen s heslem. Obsahují i vaše slova: ta, která jste přidali, i ta, která se klávesnice naučila</string>
+    <string name="backup_encrypt_off">Kdokoli získá soubor zálohy, může ho číst. Vaše slova jsou jen v šifrovaných zálohách</string>
+    <string name="backup_password_set">Nastavit heslo záloh</string>
+    <string name="backup_password_change">Změnit heslo záloh</string>
+    <string name="backup_password_warning">Zapište si toto heslo na bezpečné místo. Bez něj vaše zálohy nikdo neotevře, ani vy. Starší zálohy si ponechají heslo, se kterým byly vytvořeny.</string>
+    <string name="backup_password">Heslo</string>
+    <string name="backup_password_again">Heslo znovu</string>
+    <string name="backup_password_different">Hesla se neshodují</string>
+    <string name="backup_password_short">Minimální počet znaků: %1$d</string>
+    <string name="backup_password_missing">Zatím žádné zálohy: nejprve nastavte heslo</string>
+    <string name="backup_password_show">Zobrazit heslo</string>
+    <string name="backup_locked">Tato záloha je šifrovaná. Zadejte heslo, se kterým byla vytvořena.</string>
+    <string name="backup_password_wrong">Nesprávné heslo</string>
+    <string name="backup_words_missing">Nastavení obnovena, ale přidaná slova ne. Nejprve zapněte klávesnici v Androidu a pak obnovte znovu.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (světlé popisky)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (tmavé popisky)</string>

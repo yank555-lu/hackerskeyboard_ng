@@ -122,6 +122,21 @@
     <string name="backup_restore_failed">Wiederherstellung fehlgeschlagen</string>
     <string name="backup_none_found">Keine Sicherungen in diesem Ordner</string>
     <string name="backup_no_picker">Auf diesem Gerät ist keine Ordnerauswahl verfügbar</string>
+    <string name="backup_encrypt">Sicherungen verschlüsseln</string>
+    <string name="backup_encrypt_on">Sicherungen lassen sich nur mit dem Passwort öffnen. Sie enthalten auch Ihre Wörter: die hinzugefügten und die von der Tastatur gelernten</string>
+    <string name="backup_encrypt_off">Wer eine Sicherungsdatei bekommt, kann sie lesen. Ihre Wörter sind nur in verschlüsselten Sicherungen enthalten</string>
+    <string name="backup_password_set">Sicherungspasswort festlegen</string>
+    <string name="backup_password_change">Sicherungspasswort ändern</string>
+    <string name="backup_password_warning">Schreiben Sie dieses Passwort an einem sicheren Ort auf. Ohne es kann niemand Ihre Sicherungen öffnen, auch Sie nicht. Ältere Sicherungen behalten das Passwort, mit dem sie gemacht wurden.</string>
+    <string name="backup_password">Passwort</string>
+    <string name="backup_password_again">Passwort wiederholen</string>
+    <string name="backup_password_different">Die beiden Passwörter sind verschieden</string>
+    <string name="backup_password_short">Mindestens %1$d Zeichen</string>
+    <string name="backup_password_missing">Keine Sicherung: Legen Sie zuerst ein Sicherungspasswort fest</string>
+    <string name="backup_password_show">Passwort anzeigen</string>
+    <string name="backup_locked">Diese Sicherung ist verschlüsselt. Geben Sie das Passwort ein, mit dem sie gemacht wurde.</string>
+    <string name="backup_password_wrong">Falsches Passwort</string>
+    <string name="backup_words_missing">Einstellungen wiederhergestellt, aber nicht die hinzugefügten Wörter. Schalten Sie zuerst die Tastatur in Android ein und stellen Sie dann erneut wieder her.</string>
 
     <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
     <string name="english_ime_settings">Einstellungen für Hacker\'s Keyboard</string>

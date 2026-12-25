@@ -260,6 +260,21 @@
     <string name="backup_restore_failed">Gjenopprettingen mislyktes</string>
     <string name="backup_none_found">Ingen sikkerhetskopier i denne mappen</string>
     <string name="backup_no_picker">Ingen mappevelger på denne enheten</string>
+    <string name="backup_encrypt">Krypter sikkerhetskopier</string>
+    <string name="backup_encrypt_on">Sikkerhetskopier kan bare åpnes med passordet. De inneholder også ordene dine: de du har lagt til, og de tastaturet har lært</string>
+    <string name="backup_encrypt_off">Alle som får tak i en sikkerhetskopi, kan lese den. Ordene dine er bare med i krypterte kopier</string>
+    <string name="backup_password_set">Angi passord for kopiene</string>
+    <string name="backup_password_change">Endre passord for kopiene</string>
+    <string name="backup_password_warning">Skriv ned dette passordet på et trygt sted. Uten det kan ingen åpne sikkerhetskopiene dine, ikke engang du. Eldre kopier beholder passordet de ble laget med.</string>
+    <string name="backup_password">Passord</string>
+    <string name="backup_password_again">Passord på nytt</string>
+    <string name="backup_password_different">De to passordene er forskjellige</string>
+    <string name="backup_password_short">Minst %1$d tegn</string>
+    <string name="backup_password_missing">Ingen kopier ennå: angi et passord først</string>
+    <string name="backup_password_show">Vis passord</string>
+    <string name="backup_locked">Denne sikkerhetskopien er kryptert. Skriv inn passordet den ble laget med.</string>
+    <string name="backup_password_wrong">Feil passord</string>
+    <string name="backup_words_missing">Innstillingene er gjenopprettet, men ikke ordene du har lagt til. Slå først på tastaturet i Android, og gjenopprett så på nytt.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (lyse etiketter)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (mørke etiketter)</string>

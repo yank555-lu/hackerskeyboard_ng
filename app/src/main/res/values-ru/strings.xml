@@ -447,6 +447,21 @@
     <string name="backup_restore_failed">Ошибка восстановления</string>
     <string name="backup_none_found">В этой папке нет копий</string>
     <string name="backup_no_picker">На этом устройстве нет выбора папок</string>
+    <string name="backup_encrypt">Шифровать копии</string>
+    <string name="backup_encrypt_on">Копии открываются только паролем. В них есть и ваши слова: добавленные вами и выученные клавиатурой</string>
+    <string name="backup_encrypt_off">Любой, кто получит файл копии, сможет его прочитать. Ваши слова есть только в зашифрованных копиях</string>
+    <string name="backup_password_set">Задать пароль для копий</string>
+    <string name="backup_password_change">Изменить пароль для копий</string>
+    <string name="backup_password_warning">Запишите этот пароль в надёжном месте. Без него никто не сможет открыть ваши копии, даже вы. Старые копии сохраняют пароль, с которым были созданы.</string>
+    <string name="backup_password">Пароль</string>
+    <string name="backup_password_again">Пароль ещё раз</string>
+    <string name="backup_password_different">Пароли не совпадают</string>
+    <string name="backup_password_short">Минимальное число символов: %1$d</string>
+    <string name="backup_password_missing">Копий пока нет: сначала задайте пароль</string>
+    <string name="backup_password_show">Показать пароль</string>
+    <string name="backup_locked">Эта копия зашифрована. Введите пароль, с которым она была создана.</string>
+    <string name="backup_password_wrong">Неверный пароль</string>
+    <string name="backup_words_missing">Настройки восстановлены, но добавленные слова нет. Сначала включите клавиатуру в Android, затем восстановите ещё раз.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (светлые подписи)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (тёмные подписи)</string>

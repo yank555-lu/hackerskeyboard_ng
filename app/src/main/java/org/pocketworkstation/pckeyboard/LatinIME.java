@@ -424,6 +424,11 @@ public class LatinIME extends InputMethodService implements
         return !(mSuggestionsInLandscape || isPortrait());
     }
 
+    /** Words were added to the databases (restored from a backup): read them again. */
+    static void reloadWords() {
+        if (sInstance != null) sInstance.initSuggest(sInstance.mInputLocale);
+    }
+
     private void initSuggest(String locale) {
         mInputLocale = locale;
 
@@ -504,6 +509,7 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public void onDestroy() {
+        if (sInstance == this) sInstance = null;
         PreferenceManager.getDefaultSharedPreferences(this)
                 .unregisterOnSharedPreferenceChangeListener(this);
         KeyboardSwitcher.destroy(this);

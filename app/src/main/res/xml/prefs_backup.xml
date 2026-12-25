@@ -51,6 +51,21 @@
             android:persistent="true"
             android:title="@string/title_backup_keep_auto" />
 
+        <SwitchPreferenceCompat
+            android:key="backup_encrypt"
+            android:defaultValue="false"
+            android:persistent="true"
+            android:title="@string/backup_encrypt"
+            android:summaryOff="@string/backup_encrypt_off"
+            android:summaryOn="@string/backup_encrypt_on" />
+
+        <!-- Asks for a new password; stored by BackupPassword. -->
+        <Preference
+            android:key="backup_password"
+            android:dependency="backup_encrypt"
+            android:persistent="false"
+            android:title="@string/backup_password_set" />
+
         <Preference
             android:key="backup_now"
             android:persistent="false"

@@ -260,6 +260,21 @@
     <string name="backup_restore_failed">恢复失败</string>
     <string name="backup_none_found">此文件夹中没有备份</string>
     <string name="backup_no_picker">此设备上没有文件夹选择器</string>
+    <string name="backup_encrypt">加密备份</string>
+    <string name="backup_encrypt_on">备份只能用密码打开，其中还包含您的单词：您添加的和键盘学到的</string>
+    <string name="backup_encrypt_off">任何拿到备份文件的人都能读取。您的单词仅包含在加密备份中</string>
+    <string name="backup_password_set">设置备份密码</string>
+    <string name="backup_password_change">更改备份密码</string>
+    <string name="backup_password_warning">请将此密码记在安全的地方。没有它，任何人都无法打开您的备份，包括您自己。旧备份仍使用创建时的密码。</string>
+    <string name="backup_password">密码</string>
+    <string name="backup_password_again">再次输入密码</string>
+    <string name="backup_password_different">两次输入的密码不同</string>
+    <string name="backup_password_short">至少 %1$d 个字符</string>
+    <string name="backup_password_missing">尚无备份：请先设置密码</string>
+    <string name="backup_password_show">显示密码</string>
+    <string name="backup_locked">此备份已加密。请输入创建时使用的密码。</string>
+    <string name="backup_password_wrong">密码错误</string>
+    <string name="backup_words_missing">设置已恢复，但您添加的单词未恢复。请先在 Android 中启用键盘，然后再次恢复。</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich（浅色标签）</string>
     <string name="layout_ics_darker">Ice Cream Sandwich（深色标签）</string>
