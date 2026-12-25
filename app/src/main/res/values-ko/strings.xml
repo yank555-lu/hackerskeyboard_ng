@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">자동</string>
     <string name="title_backup_now">지금 백업</string>
     <string name="backup_last">마지막 백업: %s</string>
+    <string name="backup_checked">확인됨 ✓</string>
     <string name="title_backup_restore">복원</string>
     <string name="summary_backup_restore">백업을 선택해 설정을 복원합니다</string>
     <string name="backup_restore_choose">백업 선택</string>

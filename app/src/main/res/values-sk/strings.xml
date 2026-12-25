@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Zálohovať teraz</string>
     <string name="backup_last">Posledná záloha: %s</string>
+    <string name="backup_checked">skontrolovaná ✓</string>
     <string name="title_backup_restore">Obnoviť</string>
     <string name="summary_backup_restore">Vybrať zálohu a obnoviť jej nastavenia</string>
     <string name="backup_restore_choose">Vyberte zálohu</string>

@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Ta sikkerhetskopi nå</string>
     <string name="backup_last">Siste sikkerhetskopi: %s</string>
+    <string name="backup_checked">kontrollert ✓</string>
     <string name="title_backup_restore">Gjenopprett</string>
     <string name="summary_backup_restore">Velg en sikkerhetskopi og gjenopprett innstillingene</string>
     <string name="backup_restore_choose">Velg sikkerhetskopi</string>

@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Mentés most</string>
     <string name="backup_last">Utolsó mentés: %s</string>
+    <string name="backup_checked">ellenőrizve ✓</string>
     <string name="title_backup_restore">Visszaállítás</string>
     <string name="summary_backup_restore">Mentés kiválasztása és a beállításai visszaállítása</string>
     <string name="backup_restore_choose">Mentés kiválasztása</string>

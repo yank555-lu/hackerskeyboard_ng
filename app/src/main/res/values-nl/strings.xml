@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Nu back-up maken</string>
     <string name="backup_last">Laatste back-up: %s</string>
+    <string name="backup_checked">gecontroleerd ✓</string>
     <string name="title_backup_restore">Herstellen</string>
     <string name="summary_backup_restore">Een back-up kiezen en de instellingen terugzetten</string>
     <string name="backup_restore_choose">Back-up kiezen</string>

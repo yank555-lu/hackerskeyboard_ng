@@ -434,6 +434,7 @@
     <string name="backup_kind_auto">авто</string>
     <string name="title_backup_now">Создать копию сейчас</string>
     <string name="backup_last">Последняя копия: %s</string>
+    <string name="backup_checked">проверена ✓</string>
     <string name="title_backup_restore">Восстановить</string>
     <string name="summary_backup_restore">Выбрать копию и восстановить её настройки</string>
     <string name="backup_restore_choose">Выберите копию</string>

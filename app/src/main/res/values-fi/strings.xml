@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Varmuuskopioi nyt</string>
     <string name="backup_last">Viimeisin varmuuskopio: %s</string>
+    <string name="backup_checked">tarkistettu ✓</string>
     <string name="title_backup_restore">Palauta</string>
     <string name="summary_backup_restore">Valitse varmuuskopio ja palauta sen asetukset</string>
     <string name="backup_restore_choose">Valitse varmuuskopio</string>

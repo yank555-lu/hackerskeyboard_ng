@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Esegui backup ora</string>
     <string name="backup_last">Ultimo backup: %s</string>
+    <string name="backup_checked">verificato ✓</string>
     <string name="title_backup_restore">Ripristina</string>
     <string name="summary_backup_restore">Scegli un backup e ripristinane le impostazioni</string>
     <string name="backup_restore_choose">Scegli un backup</string>

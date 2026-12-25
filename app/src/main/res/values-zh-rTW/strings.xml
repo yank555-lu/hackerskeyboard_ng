@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">自動</string>
     <string name="title_backup_now">立即備份</string>
     <string name="backup_last">上次備份：%s</string>
+    <string name="backup_checked">已檢查 ✓</string>
     <string name="title_backup_restore">還原</string>
     <string name="summary_backup_restore">選擇備份並還原其設定</string>
     <string name="backup_restore_choose">選擇備份</string>

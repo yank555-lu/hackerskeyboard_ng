@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">αυτόματο</string>
     <string name="title_backup_now">Αντίγραφο τώρα</string>
     <string name="backup_last">Τελευταίο αντίγραφο: %s</string>
+    <string name="backup_checked">ελέγχθηκε ✓</string>
     <string name="title_backup_restore">Επαναφορά</string>
     <string name="summary_backup_restore">Επιλέξτε αντίγραφο και επαναφέρετε τις ρυθμίσεις του</string>
     <string name="backup_restore_choose">Επιλογή αντιγράφου</string>

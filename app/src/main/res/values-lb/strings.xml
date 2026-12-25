@@ -55,6 +55,7 @@
     <string name="backup_kind_auto">automatesch</string>
     <string name="title_backup_now">Elo sécheren</string>
     <string name="backup_last">Lescht Sécherung: %s</string>
+    <string name="backup_checked">kontrolléiert ✓</string>
     <string name="title_backup_restore">Restauréieren</string>
     <string name="summary_backup_restore">Eng Sécherung wielen an hir Astellungen zrécksetzen</string>
     <string name="backup_restore_choose">Sécherung wielen</string>

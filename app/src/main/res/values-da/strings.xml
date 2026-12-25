@@ -249,6 +249,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Tag sikkerhedskopi nu</string>
     <string name="backup_last">Seneste sikkerhedskopi: %s</string>
+    <string name="backup_checked">kontrolleret ✓</string>
     <string name="title_backup_restore">Gendan</string>
     <string name="summary_backup_restore">Vælg en sikkerhedskopi, og gendan dens indstillinger</string>
     <string name="backup_restore_choose">Vælg sikkerhedskopi</string>

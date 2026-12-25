@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">自動</string>
     <string name="title_backup_now">今すぐバックアップ</string>
     <string name="backup_last">前回のバックアップ: %s</string>
+    <string name="backup_checked">確認済み ✓</string>
     <string name="title_backup_restore">復元</string>
     <string name="summary_backup_restore">バックアップを選んで設定を復元します</string>
     <string name="backup_restore_choose">バックアップを選択</string>

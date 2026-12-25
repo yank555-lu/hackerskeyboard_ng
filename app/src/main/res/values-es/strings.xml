@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Hacer copia ahora</string>
     <string name="backup_last">Última copia: %s</string>
+    <string name="backup_checked">comprobada ✓</string>
     <string name="title_backup_restore">Restaurar</string>
     <string name="summary_backup_restore">Elige una copia y restaura sus ajustes</string>
     <string name="backup_restore_choose">Elegir una copia</string>

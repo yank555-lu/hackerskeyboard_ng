@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Fer una còpia ara</string>
     <string name="backup_last">Última còpia: %s</string>
+    <string name="backup_checked">comprovada ✓</string>
     <string name="title_backup_restore">Restaurar</string>
     <string name="summary_backup_restore">Tria una còpia i restaura\'n la configuració</string>
     <string name="backup_restore_choose">Triar una còpia</string>
