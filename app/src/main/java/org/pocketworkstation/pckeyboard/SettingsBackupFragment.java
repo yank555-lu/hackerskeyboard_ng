@@ -31,7 +31,6 @@ import androidx.preference.TwoStatePreference;
 
 import java.security.GeneralSecurityException;
 import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 
 /** Settings screen "Backup & restore" (res/xml/prefs_backup.xml), see {@link SettingsBackup}. */
@@ -110,6 +109,7 @@ public class SettingsBackupFragment extends PrefFragmentBase {
             chooseBackupToRestore();
             return true;
         });
+        if (savedInstanceState == null) requestNotificationPermissionIfNeeded();
     }
 
     @Override
@@ -121,7 +121,12 @@ public class SettingsBackupFragment extends PrefFragmentBase {
     @Override
     public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
         super.onSharedPreferenceChanged(prefs, key);
-        if (SettingsBackup.PREF_LAST.equals(key) || SettingsBackup.PREF_FOLDER.equals(key)
+        if (SettingsBackup.PREF_FOLDER.equals(key) || SettingsBackup.PREF_DAILY.equals(key)
+                || SettingsBackup.PREF_AUTO.equals(key)) {
+            requestNotificationPermissionIfNeeded();
+        }
+        if (SettingsBackup.PREF_LAST.equals(key) || SettingsBackup.PREF_FAILED.equals(key)
+                || SettingsBackup.PREF_FOLDER.equals(key)
                 || SettingsBackup.PREF_TIME.equals(key)) {
             updateState();
         }
@@ -152,11 +157,17 @@ public class SettingsBackupFragment extends PrefFragmentBase {
         mTime.setSummary(DateFormat.getTimeFormat(requireContext()).format(time.getTime()));
         mBackupNow.setEnabled(hasFolder);
         mRestore.setEnabled(hasFolder);
-        long last = getPreferenceManager().getSharedPreferences()
-                .getLong(SettingsBackup.PREF_LAST, 0);
-        mBackupNow.setSummary(last == 0 ? null : getString(R.string.backup_last,
-                DateFormat.getDateFormat(requireContext()).format(new Date(last)) + " "
-                + DateFormat.getTimeFormat(requireContext()).format(new Date(last))));
+        mBackupNow.setSummary(SettingsBackup.status(requireContext()));
+    }
+
+    /** For the notification when an automatic backup fails. */
+    private void requestNotificationPermissionIfNeeded() {
+        SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
+        if (SettingsBackup.isFolderPicked(requireContext())
+                && (prefs.getBoolean(SettingsBackup.PREF_DAILY, true)
+                || prefs.getBoolean(SettingsBackup.PREF_AUTO, true))) {
+            requestNotificationPermission();
+        }
     }
 
     /** The nightly backup time, in minutes after midnight. */

@@ -39,7 +39,6 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceManager;
 
 import java.util.Calendar;
-import java.util.Date;
 import java.util.Locale;
 
 /**
@@ -208,13 +207,6 @@ public final class SettingsScreens {
 
         private String backupSummary(Context c, SharedPreferences prefs) {
             if (SettingsBackup.getFolder(c) == null) return getString(R.string.backup_folder_none);
-            String last = null;
-            long time = prefs.getLong(SettingsBackup.PREF_LAST, 0);
-            if (time != 0) {
-                Date date = new Date(time);
-                last = getString(R.string.backup_last, DateFormat.getDateFormat(c).format(date)
-                        + " " + DateFormat.getTimeFormat(c).format(date));
-            }
             String nightly = null;
             if (prefs.getBoolean(SettingsBackup.PREF_DAILY, true)) {
                 int minutes = prefs.getInt(SettingsBackup.PREF_TIME, SettingsBackup.DEFAULT_TIME);
@@ -224,7 +216,7 @@ public final class SettingsScreens {
                 nightly = getString(R.string.title_backup_daily) + " "
                         + DateFormat.getTimeFormat(c).format(at.getTime());
             }
-            String text = join(last, nightly);
+            String text = join(SettingsBackup.status(c), nightly);
             return text.isEmpty() ? getString(R.string.summary_backup_settings) : text;
         }
 
