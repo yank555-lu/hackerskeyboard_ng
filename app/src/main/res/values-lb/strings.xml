@@ -55,6 +55,7 @@
     <string name="backup_kind_auto">automatesch</string>
     <string name="title_backup_now">Elo sécheren</string>
     <string name="backup_last">Lescht Sécherung: %s</string>
+    <string name="backup_checked">kontrolléiert ✓</string>
     <string name="title_backup_restore">Restauréieren</string>
     <string name="summary_backup_restore">Eng Sécherung wielen an hir Astellungen zrécksetzen</string>
     <string name="backup_restore_choose">Sécherung wielen</string>
@@ -68,6 +69,21 @@
     <string name="backup_restore_failed">Restauratioun feelgeschloen</string>
     <string name="backup_none_found">Keng Sécherungen an dësem Dossier</string>
     <string name="backup_no_picker">Keng Dossierauswiel op dësem Apparat disponibel</string>
+    <string name="backup_encrypt">Sécherunge verschlësselen</string>
+    <string name="backup_encrypt_on">Sécherunge ginn nëmme mam Passwuert op. Si enthalen och Är Wierder: déi, déi Dir derbäigesat hutt, an déi, déi d\'Tastatur geléiert huet</string>
+    <string name="backup_encrypt_off">Jiddereen, deen eng Sécherung kritt, kann se liesen. Är Wierder sinn nëmmen an de verschlësselte Sécherungen</string>
+    <string name="backup_password_set">Passwuert fir d\'Sécherunge festleeën</string>
+    <string name="backup_password_change">Passwuert fir d\'Sécherungen änneren</string>
+    <string name="backup_password_warning">Schreift dëst Passwuert op eng sécher Plaz op. Ouni dat kritt keen Är Sécherungen op, och Dir net. Eeler Sécherunge behalen d\'Passwuert, mat deem se gemaach goufen.</string>
+    <string name="backup_password">Passwuert</string>
+    <string name="backup_password_again">Passwuert nach eng Kéier</string>
+    <string name="backup_password_different">Déi zwee Passwierder sinn net d\'selwecht</string>
+    <string name="backup_password_short">Mindestens %1$d Zeechen</string>
+    <string name="backup_password_missing">Keng Sécherung: leet fir d\'éischt e Passwuert fest</string>
+    <string name="backup_password_show">Passwuert weisen</string>
+    <string name="backup_locked">Dës Sécherung ass verschlësselt. Gitt d\'Passwuert an, mat deem se gemaach gouf.</string>
+    <string name="backup_password_wrong">Falscht Passwuert</string>
+    <string name="backup_words_missing">Astellunge restauréiert, awer net d\'Wierder, déi Dir derbäigesat hutt. Schalt fir d\'éischt d\'Tastatur an Android an, a restauréiert dann nach eng Kéier.</string>
 
     <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
     <string name="english_ime_settings">Astellungen vum Hacker\'s Keyboard</string>

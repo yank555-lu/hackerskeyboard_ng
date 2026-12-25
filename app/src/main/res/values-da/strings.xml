@@ -249,6 +249,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Tag sikkerhedskopi nu</string>
     <string name="backup_last">Seneste sikkerhedskopi: %s</string>
+    <string name="backup_checked">kontrolleret ✓</string>
     <string name="title_backup_restore">Gendan</string>
     <string name="summary_backup_restore">Vælg en sikkerhedskopi, og gendan dens indstillinger</string>
     <string name="backup_restore_choose">Vælg sikkerhedskopi</string>
@@ -262,6 +263,21 @@
     <string name="backup_restore_failed">Gendannelse mislykkedes</string>
     <string name="backup_none_found">Ingen sikkerhedskopier i denne mappe</string>
     <string name="backup_no_picker">Ingen mappevælger på denne enhed</string>
+    <string name="backup_encrypt">Krypter sikkerhedskopier</string>
+    <string name="backup_encrypt_on">Sikkerhedskopier kan kun åbnes med adgangskoden. De indeholder også dine ord: dem, du har tilføjet, og dem, tastaturet har lært</string>
+    <string name="backup_encrypt_off">Alle, der får fat i en sikkerhedskopi, kan læse den. Dine ord er kun med i krypterede kopier</string>
+    <string name="backup_password_set">Angiv adgangskode til kopierne</string>
+    <string name="backup_password_change">Skift adgangskode til kopierne</string>
+    <string name="backup_password_warning">Skriv denne adgangskode ned et sikkert sted. Uden den kan ingen åbne dine sikkerhedskopier, heller ikke dig. Ældre kopier beholder den adgangskode, de blev lavet med.</string>
+    <string name="backup_password">Adgangskode</string>
+    <string name="backup_password_again">Adgangskode igen</string>
+    <string name="backup_password_different">De to adgangskoder er forskellige</string>
+    <string name="backup_password_short">Mindst %1$d tegn</string>
+    <string name="backup_password_missing">Ingen kopier endnu: angiv først en adgangskode</string>
+    <string name="backup_password_show">Vis adgangskode</string>
+    <string name="backup_locked">Denne sikkerhedskopi er krypteret. Indtast den adgangskode, den blev lavet med.</string>
+    <string name="backup_password_wrong">Forkert adgangskode</string>
+    <string name="backup_words_missing">Indstillingerne er gendannet, men ikke de ord, du har tilføjet. Slå først tastaturet til i Android, og gendan så igen.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (lyse etiketter)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (mørke etiketter)</string>

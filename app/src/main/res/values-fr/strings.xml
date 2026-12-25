@@ -109,6 +109,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Sauvegarder maintenant</string>
     <string name="backup_last">Dernière sauvegarde : %s</string>
+    <string name="backup_checked">vérifiée ✓</string>
     <string name="title_backup_restore">Restaurer</string>
     <string name="summary_backup_restore">Choisir une sauvegarde et restaurer ses paramètres</string>
     <string name="backup_restore_choose">Choisir une sauvegarde</string>
@@ -122,6 +123,21 @@
     <string name="backup_restore_failed">Échec de la restauration</string>
     <string name="backup_none_found">Aucune sauvegarde dans ce dossier</string>
     <string name="backup_no_picker">Aucun sélecteur de dossier disponible sur cet appareil</string>
+    <string name="backup_encrypt">Chiffrer les sauvegardes</string>
+    <string name="backup_encrypt_on">Les sauvegardes ne s\'ouvrent qu\'avec le mot de passe. Elles contiennent aussi vos mots : ceux que vous avez ajoutés et ceux que le clavier a appris</string>
+    <string name="backup_encrypt_off">Toute personne qui obtient une sauvegarde peut la lire. Vos mots ne sont inclus que dans les sauvegardes chiffrées</string>
+    <string name="backup_password_set">Définir le mot de passe des sauvegardes</string>
+    <string name="backup_password_change">Changer le mot de passe des sauvegardes</string>
+    <string name="backup_password_warning">Notez ce mot de passe en lieu sûr. Sans lui, personne ne peut ouvrir vos sauvegardes, pas même vous. Les anciennes sauvegardes gardent le mot de passe avec lequel elles ont été faites.</string>
+    <string name="backup_password">Mot de passe</string>
+    <string name="backup_password_again">Mot de passe à nouveau</string>
+    <string name="backup_password_different">Les deux mots de passe sont différents</string>
+    <string name="backup_password_short">Au moins %1$d caractères</string>
+    <string name="backup_password_missing">Pas de sauvegarde : définissez d\'abord un mot de passe</string>
+    <string name="backup_password_show">Afficher le mot de passe</string>
+    <string name="backup_locked">Cette sauvegarde est chiffrée. Saisissez le mot de passe avec lequel elle a été faite.</string>
+    <string name="backup_password_wrong">Mot de passe incorrect</string>
+    <string name="backup_words_missing">Paramètres restaurés, mais pas les mots que vous avez ajoutés. Activez d\'abord le clavier dans Android, puis restaurez à nouveau.</string>
 
     <!-- Translations added 2026-12 (Hacker's Keyboard NG) -->
     <string name="english_ime_settings">Paramètres de Hacker\'s Keyboard</string>

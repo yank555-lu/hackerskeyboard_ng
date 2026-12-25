@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Napravi kopiju sada</string>
     <string name="backup_last">Zadnja kopija: %s</string>
+    <string name="backup_checked">provjerena ✓</string>
     <string name="title_backup_restore">Vrati</string>
     <string name="summary_backup_restore">Odaberite kopiju i vratite njezine postavke</string>
     <string name="backup_restore_choose">Odaberite kopiju</string>
@@ -260,6 +261,21 @@
     <string name="backup_restore_failed">Vraćanje nije uspjelo</string>
     <string name="backup_none_found">U ovoj mapi nema kopija</string>
     <string name="backup_no_picker">Na ovom uređaju nema odabira mapa</string>
+    <string name="backup_encrypt">Šifriraj kopije</string>
+    <string name="backup_encrypt_on">Kopije se otvaraju samo lozinkom. Sadrže i vaše riječi: one koje ste dodali i one koje je tipkovnica naučila</string>
+    <string name="backup_encrypt_off">Svatko tko dođe do kopije može je pročitati. Vaše su riječi samo u šifriranim kopijama</string>
+    <string name="backup_password_set">Postavi lozinku za kopije</string>
+    <string name="backup_password_change">Promijeni lozinku za kopije</string>
+    <string name="backup_password_warning">Zapišite ovu lozinku na sigurno mjesto. Bez nje nitko ne može otvoriti vaše kopije, pa ni vi. Starije kopije zadržavaju lozinku s kojom su napravljene.</string>
+    <string name="backup_password">Lozinka</string>
+    <string name="backup_password_again">Ponovite lozinku</string>
+    <string name="backup_password_different">Lozinke se razlikuju</string>
+    <string name="backup_password_short">Najmanji broj znakova: %1$d</string>
+    <string name="backup_password_missing">Još nema kopija: najprije postavite lozinku</string>
+    <string name="backup_password_show">Prikaži lozinku</string>
+    <string name="backup_locked">Ova je kopija šifrirana. Unesite lozinku s kojom je napravljena.</string>
+    <string name="backup_password_wrong">Pogrešna lozinka</string>
+    <string name="backup_words_missing">Postavke su vraćene, ali ne i riječi koje ste dodali. Najprije uključite tipkovnicu u Androidu, a zatim ponovno vratite.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (svijetle oznake)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (tamne oznake)</string>

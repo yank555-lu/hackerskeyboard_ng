@@ -50,14 +50,16 @@ public class BackupWorker extends Worker {
         Context app = getApplicationContext();
         // Plan tomorrow's run first, so a failure here can't stop the nightly backups.
         if (getRunAttemptCount() == 0) scheduleNext(app, ExistingWorkPolicy.APPEND_OR_REPLACE);
-        if (!isEnabled(app) || SettingsBackup.getFolder(app) == null) return Result.success();
+        if (!isEnabled(app) || !SettingsBackup.isFolderPicked(app)) return Result.success();
         try {
             SettingsBackup.backupNow(app, SettingsBackup.Kind.NIGHTLY);
             return Result.success();
         } catch (Exception e) {
             Log.w(TAG, "Nightly backup failed", e);
             // E.g. the SD card was out: try again a few times.
-            return getRunAttemptCount() < 3 ? Result.retry() : Result.failure();
+            if (getRunAttemptCount() < 3) return Result.retry();
+            BackupAlert.show(app);
+            return Result.failure();
         }
     }
 
@@ -69,7 +71,7 @@ public class BackupWorker extends Worker {
     static void schedule(Context context, boolean replace) {
         Context app = context.getApplicationContext();
         try {
-            if (!isEnabled(app) || SettingsBackup.getFolder(app) == null) {
+            if (!isEnabled(app) || !SettingsBackup.isFolderPicked(app)) {
                 WorkManager.getInstance(app).cancelUniqueWork(WORK_NAME);
                 return;
             }

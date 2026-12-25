@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Mentés most</string>
     <string name="backup_last">Utolsó mentés: %s</string>
+    <string name="backup_checked">ellenőrizve ✓</string>
     <string name="title_backup_restore">Visszaállítás</string>
     <string name="summary_backup_restore">Mentés kiválasztása és a beállításai visszaállítása</string>
     <string name="backup_restore_choose">Mentés kiválasztása</string>
@@ -260,6 +261,21 @@
     <string name="backup_restore_failed">A visszaállítás nem sikerült</string>
     <string name="backup_none_found">Nincs mentés ebben a mappában</string>
     <string name="backup_no_picker">Ezen az eszközön nincs mappaválasztó</string>
+    <string name="backup_encrypt">Mentések titkosítása</string>
+    <string name="backup_encrypt_on">A mentések csak a jelszóval nyithatók meg. A szavait is tartalmazzák: a hozzáadottakat és a billentyűzet által megtanultakat</string>
+    <string name="backup_encrypt_off">Aki hozzájut egy mentéshez, el tudja olvasni. A szavai csak a titkosított mentésekben vannak benne</string>
+    <string name="backup_password_set">Mentési jelszó megadása</string>
+    <string name="backup_password_change">Mentési jelszó módosítása</string>
+    <string name="backup_password_warning">Írja fel ezt a jelszót biztonságos helyre. Nélküle senki sem tudja megnyitni a mentéseit, még Ön sem. A régebbi mentések megtartják azt a jelszót, amellyel készültek.</string>
+    <string name="backup_password">Jelszó</string>
+    <string name="backup_password_again">Jelszó újra</string>
+    <string name="backup_password_different">A két jelszó eltér</string>
+    <string name="backup_password_short">Legalább %1$d karakter</string>
+    <string name="backup_password_missing">Még nincs mentés: előbb adjon meg jelszót</string>
+    <string name="backup_password_show">Jelszó megjelenítése</string>
+    <string name="backup_locked">Ez a mentés titkosított. Adja meg azt a jelszót, amellyel készült.</string>
+    <string name="backup_password_wrong">Hibás jelszó</string>
+    <string name="backup_words_missing">A beállítások visszaállítva, de a hozzáadott szavak nem. Előbb kapcsolja be a billentyűzetet az Androidban, majd állítsa vissza újra.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (világos feliratok)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (sötét feliratok)</string>

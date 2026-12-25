@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">авто</string>
     <string name="title_backup_now">Створити копію зараз</string>
     <string name="backup_last">Остання копія: %s</string>
+    <string name="backup_checked">перевірена ✓</string>
     <string name="title_backup_restore">Відновити</string>
     <string name="summary_backup_restore">Вибрати копію та відновити її налаштування</string>
     <string name="backup_restore_choose">Виберіть копію</string>
@@ -260,6 +261,21 @@
     <string name="backup_restore_failed">Помилка відновлення</string>
     <string name="backup_none_found">У цій папці немає копій</string>
     <string name="backup_no_picker">На цьому пристрої немає вибору папок</string>
+    <string name="backup_encrypt">Шифрувати копії</string>
+    <string name="backup_encrypt_on">Копії відкриваються лише паролем. У них є й ваші слова: додані вами та вивчені клавіатурою</string>
+    <string name="backup_encrypt_off">Кожен, хто отримає файл копії, зможе його прочитати. Ваші слова є лише в зашифрованих копіях</string>
+    <string name="backup_password_set">Задати пароль для копій</string>
+    <string name="backup_password_change">Змінити пароль для копій</string>
+    <string name="backup_password_warning">Запишіть цей пароль у надійному місці. Без нього ніхто не зможе відкрити ваші копії, навіть ви. Старіші копії зберігають пароль, з яким їх створено.</string>
+    <string name="backup_password">Пароль</string>
+    <string name="backup_password_again">Пароль ще раз</string>
+    <string name="backup_password_different">Паролі не збігаються</string>
+    <string name="backup_password_short">Мінімальна кількість символів: %1$d</string>
+    <string name="backup_password_missing">Копій ще немає: спершу задайте пароль</string>
+    <string name="backup_password_show">Показати пароль</string>
+    <string name="backup_locked">Цю копію зашифровано. Введіть пароль, з яким її створено.</string>
+    <string name="backup_password_wrong">Неправильний пароль</string>
+    <string name="backup_words_missing">Налаштування відновлено, але додані слова ні. Спершу ввімкніть клавіатуру в Android, а потім відновіть ще раз.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (світлі підписи)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (темні підписи)</string>

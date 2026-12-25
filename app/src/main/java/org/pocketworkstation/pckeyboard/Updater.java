@@ -220,9 +220,10 @@ public final class Updater {
 
     /** Daily check: shows a notification when there's a new version. */
     @SuppressLint("MissingPermission") // checked: areNotificationsEnabled()
-    static void checkAndNotify(Context context) {
-        Release release = check(context);
+    static void checkAndNotify(Context app) {
+        Release release = check(app);
         if (release == null) return;
+        Context context = AppLanguage.wrap(app);
         // One notification per new version, not one every day.
         SharedPreferences state = context.getSharedPreferences(STATE_PREFS, Context.MODE_PRIVATE);
         if (release.version.equals(state.getString("notified_version", null))) return;

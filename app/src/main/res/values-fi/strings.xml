@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Varmuuskopioi nyt</string>
     <string name="backup_last">Viimeisin varmuuskopio: %s</string>
+    <string name="backup_checked">tarkistettu ✓</string>
     <string name="title_backup_restore">Palauta</string>
     <string name="summary_backup_restore">Valitse varmuuskopio ja palauta sen asetukset</string>
     <string name="backup_restore_choose">Valitse varmuuskopio</string>
@@ -260,6 +261,21 @@
     <string name="backup_restore_failed">Palautus epäonnistui</string>
     <string name="backup_none_found">Kansiossa ei ole varmuuskopioita</string>
     <string name="backup_no_picker">Laitteessa ei ole kansionvalitsinta</string>
+    <string name="backup_encrypt">Salaa varmuuskopiot</string>
+    <string name="backup_encrypt_on">Varmuuskopiot avautuvat vain salasanalla. Niissä ovat myös sanasi: lisäämäsi ja näppäimistön oppimat</string>
+    <string name="backup_encrypt_off">Kuka tahansa varmuuskopion saanut voi lukea sen. Sanasi ovat mukana vain salatuissa kopioissa</string>
+    <string name="backup_password_set">Aseta varmuuskopioiden salasana</string>
+    <string name="backup_password_change">Vaihda varmuuskopioiden salasana</string>
+    <string name="backup_password_warning">Kirjoita salasana muistiin turvalliseen paikkaan. Ilman sitä kukaan ei voi avata varmuuskopioitasi, et edes sinä. Vanhemmissa kopioissa säilyy salasana, jolla ne tehtiin.</string>
+    <string name="backup_password">Salasana</string>
+    <string name="backup_password_again">Salasana uudelleen</string>
+    <string name="backup_password_different">Salasanat eroavat toisistaan</string>
+    <string name="backup_password_short">Vähintään %1$d merkkiä</string>
+    <string name="backup_password_missing">Ei vielä varmuuskopioita: aseta ensin salasana</string>
+    <string name="backup_password_show">Näytä salasana</string>
+    <string name="backup_locked">Tämä varmuuskopio on salattu. Anna salasana, jolla se tehtiin.</string>
+    <string name="backup_password_wrong">Väärä salasana</string>
+    <string name="backup_words_missing">Asetukset palautettu, mutta ei lisäämiäsi sanoja. Ota näppäimistö ensin käyttöön Androidissa ja palauta sitten uudelleen.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (vaaleat merkinnät)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (tummat merkinnät)</string>

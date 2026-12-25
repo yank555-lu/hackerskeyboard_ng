@@ -247,6 +247,7 @@
     <string name="backup_kind_auto">auto</string>
     <string name="title_backup_now">Nu back-up maken</string>
     <string name="backup_last">Laatste back-up: %s</string>
+    <string name="backup_checked">gecontroleerd ✓</string>
     <string name="title_backup_restore">Herstellen</string>
     <string name="summary_backup_restore">Een back-up kiezen en de instellingen terugzetten</string>
     <string name="backup_restore_choose">Back-up kiezen</string>
@@ -260,6 +261,21 @@
     <string name="backup_restore_failed">Herstellen mislukt</string>
     <string name="backup_none_found">Geen back-ups in deze map</string>
     <string name="backup_no_picker">Geen mapkiezer beschikbaar op dit apparaat</string>
+    <string name="backup_encrypt">Back-ups versleutelen</string>
+    <string name="backup_encrypt_on">Back-ups gaan alleen open met het wachtwoord. Ze bevatten ook je woorden: die je hebt toegevoegd en die het toetsenbord heeft geleerd</string>
+    <string name="backup_encrypt_off">Iedereen die een back-upbestand krijgt, kan het lezen. Je woorden staan alleen in versleutelde back-ups</string>
+    <string name="backup_password_set">Back-upwachtwoord instellen</string>
+    <string name="backup_password_change">Back-upwachtwoord wijzigen</string>
+    <string name="backup_password_warning">Schrijf dit wachtwoord op een veilige plek op. Zonder dit wachtwoord kan niemand je back-ups openen, ook jij niet. Oudere back-ups houden het wachtwoord waarmee ze zijn gemaakt.</string>
+    <string name="backup_password">Wachtwoord</string>
+    <string name="backup_password_again">Wachtwoord herhalen</string>
+    <string name="backup_password_different">De twee wachtwoorden zijn verschillend</string>
+    <string name="backup_password_short">Minstens %1$d tekens</string>
+    <string name="backup_password_missing">Nog geen back-ups: stel eerst een wachtwoord in</string>
+    <string name="backup_password_show">Wachtwoord tonen</string>
+    <string name="backup_locked">Deze back-up is versleuteld. Voer het wachtwoord in waarmee hij is gemaakt.</string>
+    <string name="backup_password_wrong">Verkeerd wachtwoord</string>
+    <string name="backup_words_missing">Instellingen hersteld, maar niet de woorden die je hebt toegevoegd. Zet eerst het toetsenbord aan in Android en herstel dan opnieuw.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (lichte labels)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (donkere labels)</string>

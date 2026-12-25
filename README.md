@@ -83,12 +83,12 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 ### Languages
 
 - Settings fully translated into 28 languages, including Luxembourgish, French, German and Italian.
-- An App language setting overrides the system language for the settings.
+- An App language setting overrides the system language for everything the app shows: settings, notifications, emoji panel, hints and the Enter key's label (Next, Done...).
 - Upstream's Esperanto alternate characters, released after 1.41.1, are included.
 
 ### Backup, updates and privacy
 
-- Settings backup and restore to a folder you choose: nightly, manual and after-change backups, each kind with its own keep count. After-change backups are planned through WorkManager, so they happen even if Android stops the keyboard.
+- Settings backup and restore to a folder you choose: nightly, manual and after-change backups, each kind with its own keep count. Every backup is read back and checked ("checked ✓" behind the last backup); older ones are only deleted after a good one. If an automatic backup still fails after a few tries, you get a notification. "Encrypt backups" locks them with a password, in the open [age](https://age-encryption.org) format (`age -d backup.json.age > backup.json` opens one without the keyboard). Encrypted backups also hold your words: the ones you added and what the keyboard learned. A restore only adds words, it never removes any. After-change backups are planned through WorkManager, so they happen even if Android stops the keyboard.
 - Optional in-app updates from the public releases repo (`hackerskeyboard_ng-releases`), with release notes, download and install (Android asks to confirm), and a daily check that can be switched off. A test build (`-dev`) is offered the release with the same number.
 - Privacy first: the app only goes online after you switch on Settings > Updates > "Use the internet for updates" (off by default). Until then, "Check now" opens the release page in your browser.
 - Only the updater uses the internet. The keyboard itself never goes online, and nothing you type is ever sent.
@@ -143,7 +143,7 @@ The word lists in `app/src/main/assets/dict` are made by [`tools/dictionaries/ge
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE), except for the word lists, see [NOTICE.txt](app/src/main/assets/dict/NOTICE.txt). Based on the AOSP Gingerbread keyboard and Hacker's Keyboard ([original project](https://github.com/klausw/hackerskeyboard)).
+Apache License 2.0, see [LICENSE](LICENSE), except for the word lists, see [NOTICE.txt](app/src/main/assets/dict/NOTICE.txt). Encrypted backups use Bouncy Castle, see [its license](app/src/main/assets/bouncycastle-LICENSE.txt). Based on the AOSP Gingerbread keyboard and Hacker's Keyboard ([original project](https://github.com/klausw/hackerskeyboard)).
 
 ---
 

@@ -25,6 +25,7 @@ import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.DocumentsContract;
+import android.text.format.DateFormat;
 import android.util.Log;
 
 import androidx.preference.PreferenceManager;
@@ -33,12 +34,15 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashSet;
@@ -56,6 +60,9 @@ import java.util.function.Consumer;
  * restores them. Each backup is a new file named with a timestamp; only the newest
  * "backups to keep" files are kept. With auto-backup on, a backup is made about a minute
  * after the last settings change.
+ *
+ * With "Encrypt backups" on, the files are locked with a password ({@link AgeFile}). Only then
+ * they also hold the user's words ({@link BackupWords}).
  */
 final class SettingsBackup {
     private static final String TAG = "HK/SettingsBackup";
@@ -68,6 +75,11 @@ final class SettingsBackup {
     static final String PREF_DAILY = "backup_daily";
     static final String PREF_TIME = "backup_time";
     static final String PREF_LAST = "backup_last_time";
+    /** Set if the last backup was read back and is good (older versions didn't check). */
+    static final String PREF_CHECKED = "backup_last_checked";
+    /** Set while the last automatic backup failed. */
+    static final String PREF_FAILED = "backup_last_failed";
+    static final String PREF_ENCRYPT = "backup_encrypt";
     static final String DEFAULT_KEEP = "10";
     static final String DEFAULT_KEEP_AUTO = "5";
     /** Nightly backup time in minutes after midnight: 03:00. */
@@ -75,13 +87,13 @@ final class SettingsBackup {
 
     /** Not written to the file: the folder access is lost on uninstall anyway. */
     private static final Set<String> NOT_BACKED_UP = new HashSet<>(
-            java.util.Arrays.asList(PREF_FOLDER, PREF_LAST));
+            Arrays.asList(PREF_FOLDER, PREF_LAST, PREF_CHECKED, PREF_FAILED));
 
     /**
      * Things the keyboard saves by itself while typing. They are in every backup, but
      * don't start an auto-backup: that would mean many backups a day for nothing.
      */
-    private static final Set<String> NO_AUTO_BACKUP = new HashSet<>(java.util.Arrays.asList(
+    private static final Set<String> NO_AUTO_BACKUP = new HashSet<>(Arrays.asList(
             EmojiData.PREF_RECENTS, LatinIME.PREF_INPUT_LANGUAGE));
 
     private static final String FILE_PREFIX = "hackerskeyboard-settings-";
@@ -105,7 +117,9 @@ final class SettingsBackup {
         }
     }
     private static final String FILE_SUFFIX = ".json";
+    private static final String ENCRYPTED_SUFFIX = FILE_SUFFIX + ".age";
     private static final String MIME = "application/json";
+    private static final String ENCRYPTED_MIME = "application/octet-stream";
     private static final int FORMAT_VERSION = 1;
     private static final long AUTO_DELAY_MS = 60_000;
 
@@ -140,7 +154,8 @@ final class SettingsBackup {
         /** The timestamp part of the name, e.g. "2026-12-13_18-25-40" (sorts by age). */
         String timestamp() {
             String s = name.substring((kind != null ? kind.prefix : FILE_PREFIX).length());
-            return s.endsWith(FILE_SUFFIX) ? s.substring(0, s.length() - FILE_SUFFIX.length()) : s;
+            int end = s.indexOf(FILE_SUFFIX);
+            return end < 0 ? s : s.substring(0, end);
         }
 
         /** For the restore list, e.g. "2026-12-13 18:25:40 (Nightly)". */
@@ -148,6 +163,7 @@ final class SettingsBackup {
             String s = timestamp();
             int t = s.indexOf('_');
             s = t < 0 ? s : s.substring(0, t) + " " + s.substring(t + 1).replace('-', ':');
+            if (name.endsWith(ENCRYPTED_SUFFIX)) s += " \uD83D\uDD12"; // a lock
             return kind == null ? s
                     : context.getString(R.string.backup_label_kind, s, context.getString(kind.label));
         }
@@ -182,10 +198,51 @@ final class SettingsBackup {
         return id.replaceFirst("^primary:", "Internal storage/").replace("//", "/");
     }
 
+    /** A folder was picked, even if Android doesn't let us use it anymore. */
+    static boolean isFolderPicked(Context context) {
+        return prefs(context).contains(PREF_FOLDER);
+    }
+
+    // ---- State, for the settings and the notification ----
+
+    static void setFailed(Context context) {
+        prefs(context).edit().putBoolean(PREF_FAILED, true).apply();
+    }
+
+    /** What the user has to fix before backups can work, or null. */
+    static String problem(Context context) {
+        if (getFolder(context) == null) return context.getString(R.string.backup_folder_none);
+        if (prefs(context).getBoolean(PREF_ENCRYPT, false)
+                && BackupPassword.get(context).isEmpty()) {
+            return context.getString(R.string.backup_password_missing);
+        }
+        return null;
+    }
+
+    /** "Last backup: ... · checked ✓", or null if there was none. */
+    static String lastBackup(Context context) {
+        long time = prefs(context).getLong(PREF_LAST, 0);
+        if (time == 0) return null;
+        Date date = new Date(time);
+        String last = context.getString(R.string.backup_last,
+                DateFormat.getDateFormat(context).format(date) + " "
+                        + DateFormat.getTimeFormat(context).format(date));
+        return prefs(context).getBoolean(PREF_CHECKED, false)
+                ? last + " \u00b7 " + context.getString(R.string.backup_checked) : last;
+    }
+
+    /** {@link #lastBackup}, after "Backup failed" if the last automatic one did. */
+    static String status(Context context) {
+        String last = lastBackup(context);
+        if (!prefs(context).getBoolean(PREF_FAILED, false)) return last;
+        String failed = context.getString(R.string.backup_failed);
+        return last == null ? failed : failed + " \u00b7 " + last;
+    }
+
     // ---- Back up ----
 
     /**
-     * Writes a new backup and deletes the oldest ones of the same kind beyond their
+     * Writes a new backup, checks it by reading it back, and deletes the oldest ones of the same kind beyond their
      * "keep" setting (nightly and manual ones share one count, after-change ones have their own).
      * Runs on the calling thread (not the main thread: it writes files).
      */
@@ -193,18 +250,47 @@ final class SettingsBackup {
         Context app = context.getApplicationContext();
         Uri tree = getFolder(app);
         if (tree == null) throw new IOException("No backup folder");
+        // Never falls back to an open file: without a password there's no backup.
+        boolean encrypt = prefs(app).getBoolean(PREF_ENCRYPT, false);
+        String password = encrypt ? BackupPassword.get(app) : "";
+        if (encrypt && password.isEmpty()) throw new IOException("No backup password");
+        JSONObject json = toJson(app);
+        if (encrypt) json.put("words", BackupWords.toJson(app));
+        byte[] plain = (encrypt ? json.toString() : json.toString(2))
+                .getBytes(StandardCharsets.UTF_8);
+        byte[] data = encrypt ? AgeFile.encrypt(plain, password) : plain;
+
         ContentResolver resolver = app.getContentResolver();
         String name = kind.prefix + new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.ROOT)
-                .format(new Date()) + FILE_SUFFIX;
+                .format(new Date()) + (encrypt ? ENCRYPTED_SUFFIX : FILE_SUFFIX);
         Uri dir = DocumentsContract.buildDocumentUriUsingTree(tree,
                 DocumentsContract.getTreeDocumentId(tree));
-        Uri file = DocumentsContract.createDocument(resolver, dir, MIME, name);
+        Uri file = DocumentsContract.createDocument(resolver, dir,
+                encrypt ? ENCRYPTED_MIME : MIME, name);
         if (file == null) throw new IOException("Could not create " + name);
-        try (OutputStream out = resolver.openOutputStream(file, "wt")) {
-            if (out == null) throw new IOException("Could not write " + name);
-            out.write(toJson(app).toString(2).getBytes(StandardCharsets.UTF_8));
+        try {
+            try (OutputStream out = resolver.openOutputStream(file, "wt")) {
+                if (out == null) throw new IOException("Could not write " + name);
+                out.write(data);
+            }
+            // Check it: read it back, and open it like a restore would.
+            byte[] written = readFile(app, file);
+            if (!Arrays.equals(written, data)
+                    || encrypt && !Arrays.equals(AgeFile.decrypt(written, password), plain)) {
+                throw new IOException("The backup is damaged: " + name);
+            }
+        } catch (IOException | RuntimeException e) {
+            // Don't offer a bad file for restoring. The older backups stay.
+            try {
+                DocumentsContract.deleteDocument(resolver, file);
+            } catch (Exception ex) {
+                Log.w(TAG, "Could not delete " + name, ex);
+            }
+            throw e;
         }
-        prefs(app).edit().putLong(PREF_LAST, System.currentTimeMillis()).apply();
+        prefs(app).edit().putLong(PREF_LAST, System.currentTimeMillis())
+                .putBoolean(PREF_CHECKED, true).remove(PREF_FAILED).apply();
+        BackupAlert.clear(app);
         deleteOldBackups(app, tree, kind == Kind.AUTO);
     }
 
@@ -324,7 +410,8 @@ final class SettingsBackup {
                 DocumentsContract.Document.COLUMN_DISPLAY_NAME }, null, null, null)) {
             while (c != null && c.moveToNext()) {
                 String name = c.getString(1);
-                if (name != null && name.startsWith(FILE_PREFIX) && name.endsWith(FILE_SUFFIX)) {
+                if (name != null && name.startsWith(FILE_PREFIX)
+                        && (name.endsWith(FILE_SUFFIX) || name.endsWith(ENCRYPTED_SUFFIX))) {
                     result.add(new BackupFile(c.getString(0), name));
                 }
             }
@@ -345,31 +432,48 @@ final class SettingsBackup {
         });
     }
 
+    /** The settings were restored, but Android refused the added words. */
+    static final class WordsMissingException extends IOException {}
+
     /**
-     * Replaces all settings with the ones in the backup. The backup folder itself is kept.
-     * The file is read in the background; the settings are applied on the main thread, so
-     * the keyboard picks up the changes like any settings change. Reports success or the
-     * error to the callback.
+     * Replaces all settings with the ones in the backup, and adds its words. The backup folder
+     * itself is kept. The file is read in the background; the settings are applied on the main
+     * thread, so the keyboard picks up the changes like any settings change. Reports success or
+     * the error to the callback: {@link AgeFile.WrongPasswordException} if the file is locked
+     * and the password doesn't fit ([password] null: the saved one).
      */
     static void restoreInBackground(Context context, final BackupFile backup,
-            final Callback callback) {
+            final String password, final Callback callback) {
         final Context app = context.getApplicationContext();
         sExecutor.execute(() -> {
-            JSONObject settings = null;
+            JSONObject root = null;
             Exception error = null;
             try {
-                settings = readSettings(app, backup);
+                root = read(app, backup, password != null ? password : BackupPassword.get(app));
+                // On a new device: go on with the same password, so the next backups can run.
+                if (password != null && BackupPassword.get(app).isEmpty()) {
+                    try {
+                        BackupPassword.set(app, password);
+                    } catch (GeneralSecurityException e) {
+                        Log.w(TAG, "Could not save the password", e); // the restore can go on
+                    }
+                }
+                if (root.has("words") && !BackupWords.restore(app, root.getJSONObject("words"))) {
+                    error = new WordsMissingException();
+                }
             } catch (Exception e) {
                 Log.w(TAG, "Restore failed", e);
+                root = null;
                 error = e;
             }
-            final JSONObject result = settings;
+            final JSONObject result = root;
             final Exception readError = error;
             sHandler.post(() -> {
                 Exception e = readError;
-                if (e == null) {
+                if (result != null) {
                     try {
-                        apply(app, result);
+                        apply(app, result.getJSONObject("settings"));
+                        if (result.has("words")) LatinIME.reloadWords();
                     } catch (Exception ex) {
                         Log.w(TAG, "Restore failed", ex);
                         e = ex;
@@ -380,15 +484,26 @@ final class SettingsBackup {
         });
     }
 
-    private static JSONObject readSettings(Context context, BackupFile backup)
+    private static byte[] readFile(Context context, Uri file) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        try (InputStream in = context.getContentResolver().openInputStream(file)) {
+            if (in == null) throw new IOException("Could not read " + file);
+            LatinIMEUtil.copy(in, out);
+        }
+        return out.toByteArray();
+    }
+
+    private static JSONObject read(Context context, BackupFile backup, String password)
             throws IOException, JSONException {
         Uri tree = getFolder(context);
         if (tree == null) throw new IOException("No backup folder");
-        Uri file = DocumentsContract.buildDocumentUriUsingTree(tree, backup.documentId);
-        try (InputStream in = context.getContentResolver().openInputStream(file)) {
-            if (in == null) throw new IOException("Could not read " + backup.name);
-            return new JSONObject(LatinIMEUtil.readText(in)).getJSONObject("settings");
+        byte[] data = readFile(context,
+                DocumentsContract.buildDocumentUriUsingTree(tree, backup.documentId));
+        if (AgeFile.isEncrypted(data)) {
+            if (password.isEmpty()) throw new AgeFile.WrongPasswordException();
+            data = AgeFile.decrypt(data, password);
         }
+        return new JSONObject(new String(data, StandardCharsets.UTF_8));
     }
 
     /** Must run on the main thread (see {@link #onSettingChanged}). */
@@ -419,6 +534,8 @@ final class SettingsBackup {
                 default: edit.putString(key, item.getString("value"));
             }
         }
+        // An older, open backup doesn't switch the encryption off.
+        if (prefs.getBoolean(PREF_ENCRYPT, false)) edit.putBoolean(PREF_ENCRYPT, true);
         // Restoring is not a change worth backing up again. commit() on the main thread
         // tells the listeners right away, while this flag is set.
         sRestoring = true;
@@ -452,6 +569,16 @@ final class SettingsBackup {
         // Planned through WorkManager, so it happens even if Android stops the keyboard
         // within the minute. Each change moves it a minute further.
         AutoBackupWorker.schedule(app, AUTO_DELAY_MS);
+    }
+
+    /** Sets the password and locks the backups with it from now on. */
+    static void encryptWith(Context context, String password) throws GeneralSecurityException {
+        BackupPassword.set(context, password);
+        if (prefs(context).getBoolean(PREF_ENCRYPT, false)) {
+            onSettingChanged(context, PREF_ENCRYPT); // a new password: make a backup with it soon
+        } else {
+            prefs(context).edit().putBoolean(PREF_ENCRYPT, true).apply();
+        }
     }
 
     private static void cancelAutoBackup(Context context) {
