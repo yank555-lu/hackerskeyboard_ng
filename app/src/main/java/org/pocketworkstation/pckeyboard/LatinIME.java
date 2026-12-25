@@ -2703,6 +2703,7 @@ public class LatinIME extends InputMethodService implements
         if (PREF_CONTACTS_SUGGESTIONS.equals(key)) {
             updateContactsDictionary();
         } else if (Dictionaries.PREF_LANGUAGES.equals(key)
+                || Dictionaries.PREF_ORDER.equals(key)
                 || Dictionaries.PREF_FOLLOW_LAYOUT.equals(key)) {
             loadDictionaries();
         } else if (PREF_SELECTED_LANGUAGES.equals(key)) {

@@ -73,6 +73,8 @@ public class Suggest implements Dictionary.WordCallback {
 
     // How strongly the languages of the last words are preferred, and how fast that changes.
     private static final float LANGUAGE_BONUS = 0.6f;
+    // For the first language in the user's order; the last one gets none, the others between.
+    private static final float ORDER_BONUS = 0.25f;
     private static final float LANGUAGE_MEMORY = 0.75f;
 
     /** The word lists of all languages in use; empty until they are loaded. */
@@ -127,7 +129,7 @@ public class Suggest implements Dictionary.WordCallback {
         initPool();
     }
 
-    /** Sets the word lists to search, one for each language. They aren't closed here. */
+    /** Sets the word lists to search, one for each language, the preferred first. They aren't closed here. */
     void setMainDictionaries(List<BinaryDictionary> dictionaries) {
         mMainDicts = dictionaries;
         mLanguageUse = new float[dictionaries.size()];
@@ -331,8 +333,10 @@ public class Suggest implements Dictionary.WordCallback {
                     mHaveCorrection = true;
                 }
             }
-            for (int i = 0; i < mLanguageUse.length; i++) {
-                mWeight = 1 + LANGUAGE_BONUS * mLanguageUse[i];
+            final int last = mLanguageUse.length - 1;
+            for (int i = 0; i <= last; i++) {
+                mWeight = 1 + LANGUAGE_BONUS * mLanguageUse[i]
+                        + (last > 0 ? ORDER_BONUS * (last - i) / last : 0);
                 mMainDicts.get(i).getWords(searched, this, mNextLettersFrequencies);
             }
             mWeight = 1;

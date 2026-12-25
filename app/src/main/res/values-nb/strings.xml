@@ -314,6 +314,8 @@
     <string name="contacts_suggestions">Foreslå navn fra kontakter</string>
     <string name="contacts_suggestions_summary">Foreslår også navnene på kontaktene dine (ber om tilgang til kontakter)</string>
     <string name="dictionaries_title">Ordbøker</string>
+    <string name="dictionary_order">Rekkefølge på språkene</string>
+    <string name="dictionary_order_hint">Dra språkene du foretrekker, øverst. Når ord fra flere språk passer omtrent like godt, kommer deres først.</string>
     <string name="dictionary_follow_layout">Bare språket til tastaturoppsettet</string>
     <string name="dictionary_follow_layout_summary">Foreslå ord bare på språket til gjeldende oppsett, ikke på alle valgte språk</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
