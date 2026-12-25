@@ -73,7 +73,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 
 ### Emoji
 
-- New emoji panel with all Unicode 17.0 emoji, sorted in categories.
+- New emoji panel with all Unicode 17.0 emoji, sorted in categories. It takes the place of the keys and the suggestion row, so the keyboard keeps its height.
 - Search by keyword, in English and the keyboard's language, using the normal keyboard with a search strip above it.
 - Recently used emoji (100 remembered, scrollable, always ending on a full row); long-press one to remove it.
 - One global skin tone setting instead of a popup per emoji.

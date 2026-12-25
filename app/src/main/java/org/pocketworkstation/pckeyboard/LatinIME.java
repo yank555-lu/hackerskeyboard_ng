@@ -1295,6 +1295,8 @@ public class LatinIME extends InputMethodService implements
     // Emoji search: a strip above the normal keys, in a frame holding both.
     private EmojiSearchBar mEmojiSearch;
     private LinearLayout mEmojiSearchFrame;
+    // Height of the suggestion strip above the keys when the panel was opened, 0 without it.
+    private int mEmojiStripHeight;
 
     private Drawable keyboardBackground(View keys) {
         return keys.getBackground() == null ? null
@@ -1311,10 +1313,18 @@ public class LatinIME extends InputMethodService implements
         if (ic != null) ic.commitText(emoji, 1);
     }
 
-    /** Replaces the keys with the emoji panel, at the same height. */
+    /**
+     * Replaces the keys with the emoji panel. It also takes the place of the suggestion strip,
+     * so the keyboard window keeps its size: when it shrank, the app could stay as short as
+     * before, with the wallpaper showing in between.
+     */
     void showEmojiPanel() {
         LatinKeyboardView keys = mKeyboardSwitcher.getInputView();
         if (keys == null || mEmojiPanel != null) return;
+        if (mEmojiSearchFrame == null) { // not on the way back from the search
+            mEmojiStripHeight = mCandidateViewContainer != null && mCandidateViewContainer.isShown()
+                    && !isFullscreenMode() ? mCandidateViewContainer.getHeight() : 0;
+        }
         closeEmojiSearchFrame();
         commitTyped(getCurrentInputConnection(), true);
         mEmojiPanel = new EmojiPanel(this, new EmojiPanel.Listener() {
@@ -1343,7 +1353,7 @@ public class LatinIME extends InputMethodService implements
             public void onEmojiKey(int keyEventCode) {
                 sendDownUpKeyEvents(keyEventCode);
             }
-        }, keys.getHeight(), keyboardBackground(keys), keys.getKeyBackgroundState(),
+        }, keys.getHeight() + mEmojiStripHeight, keyboardBackground(keys), keys.getKeyBackgroundState(),
                 keys.getKeyTextColor(),
                 sKeyboardSettings.emojiSkinTone);
         setCandidatesViewShownInternal(false, false);
@@ -1374,7 +1384,8 @@ public class LatinIME extends InputMethodService implements
         mEmojiSearchFrame = new LinearLayout(this);
         mEmojiSearchFrame.setOrientation(LinearLayout.VERTICAL);
         mEmojiSearchFrame.addView(mEmojiSearch, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, mEmojiSearch.preferredHeight()));
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                mEmojiStripHeight > 0 ? mEmojiStripHeight : mEmojiSearch.preferredHeight()));
         mEmojiSearchFrame.addView(keys, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         // Plain setInputView: the keys inside already keep clear of the navigation bar.
