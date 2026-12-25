@@ -314,8 +314,8 @@
     <string name="contacts_suggestions">Sugerir nomes dos contactos</string>
     <string name="contacts_suggestions_summary">Sugere também os nomes dos seus contactos (pede acesso aos contactos)</string>
     <string name="dictionaries_title">Dicionários</string>
+    <string name="dictionaries_hint">Arraste seus idiomas preferidos para cima.</string>
     <string name="dictionary_follow_layout">Só o idioma do layout</string>
-    <string name="dictionary_follow_layout_summary">Sugerir palavras só no idioma do layout atual, não em todos os idiomas escolhidos</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Atualizações</string>
     <string name="title_update_auto">Procurar atualizações automaticamente</string>

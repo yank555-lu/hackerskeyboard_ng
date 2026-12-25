@@ -314,8 +314,8 @@
     <string name="contacts_suggestions">Predlagaj imena iz stikov</string>
     <string name="contacts_suggestions_summary">Predlaga tudi imena vaših stikov (zahteva dostop do stikov)</string>
     <string name="dictionaries_title">Slovarji</string>
+    <string name="dictionaries_hint">Povlecite želene jezike na vrh.</string>
     <string name="dictionary_follow_layout">Samo jezik razporeditve</string>
-    <string name="dictionary_follow_layout_summary">Predlagaj besede samo v jeziku trenutne razporeditve, ne v vseh izbranih jezikih</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Posodobitve</string>
     <string name="title_update_auto">Samodejno preverjaj posodobitve</string>

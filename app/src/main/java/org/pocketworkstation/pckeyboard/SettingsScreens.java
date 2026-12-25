@@ -34,7 +34,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.preference.ListPreference;
-import androidx.preference.MultiSelectListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceManager;
@@ -475,9 +474,15 @@ public final class SettingsScreens {
                 PreferenceGroup prediction = findPreference("prediction_settings");
                 if (prediction != null) prediction.removePreference(quickFixes);
             }
-            MultiSelectListPreference dictionaries = findPreference(Dictionaries.PREF_LANGUAGES);
+            Preference dictionaries = findPreference(Dictionaries.PREF_LANGUAGES);
             if (dictionaries != null) {
-                dictionaries.setSummaryProvider(pref -> chosenEntries(dictionaries));
+                dictionaries.setOnPreferenceClickListener(pref -> {
+                    if (getParentFragmentManager().findFragmentByTag(DIALOG_TAG) == null) {
+                        new DictionariesDialog().show(getParentFragmentManager(), DIALOG_TAG);
+                    }
+                    return true;
+                });
+                showDictionaries();
             }
             Preference contacts = findPreference(LatinIME.PREF_CONTACTS_SUGGESTIONS);
             if (contacts != null) {
@@ -491,16 +496,18 @@ public final class SettingsScreens {
             }
         }
 
-        /** The ticked entries in the order of the list, or a dash. */
-        private static String chosenEntries(MultiSelectListPreference pref) {
-            StringBuilder text = new StringBuilder();
-            CharSequence[] values = pref.getEntryValues();
-            for (int i = 0; i < values.length; i++) {
-                if (!pref.getValues().contains(values[i].toString())) continue;
-                if (text.length() > 0) text.append(", ");
-                text.append(pref.getEntries()[i]);
-            }
-            return text.length() > 0 ? text.toString() : "\u2013";
+        @Override
+        public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
+            super.onSharedPreferenceChanged(prefs, key);
+            if (Dictionaries.PREF_LANGUAGES.equals(key)) showDictionaries();
+        }
+
+        /** Shows the user's own languages under "Dictionaries". */
+        private void showDictionaries() {
+            Preference dictionaries = findPreference(Dictionaries.PREF_LANGUAGES);
+            if (dictionaries == null) return;
+            dictionaries.setSummary(DictionariesDialog.names(requireContext(), Dictionaries.chosen(
+                    PreferenceManager.getDefaultSharedPreferences(requireContext()))));
         }
 
         private boolean hasContactsPermission() {

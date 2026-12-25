@@ -314,8 +314,8 @@
     <string name="contacts_suggestions">Πρόταση ονομάτων από τις επαφές</string>
     <string name="contacts_suggestions_summary">Προτείνει και τα ονόματα των επαφών σας (ζητά πρόσβαση στις επαφές)</string>
     <string name="dictionaries_title">Λεξικά</string>
+    <string name="dictionaries_hint">Σύρετε τις γλώσσες που προτιμάτε προς τα πάνω.</string>
     <string name="dictionary_follow_layout">Μόνο η γλώσσα της διάταξης</string>
-    <string name="dictionary_follow_layout_summary">Πρόταση λέξεων μόνο στη γλώσσα της τρέχουσας διάταξης, όχι σε όλες τις επιλεγμένες γλώσσες</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Ενημερώσεις</string>
     <string name="title_update_auto">Αυτόματος έλεγχος για ενημερώσεις</string>

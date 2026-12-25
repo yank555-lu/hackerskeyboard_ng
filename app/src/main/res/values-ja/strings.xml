@@ -314,8 +314,8 @@
     <string name="contacts_suggestions">連絡先の名前を候補に表示</string>
     <string name="contacts_suggestions_summary">連絡先の名前も候補に表示します（連絡先へのアクセスを求めます）</string>
     <string name="dictionaries_title">辞書</string>
+    <string name="dictionaries_hint">優先する言語を上にドラッグしてください。</string>
     <string name="dictionary_follow_layout">レイアウトの言語のみ</string>
-    <string name="dictionary_follow_layout_summary">選択したすべての言語ではなく、現在のレイアウトの言語の単語だけを候補に表示します</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">アップデート</string>
     <string name="title_update_auto">アップデートを自動で確認</string>

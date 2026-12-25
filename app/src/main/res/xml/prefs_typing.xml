@@ -93,24 +93,10 @@
             android:dependency="show_suggestions"
             />
 
-        <MultiSelectListPreference
-            android:key="pref_dictionaries"
+        <Preference
+            android:key="pref_dictionary_order"
             android:title="@string/dictionaries_title"
-            android:dialogTitle="@string/dictionaries_title"
-            android:entries="@array/dictionary_entries"
-            android:entryValues="@array/dictionary_values"
-            android:defaultValue="@array/dictionary_defaults"
-            android:persistent="true"
-            android:dependency="pref_dictionary_follow_layout"
-            />
-
-        <CheckBoxPreference
-            android:key="pref_dictionary_follow_layout"
-            android:title="@string/dictionary_follow_layout"
-            android:summary="@string/dictionary_follow_layout_summary"
-            android:persistent="true"
-            android:defaultValue="true"
-            android:disableDependentsState="true"
+            android:persistent="false"
             android:dependency="show_suggestions"
             />
 

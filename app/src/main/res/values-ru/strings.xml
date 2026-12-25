@@ -501,8 +501,8 @@
     <string name="contacts_suggestions">Предлагать имена из контактов</string>
     <string name="contacts_suggestions_summary">Также предлагает имена ваших контактов (запрашивает доступ к контактам)</string>
     <string name="dictionaries_title">Словари</string>
+    <string name="dictionaries_hint">Перетащите предпочитаемые языки наверх.</string>
     <string name="dictionary_follow_layout">Только язык раскладки</string>
-    <string name="dictionary_follow_layout_summary">Предлагать слова только на языке текущей раскладки, а не на всех выбранных языках</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Обновления</string>
     <string name="title_update_auto">Проверять обновления автоматически</string>

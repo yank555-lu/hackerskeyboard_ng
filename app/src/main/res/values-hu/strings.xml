@@ -314,8 +314,8 @@
     <string name="contacts_suggestions">Nevek javaslata a névjegyekből</string>
     <string name="contacts_suggestions_summary">A névjegyeid neveit is javasolja (hozzáférést kér a névjegyekhez)</string>
     <string name="dictionaries_title">Szótárak</string>
+    <string name="dictionaries_hint">Húzza felülre az előnyben részesített nyelveket.</string>
     <string name="dictionary_follow_layout">Csak a kiosztás nyelve</string>
-    <string name="dictionary_follow_layout_summary">Szavak javaslása csak az aktuális kiosztás nyelvén, nem az összes kiválasztott nyelven</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Frissítések</string>
     <string name="title_update_auto">Frissítések automatikus keresése</string>

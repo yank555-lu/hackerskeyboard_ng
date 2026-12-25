@@ -314,8 +314,8 @@
     <string name="contacts_suggestions">Navrhovať mená z kontaktov</string>
     <string name="contacts_suggestions_summary">Navrhuje aj mená vašich kontaktov (požiada o prístup ku kontaktom)</string>
     <string name="dictionaries_title">Slovníky</string>
+    <string name="dictionaries_hint">Presuňte uprednostňované jazyky nahor.</string>
     <string name="dictionary_follow_layout">Len jazyk rozloženia</string>
-    <string name="dictionary_follow_layout_summary">Navrhovať slová len v jazyku aktuálneho rozloženia, nie vo všetkých zvolených jazykoch</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Aktualizácie</string>
     <string name="title_update_auto">Automaticky hľadať aktualizácie</string>
