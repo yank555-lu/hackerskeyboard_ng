@@ -2212,7 +2212,12 @@ public class LatinIME extends InputMethodService implements
         boolean pickedDefault = false;
         // Handle separator
         InputConnection ic = getCurrentInputConnection();
-        if (ic != null) {
+        // Enter, Shift+space and keys with Ctrl, Alt or Meta are key events, which some apps (Compose)
+        // handle at once while the edits of an open batch still wait: the word would come again
+        // after the new line. So these keys get no batch.
+        final boolean batch = ic != null && primaryCode != ASCII_ENTER && !hasModifier()
+                && !(primaryCode == ASCII_SPACE && isShiftMod());
+        if (batch) {
             ic.beginBatchEdit();
         }
         if (mPredicting) {
@@ -2266,7 +2271,7 @@ public class LatinIME extends InputMethodService implements
             TextEntryState.backToAcceptedDefault(mWord.getTypedWord());
         }
         updateShiftKeyState(getCurrentInputEditorInfo());
-        if (ic != null) {
+        if (batch) {
             ic.endBatchEdit();
         }
     }
