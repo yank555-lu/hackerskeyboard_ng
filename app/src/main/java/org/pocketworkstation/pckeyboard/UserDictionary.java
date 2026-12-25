@@ -95,7 +95,7 @@ public class UserDictionary extends ExpandableDictionary {
         final ContentValues values = new ContentValues(5);
         values.put(Words.WORD, word);
         values.put(Words.FREQUENCY, frequency);
-        values.put(Words.LOCALE, mLocale);
+        values.putNull(Words.LOCALE); // for all languages, so it works with every layout
         values.put(Words.APP_ID, 0);
 
         final ContentResolver contentResolver = getContext().getContentResolver();
