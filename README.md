@@ -109,7 +109,7 @@ Download the APK from the [latest release](https://github.com/yank555-lu/hackers
 
 After the first install, open the app: it starts on the Setup screen, which switches the keyboard on in Android and makes it the current keyboard.
 
-### Moving from 3.8.0 or older
+### Moving from 3.8.1 or older
 
 The app now has its own name on the device, `lu.yank555.hackerskeyboard`, instead of the original project's `org.pocketworkstation.pckeyboard`. Android sees it as a different app, so this step can't be done by the in-app update:
 

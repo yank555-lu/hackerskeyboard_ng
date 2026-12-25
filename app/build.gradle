@@ -9,7 +9,7 @@ android {
     compileSdk 37
 
     defaultConfig {
-        // Up to 3.8.0 this was org.pocketworkstation.pckeyboard, the name of the original app.
+        // Up to 3.8.1 this was org.pocketworkstation.pckeyboard, the name of the original app.
         // Also used in res/xml/prefs_languages.xml.
         applicationId 'lu.yank555.hackerskeyboard'
         // Android 9 and newer (covers the Galaxy Tab S5e and the Onyx Note Air3).
