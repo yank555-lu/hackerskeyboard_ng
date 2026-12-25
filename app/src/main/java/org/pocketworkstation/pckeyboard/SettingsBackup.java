@@ -41,6 +41,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashSet;
@@ -81,13 +82,13 @@ final class SettingsBackup {
 
     /** Not written to the file: the folder access is lost on uninstall anyway. */
     private static final Set<String> NOT_BACKED_UP = new HashSet<>(
-            java.util.Arrays.asList(PREF_FOLDER, PREF_LAST));
+            Arrays.asList(PREF_FOLDER, PREF_LAST));
 
     /**
      * Things the keyboard saves by itself while typing. They are in every backup, but
      * don't start an auto-backup: that would mean many backups a day for nothing.
      */
-    private static final Set<String> NO_AUTO_BACKUP = new HashSet<>(java.util.Arrays.asList(
+    private static final Set<String> NO_AUTO_BACKUP = new HashSet<>(Arrays.asList(
             EmojiData.PREF_RECENTS, LatinIME.PREF_INPUT_LANGUAGE));
 
     private static final String FILE_PREFIX = "hackerskeyboard-settings-";
@@ -195,7 +196,7 @@ final class SettingsBackup {
     // ---- Back up ----
 
     /**
-     * Writes a new backup and deletes the oldest ones of the same kind beyond their
+     * Writes a new backup, checks it by reading it back, and deletes the oldest ones of the same kind beyond their
      * "keep" setting (nightly and manual ones share one count, after-change ones have their own).
      * Runs on the calling thread (not the main thread: it writes files).
      */
@@ -208,13 +209,10 @@ final class SettingsBackup {
         String password = encrypt ? BackupPassword.get(app) : "";
         if (encrypt && password.isEmpty()) throw new IOException("No backup password");
         JSONObject json = toJson(app);
-        byte[] data;
-        if (encrypt) {
-            json.put("words", BackupWords.toJson(app));
-            data = AgeFile.encrypt(json.toString().getBytes(StandardCharsets.UTF_8), password);
-        } else {
-            data = json.toString(2).getBytes(StandardCharsets.UTF_8);
-        }
+        if (encrypt) json.put("words", BackupWords.toJson(app));
+        byte[] plain = (encrypt ? json.toString() : json.toString(2))
+                .getBytes(StandardCharsets.UTF_8);
+        byte[] data = encrypt ? AgeFile.encrypt(plain, password) : plain;
 
         ContentResolver resolver = app.getContentResolver();
         String name = kind.prefix + new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.ROOT)
@@ -224,9 +222,25 @@ final class SettingsBackup {
         Uri file = DocumentsContract.createDocument(resolver, dir,
                 encrypt ? ENCRYPTED_MIME : MIME, name);
         if (file == null) throw new IOException("Could not create " + name);
-        try (OutputStream out = resolver.openOutputStream(file, "wt")) {
-            if (out == null) throw new IOException("Could not write " + name);
-            out.write(data);
+        try {
+            try (OutputStream out = resolver.openOutputStream(file, "wt")) {
+                if (out == null) throw new IOException("Could not write " + name);
+                out.write(data);
+            }
+            // Check it: read it back, and open it like a restore would.
+            byte[] written = readFile(app, file);
+            if (!Arrays.equals(written, data)
+                    || encrypt && !Arrays.equals(AgeFile.decrypt(written, password), plain)) {
+                throw new IOException("The backup is damaged: " + name);
+            }
+        } catch (IOException | RuntimeException e) {
+            // Don't offer a bad file for restoring. The older backups stay.
+            try {
+                DocumentsContract.deleteDocument(resolver, file);
+            } catch (Exception ex) {
+                Log.w(TAG, "Could not delete " + name, ex);
+            }
+            throw e;
         }
         prefs(app).edit().putLong(PREF_LAST, System.currentTimeMillis()).apply();
         deleteOldBackups(app, tree, kind == Kind.AUTO);
@@ -422,17 +436,21 @@ final class SettingsBackup {
         });
     }
 
+    private static byte[] readFile(Context context, Uri file) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        try (InputStream in = context.getContentResolver().openInputStream(file)) {
+            if (in == null) throw new IOException("Could not read " + file);
+            LatinIMEUtil.copy(in, out);
+        }
+        return out.toByteArray();
+    }
+
     private static JSONObject read(Context context, BackupFile backup, String password)
             throws IOException, JSONException {
         Uri tree = getFolder(context);
         if (tree == null) throw new IOException("No backup folder");
-        Uri file = DocumentsContract.buildDocumentUriUsingTree(tree, backup.documentId);
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        try (InputStream in = context.getContentResolver().openInputStream(file)) {
-            if (in == null) throw new IOException("Could not read " + backup.name);
-            LatinIMEUtil.copy(in, out);
-        }
-        byte[] data = out.toByteArray();
+        byte[] data = readFile(context,
+                DocumentsContract.buildDocumentUriUsingTree(tree, backup.documentId));
         if (AgeFile.isEncrypted(data)) {
             if (password.isEmpty()) throw new AgeFile.WrongPasswordException();
             data = AgeFile.decrypt(data, password);
