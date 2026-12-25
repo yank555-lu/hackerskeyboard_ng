@@ -314,8 +314,7 @@
     <string name="contacts_suggestions">Föreslå namn från kontakter</string>
     <string name="contacts_suggestions_summary">Föreslår även namnen på dina kontakter (ber om åtkomst till kontakter)</string>
     <string name="dictionaries_title">Ordlistor</string>
-    <string name="dictionary_order">Språkens ordning</string>
-    <string name="dictionary_order_hint">Dra språken du föredrar överst. När ord från flera språk passar ungefär lika bra kommer deras först.</string>
+    <string name="dictionaries_hint">Dra språken du föredrar överst. När ord från flera språk passar ungefär lika bra kommer deras först.</string>
     <string name="dictionary_follow_layout">Bara layoutens språk</string>
     <string name="dictionary_follow_layout_summary">Föreslå ord bara på den aktuella layoutens språk, inte på alla valda språk</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->

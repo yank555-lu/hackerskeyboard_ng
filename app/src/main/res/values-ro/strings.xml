@@ -314,8 +314,7 @@
     <string name="contacts_suggestions">Sugerează nume din contacte</string>
     <string name="contacts_suggestions_summary">Sugerează și numele contactelor tale (cere acces la contacte)</string>
     <string name="dictionaries_title">Dicționare</string>
-    <string name="dictionary_order">Ordinea limbilor</string>
-    <string name="dictionary_order_hint">Trageți în sus limbile preferate. Când cuvinte din mai multe limbi se potrivesc aproximativ la fel de bine, ale lor apar primele.</string>
+    <string name="dictionaries_hint">Trageți în sus limbile preferate. Când cuvinte din mai multe limbi se potrivesc aproximativ la fel de bine, ale lor apar primele.</string>
     <string name="dictionary_follow_layout">Doar limba aspectului</string>
     <string name="dictionary_follow_layout_summary">Sugerează cuvinte doar în limba aspectului curent, nu în toate limbile alese</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->

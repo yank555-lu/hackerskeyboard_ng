@@ -37,7 +37,7 @@ import androidx.preference.PreferenceGroup;
 public abstract class PrefFragmentBase extends PreferenceFragmentCompat
         implements SharedPreferences.OnSharedPreferenceChangeListener {
 
-    private static final String DIALOG_TAG = "pref_dialog";
+    static final String DIALOG_TAG = "pref_dialog";
 
     /** The XML file (res/xml) with this screen's settings. */
     protected abstract int getPreferencesXml();

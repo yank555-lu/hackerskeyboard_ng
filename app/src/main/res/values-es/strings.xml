@@ -314,8 +314,7 @@
     <string name="contacts_suggestions">Sugerir nombres de contactos</string>
     <string name="contacts_suggestions_summary">También sugiere los nombres de tus contactos (pide acceso a los contactos)</string>
     <string name="dictionaries_title">Diccionarios</string>
-    <string name="dictionary_order">Orden de los idiomas</string>
-    <string name="dictionary_order_hint">Arrastra tus idiomas preferidos hacia arriba. Cuando palabras de varios idiomas encajan más o menos igual, las suyas aparecen primero.</string>
+    <string name="dictionaries_hint">Arrastra tus idiomas preferidos hacia arriba. Cuando palabras de varios idiomas encajan más o menos igual, las suyas aparecen primero.</string>
     <string name="dictionary_follow_layout">Solo el idioma de la distribución</string>
     <string name="dictionary_follow_layout_summary">Sugerir palabras solo en el idioma de la distribución actual, no en todos los idiomas elegidos</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->

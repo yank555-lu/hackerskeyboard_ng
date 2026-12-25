@@ -314,8 +314,7 @@
     <string name="contacts_suggestions">Пропонувати імена з контактів</string>
     <string name="contacts_suggestions_summary">Також пропонує імена ваших контактів (запитує доступ до контактів)</string>
     <string name="dictionaries_title">Словники</string>
-    <string name="dictionary_order">Порядок мов</string>
-    <string name="dictionary_order_hint">Перетягніть бажані мови вгору. Якщо слова з кількох мов підходять приблизно однаково, їхні слова показуються першими.</string>
+    <string name="dictionaries_hint">Перетягніть бажані мови вгору. Якщо слова з кількох мов підходять приблизно однаково, їхні слова показуються першими.</string>
     <string name="dictionary_follow_layout">Лише мова розкладки</string>
     <string name="dictionary_follow_layout_summary">Пропонувати слова лише мовою поточної розкладки, а не всіма вибраними мовами</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->

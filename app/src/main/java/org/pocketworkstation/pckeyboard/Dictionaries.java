@@ -36,7 +36,7 @@ final class Dictionaries {
             "lb", "fr", "de", "en", "ar", "bg", "ca", "cs", "da", "el", "es", "fa", "fi", "he",
             "hr", "hu", "id", "it", "lt", "lv", "nb", "nl", "pl", "pt", "ro", "ru", "sk", "sl",
             "sr", "sv", "ta", "tl", "tr", "uk", "vi");
-    /** Ticked until the user changes it; the same as in R.array.dictionary_defaults. */
+    /** Ticked until the user changes it. */
     private static final List<String> TICKED = Arrays.asList("lb", "fr", "de", "en");
 
     // Kept once loaded (about 0.5 to 1 MB each), so switching layouts doesn't read them again.
@@ -63,6 +63,14 @@ final class Dictionaries {
         result.retainAll(ticked);
         result.retainAll(BUNDLED);
         return new ArrayList<>(result);
+    }
+
+    /** Saves the ticked languages, the preferred first. */
+    static void setChosen(SharedPreferences prefs, List<String> languages) {
+        prefs.edit()
+                .putStringSet(PREF_LANGUAGES, new HashSet<>(languages))
+                .putString(PREF_ORDER, String.join(",", languages))
+                .apply();
     }
 
     /** The languages to suggest words in while this layout language is in use. */
