@@ -3,12 +3,15 @@ plugins {
 }
 
 android {
-    // The Java package of the code (used to be the "package" attribute in AndroidManifest.xml).
+    // The Java package of the code. It keeps the name of the original project; the app itself
+    // has its own name on the device, see applicationId.
     namespace 'org.pocketworkstation.pckeyboard'
     compileSdk 37
 
     defaultConfig {
-        applicationId 'org.pocketworkstation.pckeyboard'
+        // Up to 3.8.1 this was org.pocketworkstation.pckeyboard, the name of the original app.
+        // Also used in res/xml/prefs_languages.xml.
+        applicationId 'lu.yank555.hackerskeyboard'
         // Android 9 and newer (covers the Galaxy Tab S5e and the Onyx Note Air3).
         minSdk 28
         // Built for the latest Android: the app follows its newest rules.
@@ -34,12 +37,11 @@ android {
         }
     }
 
-    // The permanent app key: the old Android Studio debug key that signed the keyboard
-    // already installed on JP's devices, so new builds install over it.
-    // On GitHub the workflow decodes the SIGNING_KEYSTORE_B64 secret into a file and
-    // passes its path in SIGNING_KEYSTORE_FILE. Debug keys always use the password
-    // "android" and the alias "androiddebugkey". Without the secret (e.g. a local build)
-    // the normal throwaway debug key is used instead.
+    // The permanent app key, made for the app's own name (up to 3.8.1: an old debug key).
+    // On GitHub the workflows decode the SIGNING_NEW_KEYSTORE_B64 secret into a file and pass
+    // its path in SIGNING_KEYSTORE_FILE, and the SIGNING_NEW_PASSWORD secret in
+    // SIGNING_PASSWORD. Without them (e.g. a local build) the normal throwaway debug key is
+    // used instead.
     def keystorePath = System.getenv("SIGNING_KEYSTORE_FILE")
     def hasAppKey = keystorePath != null && !keystorePath.isEmpty() && file(keystorePath).exists()
 
@@ -47,9 +49,9 @@ android {
         if (hasAppKey) {
             app {
                 storeFile file(keystorePath)
-                storePassword 'android'
-                keyAlias 'androiddebugkey'
-                keyPassword 'android'
+                storePassword System.getenv("SIGNING_PASSWORD")
+                keyAlias 'hackerskeyboard-ng'
+                keyPassword System.getenv("SIGNING_PASSWORD")
             }
         }
     }

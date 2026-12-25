@@ -18,7 +18,7 @@
 */
  -->
 
-<resources xmlns:android="http://schemas.android.com/apk/res/org.pocketworkstation.pckeyboard"
+<resources xmlns:android="http://schemas.android.com/apk/res-auto"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- <string name="english_ime_name" msgid="7252517407088836577">"Androids tangentbord"</string> -->
     <string name="vibrate_on_keypress" msgid="5258079494276955460">"Vibrera vid tangenttryck"</string>
@@ -287,7 +287,7 @@
     <string name="layout_trans_neon">Transparent (experimentellt)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Om Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Det här är en personlig, moderniserad version av Hacker\'s Keyboard av Klaus Weidner, som underhålls av Jean-Pierre. Originalet har inte uppdaterats sedan 2019; NG håller tangentbordet fungerande på aktuella Android-versioner och lägger till nya funktioner:\n\n• Körs på Android 9 till 17, snabbare ritning, 14 MB att ladda ner\n• Inställningsapp med Konfiguration, testfält och aktuella sammanfattningar\n• E-ink-läge med snabb uppdatering på Onyx Boox, temat ”Enkelt svart”\n• Numeriskt tangentbord med Del, Tab och piltangenter; Fn-tangenten kan öppna det\n• Långtryckspopuper som fungerar bättre även på surfplattor\n• Ordförslag på 35 språk, även flera samtidigt\n• Emojipanel med sökning, senaste och en hudton\n• Inställningar på 28 språk, säkerhetskopiering och återställning\n• Valfria uppdateringar i appen; går bara online om du tillåter det</string>
+    <string name="about_ng_text">Det här är en personlig, moderniserad version av Hacker\'s Keyboard av Klaus Weidner, som underhålls av Jean-Pierre. Originalet har inte uppdaterats sedan 2019; NG håller tangentbordet fungerande på aktuella Android-versioner och lägger till nya funktioner:\n\n• Körs på Android 9 till 17, snabbare ritning, 14 MB att ladda ner\n• Inställningsapp med Konfiguration, testfält och aktuella sammanfattningar\n• E-ink-läge med snabb uppdatering på Onyx Boox, temat ”Enkelt svart”\n• Numeriskt tangentbord med Del, Tab och piltangenter; Fn-tangenten kan öppna det\n• Långtryckspopuper som fungerar bättre även på surfplattor\n• Ordförslag på 35 språk, även flera samtidigt\n• Emojipanel med sökning, senaste och en hudton\n• Inställningar på 28 språk, krypterade säkerhetskopior med dina ord\n• Valfria uppdateringar i appen; går bara online om du tillåter det</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Konfiguration</string>
     <string name="setup_status_ready">Aktiverat och används</string>
@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Ordlistor</string>
     <string name="dictionaries_hint">Dra språken du föredrar överst.</string>
     <string name="dictionary_follow_layout">Bara layoutens språk</string>
+    <string name="save_words_title">Spara ord för</string>
+    <string name="save_words_all">Alla språk</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Uppdateringar</string>
     <string name="title_update_auto">Sök efter uppdateringar automatiskt</string>

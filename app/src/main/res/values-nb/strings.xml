@@ -18,7 +18,7 @@
 */
  -->
 
-<resources xmlns:android="http://schemas.android.com/apk/res/org.pocketworkstation.pckeyboard"
+<resources xmlns:android="http://schemas.android.com/apk/res-auto"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- <string name="english_ime_name" msgid="7252517407088836577">"Skjermtastatur"</string> -->
     <string name="vibrate_on_keypress" msgid="5258079494276955460">"Vibrer ved tastetrykk"</string>
@@ -287,7 +287,7 @@
     <string name="layout_trans_neon">Gjennomsiktig (eksperimentelt)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Om Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Dette er en personlig, modernisert versjon av Hacker\'s Keyboard av Klaus Weidner, vedlikeholdt av Jean-Pierre. Originalen har ikke blitt oppdatert siden 2019; NG holder tastaturet i gang på dagens Android-versjoner og legger til nye funksjoner:\n\n• Kjører på Android 9 til 17, raskere tegning, 14 MB å laste ned\n• Innstillingsapp med Oppsett, testfelt og oppdaterte sammendrag\n• E-ink-modus med rask oppdatering på Onyx Boox, temaet «Enkelt svart»\n• Talltastatur med Del, Tab og piltaster; Fn-tasten kan åpne det\n• Popuper ved langt trykk som også virker bedre på nettbrett\n• Ordforslag på 35 språk, også flere samtidig\n• Emojipanel med søk, nylig brukte og én hudfarge\n• Innstillinger på 28 språk, sikkerhetskopi og gjenoppretting\n• Valgfrie oppdateringer i appen; går bare på nett hvis du tillater det</string>
+    <string name="about_ng_text">Dette er en personlig, modernisert versjon av Hacker\'s Keyboard av Klaus Weidner, vedlikeholdt av Jean-Pierre. Originalen har ikke blitt oppdatert siden 2019; NG holder tastaturet i gang på dagens Android-versjoner og legger til nye funksjoner:\n\n• Kjører på Android 9 til 17, raskere tegning, 14 MB å laste ned\n• Innstillingsapp med Oppsett, testfelt og oppdaterte sammendrag\n• E-ink-modus med rask oppdatering på Onyx Boox, temaet «Enkelt svart»\n• Talltastatur med Del, Tab og piltaster; Fn-tasten kan åpne det\n• Popuper ved langt trykk som også virker bedre på nettbrett\n• Ordforslag på 35 språk, også flere samtidig\n• Emojipanel med søk, nylig brukte og én hudfarge\n• Innstillinger på 28 språk, krypterte sikkerhetskopier med ordene dine\n• Valgfrie oppdateringer i appen; går bare på nett hvis du tillater det</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Oppsett</string>
     <string name="setup_status_ready">Slått på og i bruk</string>
@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Ordbøker</string>
     <string name="dictionaries_hint">Dra språkene du foretrekker, øverst.</string>
     <string name="dictionary_follow_layout">Bare språket til tastaturoppsettet</string>
+    <string name="save_words_title">Lagre ord for</string>
+    <string name="save_words_all">Alle språk</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Oppdateringer</string>
     <string name="title_update_auto">Se etter oppdateringer automatisk</string>

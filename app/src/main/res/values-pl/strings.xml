@@ -18,7 +18,7 @@
 */
  -->
 
-<resources xmlns:android="http://schemas.android.com/apk/res/org.pocketworkstation.pckeyboard"
+<resources xmlns:android="http://schemas.android.com/apk/res-auto"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- <string name="english_ime_name" msgid="7252517407088836577">"Klawiatura Android"</string> -->
     <string name="vibrate_on_keypress" msgid="5258079494276955460">"Wibracja przy naciśnięciu"</string>
@@ -287,7 +287,7 @@
     <string name="layout_trans_neon">Przezroczysty (eksperymentalny)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">To osobista, unowocześniona wersja Hacker\'s Keyboard Klausa Weidnera, rozwijana przez Jean-Pierre\'a Rasquina (Yank555.lu). Oryginał nie jest aktualizowany od 2019 roku; NG utrzymuje klawiaturę w działaniu na obecnych wersjach Androida i dodaje nowe funkcje:\n\n• Działa na Androidzie 9–17, szybsze rysowanie, 14 MB do pobrania\n• Aplikacja ustawień z ekranem Konfiguracja, polami testowymi i bieżącymi podsumowaniami\n• Tryb e-ink z szybkim odświeżaniem na Onyx Boox, motyw „Zwykły czarny”\n• Klawiatura numeryczna z Del, Tab i strzałkami; klawisz Fn może ją otworzyć\n• Okienka przytrzymania, które działają lepiej także na tabletach\n• Podpowiedzi słów w 35 językach, nawet w kilku jednocześnie\n• Panel emoji z wyszukiwaniem, ostatnio używanymi i jednym odcieniem skóry\n• Ustawienia w 28 językach, kopia zapasowa i przywracanie\n• Opcjonalne aktualizacje w aplikacji; łączy się z siecią tylko za Twoją zgodą</string>
+    <string name="about_ng_text">To osobista, unowocześniona wersja Hacker\'s Keyboard Klausa Weidnera, rozwijana przez Jean-Pierre\'a Rasquina (Yank555.lu). Oryginał nie jest aktualizowany od 2019 roku; NG utrzymuje klawiaturę w działaniu na obecnych wersjach Androida i dodaje nowe funkcje:\n\n• Działa na Androidzie 9–17, szybsze rysowanie, 14 MB do pobrania\n• Aplikacja ustawień z ekranem Konfiguracja, polami testowymi i bieżącymi podsumowaniami\n• Tryb e-ink z szybkim odświeżaniem na Onyx Boox, motyw „Zwykły czarny”\n• Klawiatura numeryczna z Del, Tab i strzałkami; klawisz Fn może ją otworzyć\n• Okienka przytrzymania, które działają lepiej także na tabletach\n• Podpowiedzi słów w 35 językach, nawet w kilku jednocześnie\n• Panel emoji z wyszukiwaniem, ostatnio używanymi i jednym odcieniem skóry\n• Ustawienia w 28 językach, szyfrowane kopie z Twoimi słowami\n• Opcjonalne aktualizacje w aplikacji; łączy się z siecią tylko za Twoją zgodą</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Konfiguracja</string>
     <string name="setup_status_ready">Włączona i używana</string>
@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Słowniki</string>
     <string name="dictionaries_hint">Przeciągnij preferowane języki na górę.</string>
     <string name="dictionary_follow_layout">Tylko język układu</string>
+    <string name="save_words_title">Zapisuj słowa dla</string>
+    <string name="save_words_all">Wszystkie języki</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Aktualizacje</string>
     <string name="title_update_auto">Automatycznie sprawdzaj aktualizacje</string>

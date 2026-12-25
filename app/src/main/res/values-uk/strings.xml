@@ -18,7 +18,7 @@
 */
  -->
 
-<resources xmlns:android="http://schemas.android.com/apk/res/org.pocketworkstation.pckeyboard"
+<resources xmlns:android="http://schemas.android.com/apk/res-auto"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- <string name="english_ime_name" msgid="7252517407088836577">"Клавіатура Android"</string> -->
     <string name="vibrate_on_keypress" msgid="5258079494276955460">"Вібр при натиску клав."</string>
@@ -287,7 +287,7 @@
     <string name="layout_trans_neon">Прозора (експериментальна)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Про Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Це особиста, оновлена версія Hacker\'s Keyboard Клауса Вайднера, яку підтримує Jean-Pierre. Оригінал не оновлюється з 2019 року; NG підтримує роботу клавіатури на сучасних версіях Android і додає нові функції:\n\n• Працює на Android 9–17, швидше малює, лише 14 МБ\n• Застосунок налаштувань: «Налаштування», поля для перевірки й поточні підсумки\n• Режим e-ink зі швидким оновленням на Onyx Boox, тема «Проста чорна»\n• Цифрова клавіатура з Del, Tab і стрілками; її може відкрити клавіша Fn\n• Спливні вікна довгого натискання працюють краще й на планшетах\n• Підказки слів 35 мовами, зокрема кількома одночасно\n• Панель емодзі з пошуком, нещодавніми й одним відтінком шкіри\n• Налаштування 28 мовами, резервне копіювання й відновлення\n• Необов’язкові оновлення в застосунку; до мережі лише з вашого дозволу</string>
+    <string name="about_ng_text">Це особиста, оновлена версія Hacker\'s Keyboard Клауса Вайднера, яку підтримує Jean-Pierre. Оригінал не оновлюється з 2019 року; NG підтримує роботу клавіатури на сучасних версіях Android і додає нові функції:\n\n• Працює на Android 9–17, швидше малює, лише 14 МБ\n• Застосунок налаштувань: «Налаштування», поля для перевірки й поточні підсумки\n• Режим e-ink зі швидким оновленням на Onyx Boox, тема «Проста чорна»\n• Цифрова клавіатура з Del, Tab і стрілками; її може відкрити клавіша Fn\n• Спливні вікна довгого натискання працюють краще й на планшетах\n• Підказки слів 35 мовами, зокрема кількома одночасно\n• Панель емодзі з пошуком, нещодавніми й одним відтінком шкіри\n• Налаштування 28 мовами, зашифровані копії з вашими словами\n• Необов’язкові оновлення в застосунку; до мережі лише з вашого дозволу</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Налаштування</string>
     <string name="setup_status_ready">Увімкнена й використовується</string>
@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Словники</string>
     <string name="dictionaries_hint">Перетягніть бажані мови вгору.</string>
     <string name="dictionary_follow_layout">Лише мова розкладки</string>
+    <string name="save_words_title">Для яких мов зберігати слова</string>
+    <string name="save_words_all">Усі мови</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Оновлення</string>
     <string name="title_update_auto">Перевіряти оновлення автоматично</string>

@@ -9,8 +9,7 @@
             android:title="@string/language_selection_title"
             android:summary="@string/language_selection_summary">
         <intent
-                android:action="org.pocketworkstation.pckeyboard.INPUT_LANGUAGE_SELECTION"
-                android:targetPackage="org.pocketworkstation.pckeyboard"
+                android:targetPackage="lu.yank555.hackerskeyboard"
                 android:targetClass="org.pocketworkstation.pckeyboard.InputLanguageSelection"/>
     </PreferenceScreen>
 

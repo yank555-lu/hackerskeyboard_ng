@@ -18,7 +18,7 @@
 */
  -->
 
-<resources xmlns:android="http://schemas.android.com/apk/res/org.pocketworkstation.pckeyboard"
+<resources xmlns:android="http://schemas.android.com/apk/res-auto"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- <string name="english_ime_name" msgid="7252517407088836577">"Πληκτρολόγιο Android"</string> -->
     <string name="vibrate_on_keypress" msgid="5258079494276955460">"Δόνηση κατά το πάτημα πλήκτρων"</string>
@@ -287,7 +287,7 @@
     <string name="layout_trans_neon">Διαφανές (πειραματικό)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Σχετικά με το Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Αυτή είναι μια προσωπική, εκσυγχρονισμένη έκδοση του Hacker\'s Keyboard του Klaus Weidner, που συντηρεί ο Jean-Pierre. Το πρωτότυπο δεν ενημερώνεται από το 2019· το NG κρατά το πληκτρολόγιο λειτουργικό στις τρέχουσες εκδόσεις Android και προσθέτει νέες λειτουργίες:\n\n• Λειτουργεί σε Android 9 έως 17, ταχύτερη σχεδίαση, μόνο 14 MB\n• Εφαρμογή ρυθμίσεων με Ρύθμιση, πεδία δοκιμής και τρέχουσες συνόψεις\n• Λειτουργία e-ink με γρήγορη ανανέωση σε Onyx Boox, θέμα «Απλό μαύρο»\n• Αριθμητικό πληκτρολόγιο με Del, Tab και βέλη· το πλήκτρο Fn μπορεί να το ανοίξει\n• Αναδυόμενα παρατεταμένου πατήματος που δουλεύουν καλύτερα και σε tablet\n• Προτάσεις λέξεων σε 35 γλώσσες, ακόμη και σε πολλές ταυτόχρονα\n• Πίνακας emoji με αναζήτηση, πρόσφατα και ένα χρώμα δέρματος\n• Ρυθμίσεις σε 28 γλώσσες, αντίγραφο ασφαλείας και επαναφορά\n• Προαιρετικές ενημερώσεις στην εφαρμογή· σύνδεση μόνο με την άδειά σας</string>
+    <string name="about_ng_text">Αυτή είναι μια προσωπική, εκσυγχρονισμένη έκδοση του Hacker\'s Keyboard του Klaus Weidner, που συντηρεί ο Jean-Pierre. Το πρωτότυπο δεν ενημερώνεται από το 2019· το NG κρατά το πληκτρολόγιο λειτουργικό στις τρέχουσες εκδόσεις Android και προσθέτει νέες λειτουργίες:\n\n• Λειτουργεί σε Android 9 έως 17, ταχύτερη σχεδίαση, μόνο 14 MB\n• Εφαρμογή ρυθμίσεων με Ρύθμιση, πεδία δοκιμής και τρέχουσες συνόψεις\n• Λειτουργία e-ink με γρήγορη ανανέωση σε Onyx Boox, θέμα «Απλό μαύρο»\n• Αριθμητικό πληκτρολόγιο με Del, Tab και βέλη· το πλήκτρο Fn μπορεί να το ανοίξει\n• Αναδυόμενα παρατεταμένου πατήματος που δουλεύουν καλύτερα και σε tablet\n• Προτάσεις λέξεων σε 35 γλώσσες, ακόμη και σε πολλές ταυτόχρονα\n• Πίνακας emoji με αναζήτηση, πρόσφατα και ένα χρώμα δέρματος\n• Ρυθμίσεις σε 28 γλώσσες, κρυπτογραφημένα αντίγραφα με τις λέξεις σας\n• Προαιρετικές ενημερώσεις στην εφαρμογή· σύνδεση μόνο με την άδειά σας</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Ρύθμιση</string>
     <string name="setup_status_ready">Ενεργό και σε χρήση</string>
@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Λεξικά</string>
     <string name="dictionaries_hint">Σύρετε τις γλώσσες που προτιμάτε προς τα πάνω.</string>
     <string name="dictionary_follow_layout">Μόνο η γλώσσα της διάταξης</string>
+    <string name="save_words_title">Αποθήκευση λέξεων για</string>
+    <string name="save_words_all">Όλες οι γλώσσες</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Ενημερώσεις</string>
     <string name="title_update_auto">Αυτόματος έλεγχος για ενημερώσεις</string>

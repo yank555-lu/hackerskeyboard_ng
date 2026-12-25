@@ -59,6 +59,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 - Accents and capitals don't have to be typed: "ecole" suggests "école", "strasse" suggests "Straße". Words after a short beginning like d', l', qu' or dell' are found too.
 - Two neighbouring letters typed in the wrong order are corrected too: "thnak" suggests "thank", "Hasu" suggests "Haus".
 - "Touch to correct words" (Typing, off by default) shows suggestions for a finished word when you put the cursor in it; picking one replaces the word.
+- Words you save (long-press the first word of the suggestion row) and words the keyboard has learned go into Android's personal dictionary for all languages, so they are suggested with every layout. Typing > Save words for can limit them to the current layout's language.
 - The add-on dictionary apps still work for the layouts without an included dictionary (Armenian, Georgian, Lao, Romansh, Sinhala, Thai).
 
 ### Typing and popups
@@ -109,6 +110,15 @@ Download the APK from the [latest release](https://github.com/yank555-lu/hackers
 
 After the first install, open the app: it starts on the Setup screen, which switches the keyboard on in Android and makes it the current keyboard.
 
+### Moving from 3.8.1 or older
+
+The app now has its own name on the device, `lu.yank555.hackerskeyboard`, instead of the original project's `org.pocketworkstation.pckeyboard`. Android sees it as a different app, so this step can't be done by the in-app update:
+
+1. In the old app, under Settings > Backup & restore, switch on "Encrypt backups" and set a password: only encrypted backups also hold your words. Then tap Back up now.
+2. Install the new version from the [latest release](https://github.com/yank555-lu/hackerskeyboard_ng-releases/releases/latest). Both apps are now on the device, with the same name and icon.
+3. Open the new one, follow the Setup screen, then pick the same backup folder under Backup & restore and restore the backup; it asks for the password. Follow Setup first: Android only accepts your added words once the keyboard is switched on.
+4. Uninstall the old app.
+
 ## Building
 
 Builds run on GitHub Actions; no local Android Studio setup is needed.
@@ -118,7 +128,8 @@ Builds run on GitHub Actions; no local Android Studio setup is needed.
 
 Repository secrets used by the workflows:
 
-- `SIGNING_KEYSTORE_B64`: the signing keystore, base64 encoded. Without it, builds fall back to a throwaway debug key (Release refuses to run).
+- `SIGNING_NEW_KEYSTORE_B64`: the signing keystore (PKCS12, key alias `hackerskeyboard-ng`), base64 encoded. Without it, builds fall back to a throwaway debug key (Release refuses to run).
+- `SIGNING_NEW_PASSWORD`: the keystore's password.
 - `RELEASES_TOKEN`: a fine-grained token with "Contents: read and write" on `hackerskeyboard_ng-releases` only.
 
 To build locally anyway: JDK 17 or newer and the Android SDK (with NDK and CMake), then `./gradlew assembleDebug`.

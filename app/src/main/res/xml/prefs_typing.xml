@@ -100,6 +100,16 @@
             android:dependency="show_suggestions"
             />
 
+        <org.pocketworkstation.pckeyboard.AutoSummaryListPreference
+            android:key="pref_save_words"
+            android:title="@string/save_words_title"
+            android:persistent="true"
+            android:entries="@array/save_words_entries"
+            android:entryValues="@array/save_words_values"
+            android:defaultValue="all"
+            android:dependency="show_suggestions"
+            />
+
         <CheckBoxPreference
             android:key="pref_contacts_suggestions"
             android:title="@string/contacts_suggestions"

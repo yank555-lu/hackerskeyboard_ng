@@ -18,7 +18,7 @@
 */
  -->
 
-<resources xmlns:android="http://schemas.android.com/apk/res/org.pocketworkstation.pckeyboard"
+<resources xmlns:android="http://schemas.android.com/apk/res-auto"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- <string name="english_ime_name" msgid="7252517407088836577">"Klávesnice Android"</string> -->
     <string name="vibrate_on_keypress" msgid="5258079494276955460">"Při stisku klávesy vibrovat"</string>
@@ -287,7 +287,7 @@
     <string name="layout_trans_neon">Průhledný (experimentální)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">O Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Toto je osobní, modernizovaná verze Hacker\'s Keyboard od Klause Weidnera, kterou udržuje Jean-Pierre. Originál se od roku 2019 neaktualizuje; NG udržuje klávesnici funkční na současných verzích Androidu a přidává nové funkce:\n\n• Běží na Androidu 9 až 17, rychlejší vykreslování, jen 14 MB\n• Aplikace nastavení s částí Nastavení klávesnice, testovacími poli a aktuálními přehledy\n• Režim e-ink s rychlým obnovováním na Onyx Boox, motiv „Prostý černý“\n• Numerická klávesnice s Del, Tab a šipkami; může ji otevřít klávesa Fn\n• Okna při dlouhém stisku fungují lépe i na tabletech\n• Návrhy slov ve 35 jazycích, klidně i několika najednou\n• Panel emoji s hledáním, nedávnými a jedním odstínem pleti\n• Nastavení ve 28 jazycích, zálohování a obnovení\n• Volitelné aktualizace v aplikaci; online jen s vaším svolením</string>
+    <string name="about_ng_text">Toto je osobní, modernizovaná verze Hacker\'s Keyboard od Klause Weidnera, kterou udržuje Jean-Pierre. Originál se od roku 2019 neaktualizuje; NG udržuje klávesnici funkční na současných verzích Androidu a přidává nové funkce:\n\n• Běží na Androidu 9 až 17, rychlejší vykreslování, jen 14 MB\n• Aplikace nastavení s částí Nastavení klávesnice, testovacími poli a aktuálními přehledy\n• Režim e-ink s rychlým obnovováním na Onyx Boox, motiv „Prostý černý“\n• Numerická klávesnice s Del, Tab a šipkami; může ji otevřít klávesa Fn\n• Okna při dlouhém stisku fungují lépe i na tabletech\n• Návrhy slov ve 35 jazycích, klidně i několika najednou\n• Panel emoji s hledáním, nedávnými a jedním odstínem pleti\n• Nastavení ve 28 jazycích, šifrované zálohy s vašimi slovy\n• Volitelné aktualizace v aplikaci; online jen s vaším svolením</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Nastavení klávesnice</string>
     <string name="setup_status_ready">Zapnutá a používaná</string>
@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Slovníky</string>
     <string name="dictionaries_hint">Přetáhněte upřednostňované jazyky nahoru.</string>
     <string name="dictionary_follow_layout">Jen jazyk rozložení</string>
+    <string name="save_words_title">Ukládat slova pro</string>
+    <string name="save_words_all">Všechny jazyky</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Aktualizace</string>
     <string name="title_update_auto">Automaticky hledat aktualizace</string>

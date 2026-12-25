@@ -32,13 +32,13 @@ jobs:
       # Decodes the permanent signing key from the repository secret, if set.
       - name: Set up signing key
         env:
-          SIGNING_KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+          SIGNING_NEW_KEYSTORE_B64: ${{ secrets.SIGNING_NEW_KEYSTORE_B64 }}
         run: |
-          if [ -n "$SIGNING_KEYSTORE_B64" ]; then
-            echo "$SIGNING_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/app.keystore"
+          if [ -n "$SIGNING_NEW_KEYSTORE_B64" ]; then
+            echo "$SIGNING_NEW_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/app.keystore"
             echo "SIGNING_KEYSTORE_FILE=$RUNNER_TEMP/app.keystore" >> "$GITHUB_ENV"
           else
-            echo "::warning::No SIGNING_KEYSTORE_B64 secret; using a throwaway debug key."
+            echo "::warning::No SIGNING_NEW_KEYSTORE_B64 secret; using a throwaway debug key."
           fi
 
       # Test builds must have a higher version than the latest release, or Android
@@ -54,10 +54,12 @@ jobs:
 
       # Release APK only (the one that gets installed); no debug APK, to save time and storage.
       - name: Build release APK
+        env:
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_NEW_PASSWORD }}
         run: ./gradlew --stacktrace assembleRelease
 
-      # Shows which key signed the APK. It must match the installed keyboard's
-      # key (SHA256 7C:54:62:...:D5:C7), or the update won't install over it.
+      # Shows which key signed the APK. It must match the installed keyboard's key
+      # (SHA256 0B:4A:AC:22:...:D9:A9:68), or the update won't install over it.
       - name: Show signing key fingerprint
         # apksigner, not keytool: with minSdk 28 the APK has no old-style (v1) JAR signature.
         run: |

@@ -18,7 +18,7 @@
 */
  -->
 
-<resources xmlns:android="http://schemas.android.com/apk/res/org.pocketworkstation.pckeyboard"
+<resources xmlns:android="http://schemas.android.com/apk/res-auto"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- <string name="english_ime_name" msgid="7252517407088836577">"Teclat Android"</string> -->
     <string name="vibrate_on_keypress" msgid="5258079494276955460">"Vibra en prémer tecles"</string>
@@ -287,7 +287,7 @@
     <string name="layout_trans_neon">Transparent (experimental)</string>
     <!-- About screen (from the former main page) -->
     <string name="about_ng_title">Quant a Hacker\'s Keyboard NG</string>
-    <string name="about_ng_text">Aquesta és una versió personal i modernitzada de Hacker\'s Keyboard de Klaus Weidner, mantinguda per Jean-Pierre. L\'original no s\'actualitza des del 2019; NG manté el teclat funcionant a les versions actuals d\'Android i afegeix funcions noves:\n\n• Funciona d\'Android 9 a 17, dibuix més ràpid, 14 MB de descàrrega\n• App de configuració amb Configuració inicial, camps de prova i resums en directe\n• Mode e-ink amb refresc ràpid a Onyx Boox, tema «Negre senzill»\n• Teclat numèric amb Del, Tab i fletxes; la tecla Fn el pot obrir\n• Finestres de pulsació llarga que funcionen millor també a les tauletes\n• Suggeriments de paraules en 35 idiomes, fins i tot diversos alhora\n• Panell d\'emoji amb cerca, recents i un sol to de pell\n• Configuració en 28 idiomes, còpia de seguretat i restauració\n• Actualitzacions opcionals a l\'app; només es connecta si ho permets</string>
+    <string name="about_ng_text">Aquesta és una versió personal i modernitzada de Hacker\'s Keyboard de Klaus Weidner, mantinguda per Jean-Pierre. L\'original no s\'actualitza des del 2019; NG manté el teclat funcionant a les versions actuals d\'Android i afegeix funcions noves:\n\n• Funciona d\'Android 9 a 17, dibuix més ràpid, 14 MB de descàrrega\n• App de configuració amb Configuració inicial, camps de prova i resums en directe\n• Mode e-ink amb refresc ràpid a Onyx Boox, tema «Negre senzill»\n• Teclat numèric amb Del, Tab i fletxes; la tecla Fn el pot obrir\n• Finestres de pulsació llarga que funcionen millor també a les tauletes\n• Suggeriments de paraules en 35 idiomes, fins i tot diversos alhora\n• Panell d\'emoji amb cerca, recents i un sol to de pell\n• Configuració en 28 idiomes, còpies xifrades amb les vostres paraules\n• Actualitzacions opcionals a l\'app; només es connecta si ho permets</string>
     <!-- Settings top level and Setup screen (3.0.0) -->
     <string name="title_setup">Configuració inicial</string>
     <string name="setup_status_ready">Activat i en ús</string>
@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Diccionaris</string>
     <string name="dictionaries_hint">Arrossegueu els vostres idiomes preferits cap amunt.</string>
     <string name="dictionary_follow_layout">Només l\'idioma de la disposició</string>
+    <string name="save_words_title">Desa les paraules per a</string>
+    <string name="save_words_all">Tots els idiomes</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Actualitzacions</string>
     <string name="title_update_auto">Cerca actualitzacions automàticament</string>
