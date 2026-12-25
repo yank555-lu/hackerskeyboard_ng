@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Ordlistor</string>
     <string name="dictionaries_hint">Dra språken du föredrar överst.</string>
     <string name="dictionary_follow_layout">Bara layoutens språk</string>
+    <string name="save_words_title">Spara ord för</string>
+    <string name="save_words_all">Alla språk</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Uppdateringar</string>
     <string name="title_update_auto">Sök efter uppdateringar automatiskt</string>

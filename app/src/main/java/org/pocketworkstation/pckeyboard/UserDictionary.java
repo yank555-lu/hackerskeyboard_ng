@@ -24,8 +24,13 @@ import android.database.Cursor;
 import android.provider.UserDictionary.Words;
 import android.util.Log;
 
+import androidx.preference.PreferenceManager;
+
 public class UserDictionary extends ExpandableDictionary {
-    
+    /** Setting "Save words for", see save_words_values. */
+    private static final String PREF_SAVE_WORDS = "pref_save_words";
+    private static final String LAYOUT_ONLY = "layout";
+
     private static final String[] PROJECTION = {
         Words._ID,
         Words.WORD,
@@ -95,7 +100,10 @@ public class UserDictionary extends ExpandableDictionary {
         final ContentValues values = new ContentValues(5);
         values.put(Words.WORD, word);
         values.put(Words.FREQUENCY, frequency);
-        values.putNull(Words.LOCALE); // for all languages, so it works with every layout
+        // No language (the default) means all of them, so the word works with every layout.
+        final boolean layoutOnly = LAYOUT_ONLY.equals(PreferenceManager
+                .getDefaultSharedPreferences(getContext()).getString(PREF_SAVE_WORDS, null));
+        values.put(Words.LOCALE, layoutOnly ? mLocale : null);
         values.put(Words.APP_ID, 0);
 
         final ContentResolver contentResolver = getContext().getContentResolver();

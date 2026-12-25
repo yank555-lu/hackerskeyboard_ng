@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Ordbøker</string>
     <string name="dictionaries_hint">Dra språkene du foretrekker, øverst.</string>
     <string name="dictionary_follow_layout">Bare språket til tastaturoppsettet</string>
+    <string name="save_words_title">Lagre ord for</string>
+    <string name="save_words_all">Alle språk</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Oppdateringer</string>
     <string name="title_update_auto">Se etter oppdateringer automatisk</string>

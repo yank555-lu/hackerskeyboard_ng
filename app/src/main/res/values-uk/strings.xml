@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Словники</string>
     <string name="dictionaries_hint">Перетягніть бажані мови вгору.</string>
     <string name="dictionary_follow_layout">Лише мова розкладки</string>
+    <string name="save_words_title">Для яких мов зберігати слова</string>
+    <string name="save_words_all">Усі мови</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Оновлення</string>
     <string name="title_update_auto">Перевіряти оновлення автоматично</string>

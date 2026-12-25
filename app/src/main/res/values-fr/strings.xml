@@ -334,6 +334,8 @@
     <string name="dictionaries_title">Dictionnaires</string>
     <string name="dictionaries_hint">Faites glisser vos langues préférées vers le haut.</string>
     <string name="dictionary_follow_layout">Seulement la langue de la disposition</string>
+    <string name="save_words_title">Enregistrer les mots pour</string>
+    <string name="save_words_all">Toutes les langues</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Mises à jour</string>
     <string name="title_update_auto">Rechercher automatiquement les mises à jour</string>

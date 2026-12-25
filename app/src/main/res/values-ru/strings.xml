@@ -519,6 +519,8 @@
     <string name="dictionaries_title">Словари</string>
     <string name="dictionaries_hint">Перетащите предпочитаемые языки наверх.</string>
     <string name="dictionary_follow_layout">Только язык раскладки</string>
+    <string name="save_words_title">Для каких языков сохранять слова</string>
+    <string name="save_words_all">Все языки</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Обновления</string>
     <string name="title_update_auto">Проверять обновления автоматически</string>

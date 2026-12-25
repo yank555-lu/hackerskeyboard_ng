@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Diccionaris</string>
     <string name="dictionaries_hint">Arrossegueu els vostres idiomes preferits cap amunt.</string>
     <string name="dictionary_follow_layout">Només l\'idioma de la disposició</string>
+    <string name="save_words_title">Desa les paraules per a</string>
+    <string name="save_words_all">Tots els idiomes</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Actualitzacions</string>
     <string name="title_update_auto">Cerca actualitzacions automàticament</string>

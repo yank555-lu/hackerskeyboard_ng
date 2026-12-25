@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Szótárak</string>
     <string name="dictionaries_hint">Húzza felülre az előnyben részesített nyelveket.</string>
     <string name="dictionary_follow_layout">Csak a kiosztás nyelve</string>
+    <string name="save_words_title">Szavak mentése ide</string>
+    <string name="save_words_all">Minden nyelv</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Frissítések</string>
     <string name="title_update_auto">Frissítések automatikus keresése</string>

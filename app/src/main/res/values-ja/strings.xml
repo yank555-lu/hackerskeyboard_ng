@@ -332,6 +332,8 @@
     <string name="dictionaries_title">辞書</string>
     <string name="dictionaries_hint">優先する言語を上にドラッグしてください。</string>
     <string name="dictionary_follow_layout">レイアウトの言語のみ</string>
+    <string name="save_words_title">単語の保存先</string>
+    <string name="save_words_all">すべての言語</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">アップデート</string>
     <string name="title_update_auto">アップデートを自動で確認</string>

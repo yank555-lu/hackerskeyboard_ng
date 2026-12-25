@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Slovníky</string>
     <string name="dictionaries_hint">Presuňte uprednostňované jazyky nahor.</string>
     <string name="dictionary_follow_layout">Len jazyk rozloženia</string>
+    <string name="save_words_title">Ukladať slová pre</string>
+    <string name="save_words_all">Všetky jazyky</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Aktualizácie</string>
     <string name="title_update_auto">Automaticky hľadať aktualizácie</string>

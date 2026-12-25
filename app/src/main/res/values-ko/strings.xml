@@ -332,6 +332,8 @@
     <string name="dictionaries_title">사전</string>
     <string name="dictionaries_hint">선호하는 언어를 위로 드래그하세요.</string>
     <string name="dictionary_follow_layout">레이아웃 언어만</string>
+    <string name="save_words_title">단어를 저장할 언어</string>
+    <string name="save_words_all">모든 언어</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">업데이트</string>
     <string name="title_update_auto">업데이트 자동 확인</string>

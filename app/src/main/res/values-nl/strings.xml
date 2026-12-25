@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Woordenboeken</string>
     <string name="dictionaries_hint">Sleep je voorkeurstalen naar boven.</string>
     <string name="dictionary_follow_layout">Alleen de taal van de indeling</string>
+    <string name="save_words_title">Woorden opslaan voor</string>
+    <string name="save_words_all">Alle talen</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Updates</string>
     <string name="title_update_auto">Automatisch naar updates zoeken</string>

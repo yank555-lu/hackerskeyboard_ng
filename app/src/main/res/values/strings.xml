@@ -616,6 +616,17 @@
     <string name="dictionaries_title">Dictionaries</string>
     <string name="dictionaries_hint">Drag your preferred languages to the top.</string>
     <string name="dictionary_follow_layout">Only the layout\'s language</string>
+    <!-- Setting: the languages of the personal dictionary that saved words go to -->
+    <string name="save_words_title">Save words for</string>
+    <string name="save_words_all">All languages</string>
+    <string-array name="save_words_entries" translatable="false">
+        <item>@string/save_words_all</item>
+        <item>@string/dictionary_follow_layout</item>
+    </string-array>
+    <string-array name="save_words_values" translatable="false">
+        <item>all</item>
+        <item>layout</item>
+    </string-array>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Updates</string>
     <string name="title_update_auto">Check for updates automatically</string>

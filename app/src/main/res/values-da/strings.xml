@@ -334,6 +334,8 @@
     <string name="dictionaries_title">Ordbøger</string>
     <string name="dictionaries_hint">Træk dine foretrukne sprog øverst.</string>
     <string name="dictionary_follow_layout">Kun layoutets sprog</string>
+    <string name="save_words_title">Gem ord for</string>
+    <string name="save_words_all">Alle sprog</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Opdateringer</string>
     <string name="title_update_auto">Søg automatisk efter opdateringer</string>

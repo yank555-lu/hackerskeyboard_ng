@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Sözlükler</string>
     <string name="dictionaries_hint">Tercih ettiğiniz dilleri yukarı sürükleyin.</string>
     <string name="dictionary_follow_layout">Yalnızca düzenin dili</string>
+    <string name="save_words_title">Kelimelerin kaydedileceği diller</string>
+    <string name="save_words_all">Tüm diller</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Güncellemeler</string>
     <string name="title_update_auto">Güncellemeleri otomatik denetle</string>

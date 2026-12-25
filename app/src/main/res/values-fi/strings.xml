@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Sanakirjat</string>
     <string name="dictionaries_hint">Vedä ensisijaiset kielet ylimmäksi.</string>
     <string name="dictionary_follow_layout">Vain asettelun kieli</string>
+    <string name="save_words_title">Sanojen tallennus</string>
+    <string name="save_words_all">Kaikki kielet</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Päivitykset</string>
     <string name="title_update_auto">Etsi päivityksiä automaattisesti</string>

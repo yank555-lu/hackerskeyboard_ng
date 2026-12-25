@@ -332,6 +332,8 @@
     <string name="dictionaries_title">Slovarji</string>
     <string name="dictionaries_hint">Povlecite želene jezike na vrh.</string>
     <string name="dictionary_follow_layout">Samo jezik razporeditve</string>
+    <string name="save_words_title">Shrani besede za</string>
+    <string name="save_words_all">Vsi jeziki</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Posodobitve</string>
     <string name="title_update_auto">Samodejno preverjaj posodobitve</string>
