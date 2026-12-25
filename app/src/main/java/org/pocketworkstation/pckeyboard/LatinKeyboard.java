@@ -210,7 +210,7 @@ public class LatinKeyboard extends Keyboard {
     }
 
     private void setEnterLabel(int labelId) {
-        mEnterKey.label = mRes.getText(labelId);
+        mEnterKey.label = AppLanguage.texts(mContext).getString(labelId);
         mEnterKey.icon = null;
         mEnterKey.iconPreview = null;
     }

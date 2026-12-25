@@ -139,7 +139,8 @@ final class EmojiSearchBar extends LinearLayout {
     private void update() {
         String q = mQuery.toString();
         mQueryView.setText("🔍 " + (q.isEmpty()
-                ? getContext().getString(R.string.emoji_search_hint) : q + "▏"));
+                ? AppLanguage.texts(getContext()).getString(R.string.emoji_search_hint)
+                : q + "▏"));
         mQueryView.setAlpha(q.isEmpty() ? 0.7f : 1f);
         mResults.removeAllViews();
         List<EmojiData.Emoji> found = q.trim().isEmpty()
@@ -161,7 +162,7 @@ final class EmojiSearchBar extends LinearLayout {
         }
         if (!q.trim().isEmpty() && found.isEmpty()) {
             TextView none = new TextView(getContext());
-            none.setText(R.string.emoji_no_results);
+            none.setText(AppLanguage.texts(getContext()).getString(R.string.emoji_no_results));
             none.setGravity(Gravity.CENTER_VERTICAL);
             none.setTextColor(mTextColor);
             none.setAlpha(0.7f);

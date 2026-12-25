@@ -83,7 +83,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 ### Languages
 
 - Settings fully translated into 28 languages, including Luxembourgish, French, German and Italian.
-- An App language setting overrides the system language for the settings and for the backup and update notifications.
+- An App language setting overrides the system language for everything the app shows: settings, notifications, emoji panel, hints and the Enter key's label (Next, Done...).
 - Upstream's Esperanto alternate characters, released after 1.41.1, are included.
 
 ### Backup, updates and privacy
