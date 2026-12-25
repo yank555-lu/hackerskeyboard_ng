@@ -4,7 +4,7 @@ These files are not under the app's Apache License. They were made by
 tools/dictionaries/generate.py, which picks the words, sets how common they are
 and stores them in the keyboard's format.
 
-fr.dict, de.dict, en.dict
+All files but lb.dict
   Words and frequencies from wordfreq 3.1.1 by Robyn Speer
   (https://github.com/rspeer/wordfreq), data under CC BY-SA 4.0
   (https://creativecommons.org/licenses/by-sa/4.0/).

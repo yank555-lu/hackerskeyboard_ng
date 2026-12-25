@@ -21,7 +21,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 - Modern build: Gradle wrapper, Android Gradle Plugin 9, AndroidX, NDK with 16 KB memory page support.
 - Drawing on the GPU by default, with less work per key press. On e-ink only the keys that change are redrawn. Appearance > Drawing method can switch back to software drawing.
 - Emoji and their search words load in the background when the keyboard first shows, so the emoji panel opens without a pause.
-- Download is about 6 MB, 2 MB of it dictionaries, thanks to R8 code shrinking, vector key icons, ARM-only builds and compactly stored emoji search words.
+- Download is about 14 MB, 10 MB of it dictionaries, thanks to R8 code shrinking, vector key icons, ARM-only builds and compactly stored emoji search words.
 
 ### Settings app
 
@@ -54,12 +54,12 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 
 ### Dictionaries and suggestions
 
-- Dictionaries for Luxembourgish, French, German and English are included; the original needed extra apps for them. By default, words are suggested in the language of the current layout.
-- Switch off Typing > "Only the layout's language" to get suggestions in several languages at the same time, whatever the layout. Typing > Dictionaries chooses which ones, and the languages of your last words come first.
-- Accents and capitals don't have to be typed: "ecole" suggests "école". Words after a short beginning like d', l' or qu' are found too.
+- Dictionaries for 35 languages are included; the original needed extra apps for them: Luxembourgish, French, German, English, Arabic, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, Filipino, Finnish, Greek, Hebrew, Hungarian, Indonesian, Italian, Latvian, Lithuanian, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Tamil, Turkish, Ukrainian and Vietnamese. By default, words are suggested in the language of the current layout.
+- Switch off Typing > "Only the layout's language" to get suggestions in several languages at the same time, whatever the layout. Typing > Dictionaries chooses which ones (at first Luxembourgish, French, German and English), and the languages of your last words come first.
+- Accents and capitals don't have to be typed: "ecole" suggests "école", "strasse" suggests "Straße". Words after a short beginning like d', l', qu' or dell' are found too.
 - Two neighbouring letters typed in the wrong order are corrected too: "thnak" suggests "thank", "Hasu" suggests "Haus".
 - "Touch to correct words" (Typing, off by default) shows suggestions for a finished word when you put the cursor in it; picking one replaces the word.
-- The add-on dictionary apps still work for other languages' layouts.
+- The add-on dictionary apps still work for the layouts without an included dictionary (Armenian, Georgian, Lao, Romansh, Sinhala, Thai).
 
 ### Typing and popups
 

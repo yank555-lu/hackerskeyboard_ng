@@ -33,14 +33,83 @@
     <string name="settings_key_mode_always_show" translatable="false">1</string>
     <!-- Always hide the settings key -->
     <string name="settings_key_mode_always_hide" translatable="false">2</string>
-    <!-- The bundled dictionaries (assets/dict), each in its own language. -->
+    <!-- The bundled dictionaries (assets/dict), each in its own language; the codes are the
+         same as in Dictionaries.java. -->
     <string-array name="dictionary_entries">
         <item>Lëtzebuergesch</item>
         <item>Français</item>
         <item>Deutsch</item>
         <item>English</item>
+        <item>Bahasa Indonesia</item>
+        <item>Català</item>
+        <item>Čeština</item>
+        <item>Dansk</item>
+        <item>Español</item>
+        <item>Filipino</item>
+        <item>Hrvatski</item>
+        <item>Italiano</item>
+        <item>Latviešu</item>
+        <item>Lietuvių</item>
+        <item>Magyar</item>
+        <item>Nederlands</item>
+        <item>Norsk bokmål</item>
+        <item>Polski</item>
+        <item>Português</item>
+        <item>Română</item>
+        <item>Slovenčina</item>
+        <item>Slovenščina</item>
+        <item>Suomi</item>
+        <item>Svenska</item>
+        <item>Tiếng Việt</item>
+        <item>Türkçe</item>
+        <item>Ελληνικά</item>
+        <item>Български</item>
+        <item>Русский</item>
+        <item>Српски</item>
+        <item>Українська</item>
+        <item>עברית</item>
+        <item>العربية</item>
+        <item>فارسی</item>
+        <item>தமிழ்</item>
     </string-array>
     <string-array name="dictionary_values">
+        <item>lb</item>
+        <item>fr</item>
+        <item>de</item>
+        <item>en</item>
+        <item>id</item>
+        <item>ca</item>
+        <item>cs</item>
+        <item>da</item>
+        <item>es</item>
+        <item>tl</item>
+        <item>hr</item>
+        <item>it</item>
+        <item>lv</item>
+        <item>lt</item>
+        <item>hu</item>
+        <item>nl</item>
+        <item>nb</item>
+        <item>pl</item>
+        <item>pt</item>
+        <item>ro</item>
+        <item>sk</item>
+        <item>sl</item>
+        <item>fi</item>
+        <item>sv</item>
+        <item>vi</item>
+        <item>tr</item>
+        <item>el</item>
+        <item>bg</item>
+        <item>ru</item>
+        <item>sr</item>
+        <item>uk</item>
+        <item>he</item>
+        <item>ar</item>
+        <item>fa</item>
+        <item>ta</item>
+    </string-array>
+    <string-array name="dictionary_defaults">
         <item>lb</item>
         <item>fr</item>
         <item>de</item>
