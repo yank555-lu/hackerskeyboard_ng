@@ -58,8 +58,8 @@ jobs:
           SIGNING_PASSWORD: ${{ secrets.SIGNING_NEW_PASSWORD }}
         run: ./gradlew --stacktrace assembleRelease
 
-      # Shows which key signed the APK. It must match the installed keyboard's key, or the
-      # update won't install over it.
+      # Shows which key signed the APK. It must match the installed keyboard's key
+      # (SHA256 0B:4A:AC:22:...:D9:A9:68), or the update won't install over it.
       - name: Show signing key fingerprint
         # apksigner, not keytool: with minSdk 28 the APK has no old-style (v1) JAR signature.
         run: |
