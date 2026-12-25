@@ -64,10 +64,11 @@ public class Suggest implements Dictionary.WordCallback {
 
     /**
      * A short beginning that is written together with the next word: "d'Haus", "l'eau",
-     * "qu'elle". The dictionaries hold the words without it.
+     * "qu'elle", "dell'anno". The dictionaries hold the words without it.
      */
     private static final Pattern ELISION =
-            Pattern.compile("(?:[cdjlmnstz]|(?:jus|lors|puis|quoi)?qu)['’]",
+            Pattern.compile("(?:[cdjlmnstvz]|(?:jus|lors|puis|quoi)?qu|un|(?:a|de|co|ne|su|que)ll"
+                    + "|dall|quest)['’]",
                     Pattern.CASE_INSENSITIVE);
 
     // How strongly the languages of the last words are preferred, and how fast that changes.

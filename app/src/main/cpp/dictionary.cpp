@@ -266,6 +266,12 @@ unsigned short
 Dictionary::toLowerCase(unsigned short c) {
     if (c < sizeof(BASE_CHARS) / sizeof(BASE_CHARS[0])) {
         c = BASE_CHARS[c];
+    } else if (c >= 0x1e00 && c <= 0x1eff) {
+        c = BASE_CHARS_1E00[c - 0x1e00];
+    } else if (c >= 0x0622 && c <= 0x0626) {
+        // Arabic letters with madda or hamza: alef, alef, waw, alef, yeh
+        static const unsigned short ARABIC[] = { 0x0627, 0x0627, 0x0648, 0x0627, 0x064a };
+        c = ARABIC[c - 0x0622];
     }
     if (c >='A' && c <= 'Z') {
         c |= 32;
@@ -292,7 +298,17 @@ Dictionary::sameAsTyped(unsigned short *word, int length)
     return true;
 }
 
-static char QUOTE = '\'';
+// The apostrophe and the invisible joint in Persian words don't have to be typed.
+static inline bool isOptional(unsigned short c)
+{
+    return c == '\'' || c == 0x200c;
+}
+
+// Is it the typed letter, or that letter with an accent or as a capital?
+static inline bool matches(int typed, unsigned short c, unsigned short lowerC)
+{
+    return typed == lowerC || typed == c || (c > 127 && typed == latin_tolower(c));
+}
 
 void
 Dictionary::getWordsRec(int pos, int depth, int maxDepth, bool completion, int snr, int inputIndex,
@@ -338,19 +354,24 @@ Dictionary::getWordsRec(int pos, int depth, int maxDepth, bool completion, int s
                 getWordsRec(childrenAddress, depth + 1, maxDepth,
                             completion, snr, inputIndex, diffs);
             }
-        } else if ((c == QUOTE && currentChars[0] != QUOTE) || mSkipPos == depth) {
-            // Skip the ' or other letter and continue deeper
+        } else if ((isOptional(c) && currentChars[0] != c) || mSkipPos == depth) {
+            // Skip it and continue deeper
             mWord[depth] = c;
             if (childrenAddress != 0) {
                 getWordsRec(childrenAddress, depth + 1, maxDepth, false, snr, inputIndex, diffs);
             }
         } else {
+            // "ss" typed for "ß": one letter in the dictionary, two typed.
+            const bool sharpS = c == 0xdf && currentChars[0] == 's'
+                    && inputIndex + 1 < mInputLength && currentChars[mMaxAlternatives] == 's';
+            const int nextIndex = inputIndex + (sharpS ? 2 : 1);
             int j = 0;
             while (currentChars[j] > 0) {
-                if (currentChars[j] == lowerC || currentChars[j] == c) {
+                if (matches(currentChars[j], c, lowerC)) {
                     int addedWeight = j == 0 ? mTypedLetterMultiplier : 1;
+                    if (sharpS) addedWeight *= mTypedLetterMultiplier;
                     mWord[depth] = c;
-                    if (mInputLength == inputIndex + 1) {
+                    if (mInputLength == nextIndex) {
                         if (terminal) {
                             if (//INCLUDE_TYPED_WORD_IF_VALID ||
                                 !sameAsTyped(mWord, depth + 1)) {
@@ -361,12 +382,12 @@ Dictionary::getWordsRec(int pos, int depth, int maxDepth, bool completion, int s
                         }
                         if (childrenAddress != 0) {
                             getWordsRec(childrenAddress, depth + 1,
-                                    maxDepth, true, snr * addedWeight, inputIndex + 1,
+                                    maxDepth, true, snr * addedWeight, nextIndex,
                                     diffs + (j > 0));
                         }
                     } else if (childrenAddress != 0) {
                         getWordsRec(childrenAddress, depth + 1, maxDepth,
-                                false, snr * addedWeight, inputIndex + 1, diffs + (j > 0));
+                                false, snr * addedWeight, nextIndex, diffs + (j > 0));
                     }
                 }
                 j++;
@@ -394,7 +415,7 @@ Dictionary::getSwappedWordsRec(int pos, int depth, int inputIndex, int snr)
         int freq = terminal ? getFreq(&pos) : 0;
 
         mWord[depth] = c;
-        if (typed == c || typed == toLowerCase(c)) {
+        if (matches(typed, c, toLowerCase(c))) {
             if (inputIndex + 1 < mInputLength) {
                 if (childrenAddress != 0) {
                     getSwappedWordsRec(childrenAddress, depth + 1, inputIndex + 1,
@@ -404,7 +425,7 @@ Dictionary::getSwappedWordsRec(int pos, int depth, int inputIndex, int snr)
                 // Without the full word's bonus: ranks like one wrong letter, after exact matches.
                 addWord(mWord, depth + 1, freq * snr * mTypedLetterMultiplier);
             }
-        } else if (c == QUOTE && childrenAddress != 0) {
+        } else if (isOptional(c) && childrenAddress != 0) {
             getSwappedWordsRec(childrenAddress, depth + 1, inputIndex, snr);
         }
     }
