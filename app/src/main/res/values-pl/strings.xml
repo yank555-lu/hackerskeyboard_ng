@@ -314,7 +314,7 @@
     <string name="contacts_suggestions">Podpowiadaj nazwy kontaktów</string>
     <string name="contacts_suggestions_summary">Podpowiada też nazwy Twoich kontaktów (prosi o dostęp do kontaktów)</string>
     <string name="dictionaries_title">Słowniki</string>
-    <string name="dictionaries_hint">Dodaj przyciskiem + języki, w których piszesz. Bez nich używany jest język układu. Przeciągnij preferowane języki na górę. Gdy słowa z kilku języków pasują mniej więcej tak samo, ich słowa pojawiają się pierwsze.</string>
+    <string name="dictionaries_hint">Przeciągnij preferowane języki na górę.</string>
     <string name="dictionary_follow_layout">Tylko język układu</string>
     <!-- In-app updates (Updater, SettingsScreens.Updates). -->
     <string name="title_updates">Aktualizacje</string>
