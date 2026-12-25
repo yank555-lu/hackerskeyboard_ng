@@ -28,3 +28,6 @@
 -dontwarn com.dbflow5.**
 -dontwarn javax.annotation.**
 -dontwarn dalvik.system.**
+
+# Bouncy Castle (AgeFile) mentions desktop Java classes that Android doesn't have.
+-dontwarn org.bouncycastle.**

@@ -260,6 +260,21 @@
     <string name="backup_restore_failed">Geri yükleme başarısız oldu</string>
     <string name="backup_none_found">Bu klasörde yedek yok</string>
     <string name="backup_no_picker">Bu cihazda klasör seçici yok</string>
+    <string name="backup_encrypt">Yedekleri şifrele</string>
+    <string name="backup_encrypt_on">Yedekler yalnızca parolayla açılır. Kelimelerinizi de içerir: eklediklerinizi ve klavyenin öğrendiklerini</string>
+    <string name="backup_encrypt_off">Yedek dosyasını ele geçiren herkes okuyabilir. Kelimeleriniz yalnızca şifreli yedeklerde bulunur</string>
+    <string name="backup_password_set">Yedek parolasını belirle</string>
+    <string name="backup_password_change">Yedek parolasını değiştir</string>
+    <string name="backup_password_warning">Bu parolayı güvenli bir yere yazın. O olmadan yedeklerinizi kimse açamaz, siz bile. Eski yedekler oluşturuldukları parolayı korur.</string>
+    <string name="backup_password">Parola</string>
+    <string name="backup_password_again">Parola tekrar</string>
+    <string name="backup_password_different">İki parola birbirinden farklı</string>
+    <string name="backup_password_short">En az %1$d karakter</string>
+    <string name="backup_password_missing">Henüz yedek yok: önce bir parola belirleyin</string>
+    <string name="backup_password_show">Parolayı göster</string>
+    <string name="backup_locked">Bu yedek şifreli. Oluşturulduğu parolayı girin.</string>
+    <string name="backup_password_wrong">Yanlış parola</string>
+    <string name="backup_words_missing">Ayarlar geri yüklendi, ancak eklediğiniz kelimeler yüklenemedi. Önce Android\'de klavyeyi açın, sonra yeniden geri yükleyin.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (açık etiketler)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (koyu etiketler)</string>

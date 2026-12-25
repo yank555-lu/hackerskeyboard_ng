@@ -260,6 +260,21 @@
     <string name="backup_restore_failed">Η επαναφορά απέτυχε</string>
     <string name="backup_none_found">Κανένα αντίγραφο σε αυτόν τον φάκελο</string>
     <string name="backup_no_picker">Δεν υπάρχει επιλογέας φακέλων σε αυτή τη συσκευή</string>
+    <string name="backup_encrypt">Κρυπτογράφηση αντιγράφων</string>
+    <string name="backup_encrypt_on">Τα αντίγραφα ανοίγουν μόνο με τον κωδικό. Περιέχουν και τις λέξεις σας: όσες προσθέσατε και όσες έμαθε το πληκτρολόγιο</string>
+    <string name="backup_encrypt_off">Όποιος αποκτήσει ένα αντίγραφο μπορεί να το διαβάσει. Οι λέξεις σας περιλαμβάνονται μόνο στα κρυπτογραφημένα αντίγραφα</string>
+    <string name="backup_password_set">Ορισμός κωδικού αντιγράφων</string>
+    <string name="backup_password_change">Αλλαγή κωδικού αντιγράφων</string>
+    <string name="backup_password_warning">Σημειώστε αυτόν τον κωδικό σε ασφαλές μέρος. Χωρίς αυτόν κανείς δεν μπορεί να ανοίξει τα αντίγραφά σας, ούτε εσείς. Τα παλαιότερα αντίγραφα διατηρούν τον κωδικό με τον οποίο δημιουργήθηκαν.</string>
+    <string name="backup_password">Κωδικός</string>
+    <string name="backup_password_again">Ξανά ο κωδικός</string>
+    <string name="backup_password_different">Οι δύο κωδικοί διαφέρουν</string>
+    <string name="backup_password_short">Τουλάχιστον %1$d χαρακτήρες</string>
+    <string name="backup_password_missing">Δεν δημιουργούνται αντίγραφα: ορίστε πρώτα έναν κωδικό</string>
+    <string name="backup_password_show">Εμφάνιση κωδικού</string>
+    <string name="backup_locked">Αυτό το αντίγραφο είναι κρυπτογραφημένο. Εισαγάγετε τον κωδικό με τον οποίο δημιουργήθηκε.</string>
+    <string name="backup_password_wrong">Λάθος κωδικός</string>
+    <string name="backup_words_missing">Οι ρυθμίσεις επαναφέρθηκαν, αλλά όχι οι λέξεις που προσθέσατε. Ενεργοποιήστε πρώτα το πληκτρολόγιο στο Android και κάντε ξανά επαναφορά.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (ανοιχτές ετικέτες)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (σκούρες ετικέτες)</string>

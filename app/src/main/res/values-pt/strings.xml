@@ -260,6 +260,21 @@
     <string name="backup_restore_failed">Falha no restauro</string>
     <string name="backup_none_found">Nenhuma cópia nesta pasta</string>
     <string name="backup_no_picker">Nenhum seletor de pastas disponível neste dispositivo</string>
+    <string name="backup_encrypt">Encriptar as cópias</string>
+    <string name="backup_encrypt_on">As cópias só abrem com a palavra-passe. Também contêm as suas palavras: as que adicionou e as que o teclado aprendeu</string>
+    <string name="backup_encrypt_off">Qualquer pessoa que obtenha uma cópia pode lê-la. As suas palavras só são incluídas nas cópias encriptadas</string>
+    <string name="backup_password_set">Definir a palavra-passe das cópias</string>
+    <string name="backup_password_change">Alterar a palavra-passe das cópias</string>
+    <string name="backup_password_warning">Anote esta palavra-passe num lugar seguro. Sem ela, ninguém pode abrir as suas cópias, nem mesmo você. As cópias antigas mantêm a palavra-passe com que foram feitas.</string>
+    <string name="backup_password">Palavra-passe</string>
+    <string name="backup_password_again">Repita a palavra-passe</string>
+    <string name="backup_password_different">As duas palavras-passe são diferentes</string>
+    <string name="backup_password_short">Pelo menos %1$d caracteres</string>
+    <string name="backup_password_missing">Ainda não há cópias: defina primeiro uma palavra-passe</string>
+    <string name="backup_password_show">Mostrar a palavra-passe</string>
+    <string name="backup_locked">Esta cópia está encriptada. Introduza a palavra-passe com que foi feita.</string>
+    <string name="backup_password_wrong">Palavra-passe errada</string>
+    <string name="backup_words_missing">Definições restauradas, mas não as palavras que adicionou. Ative primeiro o teclado no Android e restaure novamente.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (etiquetas claras)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (etiquetas escuras)</string>

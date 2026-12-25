@@ -260,6 +260,21 @@
     <string name="backup_restore_failed">Przywracanie nie powiodło się</string>
     <string name="backup_none_found">Brak kopii w tym folderze</string>
     <string name="backup_no_picker">Brak wyboru folderów na tym urządzeniu</string>
+    <string name="backup_encrypt">Szyfruj kopie</string>
+    <string name="backup_encrypt_on">Kopie można otworzyć tylko hasłem. Zawierają też Twoje słowa: dodane i te, których nauczyła się klawiatura</string>
+    <string name="backup_encrypt_off">Każdy, kto zdobędzie plik kopii, może go odczytać. Twoje słowa są tylko w zaszyfrowanych kopiach</string>
+    <string name="backup_password_set">Ustaw hasło kopii</string>
+    <string name="backup_password_change">Zmień hasło kopii</string>
+    <string name="backup_password_warning">Zapisz to hasło w bezpiecznym miejscu. Bez niego nikt nie otworzy Twoich kopii, nawet Ty. Starsze kopie zachowują hasło, z którym powstały.</string>
+    <string name="backup_password">Hasło</string>
+    <string name="backup_password_again">Powtórz hasło</string>
+    <string name="backup_password_different">Hasła się różnią</string>
+    <string name="backup_password_short">Minimalna liczba znaków: %1$d</string>
+    <string name="backup_password_missing">Brak kopii: najpierw ustaw hasło</string>
+    <string name="backup_password_show">Pokaż hasło</string>
+    <string name="backup_locked">Ta kopia jest zaszyfrowana. Podaj hasło, z którym powstała.</string>
+    <string name="backup_password_wrong">Błędne hasło</string>
+    <string name="backup_words_missing">Ustawienia przywrócone, ale bez dodanych słów. Najpierw włącz klawiaturę w Androidzie, a potem przywróć ponownie.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (jasne etykiety)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (ciemne etykiety)</string>

@@ -260,6 +260,21 @@
     <string name="backup_restore_failed">Återställningen misslyckades</string>
     <string name="backup_none_found">Inga säkerhetskopior i den här mappen</string>
     <string name="backup_no_picker">Ingen mappväljare finns på den här enheten</string>
+    <string name="backup_encrypt">Kryptera säkerhetskopior</string>
+    <string name="backup_encrypt_on">Säkerhetskopior öppnas bara med lösenordet. De innehåller också dina ord: de du har lagt till och de tangentbordet har lärt sig</string>
+    <string name="backup_encrypt_off">Alla som får tag på en säkerhetskopia kan läsa den. Dina ord finns bara med i krypterade kopior</string>
+    <string name="backup_password_set">Ange lösenord för kopiorna</string>
+    <string name="backup_password_change">Ändra lösenord för kopiorna</string>
+    <string name="backup_password_warning">Skriv upp lösenordet på ett säkert ställe. Utan det kan ingen öppna dina säkerhetskopior, inte ens du. Äldre kopior behåller lösenordet de gjordes med.</string>
+    <string name="backup_password">Lösenord</string>
+    <string name="backup_password_again">Lösenord igen</string>
+    <string name="backup_password_different">De två lösenorden är olika</string>
+    <string name="backup_password_short">Minst %1$d tecken</string>
+    <string name="backup_password_missing">Inga kopior ännu: ange ett lösenord först</string>
+    <string name="backup_password_show">Visa lösenord</string>
+    <string name="backup_locked">Den här säkerhetskopian är krypterad. Ange lösenordet den gjordes med.</string>
+    <string name="backup_password_wrong">Fel lösenord</string>
+    <string name="backup_words_missing">Inställningarna är återställda, men inte orden du har lagt till. Slå först på tangentbordet i Android och återställ sedan igen.</string>
     <!-- Theme names -->
     <string name="layout_ics">Ice Cream Sandwich (ljusa etiketter)</string>
     <string name="layout_ics_darker">Ice Cream Sandwich (mörka etiketter)</string>

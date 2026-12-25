@@ -16,8 +16,12 @@
 
 package org.pocketworkstation.pckeyboard;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 
 import android.content.ContentValues;
 import android.content.Context;
@@ -104,6 +108,44 @@ public class UserBigramDictionary extends ExpandableDictionary {
 
     private static DatabaseHelper sOpenHelper = null;
 
+    private static synchronized DatabaseHelper openHelper(Context context) {
+        if (sOpenHelper == null) {
+            sOpenHelper = new DatabaseHelper(context.getApplicationContext());
+        }
+        return sOpenHelper;
+    }
+
+    /** For a backup: all pairs as [word, next word, frequency, locale]. */
+    static JSONArray toJson(Context context) {
+        openHelper(context);
+        final JSONArray rows = new JSONArray();
+        try (Cursor c = query(MAIN_COLUMN_LOCALE + " IS NOT NULL", null)) {
+            while (c.moveToNext()) {
+                rows.put(new JSONArray().put(c.getString(0)).put(c.getString(1)).put(c.getInt(2))
+                        .put(c.getString(3)));
+            }
+        }
+        return rows;
+    }
+
+    /** Adds the pairs of a backup; for pairs that are here too, the higher frequency counts. */
+    static void addFrom(Context context, JSONArray rows) throws JSONException {
+        final HashMap<String, HashMap<Bigram, Integer>> byLocale = new HashMap<>();
+        for (JSONArray all : new JSONArray[] { rows, toJson(context) }) {
+            for (int i = 0; i < all.length(); i++) {
+                final JSONArray row = all.getJSONArray(i);
+                final Bigram pair = new Bigram(row.getString(0), row.getString(1), 0);
+                byLocale.computeIfAbsent(row.getString(3), k -> new HashMap<>())
+                        .merge(pair, row.getInt(2), Math::max);
+            }
+        }
+        for (Map.Entry<String, HashMap<Bigram, Integer>> pairs : byLocale.entrySet()) {
+            pairs.getValue().forEach((pair, frequency) -> pair.frequency = frequency);
+            new UpdateDbTask(openHelper(context), new HashSet<>(pairs.getValue().keySet()),
+                    pairs.getKey()).run();
+        }
+    }
+
     private static class Bigram {
         String word1;
         String word2;
@@ -131,9 +173,7 @@ public class UserBigramDictionary extends ExpandableDictionary {
         super(context, dicTypeId);
         mIme = ime;
         mLocale = locale;
-        if (sOpenHelper == null) {
-            sOpenHelper = new DatabaseHelper(getContext());
-        }
+        openHelper(context);
         if (mLocale != null && mLocale.length() > 1) {
             loadDictionary();
         }
@@ -217,7 +257,7 @@ public class UserBigramDictionary extends ExpandableDictionary {
     /**
      * Query the database
      */
-    private Cursor query(String selection, String[] selectionArgs) {
+    private static Cursor query(String selection, String[] selectionArgs) {
         SQLiteQueryBuilder qb = new SQLiteQueryBuilder();
 
         // main INNER JOIN frequency ON (main._id=freq.pair_id)
@@ -230,7 +270,8 @@ public class UserBigramDictionary extends ExpandableDictionary {
         // Get the database and run the query
         SQLiteDatabase db = sOpenHelper.getReadableDatabase();
         Cursor c = qb.query(db,
-                new String[] { MAIN_COLUMN_WORD1, MAIN_COLUMN_WORD2, FREQ_COLUMN_FREQUENCY },
+                new String[] { MAIN_COLUMN_WORD1, MAIN_COLUMN_WORD2, FREQ_COLUMN_FREQUENCY,
+                        MAIN_COLUMN_LOCALE },
                 selection, selectionArgs, null, null, null);
         return c;
     }

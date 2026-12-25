@@ -97,6 +97,10 @@ android {
             // Compress the code in the APK: a smaller download, unpacked when installing.
             useLegacyPackaging true
         }
+        resources {
+            // Bouncy Castle: tables and messages for features the backups never touch.
+            excludes += ['org/bouncycastle/**/*.properties', 'META-INF/versions/**']
+        }
     }
 
     lint {
@@ -122,6 +126,8 @@ dependencies {
     implementation 'androidx.preference:preference:1.2.1'
     // Nightly settings backup (BackupWorker).
     implementation 'androidx.work:work-runtime:2.12.0'
+    // Encrypted backups (AgeFile). R8 keeps only the few classes it uses.
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.87'
 }
 
 // Show every use of a deprecated Android/Java API in the build log, so they can be cleaned up.
