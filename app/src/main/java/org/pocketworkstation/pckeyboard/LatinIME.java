@@ -153,9 +153,12 @@ public class LatinIME extends InputMethodService implements
     private boolean mHasDictionary;
     private boolean mAutoSpace;
     private boolean mJustAddedAutoSpace;
-    /** In this layout's language a colon stands apart from the word: "Test : ". */
-    private boolean mColonStandsApart;
-    private boolean mJustSpacedColon;
+    /** Marks that stand apart from the word in this layout's language: "Test : ", "Test ?! ". */
+    private String mDetachedMarks = "";
+    /** Such marks can also follow these. */
+    private static final String AFTER_WORD = ")]\"'\u201c\u201d\u2019\u00bb%\u20ac";
+    /** What {@link #spaceBeforeMarks} just wrote, or null after any other key. */
+    private String mJustSpacedMarks;
     private boolean mAutoCorrectEnabled;
     private boolean mAutoCorrectOn;
     private boolean mModFn;
@@ -470,7 +473,7 @@ public class LatinIME extends InputMethodService implements
         mWordSeparators = mResources.getString(R.string.word_separators);
         mSentenceSeparators = mResources
                 .getString(R.string.sentence_separators);
-        mColonStandsApart = mResources.getBoolean(R.bool.colon_stands_apart);
+        mDetachedMarks = mResources.getString(R.string.detached_marks);
         initSuggestPuncList();
 
         LocaleUtils.restoreResources(orig, saveLocales, orig.getDisplayMetrics());
@@ -1240,33 +1243,38 @@ public class LatinIME extends InputMethodService implements
     }
 
     /**
-     * The space after "Test:" makes it "Test : ". Waiting for it leaves https://, 10:30 and :)
-     * alone. Called in place of sending the space, as some apps (Compose) would not show it
-     * here before the batch ends. Returns false if there is nothing to do.
+     * The space after "Test:" or "Test?!" makes it "Test : " or "Test ?! ". Waiting for it
+     * leaves https://, 10:30 and :) alone. Called in place of sending the space, as some apps
+     * (Compose) would not show it here before the batch ends. Returns false if there is
+     * nothing to do.
      */
-    private boolean spaceBeforeColon(InputConnection ic) {
-        if (!mColonStandsApart || ic == null || !isPredictionOn()) return false;
-        CharSequence lastTwo = ic.getTextBeforeCursor(2, 0);
-        if (lastTwo == null || lastTwo.length() != 2 || lastTwo.charAt(1) != ':'
-                || !Character.isLetter(lastTwo.charAt(0))) {
-            return false;
-        }
+    private boolean spaceBeforeMarks(InputConnection ic) {
+        if (mDetachedMarks.isEmpty() || ic == null || !isPredictionOn()) return false;
+        CharSequence before = ic.getTextBeforeCursor(8, 0);
+        if (before == null) return false;
+        int start = before.length();
+        while (start > 0 && mDetachedMarks.indexOf(before.charAt(start - 1)) >= 0) start--;
+        if (start == before.length() || start == 0) return false;
+        final char last = before.charAt(start - 1);
+        if (!Character.isLetterOrDigit(last) && AFTER_WORD.indexOf(last) < 0) return false;
+
+        final CharSequence marks = before.subSequence(start, before.length());
+        mJustSpacedMarks = " " + marks + " ";
         ic.beginBatchEdit();
-        ic.deleteSurroundingText(1, 0);
-        ic.commitText(" : ", 1);
+        ic.deleteSurroundingText(marks.length(), 0);
+        ic.commitText(mJustSpacedMarks, 1);
         ic.endBatchEdit();
-        mJustSpacedColon = true;
         return true;
     }
 
-    /** Backspace right after {@link #spaceBeforeColon()} takes only its change back. */
-    private boolean undoSpaceBeforeColon(InputConnection ic) {
-        if (!mJustSpacedColon) return false;
-        mJustSpacedColon = false;
-        if (!sameAsTextBeforeCursor(ic, " : ")) return false;
+    /** Backspace right after {@link #spaceBeforeMarks} takes only its change back. */
+    private boolean undoSpaceBeforeMarks(InputConnection ic) {
+        final String spaced = mJustSpacedMarks;
+        mJustSpacedMarks = null;
+        if (spaced == null || !sameAsTextBeforeCursor(ic, spaced)) return false;
         ic.beginBatchEdit();
-        ic.deleteSurroundingText(3, 0);
-        ic.commitText(": ", 1);
+        ic.deleteSurroundingText(spaced.length(), 0);
+        ic.commitText(spaced.substring(1), 1);
         ic.endBatchEdit();
         TextEntryState.reset();
         updateShiftKeyState(getCurrentInputEditorInfo());
@@ -1885,7 +1893,7 @@ public class LatinIME extends InputMethodService implements
 
     public void onKey(int primaryCode, int[] keyCodes, int x, int y) {
         if (emojiSearchKey(primaryCode)) return;
-        if (primaryCode != Keyboard.KEYCODE_DELETE) mJustSpacedColon = false;
+        if (primaryCode != Keyboard.KEYCODE_DELETE) mJustSpacedMarks = null;
         long when = SystemClock.uptimeMillis();
         if (primaryCode != Keyboard.KEYCODE_DELETE
                 || when > mLastKeyTime + QUICK_PRESS) {
@@ -2081,7 +2089,7 @@ public class LatinIME extends InputMethodService implements
     private void handleBackspace() {
         boolean deleteChar = false;
         InputConnection ic = getCurrentInputConnection();
-        if (ic == null || undoSpaceBeforeColon(ic))
+        if (ic == null || undoSpaceBeforeMarks(ic))
             return;
 
         ic.beginBatchEdit();
@@ -2263,8 +2271,8 @@ public class LatinIME extends InputMethodService implements
         if (batch) {
             ic.beginBatchEdit();
         }
-        final boolean colonSpaced = !mPredicting && batch && primaryCode == ASCII_SPACE
-                && spaceBeforeColon(ic);
+        final boolean marksSpaced = !mPredicting && batch && primaryCode == ASCII_SPACE
+                && spaceBeforeMarks(ic);
         if (mPredicting) {
             // In certain languages where single quote is a separator, it's
             // better
@@ -2296,7 +2304,7 @@ public class LatinIME extends InputMethodService implements
             removeTrailingSpace();
             mJustAddedAutoSpace = false;
         }
-        if (!colonSpaced) sendModifiableKeyChar((char) primaryCode);
+        if (!marksSpaced) sendModifiableKeyChar((char) primaryCode);
 
         // Handle the case of ". ." -> " .." with auto-space if necessary
         // before changing the TextEntryState.
