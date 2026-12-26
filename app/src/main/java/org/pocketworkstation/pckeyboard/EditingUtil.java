@@ -41,8 +41,8 @@ public class EditingUtil {
         String word = words[words.length - 2];
         if (word.isEmpty()) return null;
         final char last = word.charAt(word.length() - 1);
-        // A mark that stands alone, as in "Test : ", isn't a word either.
-        if (word.length() == 1 && !Character.isLetterOrDigit(last)) return null;
+        // Marks that stand alone, as in "Test ?! ", aren't a word either.
+        if (word.codePoints().noneMatch(Character::isLetterOrDigit)) return null;
         return sentenceSeparators.indexOf(last) >= 0 ? null : word;
     }
 }
