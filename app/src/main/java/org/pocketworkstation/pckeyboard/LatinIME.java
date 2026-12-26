@@ -1239,22 +1239,24 @@ public class LatinIME extends InputMethodService implements
         }
     }
 
-    /** "Test: " becomes "Test : ". Waiting for the space leaves https://, 10:30 and :) alone. */
-    private void spaceBeforeColon() {
-        if (!mColonStandsApart || !mQuickFixes) return;
-        final InputConnection ic = getCurrentInputConnection();
-        if (ic == null) return;
-        CharSequence lastThree = ic.getTextBeforeCursor(3, 0);
-        if (lastThree != null && lastThree.length() == 3
-                && Character.isLetter(lastThree.charAt(0))
-                && lastThree.charAt(1) == ':'
-                && lastThree.charAt(2) == ASCII_SPACE) {
-            ic.beginBatchEdit();
-            ic.deleteSurroundingText(2, 0);
-            ic.commitText(" : ", 1);
-            ic.endBatchEdit();
-            mJustSpacedColon = true;
+    /**
+     * The space after "Test:" makes it "Test : ". Waiting for it leaves https://, 10:30 and :)
+     * alone. Called in place of sending the space, as some apps (Compose) would not show it
+     * here before the batch ends. Returns false if there is nothing to do.
+     */
+    private boolean spaceBeforeColon(InputConnection ic) {
+        if (!mColonStandsApart || ic == null || !isPredictionOn()) return false;
+        CharSequence lastTwo = ic.getTextBeforeCursor(2, 0);
+        if (lastTwo == null || lastTwo.length() != 2 || lastTwo.charAt(1) != ':'
+                || !Character.isLetter(lastTwo.charAt(0))) {
+            return false;
         }
+        ic.beginBatchEdit();
+        ic.deleteSurroundingText(1, 0);
+        ic.commitText(" : ", 1);
+        ic.endBatchEdit();
+        mJustSpacedColon = true;
+        return true;
     }
 
     /** Backspace right after {@link #spaceBeforeColon()} takes only its change back. */
@@ -2261,6 +2263,8 @@ public class LatinIME extends InputMethodService implements
         if (batch) {
             ic.beginBatchEdit();
         }
+        final boolean colonSpaced = !mPredicting && batch && primaryCode == ASCII_SPACE
+                && spaceBeforeColon(ic);
         if (mPredicting) {
             // In certain languages where single quote is a separator, it's
             // better
@@ -2292,7 +2296,7 @@ public class LatinIME extends InputMethodService implements
             removeTrailingSpace();
             mJustAddedAutoSpace = false;
         }
-        sendModifiableKeyChar((char) primaryCode);
+        if (!colonSpaced) sendModifiableKeyChar((char) primaryCode);
 
         // Handle the case of ". ." -> " .." with auto-space if necessary
         // before changing the TextEntryState.
@@ -2307,7 +2311,6 @@ public class LatinIME extends InputMethodService implements
             swapPunctuationAndSpace();
         } else if (isPredictionOn() && primaryCode == ASCII_SPACE) {
             doubleSpace();
-            spaceBeforeColon();
         }
         if (pickedDefault) {
             TextEntryState.backToAcceptedDefault(mWord.getTypedWord());
