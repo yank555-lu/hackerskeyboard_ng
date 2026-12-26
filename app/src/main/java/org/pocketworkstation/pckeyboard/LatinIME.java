@@ -1263,6 +1263,7 @@ public class LatinIME extends InputMethodService implements
     }
 
     public boolean addWordToDictionary(String word) {
+        suggestionFeedback();
         mUserDictionary.addWord(word, 128);
         // Suggestion strip should be updated after the operation of adding word
         // to the
@@ -2466,6 +2467,7 @@ public class LatinIME extends InputMethodService implements
     }
 
     public void pickSuggestionManually(int index, CharSequence suggestion) {
+        suggestionFeedback();
         InputConnection ic = getCurrentInputConnection();
         if (ic != null) {
             ic.beginBatchEdit();
@@ -3003,6 +3005,12 @@ public class LatinIME extends InputMethodService implements
             }
             mAudioManager.playSoundEffect(sound, getKeyClickVolume());
         }
+    }
+
+    /** The suggestion row vibrates and clicks like a key, with the same settings. */
+    private void suggestionFeedback() {
+        vibrate();
+        playKeyClick(0);
     }
 
     private void vibrate() {
