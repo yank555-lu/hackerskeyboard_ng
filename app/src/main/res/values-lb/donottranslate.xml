@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- These lose the space before them after a picked word. Not ":", it stands apart: "Test : ". -->
+    <string name="sentence_separators">.,!?);</string>
+</resources>
