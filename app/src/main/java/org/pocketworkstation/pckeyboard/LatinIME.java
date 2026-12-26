@@ -153,6 +153,9 @@ public class LatinIME extends InputMethodService implements
     private boolean mHasDictionary;
     private boolean mAutoSpace;
     private boolean mJustAddedAutoSpace;
+    /** In this layout's language a colon stands apart from the word: "Test : ". */
+    private boolean mColonStandsApart;
+    private boolean mJustSpacedColon;
     private boolean mAutoCorrectEnabled;
     private boolean mAutoCorrectOn;
     private boolean mModFn;
@@ -467,6 +470,7 @@ public class LatinIME extends InputMethodService implements
         mWordSeparators = mResources.getString(R.string.word_separators);
         mSentenceSeparators = mResources
                 .getString(R.string.sentence_separators);
+        mColonStandsApart = mResources.getBoolean(R.bool.colon_stands_apart);
         initSuggestPuncList();
 
         LocaleUtils.restoreResources(orig, saveLocales, orig.getDisplayMetrics());
@@ -1235,6 +1239,38 @@ public class LatinIME extends InputMethodService implements
         }
     }
 
+    /** "Test: " becomes "Test : ". Waiting for the space leaves https://, 10:30 and :) alone. */
+    private void spaceBeforeColon() {
+        if (!mColonStandsApart || !mQuickFixes) return;
+        final InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return;
+        CharSequence lastThree = ic.getTextBeforeCursor(3, 0);
+        if (lastThree != null && lastThree.length() == 3
+                && Character.isLetter(lastThree.charAt(0))
+                && lastThree.charAt(1) == ':'
+                && lastThree.charAt(2) == ASCII_SPACE) {
+            ic.beginBatchEdit();
+            ic.deleteSurroundingText(2, 0);
+            ic.commitText(" : ", 1);
+            ic.endBatchEdit();
+            mJustSpacedColon = true;
+        }
+    }
+
+    /** Backspace right after {@link #spaceBeforeColon()} takes only its change back. */
+    private boolean undoSpaceBeforeColon(InputConnection ic) {
+        if (!mJustSpacedColon) return false;
+        mJustSpacedColon = false;
+        if (!sameAsTextBeforeCursor(ic, " : ")) return false;
+        ic.beginBatchEdit();
+        ic.deleteSurroundingText(3, 0);
+        ic.commitText(": ", 1);
+        ic.endBatchEdit();
+        TextEntryState.reset();
+        updateShiftKeyState(getCurrentInputEditorInfo());
+        return true;
+    }
+
     private void maybeRemovePreviousPeriod(CharSequence text) {
         final InputConnection ic = getCurrentInputConnection();
         if (ic == null || text.length() == 0)
@@ -1847,6 +1883,7 @@ public class LatinIME extends InputMethodService implements
 
     public void onKey(int primaryCode, int[] keyCodes, int x, int y) {
         if (emojiSearchKey(primaryCode)) return;
+        if (primaryCode != Keyboard.KEYCODE_DELETE) mJustSpacedColon = false;
         long when = SystemClock.uptimeMillis();
         if (primaryCode != Keyboard.KEYCODE_DELETE
                 || when > mLastKeyTime + QUICK_PRESS) {
@@ -2042,7 +2079,7 @@ public class LatinIME extends InputMethodService implements
     private void handleBackspace() {
         boolean deleteChar = false;
         InputConnection ic = getCurrentInputConnection();
-        if (ic == null)
+        if (ic == null || undoSpaceBeforeColon(ic))
             return;
 
         ic.beginBatchEdit();
@@ -2270,6 +2307,7 @@ public class LatinIME extends InputMethodService implements
             swapPunctuationAndSpace();
         } else if (isPredictionOn() && primaryCode == ASCII_SPACE) {
             doubleSpace();
+            spaceBeforeColon();
         }
         if (pickedDefault) {
             TextEntryState.backToAcceptedDefault(mWord.getTypedWord());
