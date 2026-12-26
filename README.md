@@ -59,6 +59,7 @@ NG differs from the last official Hacker's Keyboard, v1.41.1 by Klaus Weidner (2
 - Accents and capitals don't have to be typed: "ecole" suggests "école", "strasse" suggests "Straße". Words after a short beginning like d', l', qu' or dell' are found too.
 - Two neighbouring letters typed in the wrong order are corrected too: "thnak" suggests "thank", "Hasu" suggests "Haus".
 - Picking or saving a word in the suggestion row vibrates and clicks like a key, following the Sound & vibration settings.
+- With a Luxembourgish layout, the space before a colon stays after a picked word ("Test :"), as it already does in French.
 - "Touch to correct words" (Typing, off by default) shows suggestions for a finished word when you put the cursor in it; picking one replaces the word.
 - Words you save (long-press the first word of the suggestion row) and words the keyboard has learned go into Android's personal dictionary for all languages, so they are suggested with every layout. Typing > Save words for can limit them to the current layout's language.
 - Typing > Learned words lists the words the keyboard is still learning, with their language, and can delete wrong ones. A button there opens Android's personal dictionary, where words go once you have used them about 12 times.

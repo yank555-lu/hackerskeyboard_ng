@@ -40,6 +40,9 @@ public class EditingUtil {
         if (words.length < 2) return null;
         String word = words[words.length - 2];
         if (word.isEmpty()) return null;
-        return sentenceSeparators.indexOf(word.charAt(word.length() - 1)) >= 0 ? null : word;
+        final char last = word.charAt(word.length() - 1);
+        // A mark that stands alone, as in "Test : ", isn't a word either.
+        if (word.length() == 1 && !Character.isLetterOrDigit(last)) return null;
+        return sentenceSeparators.indexOf(last) >= 0 ? null : word;
     }
 }
