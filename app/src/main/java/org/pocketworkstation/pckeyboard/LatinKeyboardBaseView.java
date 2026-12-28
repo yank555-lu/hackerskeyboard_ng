@@ -199,13 +199,11 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     private Drawable mPreviewBackground;
     private Drawable mPreviewMoreBackground;
     protected int mPreviewTextSizeLarge;
-    protected int[] mOffsetInWindow;
     protected int mOldPreviewKeyIndex = NOT_A_KEY;
     protected int mPopupDuration;
     protected boolean mShowPreview = true;
     protected int mPopupPreviewOffsetX;
     protected int mPopupPreviewOffsetY;
-    protected int mWindowY;
     protected final int mDelayBeforePreview;
     protected final int mDelayBeforeSpacePreview;
 
@@ -223,7 +221,11 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     protected int mMiniKeyboardOriginX;
     protected int mMiniKeyboardOriginY;
     protected long mMiniKeyboardPopupTime;
-    protected int[] mWindowOffset;
+    /**
+     * Where the keyboard is in its window. Read again for every popup: the keys move by a row
+     * when the suggestion row comes or goes.
+     */
+    private final int[] mWindowOffset = new int[2];
     protected final float mMiniKeyboardSlideAllowance;
     private MiniKeyboardKeyDetector mMiniKeyDetector;
     protected int mMiniKeyboardTrackerId;
@@ -1217,15 +1219,9 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         int popupPreviewY = key.y - popupHeight + mPreviewOffset;
 
         mHandler.cancelDismissPreview();
-        if (mOffsetInWindow == null) {
-            mOffsetInWindow = new int[2];
-            getLocationInWindow(mOffsetInWindow);
-            mOffsetInWindow[0] += mPopupPreviewOffsetX; // Offset may be zero
-            mOffsetInWindow[1] += mPopupPreviewOffsetY; // Offset may be zero
-            int[] windowLocation = new int[2];
-            getLocationOnScreen(windowLocation);
-            mWindowY = windowLocation[1];
-        }
+        getLocationOnScreen(mWindowOffset);
+        final int screenY = mWindowOffset[1];
+        getLocationInWindow(mWindowOffset);
         // Set the preview background state.
         // Retrieve and cache the popup keyboard if any.
         boolean hasPopup = (getLongPressKeyboard(key) != null);
@@ -1237,11 +1233,11 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                     R.drawable.keyboard_key_feedback_more_background_light, null);
         }
         mPreviewText.setBackground(hasPopup ? mPreviewMoreBackground : mPreviewBackground);
-        popupPreviewX += mOffsetInWindow[0];
-        popupPreviewY += mOffsetInWindow[1];
+        popupPreviewX += mWindowOffset[0] + mPopupPreviewOffsetX;
+        popupPreviewY += mWindowOffset[1] + mPopupPreviewOffsetY;
 
         // If the popup cannot be shown above the key, put it on the side
-        if (popupPreviewY + mWindowY < 0) {
+        if (popupPreviewY + screenY < 0) {
             // If the key you're pressing is on the left side of the keyboard, show the popup on
             // the right, offset by enough to see at least one key to the left/right.
             if (key.x + key.width <= getWidth() / 2) {
@@ -1426,10 +1422,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         mMiniKeyboardContainer.measure(MeasureSpec.makeMeasureSpec(getWidth(), MeasureSpec.AT_MOST),
                 MeasureSpec.makeMeasureSpec(getHeight(), MeasureSpec.AT_MOST));
 
-        if (mWindowOffset == null) {
-            mWindowOffset = new int[2];
-            getLocationInWindow(mWindowOffset);
-        }
+        getLocationInWindow(mWindowOffset);
 
         // Get width of a key in the mini popup keyboard = "miniKeyWidth".
         // On the other hand, "popupKey.width" is width of the pressed key on the main keyboard.
