@@ -1188,68 +1188,48 @@ public class LatinIME extends InputMethodService implements
         return caps;
     }
 
-    private void swapPunctuationAndSpace() {
-        final InputConnection ic = getCurrentInputConnection();
-        if (ic == null)
-            return;
-        CharSequence lastTwo = ic.getTextBeforeCursor(2, 0);
-        if (lastTwo != null && lastTwo.length() == 2
-                && lastTwo.charAt(0) == ASCII_SPACE
-                && isSentenceSeparator(lastTwo.charAt(1))) {
-            ic.beginBatchEdit();
-            ic.deleteSurroundingText(2, 0);
-            ic.commitText(lastTwo.charAt(1) + " ", 1);
-            ic.endBatchEdit();
-            updateShiftKeyState(getCurrentInputEditorInfo());
-            mJustAddedAutoSpace = true;
-        }
-    }
+    /**
+     * Types a separator together with what it changes before it, in one go: "Test " and "."
+     * give "Test. ", two spaces give ". ", "Test. " and "." give "Test ..". The text is read
+     * before anything is sent, as some apps (Compose) only show an edit after its batch ends.
+     * Returns false if there is nothing to change; then the separator still has to be sent.
+     *
+     * @param afterPunctuation whether the last key was a mark after an accepted word
+     */
+    private boolean sendWithSpacing(InputConnection ic, int primaryCode,
+            boolean afterPunctuation) {
+        if (primaryCode == ASCII_SPACE && spaceBeforeMarks(ic)) return true;
 
-    private void reswapPeriodAndSpace() {
-        final InputConnection ic = getCurrentInputConnection();
-        if (ic == null)
-            return;
-        CharSequence lastThree = ic.getTextBeforeCursor(3, 0);
-        if (lastThree != null && lastThree.length() == 3
-                && lastThree.charAt(0) == ASCII_PERIOD
-                && lastThree.charAt(1) == ASCII_SPACE
-                && lastThree.charAt(2) == ASCII_PERIOD) {
-            ic.beginBatchEdit();
-            ic.deleteSurroundingText(3, 0);
+        final CharSequence before = ic.getTextBeforeCursor(2, 0);
+        if (before == null || before.length() != 2 || before.charAt(1) != ASCII_SPACE) return false;
+
+        final String text;
+        if (afterPunctuation && primaryCode == ASCII_PERIOD && before.charAt(0) == ASCII_PERIOD) {
+            ic.deleteSurroundingText(2, 0);
             ic.commitText(" ..", 1);
-            ic.endBatchEdit();
-            updateShiftKeyState(getCurrentInputEditorInfo());
+            return true;
+        } else if (TextEntryState.getState() == TextEntryState.State.PUNCTUATION_AFTER_ACCEPTED
+                && isSentenceSeparator(primaryCode)) {
+            text = (char) primaryCode + " ";
+        } else if (primaryCode == ASCII_SPACE && isPredictionOn()
+                && mCorrectionMode != Suggest.CORRECTION_NONE
+                && Character.isLetterOrDigit(before.charAt(0))) {
+            text = ". ";
+        } else {
+            return false;
         }
-    }
-
-    private void doubleSpace() {
-        if (mCorrectionMode == Suggest.CORRECTION_NONE)
-            return;
-        final InputConnection ic = getCurrentInputConnection();
-        if (ic == null)
-            return;
-        CharSequence lastThree = ic.getTextBeforeCursor(3, 0);
-        if (lastThree != null && lastThree.length() == 3
-                && Character.isLetterOrDigit(lastThree.charAt(0))
-                && lastThree.charAt(1) == ASCII_SPACE
-                && lastThree.charAt(2) == ASCII_SPACE) {
-            ic.beginBatchEdit();
-            ic.deleteSurroundingText(2, 0);
-            ic.commitText(". ", 1);
-            ic.endBatchEdit();
-            updateShiftKeyState(getCurrentInputEditorInfo());
-            mJustAddedAutoSpace = true;
-        }
+        ic.deleteSurroundingText(1, 0);
+        ic.commitText(text, 1);
+        mJustAddedAutoSpace = true;
+        return true;
     }
 
     /**
      * The space after "Test:" or "Test?!" makes it "Test : " or "Test ?! ". Waiting for it
-     * leaves https://, 10:30 and :) alone. Called in place of sending the space, as some apps
-     * (Compose) would not show it here before the batch ends. Returns false if there is
-     * nothing to do.
+     * leaves https://, 10:30 and :) alone. Returns false if there is nothing to do.
      */
     private boolean spaceBeforeMarks(InputConnection ic) {
-        if (mDetachedMarks.isEmpty() || ic == null || !isPredictionOn()) return false;
+        if (mDetachedMarks.isEmpty() || !isPredictionOn()) return false;
         CharSequence before = ic.getTextBeforeCursor(8, 0);
         if (before == null) return false;
         int start = before.length();
@@ -2271,8 +2251,7 @@ public class LatinIME extends InputMethodService implements
         if (batch) {
             ic.beginBatchEdit();
         }
-        final boolean marksSpaced = !mPredicting && batch && primaryCode == ASCII_SPACE
-                && spaceBeforeMarks(ic);
+        final boolean wasPredicting = mPredicting;
         if (mPredicting) {
             // In certain languages where single quote is a separator, it's
             // better
@@ -2304,21 +2283,12 @@ public class LatinIME extends InputMethodService implements
             removeTrailingSpace();
             mJustAddedAutoSpace = false;
         }
-        if (!marksSpaced) sendModifiableKeyChar((char) primaryCode);
 
-        // Handle the case of ". ." -> " .." with auto-space if necessary
-        // before changing the TextEntryState.
-        if (TextEntryState.getState() == TextEntryState.State.PUNCTUATION_AFTER_ACCEPTED
-                && primaryCode == ASCII_PERIOD) {
-            reswapPeriodAndSpace();
-        }
-
+        final boolean afterPunctuation =
+                TextEntryState.getState() == TextEntryState.State.PUNCTUATION_AFTER_ACCEPTED;
         TextEntryState.typedCharacter((char) primaryCode, true);
-        if (TextEntryState.getState() == TextEntryState.State.PUNCTUATION_AFTER_ACCEPTED
-                && primaryCode != ASCII_ENTER) {
-            swapPunctuationAndSpace();
-        } else if (isPredictionOn() && primaryCode == ASCII_SPACE) {
-            doubleSpace();
+        if (!batch || wasPredicting || !sendWithSpacing(ic, primaryCode, afterPunctuation)) {
+            sendModifiableKeyChar((char) primaryCode);
         }
         if (pickedDefault) {
             TextEntryState.backToAcceptedDefault(mWord.getTypedWord());
